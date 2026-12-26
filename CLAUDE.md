@@ -1,0 +1,38 @@
+# Heist Game
+
+First-person co-op heist game for 4 players. Godot 4.8 standard, GDScript.
+Game design is in `docs/design.md`. Folder layout and controls are in `README.md`.
+
+The owner knows Python and Git but is new to Godot: briefly explain Godot-specific things as they come up.
+
+## Working rules
+
+- One prototype step at a time (list in `docs/design.md`). Agree on a short plan before building a step.
+- Each step must work in multiplayer, including for someone who joins late.
+- Keep a scene and its script together in its feature folder.
+- Gray-box shapes only. Ask before adding plugins or assets.
+- Run the game and check for errors before saying something works. Say what couldn't be tested.
+- Say when to close or reload Godot before changing files it has open. The editor can overwrite outside changes to open scenes and `project.godot`.
+- Commit after each working step.
+- Don't build yet: SWAT, money, unlocks, prep, other levels, final art, Steam.
+
+## Multiplayer
+
+- The host is player and server in one (peer id 1). ENet, UDP port 7777.
+- `autoload/network.gd` (`Network`) owns hosting, joining and leaving. Use its `session_started` and `session_ended` signals.
+- Only the host spawns players, through `PlayerSpawner` in `main/main.tscn`. Player nodes are named after their peer id. `slot` (0-3) sets color and spawn point.
+- Each player has authority over their own movement. `MultiplayerSynchronizer` sends the `net_*` properties; other machines glide towards them.
+- Shared things (safe, loot, guards, heat, objectives) belong to the host. Clients send a request by RPC. The host checks it (sender, distance, state) and decides.
+- Don't send lasting state only by RPC: late joiners miss past RPCs. Use a synchronizer with spawn sync on, or a MultiplayerSpawner.
+- `main.tscn` stays loaded between sessions, so shared state must be reset when a session ends.
+
+## Level
+
+- `levels/pawn_shop/pawn_shop.tscn` is built from CSG boxes. Under `Building`, nodes named `Hole...` cut the doorways.
+- `Props/Safe`, `Props/GunCabinet`, `Props/SecurityPanel`, `Markers/SafeCode` and `Markers/EscapeZone` are placeholders. `Markers` holds labels too, some with the same names as props.
+
+## Running it
+
+- From Godot: F5. Use Debug > Customize Run Instances for several windows.
+- Launch arguments that skip the menu: `-- --host` and `-- --join=127.0.0.1`.
+- From a terminal, use the `_console.exe` build so output is visible. Add `--headless` for no window.

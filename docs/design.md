@@ -1,0 +1,73 @@
+# Game design
+
+First-person co-op heists: Payday's action, Hitman's freedom of approach, and hero-shooter kits.
+Your crew choice should change how a heist plays out.
+
+## Decided
+
+- 4 players, each in a different role. A special mode may allow duplicate roles later.
+- Each role super-specializes in one thing. Other roles can dabble in it, but worse.
+- Weapons are exclusive to each role.
+- Every mission can be finished in several ways, depending on the crew.
+- Heat rises on a sliding scale, ending in a SWAT-style response.
+- Money buys new weapons, new gear, and prep for the next heist.
+- At least 7 levels in the final game, starting small and getting more grandiose.
+
+## Suggested (open to change)
+
+### Roles
+
+| Role | Specialty | Weapons and gear |
+|---|---|---|
+| Hacker | Cameras, alarms, electronic locks | SMG, shock drone |
+| Safecracker | Safes, mechanical locks, explosives | Shotgun, breaching charges |
+| Grifter | Disguises, distracting and talking past people | Hidden pistol, smoke |
+| Ghost | Climbing, vents, pickpocketing, silent takedowns | Suppressed pistol, crossbow, knife |
+| Muscle | Crowd control, combat, heavy loot | LMG, riot shield |
+| Driver | Vehicle, overwatch, escape routes | Marksman rifle |
+
+Possible later roles: Chemist, Inside Man, Engineer, Animal Handler, Forger.
+
+### Design rules
+
+- Dabbling is slower, louder or riskier, not blocked.
+- Build obstacles with 3-4 solutions instead of scripting a route per crew. Six roles make 15 possible crews, and all should be able to win.
+- Every role needs something useful to do both quietly and loudly.
+- Gear is mostly sidegrades.
+- Randomize some details each run, such as guard routes and who holds the keycard.
+
+### Heat
+
+| Level | Name | What happens |
+|---|---|---|
+| 0 | Clean | |
+| 1 | Suspicious | Guards investigate. Can fully cool down. |
+| 2 | Alarm | Local cops. Can partly cool down. |
+| 3 | SWAT | Breaches, power cut. Can only be delayed. |
+| 4 | Manhunt | Heavy units. Get out. |
+
+Heat should change the map, not just add enemies.
+
+### Money
+
+- Prep is used up on one heist. Weapons and gear are permanent.
+- Failing loses the prep and loot, never weapons or gear.
+- A shared crew fund pays for prep.
+
+### Levels
+
+Pawn shop, jewelry store, city bank, art museum, armored train, casino, federal gold reserve.
+
+## Prototype
+
+The question to answer: is robbing the same shop with a different crew actually fun?
+
+1. [x] Gray-box shop and movement
+2. [x] Multiplayer
+3. [ ] A safe that opens, a loot bag you can carry and drop, and an escape zone that ends the heist
+4. [ ] One guard who patrols, sees and hears
+5. [ ] Heat levels 0-2
+6. [ ] Safecracker and Muscle, who solve the same safe differently
+7. [ ] Two more roles, then a playtest with four people
+
+Not yet: SWAT, money, unlocks, prep, other levels, final art, Steam.
