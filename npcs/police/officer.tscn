@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://npcs/guards/guard.tscn" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="Uniform"]
+albedo_color = Color(0.75, 0.78, 0.85, 1)
+roughness = 0.9
+
+[node name="Officer" instance=ExtResource("1")]
+arrests = true
+patrol_speed = 2.2
+suspicious_speed = 3.4
+chase_speed = 5.2
+pause_time = 1.5
+
+[node name="Body" parent="."]
+material_override = SubResource("Uniform")

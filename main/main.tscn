@@ -15,10 +15,15 @@ script = ExtResource("1_0wfyh")
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=451366009]
 spawn_path = NodePath("../Players")
 
-[node name="Heist" parent="." node_paths=PackedStringArray("safe", "escape_zone", "players") instance=ExtResource("3_heist")]
+[node name="Heist" parent="." node_paths=PackedStringArray("safe", "escape_zone", "players", "shutter", "alarm_lights", "patrol_routes", "police_spawns", "arrest_spots") instance=ExtResource("3_heist")]
 safe = NodePath("../PawnShop/Props/Safe")
 escape_zone = NodePath("../PawnShop/Markers/EscapeZone")
 players = NodePath("../Players")
+shutter = NodePath("../PawnShop/BackShutter")
+alarm_lights = NodePath("../PawnShop/AlarmLights")
+patrol_routes = NodePath("../PawnShop/PatrolRoutes")
+police_spawns = NodePath("../PawnShop/PoliceSpawns")
+arrest_spots = NodePath("../PawnShop/ArrestSpots")
 
 [node name="MenuCamera" type="Camera3D" parent="." unique_id=1979746276]
 transform = Transform3D(0.83957016, 0.13023452, -0.5274096, 0, 0.9708392, 0.23973165, 0.5432513, -0.20127155, 0.8150876, -11, 7, 17)
@@ -194,10 +199,16 @@ custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="UI/Complete/Center/Panel/Margin/Column"]
+[node name="ResultTitle" type="Label" parent="UI/Complete/Center/Panel/Margin/Column"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "HEIST COMPLETE"
+horizontal_alignment = 1
+
+[node name="ResultDetail" type="Label" parent="UI/Complete/Center/Panel/Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
 horizontal_alignment = 1
 
 [node name="WaitLabel" type="Label" parent="UI/Complete/Center/Panel/Margin/Column"]

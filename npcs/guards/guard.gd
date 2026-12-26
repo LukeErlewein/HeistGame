@@ -4,8 +4,12 @@ extends CharacterBody3D
 
 ## Host only. The guard reached a player they were chasing.
 signal caught(player: Node3D)
+## Host only.
+signal state_changed(from: State, to: State)
+## Host only. The guard kept someone in sight long enough to call it in.
+signal radioed
 
-enum State { PATROL, SUSPICIOUS, SEARCH, CHASE }
+enum State { PATROL, SUSPICIOUS, SEARCH, CHASE, LEAVE }
 
 const EYE_HEIGHT := 1.65
 const BLOCKS_SIGHT := 1  # World only, so guards see through glass.
@@ -13,10 +17,13 @@ const SUSPICIOUS_AT := 0.4
 const CATCH_DISTANCE := 1.1
 const MARKS := {
 	State.PATROL: "", State.SUSPICIOUS: "?", State.SEARCH: "?", State.CHASE: "!",
+	State.LEAVE: "",
 }
 
 ## Each child is one route, made of Marker3D points walked in a loop.
 @export var routes: Node3D
+## Police arrest people. Guards only throw them out.
+@export var arrests := false
 @export_group("Movement")
 @export var patrol_speed := 1.6
 @export var suspicious_speed := 2.2
@@ -38,6 +45,13 @@ const MARKS := {
 @export var search_time := 4.0
 ## After losing sight, the guard still knows where you are for this long.
 @export var chase_memory := 1.0
+## Seconds of keeping someone in sight before calling it in.
+@export var radio_time := 5.0
+@export_group("When on edge")
+## Used from heat level 1 up.
+@export var edgy_speed := 1.3
+@export var edgy_pause := 0.5
+@export var edgy_notice_time := 0.7
 
 # Sent to everyone by the MultiplayerSynchronizer.
 @export_group("Network")
@@ -49,6 +63,8 @@ const MARKS := {
 
 ## Host only. The Heist turns this on while a heist is running.
 var active := false
+## Host only. Heat has reached Suspicious or more.
+var on_edge := false
 
 var _route: Array[Node] = []
 var _point := 0
@@ -58,6 +74,8 @@ var _visible_ids: Array[int] = []
 var _ignored := {}
 var _out_of_sight := {}
 var _unseen_for := 0.0
+var _in_sight_for := 0.0
+var _home := Vector3.ZERO
 var _state_time := 0.0
 var _look_time := 0.0
 var _look_yaw := 0.0
@@ -68,13 +86,17 @@ var _stuck_time := 0.0
 
 
 func _ready() -> void:
-	reset()
+	_home = global_position
+	if arrests:
+		_pick_route()
+		net_position = position
+	else:
+		reset()
 
 
 ## Back to the start of a patrol. On the host this also picks a new route.
 func reset() -> void:
-	_route = routes.get_children().pick_random().get_children()
-	_point = 0
+	_pick_route()
 	_target_id = 0
 	_ignored.clear()
 	_out_of_sight.clear()
@@ -85,9 +107,43 @@ func reset() -> void:
 	_enter(State.PATROL)
 
 
+## Host only. Go and look at a place.
+func respond(where: Vector3) -> void:
+	_goal = where
+	_enter(State.SUSPICIOUS)
+
+
+## Host only. Walk back to where they came from, then disappear.
+func leave() -> void:
+	if not is_leaving():
+		_goal = _home
+		noticed = {}
+		_enter(State.LEAVE)
+
+
+func is_leaving() -> bool:
+	return state == State.LEAVE
+
+
+## Host only. Leave this player alone for a while.
+func ignore(id: int, seconds: float) -> void:
+	_ignored[id] = seconds
+	noticed[id] = 0.0
+
+
+## Where the guard is heading, which is also where they last noticed someone.
+func goal() -> Vector3:
+	return _goal
+
+
+func _pick_route() -> void:
+	_route = routes.get_children().pick_random().get_children()
+	_point = 0
+
+
 ## Host only. Something made a noise that carries `radius` meters.
 func hear(where: Vector3, radius: float) -> void:
-	if active and state != State.CHASE and global_position.distance_to(where) <= radius:
+	if active and state not in [State.CHASE, State.LEAVE] and global_position.distance_to(where) <= radius:
 		_goal = where
 		_enter(State.SUSPICIOUS)
 
@@ -95,8 +151,9 @@ func hear(where: Vector3, radius: float) -> void:
 func _physics_process(delta: float) -> void:
 	if multiplayer.is_server():
 		if active and NavigationServer3D.map_get_iteration_id(agent.get_navigation_map()) > 0:
-			_look(delta)
-			_think(delta)
+			if not is_leaving():
+				_look(delta)
+				_think(delta)
 			_move(delta)
 		net_position = position
 		net_yaw = rotation.y
@@ -127,6 +184,8 @@ func _look(delta: float) -> void:
 			var rate := 1.0 / lerpf(notice_time_near, notice_time_far, minf(distance / sight_range, 1.0))
 			if player.crouching:
 				rate *= crouch_multiplier
+			if on_edge:
+				rate /= edgy_notice_time
 			level += rate * delta
 		else:
 			_out_of_sight[id] = _out_of_sight.get(id, 0.0) + delta
@@ -138,7 +197,7 @@ func _look(delta: float) -> void:
 
 func _can_see(player: Node3D) -> bool:
 	# The crew is safe at their own starting spot, so nobody is caught on arrival.
-	if player.is_at_spawn() or _ignored.get(player.name.to_int(), 0.0) > 0.0:
+	if player.is_at_spawn() or player.is_arrested() or _ignored.get(player.name.to_int(), 0.0) > 0.0:
 		return false
 	var offset := player.global_position - global_position
 	var flat := Vector3(offset.x, 0, offset.z)
@@ -161,12 +220,16 @@ func _has_line_to(point: Vector3) -> bool:
 # --- Decisions ---
 
 func _enter(new_state: State) -> void:
+	var old_state := state
 	state = new_state
+	_in_sight_for = 0.0
 	_state_time = 0.0
 	_look_time = 0.0
 	_stuck_time = 0.0
 	_unseen_for = 0.0
 	_look_yaw = rotation.y
+	if state != old_state:
+		state_changed.emit(old_state, state)
 
 
 func _think(delta: float) -> void:
@@ -193,15 +256,19 @@ func _chase(spotted: Node3D, delta: float) -> void:
 		_target_id = spotted.name.to_int()
 	if target and _target_id in _visible_ids:
 		_unseen_for = 0.0
+		var was_in_sight_for := _in_sight_for
+		_in_sight_for += delta
+		if was_in_sight_for < radio_time and _in_sight_for >= radio_time:
+			radioed.emit()
 		_goal = target.global_position
 		var offset := target.global_position - global_position
 		if Vector2(offset.x, offset.z).length() < CATCH_DISTANCE and absf(offset.y) < 1.4:
-			_ignored[_target_id] = 3.0
-			noticed[_target_id] = 0.0
+			ignore(_target_id, 3.0)
 			_enter(State.SEARCH)
 			caught.emit(target)
 		return
 	_unseen_for += delta
+	_in_sight_for = 0.0
 	if target and not target.is_at_spawn() and _unseen_for < chase_memory:
 		_goal = target.global_position
 	elif _unseen_for > 6.0:
@@ -221,9 +288,9 @@ func _most_noticed_visible() -> Node3D:
 func _move(delta: float) -> void:
 	match state:
 		State.PATROL:
-			if _walk_to(_route[_point].global_position, patrol_speed, delta):
+			if _walk_to(_route[_point].global_position, patrol_speed * (edgy_speed if on_edge else 1.0), delta):
 				_look_around(delta)
-				if _look_time > pause_time:
+				if _look_time > pause_time * (edgy_pause if on_edge else 1.0):
 					_next_point()
 			elif _stuck_time > 2.0:
 				_next_point()
@@ -239,6 +306,10 @@ func _move(delta: float) -> void:
 		State.SEARCH:
 			_stop(delta)
 			_look_around(delta)
+		State.LEAVE:
+			if _walk_to(_goal, suspicious_speed, delta) or _state_time > 40.0:
+				queue_free()
+			_state_time += delta
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()

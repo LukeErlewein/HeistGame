@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://player/player.gd" id="1_3vyb7"]
 [ext_resource type="Script" path="res://player/interactor.gd" id="2_inter"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="3_use"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2els"]
 radius = 0.3
@@ -61,6 +62,12 @@ mesh = SubResource("BoxMesh_qlg0r")
 
 [node name="Interactor" type="Node" parent="."]
 script = ExtResource("2_inter")
+
+[node name="Interactable" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("3_use")
+prompt = "Free teammate"
+hold_time = 5.0
 
 [node name="NameTag" type="Label3D" parent="." unique_id=1987700369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)

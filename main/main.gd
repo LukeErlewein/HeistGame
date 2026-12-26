@@ -31,7 +31,7 @@ func _ready() -> void:
 	%LeaveButton.pressed.connect(Network.leave)
 	%RestartButton.pressed.connect(heist.restart)
 	%CompleteLeaveButton.pressed.connect(Network.leave)
-	heist.completed.connect(_on_heist_completed)
+	heist.ended.connect(_on_heist_ended)
 	heist.restarted.connect(_on_heist_restarted)
 	Network.session_started.connect(_on_session_started)
 	Network.session_ended.connect(_on_session_ended)
@@ -139,7 +139,10 @@ func _set_paused(paused: bool) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if paused else Input.MOUSE_MODE_CAPTURED
 
 
-func _on_heist_completed() -> void:
+func _on_heist_ended() -> void:
+	%ResultTitle.text = "HEIST COMPLETE" if heist.result == heist.Result.ESCAPED else "HEIST FAILED"
+	%ResultDetail.text = "Everyone got out with the loot." if heist.result == heist.Result.ESCAPED \
+			else "The whole crew was arrested."
 	pause.hide()
 	complete_screen.show()
 	%RestartButton.visible = multiplayer.is_server()

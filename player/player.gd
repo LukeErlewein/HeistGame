@@ -50,6 +50,8 @@ var _step_time := 0.0
 @onready var body: Node3D = $Body
 @onready var collider: CollisionShape3D = $Collider
 @onready var interactor: Node = $Interactor
+@onready var heist: Node = get_tree().get_first_node_in_group("heist")
+@onready var interactable: Interactable = $Interactable
 
 
 func _enter_tree() -> void:
@@ -72,6 +74,11 @@ func _ready() -> void:
 	$Body/Torso.material_override = material
 	$NameTag.text = "Player %d" % (slot + 1)
 
+	# Teammates use this to free an arrested player.
+	interactable.condition = func(rescuer: Node3D) -> bool:
+		return is_arrested() and not rescuer.is_arrested()
+	interactable.interacted.connect(func(_rescuer: Node3D) -> void: heist.free_player(self))
+
 	if is_multiplayer_authority():
 		add_to_group("local_player")
 		camera.make_current()
@@ -93,14 +100,23 @@ func drop_loot() -> void:
 			bag.drop()
 
 
+func is_arrested() -> bool:
+	return heist != null and name.to_int() in heist.arrested
+
+
 func is_at_spawn() -> bool:
 	return position.distance_to(_spawn_position) < SPAWN_RADIUS
 
 
 ## Only call this on the machine that owns the player.
 func respawn() -> void:
-	position = _spawn_position
-	rotation.y = _spawn_yaw
+	place(_spawn_position, _spawn_yaw)
+
+
+## Only call this on the machine that owns the player.
+func place(where: Vector3, yaw: float) -> void:
+	position = where
+	rotation.y = yaw
 	head.rotation.x = 0.0
 	velocity = Vector3.ZERO
 
@@ -130,7 +146,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _move(delta: float) -> void:
-	var has_control := has_control()
+	var has_control := has_control() and not is_arrested()
 	var wants_crouch := has_control and Input.is_action_pressed("crouch")
 	if wants_crouch:
 		crouching = true

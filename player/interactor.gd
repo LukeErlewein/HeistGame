@@ -6,7 +6,7 @@ const REACH := 2.5
 ## Extra distance the host allows, for lag and for the size of objects.
 const HOST_SLACK := 1.5
 const TIME_SLACK := 0.1
-const SOLID_AND_LOOT := 1 | 4 | 16
+const USABLE_LAYERS := 1 | 2 | 4 | 16
 
 # This player's own machine only. The HUD reads these.
 var target: Interactable
@@ -37,7 +37,7 @@ func progress() -> float:
 # --- On the player's own machine ---
 
 func _update_local(delta: float) -> void:
-	var has_control: bool = player.has_control()
+	var has_control: bool = player.has_control() and not player.is_arrested()
 	var looked_at := _find_target() if has_control else null
 	if holding and (looked_at != target or not Input.is_action_pressed("interact")):
 		holding = false
@@ -58,7 +58,13 @@ func _update_local(delta: float) -> void:
 func _find_target() -> Interactable:
 	var from := camera.global_position
 	var query := PhysicsRayQueryParameters3D.create(
-			from, from - camera.global_basis.z * REACH, SOLID_AND_LOOT)
+			from, from - camera.global_basis.z * REACH, USABLE_LAYERS)
+	# Look past teammates, so they never block a safe or a bag.
+	var skip: Array[RID] = [player.get_rid()]
+	for other in get_tree().get_nodes_in_group("players"):
+		if not other.is_arrested():
+			skip.append(other.get_rid())
+	query.exclude = skip
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
 		return null
@@ -94,7 +100,7 @@ func _update_host(delta: float) -> void:
 		_host_target = null
 		return
 	var eyes := player.global_position + Vector3.UP * 1.5
-	if not _host_target.can_interact(player) \
+	if player.is_arrested() or not _host_target.can_interact(player) \
 			or eyes.distance_to(_host_target.global_position) > REACH + HOST_SLACK:
 		_host_target = null
 		return

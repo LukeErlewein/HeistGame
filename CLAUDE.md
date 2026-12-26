@@ -33,6 +33,14 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - `safe.gd` and `loot_bag.gd` are the pattern for synced shared state.
 - Physics layers: 1 World, 2 Players, 3 Loot, 4 Guards, 5 Glass (solid, but guards see through it).
 
+## Heat, police and arrests
+
+- `heist/heat.gd` (`Heist/Heat`): host calls `add()` or `raise_alarm()`. `value`, `level` and `alarm_raised` are synced. After an alarm, heat never drops below Suspicious.
+- `Heist` connects guard signals to heat in `_watch()`, and drives the shutter, alarm lights and police from the level.
+- `heist/police.gd` spawns officers. `npcs/police/officer.tscn` inherits the guard scene with `arrests` on. Officers are in the `guards` group too.
+- `Heist.arrested` holds peer ids. Always assign a new array. `Heist.result` is NONE, ESCAPED or FAILED.
+- The back shutter's collider must stay enabled in the editor: the navigation bake leaves a gap there, and the shutter's NavigationLink3D bridges it while open.
+
 ## Guard
 
 - `npcs/guards/guard.gd` thinks on the host only, and only while `Heist` sets `active`. `state` and `noticed` (peer id -> 0 to 1) are synced.
@@ -44,7 +52,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 ## Level
 
 - `levels/pawn_shop/pawn_shop.tscn` is built from CSG boxes. Under `Building`, nodes named `Hole...` cut the doorways.
-- `Props/GunCabinet`, `Props/SecurityPanel` and `Markers/SafeCode` are placeholders. `Markers` holds labels too, some with the same names as props.
+- `Props/GunCabinet` and `Markers/SafeCode` are placeholders. `Markers` holds labels too, some with the same names as props.
 
 ## Running it
 
