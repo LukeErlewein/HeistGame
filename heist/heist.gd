@@ -4,6 +4,8 @@ extends Node
 
 signal completed
 signal restarted
+## A guard caught the player on this machine.
+signal i_was_caught
 
 const LOOT_BAG := preload("res://interactables/loot_bag/loot_bag.tscn")
 
@@ -30,12 +32,19 @@ var _bags_spawned := 0
 func _ready() -> void:
 	loot_spawner.spawn_function = _create_bag
 	safe.opened.connect(_on_safe_opened)
+	for guard in get_tree().get_nodes_in_group("guards"):
+		guard.caught.connect(_on_player_caught)
+	Network.session_started.connect(_reset)
 	Network.session_ended.connect(func(_reason: String) -> void: _reset())
 
 
 func _physics_process(_delta: float) -> void:
-	if Network.in_session and multiplayer.is_server() and not complete and _everyone_escaped():
+	var running := Network.in_session and multiplayer.is_server() and not complete
+	if running and _everyone_escaped():
 		complete = true
+		running = false
+	for guard in get_tree().get_nodes_in_group("guards"):
+		guard.active = running
 
 
 ## Host only. Puts the shop back and sends the crew to their starting spots.
@@ -43,7 +52,7 @@ func restart() -> void:
 	if not multiplayer.is_server():
 		return
 	_reset()
-	_respawn_crew.rpc()
+	_send_to_spawn.rpc(false)
 
 
 func objective() -> String:
@@ -59,15 +68,24 @@ func _reset() -> void:
 	for bag in loot.get_children():
 		bag.queue_free()
 	safe.open = false
+	for guard in get_tree().get_nodes_in_group("guards"):
+		guard.reset()
 	complete = false
 
 
 # Everyone moves their own player, so the host has to ask them to go back.
 @rpc("authority", "call_local", "reliable")
-func _respawn_crew() -> void:
+func _send_to_spawn(was_caught: bool) -> void:
 	var player := players.get_node_or_null(str(multiplayer.get_unique_id()))
 	if player:
 		player.respawn()
+		if was_caught:
+			i_was_caught.emit()
+
+
+func _on_player_caught(player: Node3D) -> void:
+	player.drop_loot()
+	_send_to_spawn.rpc_id(player.name.to_int(), true)
 
 
 func _on_safe_opened() -> void:

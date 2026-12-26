@@ -267,6 +267,13 @@ joypads/ignore_joypad_on_unfocused_application=true
 3d_physics/layer_1="World"
 3d_physics/layer_2="Players"
 3d_physics/layer_3="Loot"
+3d_physics/layer_4="Guards"
+3d_physics/layer_5="Glass"
+
+[navigation]
+
+3d/default_cell_size=0.1
+3d/default_cell_height=0.1
 
 [physics]
 

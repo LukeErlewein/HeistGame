@@ -31,7 +31,15 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - `heist/heist.gd` (`Heist` in `main.tscn`) runs the objective, the win and the restart. `_reset()` also runs when a session ends: put new shared state back there.
 - To make something usable, add an `Interactable` child to a physics body and connect `interacted`, which fires on the host only. `player/interactor.gd` does the aiming, requests and host checks.
 - `safe.gd` and `loot_bag.gd` are the pattern for synced shared state.
-- Physics layers: 1 World, 2 Players, 3 Loot.
+- Physics layers: 1 World, 2 Players, 3 Loot, 4 Guards, 5 Glass (solid, but guards see through it).
+
+## Guard
+
+- `npcs/guards/guard.gd` thinks on the host only, and only while `Heist` sets `active`. `state` and `noticed` (peer id -> 0 to 1) are synced.
+- To make a noise, on the host: `get_tree().call_group("guards", "hear", position, radius)`.
+- Patrol routes are the children of `PatrolRoutes` in the level. One is picked at random per heist. Keep them on the ground floor.
+- **After moving walls or solid props, bake again:** select `Navigation` in `pawn_shop.tscn`, click Bake NavigationMesh, and save.
+- Guards ignore players within 2 m of their own spawn point.
 
 ## Level
 

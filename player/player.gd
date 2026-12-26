@@ -10,6 +10,12 @@ const CROUCH_HEIGHT := 1.1
 const EYE_OFFSET := 0.15
 const TELEPORT_DISTANCE := 4.0
 const FALL_LIMIT := -15.0
+const SPAWN_RADIUS := 2.0
+
+# How far guards hear each kind of movement, in meters. Crouching is silent.
+const WALK_NOISE := 3.0
+const SPRINT_NOISE := 9.0
+const LANDING_NOISE := 6.0
 
 @export_group("Movement")
 @export var walk_speed := 3.5
@@ -34,6 +40,10 @@ var crouching := false
 var _spawn_position := Vector3.ZERO
 var _spawn_yaw := 0.0
 var _capsule: CapsuleShape3D
+var _last_position := Vector3.ZERO
+var _ground_speed := 0.0
+var _falling := false
+var _step_time := 0.0
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
@@ -49,6 +59,7 @@ func _enter_tree() -> void:
 	net_yaw = rotation.y
 	_spawn_position = position
 	_spawn_yaw = rotation.y
+	_last_position = position
 
 
 func _ready() -> void:
@@ -73,6 +84,17 @@ func is_carrying() -> bool:
 	var id := name.to_int()
 	return get_tree().get_nodes_in_group("loot_bags").any(
 			func(bag: Node) -> bool: return bag.carrier_id == id)
+
+
+## Host only.
+func drop_loot() -> void:
+	for bag in get_tree().get_nodes_in_group("loot_bags"):
+		if bag.carrier_id == name.to_int():
+			bag.drop()
+
+
+func is_at_spawn() -> bool:
+	return position.distance_to(_spawn_position) < SPAWN_RADIUS
 
 
 ## Only call this on the machine that owns the player.
@@ -103,6 +125,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		_follow_network(delta)
 	_update_height(delta)
+	if multiplayer.is_server():
+		_make_noise(delta)
 
 
 func _move(delta: float) -> void:
@@ -150,6 +174,29 @@ func _follow_network(delta: float) -> void:
 	rotation.y = lerp_angle(rotation.y, net_yaw, weight)
 	head.rotation.x = lerp_angle(head.rotation.x, net_pitch, weight)
 	crouching = net_crouching
+
+
+## Host only. Works from how the player moves, so clients can't skip it.
+func _make_noise(delta: float) -> void:
+	var moved := (position - _last_position) / delta
+	_last_position = position
+	var speed := Vector2(moved.x, moved.z).length()
+	if speed > 12.0:
+		return  # Teleported, for example back to spawn.
+	_ground_speed = lerpf(_ground_speed, speed, 1.0 - exp(-10.0 * delta))
+
+	if moved.y < -2.5:
+		_falling = true
+	elif _falling and moved.y > -0.5:
+		_falling = false
+		get_tree().call_group("guards", "hear", position, LANDING_NOISE)
+
+	_step_time += delta
+	if _step_time < 0.4 or crouching or _ground_speed < 1.5:
+		return
+	_step_time = 0.0
+	var radius := SPRINT_NOISE if _ground_speed > (walk_speed + sprint_speed) / 2.0 else WALK_NOISE
+	get_tree().call_group("guards", "hear", position, radius)
 
 
 func _update_height(delta: float) -> void:

@@ -6,7 +6,7 @@ const REACH := 2.5
 ## Extra distance the host allows, for lag and for the size of objects.
 const HOST_SLACK := 1.5
 const TIME_SLACK := 0.1
-const SOLID_AND_LOOT := 1 | 4
+const SOLID_AND_LOOT := 1 | 4 | 16
 
 # This player's own machine only. The HUD reads these.
 var target: Interactable
@@ -86,9 +86,7 @@ func _request_cancel() -> void:
 func _request_drop() -> void:
 	if not multiplayer.is_server():
 		return
-	for bag in get_tree().get_nodes_in_group("loot_bags"):
-		if bag.carrier_id == player.name.to_int():
-			bag.drop()
+	player.drop_loot()
 
 
 func _update_host(delta: float) -> void:

@@ -1,0 +1,298 @@
+extends CharacterBody3D
+## A guard who patrols, sees and hears. All thinking happens on the host.
+## Other machines glide to the position that arrives and show the state.
+
+## Host only. The guard reached a player they were chasing.
+signal caught(player: Node3D)
+
+enum State { PATROL, SUSPICIOUS, SEARCH, CHASE }
+
+const EYE_HEIGHT := 1.65
+const BLOCKS_SIGHT := 1  # World only, so guards see through glass.
+const SUSPICIOUS_AT := 0.4
+const CATCH_DISTANCE := 1.1
+const MARKS := {
+	State.PATROL: "", State.SUSPICIOUS: "?", State.SEARCH: "?", State.CHASE: "!",
+}
+
+## Each child is one route, made of Marker3D points walked in a loop.
+@export var routes: Node3D
+@export_group("Movement")
+@export var patrol_speed := 1.6
+@export var suspicious_speed := 2.2
+@export var chase_speed := 4.6
+@export_group("Sight")
+@export var sight_range := 10.0
+## Full width of the cone, in degrees.
+@export var sight_angle := 80.0
+## Seconds to be fully noticed at arm's length, and at the edge of sight.
+@export var notice_time_near := 0.4
+@export var notice_time_far := 2.5
+@export var crouch_multiplier := 0.5
+## How much of the meter drains each second out of sight.
+@export var forget_rate := 0.35
+## The meter holds this long first, so a glance away does not reset it.
+@export var forget_delay := 1.0
+@export_group("Timing")
+@export var pause_time := 2.5
+@export var search_time := 4.0
+## After losing sight, the guard still knows where you are for this long.
+@export var chase_memory := 1.0
+
+# Sent to everyone by the MultiplayerSynchronizer.
+@export_group("Network")
+@export var net_position := Vector3.ZERO
+@export var net_yaw := 0.0
+@export var state := State.PATROL
+## How much each player has been noticed: network id -> 0 to 1.
+@export var noticed := {}
+
+## Host only. The Heist turns this on while a heist is running.
+var active := false
+
+var _route: Array[Node] = []
+var _point := 0
+var _goal := Vector3.ZERO
+var _target_id := 0
+var _visible_ids: Array[int] = []
+var _ignored := {}
+var _out_of_sight := {}
+var _unseen_for := 0.0
+var _state_time := 0.0
+var _look_time := 0.0
+var _look_yaw := 0.0
+var _stuck_time := 0.0
+
+@onready var agent: NavigationAgent3D = $Agent
+@onready var mark: Label3D = $Mark
+
+
+func _ready() -> void:
+	reset()
+
+
+## Back to the start of a patrol. On the host this also picks a new route.
+func reset() -> void:
+	_route = routes.get_children().pick_random().get_children()
+	_point = 0
+	_target_id = 0
+	_ignored.clear()
+	_out_of_sight.clear()
+	noticed = {}
+	velocity = Vector3.ZERO
+	global_position = _route[0].global_position
+	net_position = position
+	_enter(State.PATROL)
+
+
+## Host only. Something made a noise that carries `radius` meters.
+func hear(where: Vector3, radius: float) -> void:
+	if active and state != State.CHASE and global_position.distance_to(where) <= radius:
+		_goal = where
+		_enter(State.SUSPICIOUS)
+
+
+func _physics_process(delta: float) -> void:
+	if multiplayer.is_server():
+		if active and NavigationServer3D.map_get_iteration_id(agent.get_navigation_map()) > 0:
+			_look(delta)
+			_think(delta)
+			_move(delta)
+		net_position = position
+		net_yaw = rotation.y
+	else:
+		var weight := 1.0 - exp(-20.0 * delta)
+		if position.distance_to(net_position) > 4.0:
+			position = net_position
+		else:
+			position = position.lerp(net_position, weight)
+		rotation.y = lerp_angle(rotation.y, net_yaw, weight)
+	mark.text = MARKS[state]
+	mark.modulate = Color.RED if state == State.CHASE else Color.YELLOW
+
+
+# --- Senses ---
+
+func _look(delta: float) -> void:
+	_visible_ids.clear()
+	var updated := {}
+	for player in _players():
+		var id: int = player.name.to_int()
+		var level: float = noticed.get(id, 0.0)
+		_ignored[id] = maxf(_ignored.get(id, 0.0) - delta, 0.0)
+		if _can_see(player):
+			_visible_ids.append(id)
+			_out_of_sight[id] = 0.0
+			var distance := global_position.distance_to(player.global_position)
+			var rate := 1.0 / lerpf(notice_time_near, notice_time_far, minf(distance / sight_range, 1.0))
+			if player.crouching:
+				rate *= crouch_multiplier
+			level += rate * delta
+		else:
+			_out_of_sight[id] = _out_of_sight.get(id, 0.0) + delta
+			if _out_of_sight[id] > forget_delay:
+				level -= forget_rate * delta
+		updated[id] = clampf(level, 0.0, 1.0)
+	noticed = updated
+
+
+func _can_see(player: Node3D) -> bool:
+	# The crew is safe at their own starting spot, so nobody is caught on arrival.
+	if player.is_at_spawn() or _ignored.get(player.name.to_int(), 0.0) > 0.0:
+		return false
+	var offset := player.global_position - global_position
+	var flat := Vector3(offset.x, 0, offset.z)
+	if offset.length() > sight_range:
+		return false
+	var in_cone := (-global_basis.z).angle_to(flat) <= deg_to_rad(sight_angle / 2.0)
+	# Once chasing, the guard keeps track of someone right next to them.
+	if not in_cone and not (state == State.CHASE and flat.length() < 2.0):
+		return false
+	return _has_line_to(player.head.global_position) \
+			or _has_line_to(player.global_position + Vector3.UP * 0.6)
+
+
+func _has_line_to(point: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(
+			global_position + Vector3.UP * EYE_HEIGHT, point, BLOCKS_SIGHT)
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+# --- Decisions ---
+
+func _enter(new_state: State) -> void:
+	state = new_state
+	_state_time = 0.0
+	_look_time = 0.0
+	_stuck_time = 0.0
+	_unseen_for = 0.0
+	_look_yaw = rotation.y
+
+
+func _think(delta: float) -> void:
+	_state_time += delta
+	var spotted := _most_noticed_visible()
+	if state == State.CHASE:
+		_chase(spotted, delta)
+	elif spotted and noticed[spotted.name.to_int()] >= 1.0:
+		_target_id = spotted.name.to_int()
+		_goal = spotted.global_position
+		_enter(State.CHASE)
+	elif spotted and noticed[spotted.name.to_int()] >= SUSPICIOUS_AT:
+		_goal = spotted.global_position
+		if state != State.SUSPICIOUS:
+			_enter(State.SUSPICIOUS)
+	elif state == State.SEARCH and _state_time > search_time:
+		_enter(State.PATROL)
+
+
+func _chase(spotted: Node3D, delta: float) -> void:
+	var target := _player(_target_id)
+	if _target_id not in _visible_ids and spotted and noticed[spotted.name.to_int()] >= 1.0:
+		target = spotted
+		_target_id = spotted.name.to_int()
+	if target and _target_id in _visible_ids:
+		_unseen_for = 0.0
+		_goal = target.global_position
+		var offset := target.global_position - global_position
+		if Vector2(offset.x, offset.z).length() < CATCH_DISTANCE and absf(offset.y) < 1.4:
+			_ignored[_target_id] = 3.0
+			noticed[_target_id] = 0.0
+			_enter(State.SEARCH)
+			caught.emit(target)
+		return
+	_unseen_for += delta
+	if target and not target.is_at_spawn() and _unseen_for < chase_memory:
+		_goal = target.global_position
+	elif _unseen_for > 6.0:
+		_enter(State.SEARCH)
+
+
+func _most_noticed_visible() -> Node3D:
+	var best := 0
+	for id in _visible_ids:
+		if best == 0 or noticed[id] > noticed[best]:
+			best = id
+	return _player(best)
+
+
+# --- Movement ---
+
+func _move(delta: float) -> void:
+	match state:
+		State.PATROL:
+			if _walk_to(_route[_point].global_position, patrol_speed, delta):
+				_look_around(delta)
+				if _look_time > pause_time:
+					_next_point()
+			elif _stuck_time > 2.0:
+				_next_point()
+		State.SUSPICIOUS:
+			if _walk_to(_goal, suspicious_speed, delta) or _stuck_time > 2.0:
+				_enter(State.SEARCH)
+		State.CHASE:
+			if _walk_to(_goal, chase_speed, delta):
+				if _unseen_for > chase_memory:
+					_enter(State.SEARCH)
+				else:
+					_face(_goal - global_position, delta)
+		State.SEARCH:
+			_stop(delta)
+			_look_around(delta)
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	move_and_slide()
+
+
+func _next_point() -> void:
+	_point = (_point + 1) % _route.size()
+	_look_time = 0.0
+	_stuck_time = 0.0
+
+
+## Returns true once the guard is as close as they can get.
+func _walk_to(goal: Vector3, speed: float, delta: float) -> bool:
+	if agent.target_position.distance_to(goal) > 0.2:
+		agent.target_position = goal
+	if agent.is_navigation_finished():
+		_stop(delta)
+		return true
+	var direction := agent.get_next_path_position() - global_position
+	direction.y = 0.0
+	direction = direction.normalized()
+	velocity.x = direction.x * speed
+	velocity.z = direction.z * speed
+	_face(direction, delta)
+	_look_yaw = rotation.y
+	_look_time = 0.0
+	_stuck_time = _stuck_time + delta if get_real_velocity().length() < speed * 0.2 else 0.0
+	return false
+
+
+func _stop(_delta: float) -> void:
+	velocity.x = 0.0
+	velocity.z = 0.0
+
+
+func _look_around(delta: float) -> void:
+	_look_time += delta
+	var yaw := _look_yaw + deg_to_rad(60.0) * sin(_look_time * 2.5)
+	rotation.y = lerp_angle(rotation.y, yaw, 1.0 - exp(-6.0 * delta))
+
+
+func _face(direction: Vector3, delta: float) -> void:
+	if Vector2(direction.x, direction.z).length() > 0.05:
+		var yaw := atan2(-direction.x, -direction.z)
+		rotation.y = lerp_angle(rotation.y, yaw, 1.0 - exp(-8.0 * delta))
+
+
+func _players() -> Array[Node]:
+	return get_tree().get_nodes_in_group("players").filter(
+			func(p: Node) -> bool: return not p.is_queued_for_deletion())
+
+
+func _player(id: int) -> Node3D:
+	for player in _players():
+		if player.name.to_int() == id:
+			return player
+	return null

@@ -6,6 +6,8 @@ const CARRY_OFFSET := Vector3(0, 1.15, 0.38)
 const DROP_REACH := 0.8
 const DROP_MARGIN := 0.35
 const FALL_LIMIT := -15.0
+## How far guards hear it hit the floor, in meters.
+const LANDING_NOISE := 7.0
 
 # Sent to everyone by the MultiplayerSynchronizer, including late joiners.
 @export var net_position := Vector3.ZERO
@@ -18,6 +20,7 @@ const FALL_LIMIT := -15.0
 
 var _spawn_position := Vector3.ZERO
 var _last_safe_spot := Vector3.ZERO
+var _falling := false
 
 @onready var interactable: Interactable = $Interactable
 @onready var collider: CollisionShape3D = $Collider
@@ -57,6 +60,12 @@ func _physics_process(delta: float) -> void:
 		if position.y < FALL_LIMIT:
 			_release(_spawn_position, Vector3.ZERO)
 		net_position = position
+		if linear_velocity.y < -2.5:
+			_falling = true
+		elif _falling and linear_velocity.y > -0.5:
+			_falling = false
+			if carrier_id == 0:
+				get_tree().call_group("guards", "hear", position, LANDING_NOISE)
 
 
 ## Host only. Puts the bag down in front of whoever carries it.

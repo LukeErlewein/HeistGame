@@ -1,6 +1,6 @@
 # Heist Game prototype
 
-A gray-box pawn shop that up to four people can rob together: open the safe, carry out the loot, and get everyone to the escape zone.
+A gray-box pawn shop that up to four people can rob together: open the safe, carry out the loot, and get everyone to the escape zone. A guard patrols the ground floor. If they catch you, you drop the loot and go back to the van.
 Made for Godot 4.8 (standard version).
 
 ## Test it alone
