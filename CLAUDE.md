@@ -30,8 +30,18 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 
 - `heist/heist.gd` (`Heist` in `main.tscn`) runs the objective, the win and the restart. `_reset()` also runs when a session ends: put new shared state back there.
 - To make something usable, add an `Interactable` child to a physics body and connect `interacted`, which fires on the host only. `player/interactor.gd` does the aiming, requests and host checks.
+- For several ways to use one thing, fill the Interactable's `options` with `UseOption` resources: key (`interact` E or `gear` F), hold time, allowed roles, noise. The first allowed option per key wins. `interacted` passes the option id.
+- `Heist.started` is false on the crew screen. Check `player.can_act()` before letting a player do anything.
+- `loot_bag.gd` also runs the torn-out safe (`is_safe`).
 - `safe.gd` and `loot_bag.gd` are the pattern for synced shared state.
 - Physics layers: 1 World, 2 Players, 3 Loot, 4 Guards, 5 Glass (solid, but guards see through it).
+
+## Roles
+
+- Each role is a `Role` resource (`roles/<role>/<role>.tres`), listed in `roles/roles.gd`. Ids: `safecracker`, `muscle`, `crew` (no specialty).
+- `Heist.roles` maps peer id to role id. Assign a new dictionary to change it. One of each role, any number of `crew`. Late joiners pick before they can play.
+- Don't preload role files from `role.gd`: they need that script first, so they load empty.
+- `equipment/gear/breaching_charge/` calls `blast()` on whatever it is planted on.
 
 ## Heat, police and arrests
 
@@ -52,7 +62,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 ## Level
 
 - `levels/pawn_shop/pawn_shop.tscn` is built from CSG boxes. Under `Building`, nodes named `Hole...` cut the doorways.
-- `Props/GunCabinet` and `Markers/SafeCode` are placeholders. `Markers` holds labels too, some with the same names as props.
+- `Props/GunCabinet` is a placeholder. `Markers` holds labels too, some with the same names as props.
 
 ## Running it
 

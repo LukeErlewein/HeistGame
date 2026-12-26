@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://levels/pawn_shop/pawn_shop.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" path="res://heist/heist.tscn" id="3_heist"]
 [ext_resource type="PackedScene" path="res://ui/hud/heist_hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://ui/menus/crew_screen.tscn" id="5_crew"]
 
 [node name="Main" type="Node3D" unique_id=1849330572]
 script = ExtResource("1_0wfyh")
@@ -15,7 +16,7 @@ script = ExtResource("1_0wfyh")
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=451366009]
 spawn_path = NodePath("../Players")
 
-[node name="Heist" parent="." node_paths=PackedStringArray("safe", "escape_zone", "players", "shutter", "alarm_lights", "patrol_routes", "police_spawns", "arrest_spots") instance=ExtResource("3_heist")]
+[node name="Heist" parent="." node_paths=PackedStringArray("safe", "escape_zone", "players", "shutter", "alarm_lights", "patrol_routes", "police_spawns", "arrest_spots", "code_note") instance=ExtResource("3_heist")]
 safe = NodePath("../PawnShop/Props/Safe")
 escape_zone = NodePath("../PawnShop/Markers/EscapeZone")
 players = NodePath("../Players")
@@ -24,6 +25,7 @@ alarm_lights = NodePath("../PawnShop/AlarmLights")
 patrol_routes = NodePath("../PawnShop/PatrolRoutes")
 police_spawns = NodePath("../PawnShop/PoliceSpawns")
 arrest_spots = NodePath("../PawnShop/ArrestSpots")
+code_note = NodePath("../PawnShop/CodeNote")
 
 [node name="MenuCamera" type="Camera3D" parent="." unique_id=1979746276]
 transform = Transform3D(0.83957016, 0.13023452, -0.5274096, 0, 0.9708392, 0.23973165, 0.5432513, -0.20127155, 0.8150876, -11, 7, 17)
@@ -64,6 +66,10 @@ mouse_filter = 2
 [node name="HeistHUD" parent="UI/HUD" node_paths=PackedStringArray("heist") instance=ExtResource("4_hud")]
 layout_mode = 1
 heist = NodePath("../../../Heist")
+
+[node name="CrewScreen" parent="UI" node_paths=PackedStringArray("heist") instance=ExtResource("5_crew")]
+visible = false
+heist = NodePath("../../Heist")
 
 [node name="Menu" type="Control" parent="UI" unique_id=467183403]
 layout_mode = 3
@@ -169,7 +175,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 15
 text = "WASD move   Shift sprint
 Ctrl or C crouch   Space jump
-E use   G drop loot"
+E use   F gear or special move   G drop loot"
 horizontal_alignment = 1
 
 [node name="Complete" type="Control" parent="UI"]

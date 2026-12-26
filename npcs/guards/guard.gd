@@ -9,7 +9,7 @@ signal state_changed(from: State, to: State)
 ## Host only. The guard kept someone in sight long enough to call it in.
 signal radioed
 
-enum State { PATROL, SUSPICIOUS, SEARCH, CHASE, LEAVE }
+enum State { PATROL, SUSPICIOUS, SEARCH, CHASE, LEAVE, STUNNED }
 
 const EYE_HEIGHT := 1.65
 const BLOCKS_SIGHT := 1  # World only, so guards see through glass.
@@ -17,7 +17,7 @@ const SUSPICIOUS_AT := 0.4
 const CATCH_DISTANCE := 1.1
 const MARKS := {
 	State.PATROL: "", State.SUSPICIOUS: "?", State.SEARCH: "?", State.CHASE: "!",
-	State.LEAVE: "",
+	State.LEAVE: "", State.STUNNED: "zzz",
 }
 
 ## Each child is one route, made of Marker3D points walked in a loop.
@@ -47,6 +47,9 @@ const MARKS := {
 @export var chase_memory := 1.0
 ## Seconds of keeping someone in sight before calling it in.
 @export var radio_time := 5.0
+## How long a shove knocks them down, and how long until the next one works.
+@export var stun_time := 8.0
+@export var stun_recovery := 5.0
 @export_group("When on edge")
 ## Used from heat level 1 up.
 @export var edgy_speed := 1.3
@@ -60,6 +63,7 @@ const MARKS := {
 @export var state := State.PATROL
 ## How much each player has been noticed: network id -> 0 to 1.
 @export var noticed := {}
+@export var can_be_shoved := true
 
 ## Host only. The Heist turns this on while a heist is running.
 var active := false
@@ -76,6 +80,7 @@ var _out_of_sight := {}
 var _unseen_for := 0.0
 var _in_sight_for := 0.0
 var _home := Vector3.ZERO
+var _recovery := 0.0
 var _state_time := 0.0
 var _look_time := 0.0
 var _look_yaw := 0.0
@@ -83,10 +88,15 @@ var _stuck_time := 0.0
 
 @onready var agent: NavigationAgent3D = $Agent
 @onready var mark: Label3D = $Mark
+@onready var interactable: Interactable = $Interactable
 
 
 func _ready() -> void:
 	_home = global_position
+	interactable.condition = func(player: Node3D, _option: StringName) -> bool:
+		return can_be_shoved and state != State.LEAVE and not player.is_carrying()
+	interactable.interacted.connect(
+			func(_player: Node3D, _option: StringName) -> void: stun())
 	if arrests:
 		_pick_route()
 		net_position = position
@@ -102,6 +112,7 @@ func reset() -> void:
 	_out_of_sight.clear()
 	noticed = {}
 	velocity = Vector3.ZERO
+	can_be_shoved = true
 	global_position = _route[0].global_position
 	net_position = position
 	_enter(State.PATROL)
@@ -119,6 +130,15 @@ func leave() -> void:
 		_goal = _home
 		noticed = {}
 		_enter(State.LEAVE)
+
+
+## Host only. Knocked down for a while.
+func stun() -> void:
+	can_be_shoved = false
+	_recovery = stun_time + stun_recovery
+	noticed = {}
+	_target_id = 0
+	_enter(State.STUNNED)
 
 
 func is_leaving() -> bool:
@@ -143,7 +163,7 @@ func _pick_route() -> void:
 
 ## Host only. Something made a noise that carries `radius` meters.
 func hear(where: Vector3, radius: float) -> void:
-	if active and state not in [State.CHASE, State.LEAVE] and global_position.distance_to(where) <= radius:
+	if active and state not in [State.CHASE, State.LEAVE, State.STUNNED] and global_position.distance_to(where) <= radius:
 		_goal = where
 		_enter(State.SUSPICIOUS)
 
@@ -151,7 +171,10 @@ func hear(where: Vector3, radius: float) -> void:
 func _physics_process(delta: float) -> void:
 	if multiplayer.is_server():
 		if active and NavigationServer3D.map_get_iteration_id(agent.get_navigation_map()) > 0:
-			if not is_leaving():
+			if not can_be_shoved:
+				_recovery -= delta
+				can_be_shoved = _recovery <= 0.0
+			if state not in [State.LEAVE, State.STUNNED]:
 				_look(delta)
 				_think(delta)
 			_move(delta)
@@ -165,6 +188,10 @@ func _physics_process(delta: float) -> void:
 			position = position.lerp(net_position, weight)
 		rotation.y = lerp_angle(rotation.y, net_yaw, weight)
 	mark.text = MARKS[state]
+	var is_down := state == State.STUNNED
+	$Body.rotation.x = PI / 2.0 if is_down else 0.0
+	$Body.position.y = 0.3 if is_down else 0.9
+	$Cap.visible = not is_down
 	mark.modulate = Color.RED if state == State.CHASE else Color.YELLOW
 
 
@@ -306,6 +333,11 @@ func _move(delta: float) -> void:
 		State.SEARCH:
 			_stop(delta)
 			_look_around(delta)
+		State.STUNNED:
+			_stop(delta)
+			_state_time += delta
+			if _state_time > stun_time:
+				_enter(State.SEARCH)
 		State.LEAVE:
 			if _walk_to(_goal, suspicious_speed, delta) or _state_time > 40.0:
 				queue_free()

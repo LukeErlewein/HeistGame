@@ -6,16 +6,19 @@ const REACH := 2.5
 ## Extra distance the host allows, for lag and for the size of objects.
 const HOST_SLACK := 1.5
 const TIME_SLACK := 0.1
-const USABLE_LAYERS := 1 | 2 | 4 | 16
+const USABLE_LAYERS := 1 | 2 | 4 | 8 | 16
 
 # This player's own machine only. The HUD reads these.
 var target: Interactable
-var holding := false
+## The option being held, or null.
+var holding: UseOption
 var held_for := 0.0
 
 # Host only.
 var _host_target: Interactable
+var _host_option: UseOption
 var _host_held_for := 0.0
+var _host_noise_time := 0.0
 
 @onready var player: CharacterBody3D = get_parent()
 @onready var camera: Camera3D = $"../Head/Camera"
@@ -29,29 +32,33 @@ func _physics_process(delta: float) -> void:
 
 
 func progress() -> float:
-	if not holding or target == null or target.hold_time <= 0.0:
+	if holding == null or holding.hold_time <= 0.0:
 		return 0.0
-	return minf(held_for / target.hold_time, 1.0)
+	return minf(held_for / holding.hold_time, 1.0)
 
 
 # --- On the player's own machine ---
 
 func _update_local(delta: float) -> void:
-	var has_control: bool = player.has_control() and not player.is_arrested()
-	var looked_at := _find_target() if has_control else null
-	if holding and (looked_at != target or not Input.is_action_pressed("interact")):
-		holding = false
+	var can_act: bool = player.has_control() and player.can_act()
+	var looked_at := _find_target() if can_act else null
+	if holding and (looked_at != target or not Input.is_action_pressed(holding.key) \
+			or target.option_for(player, holding.key) != holding):
+		holding = null
 		_request_cancel.rpc_id(1)
 	target = looked_at
 
 	if holding:
 		held_for += delta
-	elif target and Input.is_action_just_pressed("interact"):
-		holding = true
-		held_for = 0.0
-		_request_start.rpc_id(1, target.get_path())
+	elif target:
+		for key in Interactable.KEYS:
+			if Input.is_action_just_pressed(key) and target.option_for(player, key):
+				holding = target.option_for(player, key)
+				held_for = 0.0
+				_request_start.rpc_id(1, target.get_path(), key)
+				break
 
-	if has_control and Input.is_action_just_pressed("drop") and player.is_carrying():
+	if can_act and Input.is_action_just_pressed("drop") and player.is_carrying():
 		_request_drop.rpc_id(1)
 
 
@@ -74,18 +81,21 @@ func _find_target() -> Interactable:
 
 # --- On the host ---
 # "authority" means Godot only accepts these from the player who owns this node.
+# The host works out the option itself, so nobody can claim another role's.
 
 @rpc("authority", "call_local", "reliable")
-func _request_start(path: NodePath) -> void:
+func _request_start(path: NodePath, key: StringName) -> void:
 	if not multiplayer.is_server():
 		return
 	_host_target = get_node_or_null(path) as Interactable
+	_host_option = _host_target.option_for(player, key) if _host_target else null
 	_host_held_for = 0.0
+	_host_noise_time = 0.0
 
 
 @rpc("authority", "call_local", "reliable")
 func _request_cancel() -> void:
-	_host_target = null
+	_host_option = null
 
 
 @rpc("authority", "call_local", "reliable")
@@ -96,16 +106,23 @@ func _request_drop() -> void:
 
 
 func _update_host(delta: float) -> void:
-	if not is_instance_valid(_host_target):
-		_host_target = null
+	if _host_option == null:
 		return
-	var eyes := player.global_position + Vector3.UP * 1.5
-	if player.is_arrested() or not _host_target.can_interact(player) \
-			or eyes.distance_to(_host_target.global_position) > REACH + HOST_SLACK:
-		_host_target = null
+	if not is_instance_valid(_host_target) or not player.can_act() \
+			or _host_target.option_for(player, _host_option.key) != _host_option \
+			or _eyes().distance_to(_host_target.global_position) > REACH + HOST_SLACK:
+		_host_option = null
 		return
 	_host_held_for += delta
-	if _host_held_for >= _host_target.hold_time - TIME_SLACK:
-		var used := _host_target
-		_host_target = null
-		used.interacted.emit(player)
+	_host_noise_time -= delta
+	if _host_option.noise > 0.0 and _host_noise_time <= 0.0:
+		_host_noise_time = 1.0
+		get_tree().call_group("guards", "hear", player.global_position, _host_option.noise)
+	if _host_held_for >= _host_option.hold_time - TIME_SLACK:
+		var used := _host_option
+		_host_option = null
+		_host_target.interacted.emit(player, used.id)
+
+
+func _eyes() -> Vector3:
+	return player.global_position + Vector3.UP * 1.5

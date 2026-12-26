@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://interactables/security_panel/security_panel.tscn" id="5_panel"]
 [ext_resource type="PackedScene" path="res://interactables/shutter/shutter.tscn" id="6_shutter"]
 [ext_resource type="Script" path="res://heist/alarm_lights.gd" id="7_lights"]
+[ext_resource type="PackedScene" path="res://interactables/code_note/code_note.tscn" id="8_note"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_j1qka"]
 sky_top_color = Color(0.047058824, 0.07058824, 0.14901961, 1)
@@ -466,14 +467,6 @@ text = "Security Panel"
 font_size = 48
 outline_size = 14
 
-[node name="SafeCode" type="Label3D" parent="Markers" unique_id=1617175204]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 4.1, 6.3)
-pixel_size = 0.004
-billboard = 1
-text = "Safe Code"
-font_size = 48
-outline_size = 14
-
 [node name="RoofHatch" type="Label3D" parent="Markers" unique_id=592662159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 7.2, -4)
 pixel_size = 0.004
@@ -643,3 +636,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.1, 9)
 
 [node name="Spot4" type="Marker3D" parent="ArrestSpots"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.1, 9)
+
+[node name="CodeSpots" type="Node3D" parent="."]
+
+[node name="Nightstand" type="Marker3D" parent="CodeSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 3.86, 6.3)
+
+[node name="Boxes" type="Marker3D" parent="CodeSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 4.26, -5.9)
+
+[node name="BedroomFloor" type="Marker3D" parent="CodeSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 3.26, 5.5)
+
+[node name="CodeNote" parent="." node_paths=PackedStringArray("spots") instance=ExtResource("8_note")]
+spots = NodePath("../CodeSpots")

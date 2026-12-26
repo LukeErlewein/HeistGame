@@ -1,24 +1,38 @@
 extends StaticBody3D
-## A shutter that drops over a doorway. The host owns `closed`.
+## A shutter that drops over a doorway. The host owns `closed` and `broken`.
 ## Guards can only path through the doorway while it is open.
 ## The collider stays on in the editor so the navigation bake leaves a gap,
 ## which the NavigationLink3D then bridges.
+
+## Host only.
+signal charge_planted(target: Node3D, where: Vector3)
 
 const OPEN_HEIGHT := 2.1
 
 @export var closed := false:
 	set(value):
 		closed = value
-		if is_node_ready():
-			_apply()
+		_apply()
+## Blown apart, so it can't close again.
+@export var broken := false:
+	set(value):
+		broken = value
+		_apply()
+
+## Set by the Heist.
+var heist: Node
 
 @onready var panel: MeshInstance3D = $Panel
 @onready var collider: CollisionShape3D = $Collider
 @onready var link: NavigationLink3D = $Link
+@onready var interactable: Interactable = $Interactable
 
 
 func _ready() -> void:
 	_apply()
+	interactable.condition = func(_player: Node3D, option: StringName) -> bool:
+		return not heist.has_charge_on(self) and (option != &"charge" or not heist.charge_used)
+	interactable.interacted.connect(_on_interacted)
 
 
 func _process(delta: float) -> void:
@@ -26,6 +40,23 @@ func _process(delta: float) -> void:
 	panel.position.y = move_toward(panel.position.y, height, 5.0 * delta)
 
 
+## Host only. A breaching charge went off.
+func blast() -> void:
+	broken = true
+	closed = false
+
+
 func _apply() -> void:
-	collider.set_deferred("disabled", not closed)
-	link.enabled = not closed
+	if is_node_ready():
+		collider.set_deferred("disabled", not closed)
+		link.enabled = not closed
+		panel.visible = not broken
+		interactable.enabled = closed
+
+
+func _on_interacted(player: Node3D, option: StringName) -> void:
+	if option == &"charge":
+		var side := signf(to_local(player.global_position).z)
+		charge_planted.emit(self, to_global(Vector3(0, 0.1, 0.14 * side)))
+	else:
+		closed = false

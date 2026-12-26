@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Role" format=3]
+
+[ext_resource type="Script" path="res://roles/role.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Muscle"
+description = "Tears the whole safe out and carries it. Fast with a bag, lifts the shutter, shoves guards."
+bag_speed = 3.5

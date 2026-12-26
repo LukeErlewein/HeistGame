@@ -1,6 +1,25 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://interactables/shutter/shutter.gd" id="1"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
+
+[sub_resource type="Resource" id="Option0"]
+script = ExtResource("opt")
+id = &"lift"
+key = &"interact"
+prompt = "Force the shutter up"
+hold_time = 3.0
+roles = Array[StringName]([&"muscle"])
+noise = 8.0
+
+[sub_resource type="Resource" id="Option1"]
+script = ExtResource("opt")
+id = &"charge"
+key = &"gear"
+prompt = "Plant breaching charge"
+hold_time = 2.0
+roles = Array[StringName]([&"safecracker"])
 
 [sub_resource type="BoxShape3D" id="Shape"]
 size = Vector3(1.2, 2.24, 0.12)
@@ -17,6 +36,9 @@ size = Vector3(1.2, 2.24, 0.12)
 properties/0/path = NodePath(".:closed")
 properties/0/spawn = true
 properties/0/replication_mode = 2
+properties/1/path = NodePath(".:broken")
+properties/1/spawn = true
+properties/1/replication_mode = 2
 
 [node name="Shutter" type="StaticBody3D"]
 script = ExtResource("1")
@@ -26,6 +48,10 @@ shape = SubResource("Shape")
 
 [node name="Panel" type="MeshInstance3D" parent="."]
 mesh = SubResource("Mesh")
+
+[node name="Interactable" type="Node3D" parent="."]
+script = ExtResource("2")
+options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option1")])
 
 [node name="Link" type="NavigationLink3D" parent="."]
 start_position = Vector3(0, -1.05, 0.7)

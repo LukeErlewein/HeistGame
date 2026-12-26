@@ -12,6 +12,7 @@ extends Control
 @onready var caught: Label = $Caught
 @onready var heat_name: Label = $HeatName
 @onready var heat_bar: ProgressBar = $HeatBar
+@onready var role: Label = $Role
 
 var _caught_time := 0.0
 
@@ -21,7 +22,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	visible = not heist.complete
+	visible = not heist.complete and heist.is_playing(multiplayer.get_unique_id())
 	var player := get_tree().get_first_node_in_group("local_player")
 	objective.text = heist.objective()
 	prompt.visible = player != null and player.interactor.target != null
@@ -35,10 +36,25 @@ func _process(delta: float) -> void:
 	caught.text = "Arrested! Wait for a teammate to free you." if is_arrested \
 			else "Caught! Back to the van."
 	if prompt.visible:
-		var target: Interactable = player.interactor.target
-		prompt.text = "%s E: %s" % ["Hold" if target.hold_time > 0.0 else "Press", target.prompt]
+		prompt.text = _prompt_text(player)
+	if player:
+		role.text = player.role().display_name
+		if player.role_id() == &"safecracker":
+			role.text += "\nBreaching charge: " + ("used" if heist.charge_used else "1")
+	if carrying.visible:
+		carrying.text = "Carrying %s   G: Drop" % ("the safe" if player.carried_loot().is_safe else "loot")
 	if progress.visible:
 		progress.value = player.interactor.progress()
+
+
+func _prompt_text(player: Node3D) -> String:
+	var lines := PackedStringArray()
+	for key in Interactable.KEYS:
+		var option: UseOption = player.interactor.target.option_for(player, key)
+		if option:
+			lines.append("%s %s: %s" % ["Hold" if option.hold_time > 0.0 else "Press",
+					"E" if key == &"interact" else "F", option.prompt])
+	return "\n".join(lines)
 
 
 func _update_notice() -> void:

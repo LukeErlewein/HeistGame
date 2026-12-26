@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/loot_bag/loot_bag.gd" id="1"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
+
+[sub_resource type="Resource" id="Option0"]
+script = ExtResource("opt")
+id = &"use"
+key = &"interact"
+prompt = "Lift the safe"
+hold_time = 1.0
+roles = Array[StringName]([&"muscle"])
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(0.8, 1, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="Bag"]
+albedo_color = Color(0.84705883, 0.69803923, 0.23529412, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BagMesh"]
+material = SubResource("Bag")
+size = Vector3(0.8, 1, 0.7)
+
+[sub_resource type="SceneReplicationConfig" id="Replication"]
+properties/0/path = NodePath(".:net_position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:carrier_id")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[node name="TornSafe" type="RigidBody3D" groups=["loot_bags"]]
+collision_layer = 4
+collision_mask = 17
+mass = 80.0
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+freeze_mode = 1
+script = ExtResource("1")
+is_safe = true
+carry_offset = Vector3(0, 1.1, 0.7)
+drop_reach = 1.0
+drop_margin = 0.55
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BagMesh")
+
+[node name="Interactable" type="Node3D" parent="."]
+script = ExtResource("2")
+options = Array[ExtResource("opt")]([SubResource("Option0")])
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_interval = 0.033333
+replication_config = SubResource("Replication")

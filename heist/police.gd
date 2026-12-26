@@ -43,7 +43,8 @@ func update(delta: float, alarm: bool, last_seen: Vector3) -> void:
 		_countdown = delay
 		arriving_in = -1
 		for officer in present:
-			officer.leave()
+			if officer.state != officer.State.STUNNED:
+				officer.leave()
 		return
 	if not present.is_empty():
 		arriving_in = -1

@@ -11,6 +11,18 @@ properties/0/replication_mode = 2
 properties/1/path = NodePath(".:arrested")
 properties/1/spawn = true
 properties/1/replication_mode = 2
+properties/2/path = NodePath(".:started")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:roles")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:code_known")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:charge_used")
+properties/5/spawn = true
+properties/5/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="HeatReplication"]
 properties/0/path = NodePath(".:value")
@@ -35,6 +47,11 @@ script = ExtResource("1")
 
 [node name="LootSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../Loot")
+
+[node name="Gear" type="Node3D" parent="."]
+
+[node name="GearSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Gear")
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("Replication")

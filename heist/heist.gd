@@ -1,6 +1,6 @@
 extends Node
 ## The rules of one heist: open the safe, carry the loot out, escape together.
-## The host decides everything here. `result` and `arrested` are synced to
+## The host decides everything here, and the network properties are synced to
 ## everyone. Heat and Police are child nodes with their own synced values.
 
 ## The heist was won or lost. See `result`.
@@ -12,12 +12,15 @@ signal i_was_caught
 enum Result { NONE, ESCAPED, FAILED }
 
 const LOOT_BAG := preload("res://interactables/loot_bag/loot_bag.tscn")
+const TORN_SAFE := preload("res://interactables/torn_safe/torn_safe.tscn")
+const CHARGE := preload("res://equipment/gear/breaching_charge/breaching_charge.tscn")
 
 @export var players: Node3D
 @export_group("In the level")
 @export var safe: Node3D
 @export var escape_zone: Node3D
 @export var shutter: Node3D
+@export var code_note: Node3D
 @export var alarm_lights: Node3D
 @export var patrol_routes: Node3D
 @export var police_spawns: Node3D
@@ -36,23 +39,38 @@ const LOOT_BAG := preload("res://interactables/loot_bag/loot_bag.tscn")
 			restarted.emit()
 ## Network ids. Always assign a new array, so the change is noticed and sent.
 @export var arrested: Array = []
+## False while the crew is still picking roles.
+@export var started := false
+## Network id -> role id. Assign a new dictionary to change it.
+@export var roles := {}
+@export var code_known := false
+## The Safecracker has one breaching charge per heist.
+@export var charge_used := false
 
 var complete: bool:
 	get:
 		return result != Result.NONE
 
 var _last_seen := Vector3.ZERO
-var _bags_spawned := 0
+var _spawned := 0
 
 @onready var loot: Node3D = $Loot
 @onready var loot_spawner: MultiplayerSpawner = $LootSpawner
+@onready var gear: Node3D = $Gear
+@onready var gear_spawner: MultiplayerSpawner = $GearSpawner
 @onready var heat: Node = $Heat
 @onready var police: Node = $Police
 
 
 func _ready() -> void:
-	loot_spawner.spawn_function = _create_bag
+	loot_spawner.spawn_function = _create_loot
+	gear_spawner.spawn_function = _create_charge
+	for thing in [safe, shutter, code_note]:
+		thing.heist = self
 	safe.opened.connect(_on_safe_opened)
+	safe.torn_out.connect(_on_safe_torn_out)
+	safe.charge_planted.connect(_on_charge_planted)
+	shutter.charge_planted.connect(_on_charge_planted)
 	for guard in get_tree().get_nodes_in_group("guards"):
 		_watch(guard)
 	police.spawn_points = police_spawns
@@ -60,13 +78,17 @@ func _ready() -> void:
 	police.officer_arrived.connect(_watch)
 	heat.level_changed.connect(_on_heat_level_changed)
 	Network.session_started.connect(_reset)
-	Network.session_ended.connect(func(_reason: String) -> void: _reset())
+	Network.session_ended.connect(func(_reason: String) -> void:
+		roles = {}
+		_reset())
 
 
 func _physics_process(delta: float) -> void:
-	var running := Network.in_session and multiplayer.is_server() and not complete
-	if running:
+	var hosting := Network.in_session and multiplayer.is_server()
+	if hosting:
 		_forget_missing_players()
+	var running := hosting and started and not complete
+	if running:
 		if _everyone_escaped():
 			result = Result.ESCAPED
 		elif _everyone_arrested():
@@ -82,6 +104,54 @@ func _physics_process(delta: float) -> void:
 	if running:
 		heat.update(delta, chase_on)
 		police.update(delta, heat.level == heat.Level.ALARM, _last_seen)
+
+
+# --- Roles ---
+
+## Ask for a role. Works on every machine; the host decides.
+func choose_role(id: StringName) -> void:
+	_request_role.rpc_id(1, id)
+
+
+## Host only. Anyone who has not picked goes in as plain Crew.
+func start() -> void:
+	if not multiplayer.is_server() or started:
+		return
+	var filled := roles.duplicate()
+	for player in players.get_children():
+		if player.name.to_int() not in filled:
+			filled[player.name.to_int()] = Roles.NONE
+	roles = filled
+	started = true
+
+
+## Late joiners are not playing until they have picked a role.
+func is_playing(id: int) -> bool:
+	return started and id in roles
+
+
+func is_role_free(role: StringName, for_id: int) -> bool:
+	return role == Roles.NONE or roles.keys().all(
+			func(id: int) -> bool: return id == for_id or roles[id] != role)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _request_role(role: StringName) -> void:
+	var id := multiplayer.get_remote_sender_id()
+	if not multiplayer.is_server() or not players.has_node(str(id)) or role not in Roles.ALL \
+			or is_playing(id) or not is_role_free(role, id):
+		return
+	var changed := roles.duplicate()
+	changed[id] = role
+	roles = changed
+
+
+# --- During the heist ---
+
+## Whether a breaching charge is about to go off on this.
+func has_charge_on(thing: Node3D) -> bool:
+	return gear.get_children().any(
+			func(c: Node) -> bool: return c.target == thing and not c.is_queued_for_deletion())
 
 
 ## Host only. A teammate freed them.
@@ -104,18 +174,25 @@ func restart() -> void:
 func objective() -> String:
 	if not arrested.is_empty():
 		return "Free your arrested teammate out front"
-	if not safe.open:
-		return "Open the safe"
+	if not safe.open and not safe.taken:
+		return "Get into the safe" if not code_known else "Get into the safe (you have the code)"
 	if _loot_escaped():
 		return "Wait for the crew: %d/%d at the escape zone" % [
-				_players_escaped(), players.get_child_count()]
+				_players_escaped(), _crew().size()]
 	return "Get the loot to the escape zone"
 
 
 func _reset() -> void:
-	for bag in loot.get_children():
-		bag.queue_free()
+	for thing in loot.get_children() + gear.get_children():
+		thing.queue_free()
+	started = false
 	safe.open = false
+	safe.taken = false
+	code_known = false
+	charge_used = false
+	if multiplayer.is_server():
+		code_note.shuffle()
+	shutter.broken = false
 	for guard in get_tree().get_nodes_in_group("guards"):
 		if not guard.arrests:
 			guard.reset()
@@ -156,6 +233,8 @@ func _on_guard_state_changed(from: int, to: int, guard: Node3D) -> void:
 	elif to == guard.State.SUSPICIOUS and from == guard.State.PATROL and not guard.arrests:
 		_last_seen = guard.goal()
 		heat.add(heat.investigating)
+	elif to == guard.State.STUNNED:
+		heat.add(heat.shoving)
 
 
 func _on_player_caught(player: Node3D, guard: Node3D) -> void:
@@ -173,7 +252,7 @@ func _on_player_caught(player: Node3D, guard: Node3D) -> void:
 ## Runs on every machine. The shutter is synced, so only the host moves it.
 func _on_heat_level_changed(level: int) -> void:
 	alarm_lights.on = level == heat.Level.ALARM
-	if multiplayer.is_server() and level == heat.Level.ALARM:
+	if multiplayer.is_server() and level == heat.Level.ALARM and not shutter.broken:
 		shutter.closed = true
 
 
@@ -181,28 +260,63 @@ func _forget_missing_players() -> void:
 	var here := arrested.filter(func(id: int) -> bool: return players.has_node(str(id)))
 	if here.size() != arrested.size():
 		arrested = here
+	if roles.keys().any(func(id: int) -> bool: return not players.has_node(str(id))):
+		var kept := roles.duplicate()
+		for id: int in roles:
+			if not players.has_node(str(id)):
+				kept.erase(id)
+		roles = kept
+
+
+## Everyone taking part. Late joiners count once they have picked a role.
+func _crew() -> Array[Node]:
+	return players.get_children().filter(
+			func(p: Node) -> bool: return is_playing(p.name.to_int()))
 
 
 func _everyone_arrested() -> bool:
-	return players.get_child_count() > 0 and players.get_children().all(
+	return not _crew().is_empty() and _crew().all(
 			func(p: Node) -> bool: return p.is_arrested())
 
 
 func _on_safe_opened() -> void:
-	_bags_spawned += 1
-	loot_spawner.spawn({"number": _bags_spawned, "position": safe.bag_spawn.global_position})
+	_spawn_loot(false, safe.bag_spawn.global_position)
+
+
+func _on_safe_torn_out(player: Node3D) -> void:
+	_spawn_loot(true, safe.global_position).carrier_id = player.name.to_int()
+
+
+func _on_charge_planted(target: Node3D, where: Vector3) -> void:
+	charge_used = true
+	_spawned += 1
+	gear_spawner.spawn({"number": _spawned, "target": get_path_to(target), "position": where})
+
+
+func _spawn_loot(is_safe: bool, where: Vector3) -> Node3D:
+	_spawned += 1
+	return loot_spawner.spawn({"number": _spawned, "is_safe": is_safe, "position": where})
 
 
 ## Runs on every machine, like Main's _create_player.
-func _create_bag(data: Dictionary) -> Node:
-	var bag := LOOT_BAG.instantiate()
-	bag.name = "LootBag%d" % data.number
-	bag.position = data.position
-	return bag
+func _create_loot(data: Dictionary) -> Node:
+	var thing: Node3D = (TORN_SAFE if data.is_safe else LOOT_BAG).instantiate()
+	thing.name = "Loot%d" % data.number
+	thing.position = data.position
+	return thing
+
+
+## Runs on every machine.
+func _create_charge(data: Dictionary) -> Node:
+	var charge := CHARGE.instantiate()
+	charge.name = "Charge%d" % data.number
+	charge.target = get_node(data.target)
+	charge.position = data.position
+	return charge
 
 
 func _everyone_escaped() -> bool:
-	return _loot_escaped() and _players_escaped() == players.get_child_count()
+	return _loot_escaped() and _players_escaped() == _crew().size()
 
 
 func _loot_escaped() -> bool:
@@ -212,5 +326,5 @@ func _loot_escaped() -> bool:
 
 
 func _players_escaped() -> int:
-	return players.get_children().filter(
+	return _crew().filter(
 			func(p: Node3D) -> bool: return escape_zone.contains(p.global_position)).size()

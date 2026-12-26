@@ -21,7 +21,6 @@ const LANDING_NOISE := 6.0
 @export var walk_speed := 3.5
 @export var sprint_speed := 6.0
 @export var crouch_speed := 1.8
-@export var carry_speed := 2.5
 @export var jump_velocity := 4.5
 @export var acceleration := 12.0
 @export var air_acceleration := 3.0
@@ -72,12 +71,11 @@ func _ready() -> void:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = COLORS[slot % COLORS.size()]
 	$Body/Torso.material_override = material
-	$NameTag.text = "Player %d" % (slot + 1)
 
 	# Teammates use this to free an arrested player.
-	interactable.condition = func(rescuer: Node3D) -> bool:
+	interactable.condition = func(rescuer: Node3D, _option: StringName) -> bool:
 		return is_arrested() and not rescuer.is_arrested()
-	interactable.interacted.connect(func(_rescuer: Node3D) -> void: heist.free_player(self))
+	interactable.interacted.connect(func(_rescuer: Node3D, _option: StringName) -> void: heist.free_player(self))
 
 	if is_multiplayer_authority():
 		add_to_group("local_player")
@@ -87,17 +85,37 @@ func _ready() -> void:
 		$NameTag.hide()
 
 
-func is_carrying() -> bool:
+func role_id() -> StringName:
+	return heist.roles.get(name.to_int(), Roles.NONE)
+
+
+func role() -> Role:
+	return Roles.find(role_id())
+
+
+## Whether they can do anything: in the heist, and not under arrest.
+func can_act() -> bool:
+	return heist.is_playing(name.to_int()) and not is_arrested()
+
+
+## The bag or safe this player carries, or null.
+func carried_loot() -> Node3D:
 	var id := name.to_int()
-	return get_tree().get_nodes_in_group("loot_bags").any(
-			func(bag: Node) -> bool: return bag.carrier_id == id)
+	for loot in get_tree().get_nodes_in_group("loot_bags"):
+		if loot.carrier_id == id:
+			return loot
+	return null
+
+
+func is_carrying() -> bool:
+	return carried_loot() != null
 
 
 ## Host only.
 func drop_loot() -> void:
-	for bag in get_tree().get_nodes_in_group("loot_bags"):
-		if bag.carrier_id == name.to_int():
-			bag.drop()
+	var loot := carried_loot()
+	if loot:
+		loot.drop()
 
 
 func is_arrested() -> bool:
@@ -141,12 +159,13 @@ func _physics_process(delta: float) -> void:
 	else:
 		_follow_network(delta)
 	_update_height(delta)
+	$NameTag.text = "Player %d\n%s" % [slot + 1, role().display_name]
 	if multiplayer.is_server():
 		_make_noise(delta)
 
 
 func _move(delta: float) -> void:
-	var has_control := has_control() and not is_arrested()
+	var has_control := has_control() and can_act()
 	var wants_crouch := has_control and Input.is_action_pressed("crouch")
 	if wants_crouch:
 		crouching = true
@@ -162,10 +181,13 @@ func _move(delta: float) -> void:
 	if has_control:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var speed := walk_speed
-	if crouching:
+	var loot := carried_loot()
+	if loot:
+		speed = role().safe_speed if loot.is_safe else role().bag_speed
+		if crouching:
+			speed = minf(speed, crouch_speed)
+	elif crouching:
 		speed = crouch_speed
-	elif is_carrying():
-		speed = carry_speed
 	elif has_control and Input.is_action_pressed("sprint"):
 		speed = sprint_speed
 
@@ -208,7 +230,7 @@ func _make_noise(delta: float) -> void:
 		get_tree().call_group("guards", "hear", position, LANDING_NOISE)
 
 	_step_time += delta
-	if _step_time < 0.4 or crouching or _ground_speed < 1.5:
+	if _step_time < 0.4 or crouching or _ground_speed < 1.2:
 		return
 	_step_time = 0.0
 	var radius := SPRINT_NOISE if _ground_speed > (walk_speed + sprint_speed) / 2.0 else WALK_NOISE

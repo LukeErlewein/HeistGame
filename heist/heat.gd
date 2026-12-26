@@ -15,6 +15,7 @@ const NAMES := ["Clean", "Suspicious", "ALARM"]
 @export var investigating := 8.0
 @export var chasing := 20.0
 @export var catching := 30.0
+@export var shoving := 10.0
 @export_group("Cooling")
 ## Quiet seconds before heat starts to fall.
 @export var cool_delay := 10.0

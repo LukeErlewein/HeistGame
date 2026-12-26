@@ -20,6 +20,7 @@ const PLAYER_SCENE := preload("res://player/player.tscn")
 @onready var pause: Control = $UI/Pause
 @onready var heist: Node = $Heist
 @onready var complete_screen: Control = $UI/Complete
+@onready var crew_screen: Control = $UI/CrewScreen
 
 
 func _ready() -> void:
@@ -33,6 +34,7 @@ func _ready() -> void:
 	%CompleteLeaveButton.pressed.connect(Network.leave)
 	heist.ended.connect(_on_heist_ended)
 	heist.restarted.connect(_on_heist_restarted)
+	crew_screen.visibility_changed.connect(_update_mouse)
 	Network.session_started.connect(_on_session_started)
 	Network.session_ended.connect(_on_session_ended)
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -44,7 +46,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Network.in_session and not heist.complete and event.is_action_pressed("pause"):
+	if Network.in_session and not heist.complete and not crew_screen.visible and event.is_action_pressed("pause"):
 		_set_paused(not pause.visible)
 
 
@@ -125,7 +127,7 @@ func _show_menu(message: String) -> void:
 	status.text = message
 	_set_menu_enabled(true)
 	menu_camera.make_current()
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_update_mouse()
 
 
 func _set_menu_enabled(enabled: bool) -> void:
@@ -136,7 +138,13 @@ func _set_menu_enabled(enabled: bool) -> void:
 ## Only frees the mouse. The game keeps running because others are playing.
 func _set_paused(paused: bool) -> void:
 	pause.visible = paused
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if paused else Input.MOUSE_MODE_CAPTURED
+	_update_mouse()
+
+
+## Captured while playing, free while any menu is up.
+func _update_mouse() -> void:
+	var in_menu := menu.visible or pause.visible or complete_screen.visible or crew_screen.visible
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if in_menu else Input.MOUSE_MODE_CAPTURED
 
 
 func _on_heist_ended() -> void:
@@ -147,7 +155,7 @@ func _on_heist_ended() -> void:
 	complete_screen.show()
 	%RestartButton.visible = multiplayer.is_server()
 	%WaitLabel.visible = not multiplayer.is_server()
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_update_mouse()
 
 
 func _on_heist_restarted() -> void:

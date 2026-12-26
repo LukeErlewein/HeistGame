@@ -11,6 +11,8 @@ Made for Godot 4.8 (standard version).
 2. Choose **Debug > Customize Run Instances**, turn on **Enable Multiple Instances**, and set the count to 2 or more.
 3. Press **F5**. Click **Host** in one window and **Join** in the others.
 
+Everyone picks a role, then the host clicks **Start heist**.
+
 To skip the menu, put `-- --host` in one instance's launch arguments and `-- --join=127.0.0.1` in the rest.
 
 ## Play with friends
@@ -26,8 +28,9 @@ To skip the menu, put `-- --host` in one instance's launch arguments and `-- --j
 | Shift | Sprint |
 | Ctrl or C | Crouch |
 | Space | Jump |
-| E | Use: hold for the safe, press for the loot bag |
-| G | Drop the loot bag |
+| E | Use what you are looking at |
+| F | Your gear or special move, such as a breaching charge or a shove |
+| G | Drop the loot |
 | Esc | Free the mouse, leave the game |
 
 ## Where things are

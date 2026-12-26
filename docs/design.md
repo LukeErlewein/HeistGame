@@ -67,7 +67,7 @@ The question to answer: is robbing the same shop with a different crew actually 
 3. [x] A safe that opens, a loot bag you can carry and drop, and an escape zone that ends the heist
 4. [x] One guard who patrols, sees and hears
 5. [x] Heat levels 0-2
-6. [ ] Safecracker and Muscle, who solve the same safe differently
+6. [x] Safecracker and Muscle, who solve the same safe differently
 7. [ ] Two more roles, then a playtest with four people
 
 Not yet: SWAT, money, unlocks, prep, other levels, final art, Steam.

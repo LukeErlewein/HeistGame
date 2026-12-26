@@ -1,13 +1,18 @@
 extends RigidBody3D
-## Loot one player can carry on their back. The host owns who carries it and
-## runs its physics. Other machines glide to the position that arrives.
+## Loot, either a bag or the whole safe (`is_safe`). One player can carry it on
+## their back. The host owns who carries it and runs its physics. Other
+## machines glide to the position that arrives.
 
-const CARRY_OFFSET := Vector3(0, 1.15, 0.38)
-const DROP_REACH := 0.8
-const DROP_MARGIN := 0.35
 const FALL_LIMIT := -15.0
 ## How far guards hear it hit the floor, in meters.
 const LANDING_NOISE := 7.0
+
+## The torn-out safe: much slower to carry.
+@export var is_safe := false
+@export var carry_offset := Vector3(0, 1.15, 0.38)
+@export var drop_reach := 0.8
+## Keep this far from walls when dropped.
+@export var drop_margin := 0.35
 
 # Sent to everyone by the MultiplayerSynchronizer, including late joiners.
 @export var net_position := Vector3.ZERO
@@ -33,9 +38,9 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	interactable.enabled = carrier_id == 0
-	interactable.condition = func(player: Node3D) -> bool: return not player.is_carrying()
+	interactable.condition = func(player: Node3D, _option: StringName) -> bool: return not player.is_carrying()
 	interactable.interacted.connect(
-			func(player: Node3D) -> void: carrier_id = player.name.to_int())
+			func(player: Node3D, _option: StringName) -> void: carrier_id = player.name.to_int())
 
 
 func _physics_process(delta: float) -> void:
@@ -51,7 +56,7 @@ func _physics_process(delta: float) -> void:
 	visible = carrier_id == 0 or carrier_id != multiplayer.get_unique_id()
 
 	if carrier:
-		global_position = carrier.global_transform * CARRY_OFFSET
+		global_position = carrier.global_transform * carry_offset
 		global_rotation = Vector3(0, carrier.global_rotation.y, 0)
 		_last_safe_spot = carrier.global_position + Vector3.UP
 	elif not is_host:
@@ -77,11 +82,11 @@ func drop() -> void:
 	var from := carrier.global_position + Vector3.UP
 	var forward := -carrier.global_basis.z
 	var query := PhysicsRayQueryParameters3D.create(
-			from, from + forward * (DROP_REACH + DROP_MARGIN), collision_mask)
+			from, from + forward * (drop_reach + drop_margin), collision_mask)
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	var distance := DROP_REACH
+	var distance := drop_reach
 	if hit:
-		distance = maxf(from.distance_to(hit.position) - DROP_MARGIN, 0.0)
+		distance = maxf(from.distance_to(hit.position) - drop_margin, 0.0)
 	_release(from + forward * distance, forward * 1.5 if not hit else Vector3.ZERO)
 
 
