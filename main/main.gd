@@ -18,6 +18,8 @@ const PLAYER_SCENE := preload("res://player/player.tscn")
 @onready var hud: Control = $UI/HUD
 @onready var info: Label = %Info
 @onready var pause: Control = $UI/Pause
+@onready var heist: Node = $Heist
+@onready var complete_screen: Control = $UI/Complete
 
 
 func _ready() -> void:
@@ -27,6 +29,10 @@ func _ready() -> void:
 	address_field.text_submitted.connect(func(_text: String) -> void: _on_join_pressed())
 	%ResumeButton.pressed.connect(_set_paused.bind(false))
 	%LeaveButton.pressed.connect(Network.leave)
+	%RestartButton.pressed.connect(heist.restart)
+	%CompleteLeaveButton.pressed.connect(Network.leave)
+	heist.completed.connect(_on_heist_completed)
+	heist.restarted.connect(_on_heist_restarted)
 	Network.session_started.connect(_on_session_started)
 	Network.session_ended.connect(_on_session_ended)
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -38,7 +44,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Network.in_session and event.is_action_pressed("pause"):
+	if Network.in_session and not heist.complete and event.is_action_pressed("pause"):
 		_set_paused(not pause.visible)
 
 
@@ -115,6 +121,7 @@ func _show_menu(message: String) -> void:
 	menu.show()
 	hud.hide()
 	pause.hide()
+	complete_screen.hide()
 	status.text = message
 	_set_menu_enabled(true)
 	menu_camera.make_current()
@@ -130,6 +137,20 @@ func _set_menu_enabled(enabled: bool) -> void:
 func _set_paused(paused: bool) -> void:
 	pause.visible = paused
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if paused else Input.MOUSE_MODE_CAPTURED
+
+
+func _on_heist_completed() -> void:
+	pause.hide()
+	complete_screen.show()
+	%RestartButton.visible = multiplayer.is_server()
+	%WaitLabel.visible = not multiplayer.is_server()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _on_heist_restarted() -> void:
+	complete_screen.hide()
+	if Network.in_session:
+		_set_paused(false)
 
 
 func _update_info() -> void:

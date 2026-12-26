@@ -1,0 +1,92 @@
+extends RigidBody3D
+## Loot one player can carry on their back. The host owns who carries it and
+## runs its physics. Other machines glide to the position that arrives.
+
+const CARRY_OFFSET := Vector3(0, 1.15, 0.38)
+const DROP_REACH := 0.8
+const DROP_MARGIN := 0.35
+const FALL_LIMIT := -15.0
+
+# Sent to everyone by the MultiplayerSynchronizer, including late joiners.
+@export var net_position := Vector3.ZERO
+## Network id of the player carrying it, or 0.
+@export var carrier_id := 0:
+	set(value):
+		carrier_id = value
+		if is_node_ready():
+			interactable.enabled = carrier_id == 0
+
+var _spawn_position := Vector3.ZERO
+var _last_safe_spot := Vector3.ZERO
+
+@onready var interactable: Interactable = $Interactable
+@onready var collider: CollisionShape3D = $Collider
+
+
+func _enter_tree() -> void:
+	_spawn_position = position
+	net_position = position
+
+
+func _ready() -> void:
+	interactable.enabled = carrier_id == 0
+	interactable.condition = func(player: Node3D) -> bool: return not player.is_carrying()
+	interactable.interacted.connect(
+			func(player: Node3D) -> void: carrier_id = player.name.to_int())
+
+
+func _physics_process(delta: float) -> void:
+	var carrier := _find_carrier()
+	var is_host := multiplayer.is_server()
+	if is_host and carrier_id != 0 and carrier == null:
+		# The carrier left the game.
+		_release(_last_safe_spot, Vector3.ZERO)
+
+	freeze = not is_host or carrier_id != 0
+	collider.disabled = carrier_id != 0
+	# The carrier would only see it blocking their view.
+	visible = carrier_id == 0 or carrier_id != multiplayer.get_unique_id()
+
+	if carrier:
+		global_position = carrier.global_transform * CARRY_OFFSET
+		global_rotation = Vector3(0, carrier.global_rotation.y, 0)
+		_last_safe_spot = carrier.global_position + Vector3.UP
+	elif not is_host:
+		position = position.lerp(net_position, 1.0 - exp(-20.0 * delta))
+	if is_host:
+		if position.y < FALL_LIMIT:
+			_release(_spawn_position, Vector3.ZERO)
+		net_position = position
+
+
+## Host only. Puts the bag down in front of whoever carries it.
+func drop() -> void:
+	var carrier := _find_carrier()
+	if carrier == null:
+		return
+	# Stop short of walls so the bag can't be pushed through them.
+	var from := carrier.global_position + Vector3.UP
+	var forward := -carrier.global_basis.z
+	var query := PhysicsRayQueryParameters3D.create(
+			from, from + forward * (DROP_REACH + DROP_MARGIN), collision_mask)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	var distance := DROP_REACH
+	if hit:
+		distance = maxf(from.distance_to(hit.position) - DROP_MARGIN, 0.0)
+	_release(from + forward * distance, forward * 1.5 if not hit else Vector3.ZERO)
+
+
+func _release(spot: Vector3, push: Vector3) -> void:
+	carrier_id = 0
+	global_position = spot
+	freeze = false
+	linear_velocity = push
+
+
+func _find_carrier() -> Node3D:
+	if carrier_id == 0:
+		return null
+	for player in get_tree().get_nodes_in_group("players"):
+		if player.name.to_int() == carrier_id and not player.is_queued_for_deletion():
+			return player
+	return null

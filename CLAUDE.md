@@ -26,13 +26,21 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - Don't send lasting state only by RPC: late joiners miss past RPCs. Use a synchronizer with spawn sync on, or a MultiplayerSpawner.
 - `main.tscn` stays loaded between sessions, so shared state must be reset when a session ends.
 
+## Heist
+
+- `heist/heist.gd` (`Heist` in `main.tscn`) runs the objective, the win and the restart. `_reset()` also runs when a session ends: put new shared state back there.
+- To make something usable, add an `Interactable` child to a physics body and connect `interacted`, which fires on the host only. `player/interactor.gd` does the aiming, requests and host checks.
+- `safe.gd` and `loot_bag.gd` are the pattern for synced shared state.
+- Physics layers: 1 World, 2 Players, 3 Loot.
+
 ## Level
 
 - `levels/pawn_shop/pawn_shop.tscn` is built from CSG boxes. Under `Building`, nodes named `Hole...` cut the doorways.
-- `Props/Safe`, `Props/GunCabinet`, `Props/SecurityPanel`, `Markers/SafeCode` and `Markers/EscapeZone` are placeholders. `Markers` holds labels too, some with the same names as props.
+- `Props/GunCabinet`, `Props/SecurityPanel` and `Markers/SafeCode` are placeholders. `Markers` holds labels too, some with the same names as props.
 
 ## Running it
 
 - From Godot: F5. Use Debug > Customize Run Instances for several windows.
 - Launch arguments that skip the menu: `-- --host` and `-- --join=127.0.0.1`.
-- From a terminal, use the `_console.exe` build so output is visible. Add `--headless` for no window.
+- From a terminal, use the `_console.exe` build so output is visible. Add `--headless` for no window. The mouse can't be captured then, so `has_control()` is always false.
+- After adding a `class_name` or new script outside the editor, run once with `--headless --import`.

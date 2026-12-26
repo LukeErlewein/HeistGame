@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://player/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" path="res://player/interactor.gd" id="2_inter"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2els"]
 radius = 0.3
@@ -30,7 +31,9 @@ properties/3/path = NodePath(".:net_crouching")
 properties/3/spawn = false
 properties/3/replication_mode = 1
 
-[node name="Player" type="CharacterBody3D" unique_id=1760422640]
+[node name="Player" type="CharacterBody3D" unique_id=1760422640 groups=["players"]]
+collision_layer = 2
+collision_mask = 3
 floor_max_angle = 0.80285144
 floor_snap_length = 0.3
 script = ExtResource("1_3vyb7")
@@ -55,6 +58,9 @@ fov = 80.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.24)
 material_override = SubResource("StandardMaterial3D_dqkch")
 mesh = SubResource("BoxMesh_qlg0r")
+
+[node name="Interactor" type="Node" parent="."]
+script = ExtResource("2_inter")
 
 [node name="NameTag" type="Label3D" parent="." unique_id=1987700369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)

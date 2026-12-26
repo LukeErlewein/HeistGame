@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://interactables/safe/safe.tscn" id="1_safe"]
+[ext_resource type="PackedScene" path="res://heist/escape_zone.tscn" id="2_zone"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_j1qka"]
 sky_top_color = Color(0.047058824, 0.07058824, 0.14901961, 1)
 sky_horizon_color = Color(0.16862746, 0.21176471, 0.32941177, 1)
@@ -74,11 +77,6 @@ resource_name = "prop"
 albedo_color = Color(0.5529412, 0.43137255, 0.3254902, 1)
 roughness = 0.9
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5to18"]
-resource_name = "score"
-albedo_color = Color(0.84705883, 0.69803923, 0.23529412, 1)
-roughness = 0.9
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oh4by"]
 resource_name = "tech"
 albedo_color = Color(0.30980393, 0.7019608, 0.64705884, 1)
@@ -93,15 +91,6 @@ roughness = 0.9
 resource_name = "van"
 albedo_color = Color(0.24313726, 0.43529412, 0.6392157, 1)
 roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w5mvi"]
-resource_name = "exit"
-transparency = 1
-albedo_color = Color(0.34117648, 0.7607843, 0.41568628, 0.35)
-roughness = 0.9
-emission_enabled = true
-emission = Color(0.34117648, 0.7607843, 0.41568628, 1)
-emission_energy_multiplier = 0.4
 
 [node name="PawnShop" type="Node3D" unique_id=1032148169]
 
@@ -388,11 +377,8 @@ use_collision = true
 size = Vector3(1.7999997, 1.94, 0.48000002)
 material = SubResource("StandardMaterial3D_voq2r")
 
-[node name="Safe" type="CSGBox3D" parent="Props" unique_id=1561475889]
+[node name="Safe" parent="Props" unique_id=1561475889 instance=ExtResource("1_safe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.67999995, -6.25)
-use_collision = true
-size = Vector3(1, 1.24, 0.8999996)
-material = SubResource("StandardMaterial3D_5to18")
 
 [node name="Desk" type="CSGBox3D" parent="Props" unique_id=1974723623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6999998, 0.455, -0.9)
@@ -444,13 +430,11 @@ material = SubResource("StandardMaterial3D_bypr2")
 
 [node name="Markers" type="Node3D" parent="." unique_id=487241524]
 
-[node name="EscapeZone" type="CSGBox3D" parent="Markers" unique_id=903201704]
+[node name="EscapeZone" parent="Markers" unique_id=903201704 instance=ExtResource("2_zone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.055, -10.799999)
-size = Vector3(2.8000002, 0.049999997, 2.8000002)
-material = SubResource("StandardMaterial3D_w5mvi")
 
 [node name="@Label3D@2" type="Label3D" parent="Markers" unique_id=1557607995]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.6, -10.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.2, -10.8)
 pixel_size = 0.004
 billboard = 1
 text = "Escape Zone"

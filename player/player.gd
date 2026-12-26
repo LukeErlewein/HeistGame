@@ -15,6 +15,7 @@ const FALL_LIMIT := -15.0
 @export var walk_speed := 3.5
 @export var sprint_speed := 6.0
 @export var crouch_speed := 1.8
+@export var carry_speed := 2.5
 @export var jump_velocity := 4.5
 @export var acceleration := 12.0
 @export var air_acceleration := 3.0
@@ -31,12 +32,14 @@ const FALL_LIMIT := -15.0
 var slot := 0
 var crouching := false
 var _spawn_position := Vector3.ZERO
+var _spawn_yaw := 0.0
 var _capsule: CapsuleShape3D
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
 @onready var body: Node3D = $Body
 @onready var collider: CollisionShape3D = $Collider
+@onready var interactor: Node = $Interactor
 
 
 func _enter_tree() -> void:
@@ -45,6 +48,7 @@ func _enter_tree() -> void:
 	net_position = position
 	net_yaw = rotation.y
 	_spawn_position = position
+	_spawn_yaw = rotation.y
 
 
 func _ready() -> void:
@@ -58,14 +62,29 @@ func _ready() -> void:
 	$NameTag.text = "Player %d" % (slot + 1)
 
 	if is_multiplayer_authority():
+		add_to_group("local_player")
 		camera.make_current()
 		body.hide()
 		$Head/Visor.hide()
 		$NameTag.hide()
 
 
+func is_carrying() -> bool:
+	var id := name.to_int()
+	return get_tree().get_nodes_in_group("loot_bags").any(
+			func(bag: Node) -> bool: return bag.carrier_id == id)
+
+
+## Only call this on the machine that owns the player.
+func respawn() -> void:
+	position = _spawn_position
+	rotation.y = _spawn_yaw
+	head.rotation.x = 0.0
+	velocity = Vector3.ZERO
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_multiplayer_authority() or not _has_control():
+	if not is_multiplayer_authority() or not has_control():
 		return
 	if event is InputEventMouseMotion:
 		rotate_y(-event.screen_relative.x * mouse_sensitivity)
@@ -87,7 +106,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _move(delta: float) -> void:
-	var has_control := _has_control()
+	var has_control := has_control()
 	var wants_crouch := has_control and Input.is_action_pressed("crouch")
 	if wants_crouch:
 		crouching = true
@@ -105,6 +124,8 @@ func _move(delta: float) -> void:
 	var speed := walk_speed
 	if crouching:
 		speed = crouch_speed
+	elif is_carrying():
+		speed = carry_speed
 	elif has_control and Input.is_action_pressed("sprint"):
 		speed = sprint_speed
 
@@ -144,5 +165,5 @@ func _has_room_to_stand() -> bool:
 	return not test_move(global_transform, Vector3.UP * (STAND_HEIGHT - CROUCH_HEIGHT))
 
 
-func _has_control() -> bool:
+func has_control() -> bool:
 	return Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
