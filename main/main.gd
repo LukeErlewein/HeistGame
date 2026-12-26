@@ -1,0 +1,152 @@
+extends Node3D
+## The root of the game. Holds the level, spawns players, and runs the menus.
+##
+## Only the host spawns players. The MultiplayerSpawner repeats each spawn on
+## every other machine, including for people who join late.
+
+const PLAYER_SCENE := preload("res://player/player.tscn")
+
+@onready var players: Node3D = $Players
+@onready var spawner: MultiplayerSpawner = $PlayerSpawner
+@onready var spawn_points: Node3D = $PawnShop/SpawnPoints
+@onready var menu: Control = $UI/Menu
+@onready var menu_camera: Camera3D = $MenuCamera
+@onready var address_field: LineEdit = %Address
+@onready var host_button: Button = %HostButton
+@onready var join_button: Button = %JoinButton
+@onready var status: Label = %Status
+@onready var hud: Control = $UI/HUD
+@onready var info: Label = %Info
+@onready var pause: Control = $UI/Pause
+
+
+func _ready() -> void:
+	spawner.spawn_function = _create_player
+	host_button.pressed.connect(_on_host_pressed)
+	join_button.pressed.connect(_on_join_pressed)
+	address_field.text_submitted.connect(func(_text: String) -> void: _on_join_pressed())
+	%ResumeButton.pressed.connect(_set_paused.bind(false))
+	%LeaveButton.pressed.connect(Network.leave)
+	Network.session_started.connect(_on_session_started)
+	Network.session_ended.connect(_on_session_ended)
+	multiplayer.peer_connected.connect(_on_peer_connected)
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	players.child_entered_tree.connect(func(_n: Node) -> void: _update_info.call_deferred())
+	players.child_exiting_tree.connect(func(_n: Node) -> void: _update_info.call_deferred())
+	_show_menu("")
+	_apply_launch_arguments()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Network.in_session and event.is_action_pressed("pause"):
+		_set_paused(not pause.visible)
+
+
+# --- Spawning (host only) ---
+
+func _on_peer_connected(id: int) -> void:
+	if multiplayer.is_server():
+		_spawn_player(id)
+
+
+func _on_peer_disconnected(id: int) -> void:
+	if multiplayer.is_server() and players.has_node(str(id)):
+		players.get_node(str(id)).queue_free()
+
+
+func _spawn_player(id: int) -> void:
+	spawner.spawn({"id": id, "slot": _first_free_slot()})
+
+
+func _first_free_slot() -> int:
+	var taken := players.get_children().map(func(p: Node) -> int: return p.slot)
+	for slot in Network.MAX_PLAYERS:
+		if slot not in taken:
+			return slot
+	return 0
+
+
+## Runs on every machine, so the same player gets the same name, color and spot.
+func _create_player(data: Dictionary) -> Node:
+	var player := PLAYER_SCENE.instantiate()
+	player.name = str(data.id)
+	player.slot = data.slot
+	var point: Marker3D = spawn_points.get_child(data.slot)
+	player.position = point.global_position
+	player.rotation.y = point.global_rotation.y
+	return player
+
+
+# --- Menus ---
+
+func _on_host_pressed() -> void:
+	var error := Network.host()
+	if error != OK:
+		status.text = "Could not host. Is another game already using port %d?" % Network.DEFAULT_PORT
+
+
+func _on_join_pressed() -> void:
+	var address := address_field.text.strip_edges()
+	if address.is_empty():
+		address = "127.0.0.1"
+	if Network.join(address) != OK:
+		status.text = "That address does not look right."
+		return
+	status.text = "Connecting to %s..." % address
+	_set_menu_enabled(false)
+
+
+func _on_session_started() -> void:
+	menu.hide()
+	hud.show()
+	_set_paused(false)
+	if multiplayer.is_server():
+		_spawn_player(multiplayer.get_unique_id())
+	_update_info()
+
+
+func _on_session_ended(reason: String) -> void:
+	for player in players.get_children():
+		player.queue_free()
+	_show_menu(reason)
+
+
+func _show_menu(message: String) -> void:
+	menu.show()
+	hud.hide()
+	pause.hide()
+	status.text = message
+	_set_menu_enabled(true)
+	menu_camera.make_current()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _set_menu_enabled(enabled: bool) -> void:
+	host_button.disabled = not enabled
+	join_button.disabled = not enabled
+
+
+## Only frees the mouse. The game keeps running because others are playing.
+func _set_paused(paused: bool) -> void:
+	pause.visible = paused
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if paused else Input.MOUSE_MODE_CAPTURED
+
+
+func _update_info() -> void:
+	if not Network.in_session:
+		return
+	var text := "Crew: %d/%d" % [players.get_child_count(), Network.MAX_PLAYERS]
+	if multiplayer.is_server():
+		var addresses := Network.local_addresses()
+		text += "\nHosting at: " + (", ".join(addresses) if addresses else "127.0.0.1")
+	info.text = text
+
+
+## Lets a test window skip the menu: "-- --host" or "-- --join=127.0.0.1".
+func _apply_launch_arguments() -> void:
+	for argument in OS.get_cmdline_user_args():
+		if argument == "--host":
+			_on_host_pressed()
+		elif argument.begins_with("--join"):
+			address_field.text = argument.trim_prefix("--join").trim_prefix("=")
+			_on_join_pressed()
