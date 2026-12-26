@@ -13,6 +13,29 @@ hold_time = 0.0
 roles = Array[StringName]([&"muscle"])
 noise = 4.0
 
+[sub_resource type="Resource" id="Option1"]
+script = ExtResource("opt")
+id = &"takedown"
+key = &"gear"
+prompt = "Take down"
+hold_time = 1.5
+roles = Array[StringName]([&"ghost"])
+
+[sub_resource type="Resource" id="Option2"]
+script = ExtResource("opt")
+id = &"steal"
+key = &"interact"
+prompt = "Steal the safe key"
+hold_time = 1.5
+roles = Array[StringName]([&"ghost"])
+
+[sub_resource type="Resource" id="Option3"]
+script = ExtResource("opt")
+id = &"take"
+key = &"interact"
+prompt = "Take the safe key"
+hold_time = 1.0
+
 [sub_resource type="CapsuleShape3D" id="Shape"]
 radius = 0.3
 height = 1.8
@@ -80,7 +103,7 @@ outline_size = 24
 [node name="Interactable" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("2")
-options = Array[ExtResource("opt")]([SubResource("Option0")])
+options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option1"), SubResource("Option2"), SubResource("Option3")])
 
 [node name="Agent" type="NavigationAgent3D" parent="."]
 path_desired_distance = 0.4

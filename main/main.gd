@@ -149,7 +149,7 @@ func _update_mouse() -> void:
 
 func _on_heist_ended() -> void:
 	%ResultTitle.text = "HEIST COMPLETE" if heist.result == heist.Result.ESCAPED else "HEIST FAILED"
-	%ResultDetail.text = "Everyone got out with the loot." if heist.result == heist.Result.ESCAPED \
+	%ResultDetail.text = "Everyone got out with the loot%s." % (" and the guns" if heist.bonus_escaped else "") if heist.result == heist.Result.ESCAPED \
 			else "The whole crew was arrested."
 	pause.hide()
 	complete_screen.show()

@@ -14,7 +14,7 @@ var _buttons: Dictionary[StringName, Button] = {}
 func _ready() -> void:
 	for id in Roles.ALL:
 		var button := Button.new()
-		button.custom_minimum_size = Vector2(0, 62)
+		button.custom_minimum_size = Vector2(0, 54)
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.toggle_mode = true
 		button.pressed.connect(func() -> void: heist.choose_role(id))

@@ -1,7 +1,12 @@
 extends StaticBody3D
-## Raises the shutter it is linked to. Only usable while the shutter is down.
+## Raises the back shutter. The Hacker can also use it to switch the cameras
+## off and, once per heist, to delay the police.
 
 @export var shutter: Node3D
+@export var cameras_off_time := 45.0
+
+## Set by the Heist.
+var heist: Node
 
 @onready var interactable: Interactable = $Interactable
 @onready var light: MeshInstance3D = $Light
@@ -11,9 +16,32 @@ func _ready() -> void:
 	light.material_override = StandardMaterial3D.new()
 	light.material_override.albedo_color = Color.BLACK
 	light.material_override.emission_enabled = true
-	interactable.interacted.connect(func(_player: Node3D, _option: StringName) -> void: shutter.closed = false)
+	interactable.condition = _can_use
+	interactable.interacted.connect(_on_interacted)
 
 
 func _process(_delta: float) -> void:
-	interactable.enabled = shutter.closed
 	light.material_override.emission = Color.RED if shutter.closed else Color.GREEN
+
+
+func _can_use(_player: Node3D, option: StringName) -> bool:
+	match option:
+		&"raise":
+			return shutter.closed
+		&"delay":
+			return heist.police.can_be_delayed()
+		&"cameras":
+			return get_tree().get_nodes_in_group("cameras").any(
+					func(camera: Node) -> bool: return camera.is_working())
+	return false
+
+
+func _on_interacted(_player: Node3D, option: StringName) -> void:
+	match option:
+		&"raise":
+			shutter.closed = false
+		&"delay":
+			heist.police.hold_off()
+		&"cameras":
+			for camera in get_tree().get_nodes_in_group("cameras"):
+				camera.switch_off(cameras_off_time)

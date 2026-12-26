@@ -50,6 +50,8 @@ const MARKS := {
 ## How long a shove knocks them down, and how long until the next one works.
 @export var stun_time := 8.0
 @export var stun_recovery := 5.0
+## How long a silent takedown from behind keeps them down.
+@export var takedown_time := 45.0
 @export_group("When on edge")
 ## Used from heat level 1 up.
 @export var edgy_speed := 1.3
@@ -69,6 +71,10 @@ const MARKS := {
 var active := false
 ## Host only. Heat has reached Suspicious or more.
 var on_edge := false
+## The safe key, if this guard is the one who starts with it.
+var key: Node3D
+## Host only. They went down without a fuss, so nobody noticed.
+var went_down_quietly := false
 
 var _route: Array[Node] = []
 var _point := 0
@@ -81,6 +87,8 @@ var _unseen_for := 0.0
 var _in_sight_for := 0.0
 var _home := Vector3.ZERO
 var _recovery := 0.0
+var _walking_to := Vector3.INF
+var _down_for := 0.0
 var _state_time := 0.0
 var _look_time := 0.0
 var _look_yaw := 0.0
@@ -93,10 +101,8 @@ var _stuck_time := 0.0
 
 func _ready() -> void:
 	_home = global_position
-	interactable.condition = func(player: Node3D, _option: StringName) -> bool:
-		return can_be_shoved and state != State.LEAVE and not player.is_carrying()
-	interactable.interacted.connect(
-			func(_player: Node3D, _option: StringName) -> void: stun())
+	interactable.condition = _can_use
+	interactable.interacted.connect(_on_interacted)
 	if arrests:
 		_pick_route()
 		net_position = position
@@ -132,10 +138,44 @@ func leave() -> void:
 		_enter(State.LEAVE)
 
 
+func _can_use(player: Node3D, option: StringName) -> bool:
+	var is_up := state != State.STUNNED
+	var has_key: bool = key != null and key.on_guard
+	match option:
+		&"shove":
+			return is_up and can_be_shoved and state != State.LEAVE and not player.is_carrying()
+		&"takedown":
+			return is_up and can_be_shoved and state not in [State.LEAVE, State.CHASE] \
+					and not player.is_carrying() and _is_behind(player)
+		&"steal":
+			return is_up and has_key and state != State.CHASE and _is_behind(player)
+		&"take":
+			return not is_up and has_key
+	return false
+
+
+func _is_behind(player: Node3D) -> bool:
+	var offset := player.global_position - global_position
+	offset.y = 0.0
+	return (-global_basis.z).angle_to(offset) > deg_to_rad(110.0)
+
+
+func _on_interacted(player: Node3D, option: StringName) -> void:
+	match option:
+		&"shove":
+			stun()
+		&"takedown":
+			stun(takedown_time, true)
+		_:
+			key.give_to(player)
+
+
 ## Host only. Knocked down for a while.
-func stun() -> void:
+func stun(seconds := stun_time, quietly := false) -> void:
+	went_down_quietly = quietly
+	_down_for = seconds
 	can_be_shoved = false
-	_recovery = stun_time + stun_recovery
+	_recovery = seconds + stun_recovery
 	noticed = {}
 	_target_id = 0
 	_enter(State.STUNNED)
@@ -336,7 +376,7 @@ func _move(delta: float) -> void:
 		State.STUNNED:
 			_stop(delta)
 			_state_time += delta
-			if _state_time > stun_time:
+			if _state_time > _down_for:
 				_enter(State.SEARCH)
 		State.LEAVE:
 			if _walk_to(_goal, suspicious_speed, delta) or _state_time > 40.0:
@@ -355,8 +395,12 @@ func _next_point() -> void:
 
 ## Returns true once the guard is as close as they can get.
 func _walk_to(goal: Vector3, speed: float, delta: float) -> bool:
-	if agent.target_position.distance_to(goal) > 0.2:
-		agent.target_position = goal
+	if _walking_to.distance_to(goal) > 0.2:
+		_walking_to = goal
+		# Aim for the floor below. A noise can come from higher up, and the
+		# guard would circle under it without ever arriving.
+		agent.target_position = NavigationServer3D.map_get_closest_point(
+				agent.get_navigation_map(), goal)
 	if agent.is_navigation_finished():
 		_stop(delta)
 		return true

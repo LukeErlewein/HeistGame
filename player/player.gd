@@ -20,7 +20,6 @@ const LANDING_NOISE := 6.0
 @export_group("Movement")
 @export var walk_speed := 3.5
 @export var sprint_speed := 6.0
-@export var crouch_speed := 1.8
 @export var jump_velocity := 4.5
 @export var acceleration := 12.0
 @export var air_acceleration := 3.0
@@ -185,9 +184,9 @@ func _move(delta: float) -> void:
 	if loot:
 		speed = role().safe_speed if loot.is_safe else role().bag_speed
 		if crouching:
-			speed = minf(speed, crouch_speed)
+			speed = minf(speed, role().crouch_speed)
 	elif crouching:
-		speed = crouch_speed
+		speed = role().crouch_speed
 	elif has_control and Input.is_action_pressed("sprint"):
 		speed = sprint_speed
 

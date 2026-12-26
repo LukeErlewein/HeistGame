@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Role" format=3]
+
+[ext_resource type="Script" path="res://roles/role.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Ghost"
+description = "Takes guards down from behind, steals the safe key, picks the roof hatch, frees teammates fast."
+crouch_speed = 2.6
+camera_visibility = 0.5

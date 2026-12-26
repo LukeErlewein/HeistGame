@@ -58,6 +58,8 @@ func _can_use(player: Node3D, option: StringName) -> bool:
 	if heist.has_charge_on(self):
 		return false
 	match option:
+		&"key":
+			return heist.safe_key.holder_id == player.name.to_int()
 		&"code":
 			return heist.code_known
 		&"charge":

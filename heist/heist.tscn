@@ -5,24 +5,27 @@
 [ext_resource type="Script" path="res://heist/police.gd" id="3"]
 
 [sub_resource type="SceneReplicationConfig" id="Replication"]
-properties/0/path = NodePath(".:result")
+properties/0/path = NodePath(".:bonus_escaped")
 properties/0/spawn = true
 properties/0/replication_mode = 2
-properties/1/path = NodePath(".:arrested")
+properties/1/path = NodePath(".:result")
 properties/1/spawn = true
 properties/1/replication_mode = 2
-properties/2/path = NodePath(".:started")
+properties/2/path = NodePath(".:arrested")
 properties/2/spawn = true
 properties/2/replication_mode = 2
-properties/3/path = NodePath(".:roles")
+properties/3/path = NodePath(".:started")
 properties/3/spawn = true
 properties/3/replication_mode = 2
-properties/4/path = NodePath(".:code_known")
+properties/4/path = NodePath(".:roles")
 properties/4/spawn = true
 properties/4/replication_mode = 2
-properties/5/path = NodePath(".:charge_used")
+properties/5/path = NodePath(".:code_known")
 properties/5/spawn = true
 properties/5/replication_mode = 2
+properties/6/path = NodePath(".:charge_used")
+properties/6/spawn = true
+properties/6/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="HeatReplication"]
 properties/0/path = NodePath(".:value")
@@ -39,6 +42,9 @@ properties/2/replication_mode = 2
 properties/0/path = NodePath(".:arriving_in")
 properties/0/spawn = true
 properties/0/replication_mode = 2
+properties/1/path = NodePath(".:delay_used")
+properties/1/spawn = true
+properties/1/replication_mode = 2
 
 [node name="Heist" type="Node" groups=["heist"]]
 script = ExtResource("1")

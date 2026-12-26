@@ -1,6 +1,6 @@
 extends Control
 ## Shows the objective, what you can use, whether you carry loot, and how
-## close a guard is to noticing you.
+## close a guard or camera is to noticing you.
 
 @export var heist: Node
 
@@ -39,10 +39,14 @@ func _process(delta: float) -> void:
 		prompt.text = _prompt_text(player)
 	if player:
 		role.text = player.role().display_name
+		if player.role_id() == &"hacker":
+			role.text += "\nPolice delay: " + ("used" if heist.police.delay_used else "1")
+		if heist.safe_key.holder_id == player.name.to_int():
+			role.text += "\nYou have the safe key"
 		if player.role_id() == &"safecracker":
 			role.text += "\nBreaching charge: " + ("used" if heist.charge_used else "1")
 	if carrying.visible:
-		carrying.text = "Carrying %s   G: Drop" % ("the safe" if player.carried_loot().is_safe else "loot")
+		carrying.text = "Carrying %s   G: Drop" % player.carried_loot().label()
 	if progress.visible:
 		progress.value = player.interactor.progress()
 
@@ -59,8 +63,8 @@ func _prompt_text(player: Node3D) -> String:
 
 func _update_notice() -> void:
 	var level := 0.0
-	for guard in get_tree().get_nodes_in_group("guards"):
-		level = maxf(level, guard.noticed.get(multiplayer.get_unique_id(), 0.0))
+	for watcher in get_tree().get_nodes_in_group("guards") + get_tree().get_nodes_in_group("cameras"):
+		level = maxf(level, watcher.noticed.get(multiplayer.get_unique_id(), 0.0))
 	notice.visible = level > 0.01
 	notice.value = level
 	notice.modulate = Color.YELLOW.lerp(Color.RED, level)

@@ -38,10 +38,17 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 
 ## Roles
 
-- Each role is a `Role` resource (`roles/<role>/<role>.tres`), listed in `roles/roles.gd`. Ids: `safecracker`, `muscle`, `crew` (no specialty).
+- Each role is a `Role` resource (`roles/<role>/<role>.tres`), listed in `roles/roles.gd`. Ids: `safecracker`, `muscle`, `hacker`, `ghost`, `crew` (no specialty).
 - `Heist.roles` maps peer id to role id. Assign a new dictionary to change it. One of each role, any number of `crew`. Late joiners pick before they can play.
 - Don't preload role files from `role.gd`: they need that script first, so they load empty.
 - `equipment/gear/breaching_charge/` calls `blast()` on whatever it is planted on.
+
+## Cameras, key and extra loot
+
+- Cameras are in the `cameras` group. The host runs them; `Heist` turns `active` on and adds heat on `spotted`. They share the guards' `noticed` format, so the HUD meter reads both.
+- `interactables/safe_key/` is on the guard, with a player (`holder_id`) or on the floor. It drops where its holder was caught or left.
+- Loot with `is_bonus` (the guns) is optional: only the safe's loot wins the heist.
+- A guard's silent takedown sets `went_down_quietly`, which adds no heat.
 
 ## Heat, police and arrests
 
@@ -62,7 +69,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 ## Level
 
 - `levels/pawn_shop/pawn_shop.tscn` is built from CSG boxes. Under `Building`, nodes named `Hole...` cut the doorways.
-- `Props/GunCabinet` is a placeholder. `Markers` holds labels too, some with the same names as props.
+- `Markers` holds labels too, some with the same names as props.
 
 ## Running it
 

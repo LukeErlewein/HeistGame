@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/gun_cabinet/gun_cabinet.gd" id="1"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
+
+[sub_resource type="Resource" id="Option0"]
+script = ExtResource("opt")
+id = &"hack"
+key = &"interact"
+prompt = "Hack the cabinet lock"
+hold_time = 5.0
+roles = Array[StringName]([&"hacker"])
+
+[sub_resource type="Resource" id="Option1"]
+script = ExtResource("opt")
+id = &"force"
+key = &"interact"
+prompt = "Force the cabinet"
+hold_time = 20.0
+noise = 6.0
+
+[sub_resource type="Resource" id="Option2"]
+script = ExtResource("opt")
+id = &"rip"
+key = &"gear"
+prompt = "Rip the cabinet open"
+hold_time = 3.0
+roles = Array[StringName]([&"muscle"])
+noise = 10.0
+
+[sub_resource type="Resource" id="Option3"]
+script = ExtResource("opt")
+id = &"charge"
+key = &"gear"
+prompt = "Plant breaching charge"
+hold_time = 2.0
+roles = Array[StringName]([&"safecracker"])
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(1.8, 1.94, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.42352942, 0.47843137, 0.5372549, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Dark"]
+albedo_color = Color(0.08, 0.08, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BodyMesh"]
+material = SubResource("Metal")
+size = Vector3(1.8, 1.94, 0.42)
+
+[sub_resource type="BoxMesh" id="InsideMesh"]
+material = SubResource("Dark")
+size = Vector3(1.6, 1.74, 0.02)
+
+[sub_resource type="BoxMesh" id="DoorMesh"]
+material = SubResource("Metal")
+size = Vector3(1.8, 1.94, 0.05)
+
+[sub_resource type="SceneReplicationConfig" id="Replication"]
+properties/0/path = NodePath(".:open")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="GunCabinet" type="StaticBody3D"]
+script = ExtResource("1")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03)
+mesh = SubResource("BodyMesh")
+
+[node name="Inside" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.18)
+mesh = SubResource("InsideMesh")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.215)
+mesh = SubResource("DoorMesh")
+
+[node name="BagSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0.8)
+
+[node name="Interactable" type="Node3D" parent="."]
+script = ExtResource("2")
+options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option1"), SubResource("Option2"), SubResource("Option3")])
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("Replication")

@@ -7,6 +7,8 @@ const NONE := &"crew"
 const ALL: Dictionary[StringName, Role] = {
 	&"safecracker": preload("res://roles/safecracker/safecracker.tres"),
 	&"muscle": preload("res://roles/muscle/muscle.tres"),
+	&"hacker": preload("res://roles/hacker/hacker.tres"),
+	&"ghost": preload("res://roles/ghost/ghost.tres"),
 	&"crew": preload("res://roles/crew.tres"),
 }
 

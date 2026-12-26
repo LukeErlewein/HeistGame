@@ -16,7 +16,7 @@ script = ExtResource("1_0wfyh")
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=451366009]
 spawn_path = NodePath("../Players")
 
-[node name="Heist" parent="." node_paths=PackedStringArray("safe", "escape_zone", "players", "shutter", "alarm_lights", "patrol_routes", "police_spawns", "arrest_spots", "code_note") instance=ExtResource("3_heist")]
+[node name="Heist" parent="." node_paths=PackedStringArray("safe", "escape_zone", "players", "shutter", "alarm_lights", "patrol_routes", "police_spawns", "arrest_spots", "code_note", "safe_key", "gun_cabinet", "roof_hatch", "security_panel") instance=ExtResource("3_heist")]
 safe = NodePath("../PawnShop/Props/Safe")
 escape_zone = NodePath("../PawnShop/Markers/EscapeZone")
 players = NodePath("../Players")
@@ -26,6 +26,10 @@ patrol_routes = NodePath("../PawnShop/PatrolRoutes")
 police_spawns = NodePath("../PawnShop/PoliceSpawns")
 arrest_spots = NodePath("../PawnShop/ArrestSpots")
 code_note = NodePath("../PawnShop/CodeNote")
+safe_key = NodePath("../PawnShop/SafeKey")
+gun_cabinet = NodePath("../PawnShop/Props/GunCabinet")
+roof_hatch = NodePath("../PawnShop/RoofHatch")
+security_panel = NodePath("../PawnShop/Props/SecurityPanel")
 
 [node name="MenuCamera" type="Camera3D" parent="." unique_id=1979746276]
 transform = Transform3D(0.83957016, 0.13023452, -0.5274096, 0, 0.9708392, 0.23973165, 0.5432513, -0.20127155, 0.8150876, -11, 7, 17)

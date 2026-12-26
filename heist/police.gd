@@ -8,9 +8,12 @@ const OFFICER := preload("res://npcs/police/officer.tscn")
 
 @export var delay := 20.0
 @export var officer_count := 2
+@export var hacker_delay := 30.0
 
 ## Seconds until they arrive, or -1. Sent to everyone.
 @export var arriving_in := -1
+## The Hacker has used the one delay. Sent to everyone.
+@export var delay_used := false
 
 ## Set by the Heist.
 var spawn_points: Node3D
@@ -33,6 +36,17 @@ func reset() -> void:
 		officer.queue_free()
 	_countdown = delay
 	arriving_in = -1
+	delay_used = false
+
+
+func can_be_delayed() -> bool:
+	return arriving_in > 0 and not delay_used
+
+
+## Host only.
+func hold_off() -> void:
+	delay_used = true
+	_countdown += hacker_delay
 
 
 ## Host only. `last_seen` is where the crew was last spotted.

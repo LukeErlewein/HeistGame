@@ -4,6 +4,13 @@
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
 [ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
 
+[sub_resource type="Resource" id="OptionKey"]
+script = ExtResource("opt")
+id = &"key"
+key = &"interact"
+prompt = "Use the safe key"
+hold_time = 3.0
+
 [sub_resource type="Resource" id="Option0"]
 script = ExtResource("opt")
 id = &"code"
@@ -106,7 +113,7 @@ mesh = SubResource("HandleMesh")
 
 [node name="Interactable" type="Node3D" parent="."]
 script = ExtResource("2")
-options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option1"), SubResource("Option2"), SubResource("Option3"), SubResource("Option4")])
+options = Array[ExtResource("opt")]([SubResource("OptionKey"), SubResource("Option0"), SubResource("Option1"), SubResource("Option2"), SubResource("Option3"), SubResource("Option4")])
 
 [node name="BagSpawn" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.2, 1)

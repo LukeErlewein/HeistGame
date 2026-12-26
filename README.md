@@ -2,6 +2,8 @@
 
 A gray-box pawn shop that up to four people can rob together: open the safe, carry out the loot, and get everyone to the escape zone. A guard patrols the ground floor. If they catch you, you drop the loot and go back to the van.
 
+Cameras watch the shop and the back hall. The gun cabinet holds extra loot, which you can leave behind.
+
 Mistakes raise the heat. At Alarm, the back door shutter drops and police arrive at the front. Raise the shutter from the security panel. Police arrest people: hold E on an arrested teammate to free them. If everyone is arrested, the heist fails.
 Made for Godot 4.8 (standard version).
 

@@ -2,6 +2,38 @@
 
 [ext_resource type="Script" path="res://interactables/security_panel/security_panel.gd" id="1"]
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
+[ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
+
+[sub_resource type="Resource" id="Option0"]
+script = ExtResource("opt")
+id = &"raise"
+key = &"interact"
+prompt = "Raise the back shutter"
+hold_time = 2.0
+roles = Array[StringName]([&"hacker"])
+
+[sub_resource type="Resource" id="Option1"]
+script = ExtResource("opt")
+id = &"raise"
+key = &"interact"
+prompt = "Raise the back shutter"
+hold_time = 6.0
+
+[sub_resource type="Resource" id="Option2"]
+script = ExtResource("opt")
+id = &"delay"
+key = &"gear"
+prompt = "Delay the police"
+hold_time = 2.0
+roles = Array[StringName]([&"hacker"])
+
+[sub_resource type="Resource" id="Option3"]
+script = ExtResource("opt")
+id = &"cameras"
+key = &"gear"
+prompt = "Switch the cameras off"
+hold_time = 2.0
+roles = Array[StringName]([&"hacker"])
 
 [sub_resource type="BoxShape3D" id="Shape"]
 size = Vector3(0.18, 0.8, 0.8)
@@ -32,5 +64,4 @@ mesh = SubResource("LightMesh")
 
 [node name="Interactable" type="Node3D" parent="."]
 script = ExtResource("2")
-prompt = "Raise the back shutter"
-hold_time = 6.0
+options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option1"), SubResource("Option2"), SubResource("Option3")])
