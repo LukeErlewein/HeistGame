@@ -21,9 +21,11 @@ const BY_JOB: Dictionary[StringName, Array] = {
 	&"files": [&"quiet", &"faceless", &"nosy"],
 	&"deposit": [&"no_guns", &"polite", &"fast"],
 	&"vault": [&"clean", &"no_downs", &"quiet"],
+	&"voice": [&"faceless", &"gentle", &"fast"],
+	&"tapes": [&"quiet", &"nosy", &"tipsy"],
 }
 ## In seconds.
-const FAST: Dictionary[StringName, int] = {&"safe": 240, &"deposit": 420}
+const FAST: Dictionary[StringName, int] = {&"safe": 240, &"deposit": 420, &"voice": 300}
 const LOOSE_CASH := 1500
 const PAY := 4000
 

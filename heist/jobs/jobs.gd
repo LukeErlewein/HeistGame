@@ -9,6 +9,8 @@ const ALL: Dictionary[StringName, Job] = {
 	&"everything": preload("res://heist/jobs/everything.tres"),
 	&"files": preload("res://heist/jobs/files.tres"),
 	&"deposit": preload("res://heist/jobs/deposit.tres"),
+	&"voice": preload("res://heist/jobs/voice.tres"),
+	&"tapes": preload("res://heist/jobs/tapes.tres"),
 }
 
 ## By a bag's `contents`. "" is the safe's bag.
@@ -32,6 +34,14 @@ const WORTH: Dictionary[String, int] = {
 	"the bullion": 26000,
 	"the diamonds": 20000,
 	"the stolen painting": 16000,
+	"the bar cash": 4500,
+	"the good bottles": 5000,
+	"the door money": 5500,
+	"the lost property": 4000,
+	"the stage masks": 7500,
+	"the voice": 15000,
+	"the master tapes": 25000,
+	"the royalties": 17000,
 	"the parcel": 7000,
 }
 
@@ -44,6 +54,10 @@ const PREP: Dictionary[StringName, Array] = {
 	&"drill": ["Diamond drill bit", "The vault drill is twice as fast and never jams.", 6000],
 	&"charge": ["Second charge", "The Safecracker brings two breaching charges.", 4500],
 }
+
+
+## What to call a site when there is little room.
+const PLACES: Dictionary[StringName, String] = {&"PawnShop": "Ozmo's", &"Bank": "Bank", &"Club": "Flatline"}
 
 
 static func find(id: StringName) -> Job:

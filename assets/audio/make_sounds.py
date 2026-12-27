@@ -864,6 +864,41 @@ def music_lounge():
     return track
 
 
+def club_loop():
+    """What the Flatline plays all night: four on the floor, an acid line, and a
+    heart monitor that keeps the tune. Eight bars at 124 beats a minute."""
+    beat, rng = 60 / 124, random.Random(55)
+    track = silence(beat * 32)
+    roots = (0, 0, 3, 3, 5, 5, -2, -2)
+    line = (12, 12, 24, 12, 15, 12, 22, 24, 12, 19, 12, 24, 15, 12, 10, 22)
+    kick = add(tone(165, 44, 0.3, 11), noise(0.02, 160, 7000, 1500, rng=rng), gain=0.5)
+    clap = smooth(noise(0.2, 17, 5200, 900, rng=rng), 5200)
+    for bar, root in enumerate(roots):
+        for b in range(4):
+            at = (bar * 4 + b) * beat
+            if not (bar == 7 and b == 3):
+                add(track, kick, at, 1.7, True)
+            add(track, noise(0.07, 42, 9500, 5200, rng=rng), at + beat / 2, 0.75, True)
+            for q in range(4):
+                add(track, noise(0.03, 110, 9500, 6000, rng=rng), at + q * beat / 4, 0.2, True)
+            if b % 2:
+                add(track, clap, at, 1.0, True)
+            pitch = note(root)
+            add(track, smooth(tone(pitch, pitch, beat * 0.42, 5, "saw", 0.01), 480), at + beat / 2, 1.0, True)
+        for i, step in enumerate(line):
+            pitch = note(root + step)
+            open_ = 420 + 2300 * (0.5 - 0.5 * math.cos(TAU * (bar * 16 + i) / 128))
+            add(track, smooth(smooth(tone(pitch, pitch, 0.13, 13, "saw"), open_), open_ * 1.5), (bar * 4 + i / 4) * beat, 0.5, True)
+        for b, high in ((0, 48), (1.5, 48), (3, 51 if bar % 2 else 46)):
+            pitch = note(root + high)
+            add(track, tone(pitch, pitch, 0.16, 9, attack=0.004), (bar * 4 + b) * beat, 0.32, True)
+            add(track, tone(pitch, pitch, 0.16, 9), (bar * 4 + b + 0.75) * beat, 0.11, True)
+        for step in (24, 27, 31):
+            pitch = note(root + step)
+            add(track, smooth(tone(pitch, pitch * 1.002, beat * 0.5, 4, "saw", 0.02), 900), (bar * 4 + 2.5) * beat, 0.24, True)
+    return track
+
+
 # --- Saving ---
 
 # --- Handling weapons, and people ---
@@ -1048,6 +1083,7 @@ def typing_loop():
 
 
 EFFECTS = (
+    club_loop,
     ui_hover, ui_click, step_1, step_2, step_3, step_4, guard_step_1, guard_step_2, land, body_fall, punch,
     bag_up, bag_drop, safe_open, safe_tear, case_open, slide, shutter, paper, key, smash, power_down,
     work_loop, force_loop, fuse_beep, blast, notice, guard_hm, guard_alert, caught, arrested, freed, cash,

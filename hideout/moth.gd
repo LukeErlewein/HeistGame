@@ -42,6 +42,9 @@ func _advice(heist: Node) -> Array:
 	var taken: Array = heist.roles.values()
 	if job.site == &"Bank":
 		lines.append("The bank keeps hostages polite and cameras everywhere. Find the panel before you find the vault.")
+	elif job.site == &"Club":
+		lines.append("The Flatline is loud. On that floor nobody hears you break anything. Until the music stops.")
+		lines.append("I used to work there. I wrote... never mind what I wrote. Read what you find.")
 	else:
 		lines.append("Ozmo sleeps right above the shop. Be nice to his floorboards.")
 	if &"safecracker" not in taken and &"muscle" not in taken:

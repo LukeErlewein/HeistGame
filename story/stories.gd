@@ -39,6 +39,22 @@ const ALL := {
 		"now": "The cat's dates are the vault's combination. Try it",
 		"done": "Dividend opened the vault",
 	},
+	# --- The Flatline ---
+	&"lastbreath": {
+		"site": &"Club", "title": "Last Breath", "clues": [&"f_rider", &"f_setlist"],
+		"now": "Request Last Breath at the DJ's booth. Security will come and hold back the crowd",
+		"done": "Security is at the stage, holding back nobody",
+	},
+	&"understudy": {
+		"site": &"Club", "title": "The Understudy", "clues": [&"f_invoice", &"f_school"],
+		"now": "Log in as Norbert at the desk in the security room. NULL and the cameras share a computer",
+		"done": "Norbert is restarting. So are the cameras and lasers",
+	},
+	&"flatline": {
+		"site": &"Club", "title": "Time of Death", "clues": [&"f_death", &"f_plaque"], "vault": true,
+		"now": "His first show and his last night are the vault's combination. Try it",
+		"done": "NULL opened the vault",
+	},
 }
 
 ## `where` helps the crew find the clue once they have another of its story.
@@ -122,6 +138,44 @@ const CLUES := {
 	&"k_ozmo": {
 		"site": &"Bank", "prompt": "Read the file", "title": "Client file: OZMO",
 		"text": "Ozmo borrowed $900 for his mother's hospital, 26 years ago.\n\nHe has paid back $214,000. He still owes $900.\n\nNotes: Cries easily. Fond of a gnome. Will do anything you say if you mention the house.\n\nUseful. Keep.",
+	},
+	&"f_rider": {
+		"site": &"Club", "prompt": "Read the rider", "title": "What the artist needs",
+		"where": "Every artist has a list of demands. Try the dressing room",
+		"text": "NULL REQUIRES:\n\n1 power socket, grounded\n0 drinks\n0 food\n0 questions\n\nDuring his most famous song ALL SECURITY must stand at the stage and hold back the crowd. All of it. Every time. Even if there is no crowd.\n\nNo exceptions. It looks bad on video.",
+	},
+	&"f_setlist": {
+		"site": &"Club", "prompt": "Read the set list", "title": "Set list with rings from glasses",
+		"where": "Somebody left a set list on the bar",
+		"text": "TONIGHT\n1. Pulse\n2. No Pulse\n3. Pulse (Reprise)\n4. LAST BREATH, the big one, only on request\n5. Again from 1\n\nIn another hand: same as yesterday. Same as every day since the ambulance.",
+	},
+	&"f_invoice": {
+		"site": &"Club", "prompt": "Read the invoice", "title": "Repair bill for unit NULL-4",
+		"where": "Somebody repairs the DJ. There should be a bill near his tools",
+		"text": "Unit NULL-4: new wrist, new neck, 2 hours.\n\nWARNING: you run him on the same computer as your cameras and lasers. If he hangs, log in under his REAL NAME and restart. All of it will be off for a minute and a half.\n\nBuy a second computer, Silas.",
+	},
+	&"f_school": {
+		"site": &"Club", "prompt": "Look at the photo", "title": "School photo from the lost property",
+		"where": "Nobody is born with the name NULL. Something of his may be in the lost property",
+		"text": "A thin boy with enormous headphones, next to a smaller child holding a screwdriver.\n\nOn the back: Norbert Ull, 14, and M., who does all the wiring.",
+	},
+	&"f_death": {
+		"site": &"Club", "prompt": "Read the certificate", "title": "A certificate nobody filed",
+		"where": "If he is dead there is paper. The owner would keep it close",
+		"text": "NAME: Ull, Norbert\nTIME: 03:12, during the encore\nDATE: 09-14\nCAUSE: played for 31 hours. Nobody told him he could stop.\n\nPaper clipped to it: DO NOT FILE. We have a show tomorrow. S.V.",
+	},
+	&"f_plaque": {
+		"site": &"Club", "prompt": "Read the plaque", "title": "Plaque under the gold record",
+		"where": "There is a gold record on the wall by the toilets",
+		"text": "NULL\n\nFIRST SHOW 05-22\n\nHE WILL NEVER LEAVE US\n(contract, page 9)",
+	},
+	&"f_contract": {
+		"site": &"Club", "prompt": "Read the contract", "title": "Contract used as a coaster",
+		"text": "All songs by NULL are written by M., \"sound engineer, goes by Moth\".\n\nPaid once: $300.\nRoyalties: none.\nCredit: none.\nMay talk about this: never.",
+	},
+	&"f_crake": {
+		"site": &"Club", "prompt": "Read the letter", "title": "Letter on cold paper",
+		"text": "Silas,\n\nYou borrowed four million against the future income of a man who is in your freezer. I admire that. I have told nobody.\n\nThe rate is now 60 percent.\n\nD. Crake, The Last National Bank",
 	},
 }
 

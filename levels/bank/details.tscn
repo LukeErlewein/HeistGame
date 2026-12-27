@@ -5854,7 +5854,7 @@ cast_shadow = 0
 mesh = SubResource("Art192")
 
 [node name="dutch_ship_medium" parent="VaultBits" instance=ExtResource("art_dutch_ship_medium_dutch_ship_medium")]
-transform = Transform3D(0.0055, 0, 0.015, 0, 0.016, 0, -0.015, 0, 0.0055, -0.6, 0.93, -6.9)
+transform = Transform3D(0.0055, 0, 0.015, 0, 0.016, 0, -0.015, 0, 0.0055, -0.1000, 0.9300, -6.9000)
 
 [node name="hanging_picture_frame_01" parent="VaultBits" instance=ExtResource("art_hanging_picture_frame_01_hanging_picture_frame_01")]
 transform = Transform3D(-1, -0, 0, 0, 0.9903, 0.1392, -0, 0.1392, -0.9903, -1.55, 0.36, -3.36)

@@ -19,7 +19,7 @@ const ALL: Dictionary[StringName, Array] = {
 }
 ## Where the parcel lies, seen from the middle of the site.
 const PARCEL: Dictionary[StringName, Vector3] = {
-	&"PawnShop": Vector3(-1.5, 0.4, 8.0), &"Bank": Vector3(2.1, 0.4, 11.3),
+	&"PawnShop": Vector3(-1.5, 0.4, 8.0), &"Bank": Vector3(2.1, 0.4, 11.3), &"Club": Vector3(2.0, 0.4, 11.0),
 }
 
 

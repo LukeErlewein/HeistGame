@@ -1,6 +1,6 @@
 # How to play
 
-You and up to three friends rob Ozmo's Pawn and the Last National Bank. Get enough bags of loot into the van, then get everyone out. The game explains itself as you go, and **F1** opens a help screen at any time.
+You and up to three friends rob Ozmo's Pawn, the Last National Bank and a nightclub called The Flatline. Get enough bags of loot into the van, then get everyone out. The game explains itself as you go, and **F1** opens a help screen at any time.
 
 ## The job
 
@@ -27,8 +27,10 @@ Only the host picks the job. Anyone can buy or cancel a preparation until you le
 | Everything Must Go | Both | 6, plus 1 per player | x2, but the guards are on edge and more police come sooner |
 | The Files (bank) | The safe's bag and the blackmail files | 2, plus 1 per player | x1.6, but police come sooner |
 | Night Deposit (bank) | The bullion in the vault | 3, plus 1 per player | x1.2, with more police |
+| Solo Career (club) | The voice and the stage masks | 2, plus 1 per player | x1.5 |
+| The Afterlife (club) | The master tapes in the cold store | 4, plus 1 per player | x1.8, but police come sooner, with more of them |
 
-Ozmo's has 11 bags to take, the bank has 9.
+Ozmo's has 11 bags to take, the bank and the club have 9.
 
 The gold, the bullion, the diamonds and the relic are worth the most, and the till the least. The money goes into the crew fund, which is saved on the host's computer. A failed job pays nothing. Finished jobs leave a trophy on the shelf.
 
@@ -66,6 +68,8 @@ Each job has three side bets. They are listed on the job board and in the top ri
 | The Files | Not a sound: Never set off the alarm | Nobody you know: Nobody is recognized without a mask | Nosy: Read every clue in the building |
 | Night Deposit | Hearing damage: Never fire a loud gun | No hostages: Tie nobody up | Parked badly: Be out within 7:00 |
 | The Gold | Empty shelves: Take every single bag | Still standing: Nobody in the crew goes down or gets arrested | Not a sound: Never set off the alarm |
+| Solo Career | Nobody you know: Nobody is recognized without a mask | Good manners: Put nobody on the floor: no guard, no officer | Parked badly: Be out within 5:00 |
+| The Afterlife | Not a sound: Never set off the alarm | Nosy: Read every clue in the building | Loose change: Pocket $1,500 in loose cash |
 
 ### Upgrades
 
@@ -175,9 +179,24 @@ The van waits in the lot behind the **Last National Bank**. Ways in: the back do
 
 There is no gun cabinet and nobody sleeps upstairs.
 
+## The Flatline
+
+A nightclub in the city's old morgue. The van waits behind it. Ways in: the front doors, the loading door at the back, and the staff door on the west side (locked).
+
+- **The music covers you.** While it plays, noise in the dance hall carries less than a third as far, even drills and landings. It stops when the alarm goes off or the power is cut, and then the white lights come on.
+- **Dance hall, toilets and coat desk:** open to guests. Behind the bar, on the stage and through the staff doors you don't belong.
+- **Bar:** the bar cash and the good bottles, in front of everybody. The door behind it leads to the office.
+- **Stage:** the voice, next to the DJ. Taking it without a mask gets you recognized, so think about who is looking.
+- **Cloakroom:** the door money and the lost property, behind the coats.
+- **Office and security room:** the safe, and next door the fuse box, the cameras and the uniform.
+- **Backstage:** the stage masks in the dressing room, and the security panel in the loading bay.
+- **Cold store:** four sets of lasers, then the vault door. The master tapes, the royalties and six drawers with loose cash.
+
+One guard walks the dance hall and carries the safe key, another works backstage. Eight people are in the club, and all of them can call the police.
+
 ## The uniform
 
-Each place has one spare guard uniform on a hook: in the break room at Ozmo's, in the guard room at the bank. One player can wear it. Guards and cameras then ignore you, as long as you act normal. Running, crouching, carrying loot, using your light, working on a lock, or standing right in front of a guard makes them look at you properly. If a guard or camera recognizes you, or you fire a weapon, the uniform is useless for the rest of the job. The police are never fooled.
+Each place has one spare guard uniform on a hook: in the break room at Ozmo's, in the guard room at the bank, in the security room at the club. One player can wear it. Guards and cameras then ignore you, as long as you act normal. Running, crouching, carrying loot, using your light, working on a lock, or standing right in front of a guard makes them look at you properly. If a guard or camera recognizes you, or you fire a weapon, the uniform is useless for the rest of the job. The police are never fooled.
 
 ## Stories
 
@@ -194,7 +213,7 @@ A loud noise still brings guards back. Read everything in one place and a newspa
 
 **Ozmo** sleeps upstairs, above the shop. Noise near him makes him restless; enough of it, or the alarm, wakes him. He runs to the red phone by the bedroom door and calls the police. Press E to threaten him, which stops him for 9 seconds, then hold F to tie him up. You can also tie him up in his sleep. Shooting him costs the crew $5,000 for his doctor.
 
-**The fuse box** in Ozmo's back hall, and in the bank's guard room, cuts the power for 45 seconds, once per job. No lights, cameras or lasers, and guards see less than half as far, unless your flashlight is on. A guard nearby comes to look.
+**The fuse box** in Ozmo's back hall, in the bank's guard room, and in the club's security room, cuts the power for 45 seconds, once per job. No lights, cameras or lasers, and guards see less than half as far, unless your flashlight is on. A guard nearby comes to look.
 
 ## Roles
 

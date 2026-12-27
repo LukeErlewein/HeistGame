@@ -37,6 +37,16 @@ const TALK := {
 		"They charged me a fee for asking about the fee.",
 		"My account is so empty it has an echo.",
 	],
+	&"Club": [
+		"Ask the DJ for Last Breath. Security loves that one, they come right up to the stage.",
+		"He never blinks. I have been watching him for two years.",
+		"The bouncers hang a spare uniform in their room, by the west door.",
+		"The office is behind the bar. The boss walks through there with bags all night.",
+		"This used to be a morgue. The cold part still works.",
+		"His real name is Norbert. Don't tell anyone.",
+		"What? I can't hear you! Nobody can hear anybody in here!",
+		"I came for one song in October.",
+	],
 }
 const SCARED := ["Please, I only came for a refund!", "Take my wallet. It is empty anyway.", "I didn't see anything. I never see anything."]
 
@@ -70,13 +80,19 @@ func _process(delta: float) -> void:
 			_speak(person, "HOSTAGE", SCARED, &"person_talk")
 			return
 		if person.state == 0 and near < REACH and not me.net_masked:
-			_speak(person, "TELLER" if person.wears == "teller" else "CUSTOMER", TALK[heist.site.name], &"person_talk")
+			_speak(person, _name_of(person), TALK[heist.site.name], &"person_talk")
 			return
 	if heist.casing and me.looks_innocent() and heist.site.is_public(me.global_position):
 		for guard: Node3D in heist.here(&"guards"):
 			if guard.state == 0 and guard.global_position.distance_to(me.global_position) < REACH:
 				_speak(guard, "GUARD", GUARD_GREETS, &"guard_talk")
 				return
+
+
+func _name_of(person: Node3D) -> String:
+	if heist.site.name == &"Club":
+		return {"teller": "COATS", "b": "BARTENDER"}.get(person.wears, "GUEST")
+	return "TELLER" if person.wears == "teller" else "CUSTOMER"
 
 
 func _speak(who: Node3D, title: String, lines: Array, sound: StringName) -> void:

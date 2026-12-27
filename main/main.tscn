@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/menus/result_table.gd" id="result_table"]
 [ext_resource type="PackedScene" path="res://levels/bank/bank.tscn" id="bank"]
+[ext_resource type="PackedScene" path="res://levels/club/club.tscn" id="club"]
 [ext_resource type="Script" path="res://main/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" path="res://levels/pawn_shop/pawn_shop.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" path="res://heist/heist.tscn" id="3_heist"]
@@ -21,6 +22,10 @@ script = ExtResource("1_0wfyh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 0, 0)
 visible = false
 
+[node name="Club" parent="." instance=ExtResource("club")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -330, 0, 0)
+visible = false
+
 [node name="Hideout" parent="." node_paths=PackedStringArray("heist", "crew_screen") instance=ExtResource("9_hideout")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
 heist = NodePath("../Heist")
@@ -34,7 +39,7 @@ spawn_path = NodePath("../Players")
 [node name="Heist" parent="." node_paths=PackedStringArray("players", "hideout_spawns", "sites") instance=ExtResource("3_heist")]
 players = NodePath("../Players")
 hideout_spawns = NodePath("../Hideout/SpawnPoints")
-sites = [NodePath("../PawnShop"), NodePath("../Bank")]
+sites = [NodePath("../PawnShop"), NodePath("../Bank"), NodePath("../Club")]
 
 [node name="MenuCamera" type="Camera3D" parent="." unique_id=1979746276]
 transform = Transform3D(0.83957016, 0.13023452, -0.5274096, 0, 0.9708392, 0.23973165, 0.5432513, -0.20127155, 0.8150876, -8, 6.5, 17.5)

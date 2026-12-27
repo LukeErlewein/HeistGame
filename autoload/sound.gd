@@ -113,6 +113,7 @@ const SOUNDS := {
 	&"scream": {"db": 1.0, "far": 34.0, "caption": "Someone screams", "every": 4.0},
 	&"whimper": {"db": -6.0, "far": 12.0},
 	&"crowd_loop": {"db": -14.0, "far": 15.0, "bus": &"Ambience"},
+	&"club_loop": {"db": 1.0, "far": 60.0, "bus": &"Music"},
 	&"phone_ring": {"db": -4.0, "far": 24.0, "caption": "A phone rings", "every": 6.0},
 	&"whiz": {"db": -7.0, "far": 8.0},
 	&"ricochet": {"db": -7.0, "far": 18.0},

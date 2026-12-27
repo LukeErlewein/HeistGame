@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/portable_cassette_player/portable_cassette_player.gltf" id="tr_tapes"]
+[ext_resource type="PackedScene" path="res://assets/props/Megaphone_01/Megaphone_01.gltf" id="tr_voice"]
 [ext_resource type="PackedScene" path="res://hideout/decor.tscn" id="decor"]
 [ext_resource type="Material" path="res://assets/surfaces/brick_old.tres" id="skin_brick_old"]
 [ext_resource type="Material" path="res://assets/surfaces/brick_red.tres" id="skin_brick_red"]
@@ -2433,10 +2435,16 @@ transform = Transform3D(-0.9, 0, 0, 0, 0.9, 0, -0, 0, -0.9, 0.6, 0.03, 0)
 transform = Transform3D(0, 0, 0.9, 0, 0.9, 0, -0.9, 0, 0, 1.4, 0, 0)
 
 [node name="Files" parent="Trophies" instance=ExtResource("art_cassette_player_cassette_player")]
-transform = Transform3D(1.0337, 0, 0.3762, 0, 1.1, 0, -0.3762, 0, 1.0337, 0.2, 0, 0.02)
+transform = Transform3D(1.0337, 0, 0.3762, 0, 1.1, 0, -0.3762, 0, 1.0337, 0.2000, 0.1200, 0.0200)
 
 [node name="Deposit" parent="Trophies" instance=ExtResource("art_concrete_cat_statue_concrete_cat_statue")]
 transform = Transform3D(-0.6, 0, 0, 0, 0.6, 0, -0, 0, -0.6, 1, 0, 0)
+
+[node name="Voice" parent="Trophies" instance=ExtResource("tr_voice")]
+transform = Transform3D(0.8, 0, 0.6, 0, 1, 0, -0.6, 0, 0.8, 1.85, 0, 0)
+
+[node name="Tapes" parent="Trophies" instance=ExtResource("tr_tapes")]
+transform = Transform3D(-1.2, 0, 0.3, 0, 1.24, 0, -0.3, 0, -1.2, -0.62, 0, 0)
 
 [node name="Scoop_PawnShop" type="Node3D" parent="Trophies"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -1.75, 0.35, 0.185)
@@ -2595,6 +2603,87 @@ shaded = true
 double_sided = false
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "NOODLE VAN CREW IS INNOCENT-ISH"
+font = ExtResource("sign_typewriter")
+font_size = 128
+outline_size = 0
+line_spacing = 0.0
+
+[node name="Scoop_Club" type="Node3D" parent="Trophies"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -3.45, 0.35, 0.185)
+
+[node name="Frame" type="MeshInstance3D" parent="Trophies/Scoop_Club"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+mesh = SubResource("Art155")
+
+[node name="Paper" type="MeshInstance3D" parent="Trophies/Scoop_Club"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.027)
+cast_shadow = 0
+mesh = SubResource("Art156")
+
+[node name="Picture" type="MeshInstance3D" parent="Trophies/Scoop_Club"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, -0.08, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art157")
+
+[node name="Column" type="MeshInstance3D" parent="Trophies/Scoop_Club"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Column2" type="MeshInstance3D" parent="Trophies/Scoop_Club"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.245, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Column3" type="MeshInstance3D" parent="Trophies/Scoop_Club"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art159")
+
+[node name="Column4" type="MeshInstance3D" parent="Trophies/Scoop_Club"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.295, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Column5" type="MeshInstance3D" parent="Trophies/Scoop_Club"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Words" type="Label3D" parent="Trophies/Scoop_Club"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.031)
+pixel_size = 0.00041
+alpha_cut = 1
+shaded = true
+double_sided = false
+modulate = Color(0.05, 0.05, 0.06, 1)
+text = "THE MORNING SMOG"
+font = ExtResource("sign_typewriter")
+font_size = 128
+outline_size = 0
+line_spacing = 0.0
+
+[node name="Words2" type="Label3D" parent="Trophies/Scoop_Club"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.031)
+pixel_size = 0.00064
+alpha_cut = 1
+shaded = true
+double_sided = false
+modulate = Color(0.05, 0.05, 0.06, 1)
+text = "NULL IS NULL"
+font = ExtResource("sign_typewriter")
+font_size = 128
+outline_size = 0
+line_spacing = 0.0
+
+[node name="Words3" type="Label3D" parent="Trophies/Scoop_Club"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0.031)
+pixel_size = 0.00024
+alpha_cut = 1
+shaded = true
+double_sided = false
+modulate = Color(0.05, 0.05, 0.06, 1)
+text = "Famous DJ dead for years. Machine on stage.\nUnknown engineer wrote every song."
 font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0

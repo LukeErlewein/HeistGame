@@ -83,4 +83,4 @@ The question to answer: is robbing the same shop with a different crew actually 
 10. [x] Bigger pawn shop: workshop, basement, lasers and a vault
 11. [ ] Playtest with four people (see `playtest.md`)
 
-Also in: a hideout, money and preparations, five jobs in two places (Ozmo's and a bank), a civilian who calls the police, a power cut, stories to find in each place that open new ways to do the job, and a guard uniform to sneak around in. Police come in assaults with heavies, shields and sparks. Also in: crew upgrades, dares and dropped ammo. Not yet: SWAT, Steam.
+Also in: a hideout, money and preparations, seven jobs in three places (Ozmo's, a bank and a nightclub), a civilian who calls the police, a power cut, stories to find in each place that open new ways to do the job, and a guard uniform to sneak around in. Police come in assaults with heavies, shields and sparks. Also in: crew upgrades, dares and dropped ammo. Not yet: SWAT, Steam.

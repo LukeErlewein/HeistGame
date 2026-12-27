@@ -26,6 +26,13 @@ extends Node3D
 @export_group("Some have these")
 @export var gun_cabinet: Node3D
 @export var roof_hatch: Node3D
+## Loud music that covers what the crew does.
+@export var party: Party
+
+
+## How far sounds carry at a point: 1 is normal, less is where it is loud.
+func hush_at(point: Vector3) -> float:
+	return party.cover if party and party.is_on() and party.is_loud(point) else 1.0
 
 
 ## Whether anyone may be here, as far as the guards are concerned.

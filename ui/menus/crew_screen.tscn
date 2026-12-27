@@ -215,7 +215,7 @@ script = ExtResource("jobs")
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 6
-columns = 3
+columns = 4
 
 [node name="Nights" type="HBoxContainer" parent="Center/Panel/Margin/Row/Column/JobBoard"]
 layout_mode = 2

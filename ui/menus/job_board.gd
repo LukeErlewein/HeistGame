@@ -17,10 +17,11 @@ var _prep: Dictionary[StringName, Button] = {}
 
 func _ready() -> void:
 	for id in Jobs.ALL:
-		var button := _button("%s\n%s" % [Jobs.find(id).display_name, "Bank" if Jobs.find(id).site == &"Bank" else "Ozmo's"], 42)
+		var button := _button("%s\n%s" % [Jobs.find(id).display_name, Jobs.PLACES[Jobs.find(id).site]], 42)
 		button.add_theme_font_size_override("font_size", 12)
 		button.pressed.connect(func() -> void: heist.choose_job(id))
 		job_row.add_child(button)
+		button.custom_minimum_size.x = 110
 		_jobs[id] = button
 	for level in Nights.ALL.size():
 		var button := _button(Nights.ALL[level].name, 30)
@@ -57,7 +58,7 @@ func _process(_delta: float) -> void:
 		dares.text += "%s  %s: %s\n" % ["[color=#a6ff4d]DONE[/color]" if Dares.is_done(id, heist.job, heist.jobs_done) else "[color=#9a9c98]OPEN[/color]",
 				Dares.ALL[id][0], Dares.text(id, heist.job)]
 	for id in _jobs:
-		_jobs[id].text = "%s\n%s  %d/3" % [Jobs.find(id).display_name, "Bank" if Jobs.find(id).site == &"Bank" else "Ozmo's",
+		_jobs[id].text = "%s\n%s  %d/3" % [Jobs.find(id).display_name, Jobs.PLACES[Jobs.find(id).site],
 				Dares.done_count(id, heist.jobs_done)]
 	fund.text = "PREPARE    Crew fund: %s" % Jobs.money(left)
 	for id in _prep:

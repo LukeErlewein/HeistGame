@@ -40,7 +40,7 @@ const NUMBERS := [
 	["reload_time", 1.0, "Reloads %s faster"],
 	["swap_time", 1.0, "Draws weapons %s faster"],
 	["spare_ammo", 1.0, "%s spare ammo"],
-	["cash", 1.0, "%s cash from deposit boxes"],
+	["cash", 1.0, "%s loose cash"],
 	["stall", 1.0, "%s more time for a traded hostage"],
 ]
 ## Ones where less is better.

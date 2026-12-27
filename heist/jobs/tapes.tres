@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Job" format=3]
+
+[ext_resource type="Script" path="res://heist/job.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "The Afterlife"
+site = &"Club"
+description = "Everything NULL ever recorded lies in the cold store of the old morgue, behind the lasers. The crew that carries it out owns a dead man's songs."
+must_have = Array[String](["the master tapes"])
+extra_bags = 4
+pay = 1.8
+extra_officers = 1
+faster_police = 6.0
+on_edge = false

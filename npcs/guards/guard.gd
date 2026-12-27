@@ -428,7 +428,11 @@ func come_and_look(where: Vector3) -> void:
 
 ## Host only. Something made a noise that carries `radius` meters.
 func hear(where: Vector3, radius: float) -> void:
-	if active and state not in [State.CHASE, State.LEAVE, State.STUNNED, State.BROKEN] and global_position.distance_to(where) <= radius:
+	if not active or state in [State.CHASE, State.LEAVE, State.STUNNED, State.BROKEN]:
+		return
+	# Loud music covers what happens near it.
+	radius *= get_tree().get_first_node_in_group("heist").site.hush_at(where)
+	if global_position.distance_to(where) <= radius:
 		_goal = where
 		_enter(State.SUSPICIOUS)
 

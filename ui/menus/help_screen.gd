@@ -37,6 +37,16 @@ const PAGES := {
 [b]Guard room:[/b] the fuse box. It joins the employee door to the office.
 [b]Back rooms:[/b] the security panel and the archive, with the files.
 [b]Vault:[/b] behind four sets of lasers. Bullion, diamonds and a stolen painting. Six deposit boxes on the walls hold loose cash that needs no bag.""",
+	"The club": """[b]The Flatline[/b] is a nightclub in an old morgue. The van waits behind it.
+
+[b]Loud music:[/b] while it plays, noise in the dance hall carries less than a third as far. It stops with the alarm or the power.
+[b]Ways in:[/b] the front doors, the loading door at the back, or the locked staff door on the west side.
+[b]Dance hall:[/b] bar cash and good bottles behind the bar, and the voice on the stage. This guard has the safe key.
+[b]Cloakroom:[/b] the door money and the lost property.
+[b]Office:[/b] the safe. You get there from behind the bar.
+[b]Security room:[/b] the fuse box and a spare uniform. It joins the staff door to the office.
+[b]Backstage:[/b] the stage masks in the dressing room, the security panel in the loading bay.
+[b]Cold store:[/b] behind four sets of lasers. The master tapes, the royalties, and six drawers with loose cash that needs no bag.""",
 	"Casing": """[b]You start as a customer.[/b] Your visor is up and nobody minds you in the places where customers belong: the shop floor, the lobby, the street and the lot behind the building. The line above your health says what others think of you.
 
 [b]Staff areas[/b] are different. Without a mask you look lost there: guards take longer to be sure, but they do notice.
@@ -136,7 +146,7 @@ func _role_page() -> String:
 		var role := Roles.find(id)
 		parts.append("[b]%s: %s[/b]\n%s" % [role.display_name, role.motto, role.tips])
 		if role.perks():
-			parts.append("+ " + "\n+ ".join(role.perks()))
+			parts.append(("+ " + "\n+ ".join(role.perks())).replace("+ +", "+"))
 	return "\n\n".join(parts)
 
 

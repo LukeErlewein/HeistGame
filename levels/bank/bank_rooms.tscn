@@ -2517,7 +2517,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("Art102")
 
 [node name="exterior_aircon_unit" parent="Ground" instance=ExtResource("art_exterior_aircon_unit_exterior_aircon_unit")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -1.5, 2.4, -10.4)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -1.5000, 2.4000, -10.3200)
 
 [node name="concrete_road_barrier_02" parent="Ground" instance=ExtResource("art_concrete_road_barrier_02_concrete_road_barrier_02")]
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -12.5, 0, -13.2)
@@ -5110,13 +5110,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.98, -2)
 mesh = SubResource("Art352")
 
 [node name="WoodenTable_03" parent="GuardRoom" instance=ExtResource("art_WoodenTable_03_WoodenTable_03")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0.43, -7.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0.06, -7.9)
 
 [node name="Block2" type="Node3D" parent="GuardRoom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0.43, -7.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.6, 0.06, -7.9)
 
 [node name="Solid" type="StaticBody3D" parent="GuardRoom/Block2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.415, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="GuardRoom/Block2/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

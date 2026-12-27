@@ -29,6 +29,8 @@ const EYE_HEIGHT := 1.6
 ## Marker3Ds they walk between. They look the way each points (-Z). With only
 ## one they stay there, like a clerk.
 @export var spots: Node3D
+## At a spot they dance instead of standing around.
+@export var dances := false
 ## Where they run to.
 @export var exit: Node3D
 @export_group("Nerves")
@@ -295,7 +297,7 @@ func _show(delta: float) -> void:
 	else:
 		if rig.action:
 			rig.stop_action()
-		var idle: StringName = IDLES[pose]
+		var idle: StringName = &"Dance" if dances and pose != 0 else IDLES[pose]
 		if state in [State.DOWN, State.TIED]:
 			idle = &"Crouch_Idle"
 		elif state == State.SHOCKED:

@@ -38,6 +38,9 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 - `levels/merge_meshes.gd` on a scene full of small pieces joins them when the level loads, so they draw fast.
 - `levels/pawn_shop/dressing.tscn` holds everything in the level that is only for looks, and the lamps. After adding something solid, bake the navigation again (see `CLAUDE.md`).
 
+- **Clothes** are cut from the body models by `characters/tailor.gd`, so they move with the body. Run it with `--headless --path . -s characters/tailor.gd` after changing a cut. In code: `CharacterRig.wear()` puts on a kit (`kit_guard`, `kit_police`, `kit_heavy`, `kit_apron_*`, `kit_cap_*`), and `dress_down(coat, trousers, garment, look)` dresses someone from the street, with a face and hair picked by `look`.
+- `levels/club/` has its own shaders: the dance floor, the mirror ball and the cones of the moving lights. `party.gd` runs all of them on the beat, slower and softer with Reduce flashing on.
+
 **Lights that cast shadows are the expensive part.** Give a light shadows only when they will be noticed, and turn off Cast Shadow on small things.
 
 `levels/look_test/look_test.tscn` is the small scene where this style was tried out. Open it and press F6 to walk around in third person. It is not part of the game.
