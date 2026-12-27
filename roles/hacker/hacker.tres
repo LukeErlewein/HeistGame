@@ -6,3 +6,4 @@
 script = ExtResource("1")
 display_name = "Hacker"
 description = "Switches cameras off, opens the gun cabinet, works the panel fast and delays the police."
+tips = "Hold F at the security panel by the back door to switch the cameras off for 45 seconds. Hold E on the gun cabinet to open it silently. After an alarm, F at the panel delays the police once."

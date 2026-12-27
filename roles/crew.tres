@@ -6,4 +6,5 @@
 script = ExtResource("1")
 display_name = "Crew"
 description = "No specialty. Can do the slow, risky version of most jobs."
+tips = "You can do almost everything, but slowly and noisily. Look for the safe code upstairs, carry bags, and keep watch for the others."
 bag_speed = 2.5

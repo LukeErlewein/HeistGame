@@ -3,12 +3,12 @@
 ## Before the day
 
 1. Try it with **one** friend first. The game has not yet been played between two computers.
-2. Same network: friends type the host's address from the top-left corner. Over the internet: use a VPN such as Tailscale, or forward UDP port 7777.
+2. Same network: friends type the host's address from the crew screen. Over the internet: use a VPN such as Tailscale, or forward UDP port 7777.
 3. Everyone needs the same version of the game.
 
-## Controls
+## Before each session
 
-WASD to move, Shift to sprint, Ctrl or C to crouch, Space to jump. **E** uses things, **F** is your special move, **G** drops loot, Esc frees the mouse.
+Send everyone [how to play](how-to-play.md), but don't explain more than that. You want to see what the game fails to explain.
 
 ## Crews to try
 
@@ -26,9 +26,11 @@ Play each at least twice, and swap roles between heists.
 - Does the crew talk and make plans?
 - After the alarm, do they keep going or give up?
 - Does the Ghost make the guard too easy?
-- Does anyone go for the guns, the code upstairs, or the roof?
+- Does anyone go upstairs, or use the roof?
+- How long does each heist take? The aim is about five minutes.
+- Do people read the briefing and hints? What do they still ask about?
 
-| Heist | Crew | Time | Won? | Guns? | Caught | Notes |
+| Heist | Crew | Time | Won? | Bags | Caught | Notes |
 |---|---|---|---|---|---|---|
 | 1 | | | | | | |
 | 2 | | | | | | |
@@ -42,3 +44,5 @@ Play each at least twice, and swap roles between heists.
 3. Which role would you pick next, and which would you never pick?
 4. Was there a time you had nothing to do?
 5. When you got caught, did it feel fair?
+6. What did you not understand at first?
+7. Was the heist too short, too long, or about right?

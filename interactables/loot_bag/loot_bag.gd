@@ -9,8 +9,8 @@ const LANDING_NOISE := 7.0
 
 ## The torn-out safe: much slower to carry.
 @export var is_safe := false
-## Extra loot. The heist can be won without it.
-@export var is_bonus := false
+## What is in it, such as "the guns". Empty means it came from the safe.
+@export var contents := ""
 @export var carry_offset := Vector3(0, 1.15, 0.38)
 @export var drop_reach := 0.8
 ## Keep this far from walls when dropped.
@@ -39,8 +39,8 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	if is_bonus:
-		interactable.options[0].prompt = "Pick up the guns"
+	if contents:
+		interactable.options[0].prompt = "Pick up " + contents
 		var material := StandardMaterial3D.new()
 		material.albedo_color = Color(0.3, 0.33, 0.5)
 		$Mesh.material_override = material
@@ -81,7 +81,7 @@ func _physics_process(delta: float) -> void:
 
 
 func label() -> String:
-	return "the safe" if is_safe else "the guns" if is_bonus else "the loot"
+	return "the safe" if is_safe else contents if contents else "the loot from the safe"
 
 
 ## Host only. Puts the bag down in front of whoever carries it.

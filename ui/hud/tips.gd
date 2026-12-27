@@ -1,0 +1,53 @@
+extends PanelContainer
+## Explains things the first time they happen. Each hint shows once per run of
+## the game, and role tips show once per role.
+
+@export var show_time := 9.0
+
+var _seen := {}
+var _queue: Array[String] = []
+var _time_left := 0.0
+
+@onready var text: Label = $Text
+
+
+## Call every frame while playing.
+func update(delta: float, heist: Node, player: Node3D) -> void:
+	_offer("role_" + player.role_id(), true,
+			"%s: %s" % [player.role().display_name, player.role().tips])
+	_offer("carrying", player.is_carrying(),
+			"Loot slows you down. Take it to the green zone by the van in the back alley, then press G to drop it there.")
+	_offer("noticed", _is_noticed(),
+			"Someone is noticing you. Get out of their sight before the bar fills. Crouching helps against guards.")
+	_offer("suspicious", heist.heat.level == heist.heat.Level.SUSPICIOUS,
+			"The guard is on edge: faster, and quicker to spot you. Lie low and the heat cools down.")
+	_offer("alarm", heist.heat.level == heist.heat.Level.ALARM,
+			"ALARM! Police are coming to the front, and the back shutter dropped. Raise it at the security panel by the back door, or leave through the front.")
+	_offer("arrested", heist.arrested.any(func(id: int) -> bool: return id != multiplayer.get_unique_id()),
+			"A teammate was arrested. They are out front: hold E on them to free them. If everyone is arrested, the heist fails.")
+	_offer("cased", heist.bags_in_van() > 0,
+			"That bag is safe. When enough bags are in the van, everyone has to stand in the green zone to leave.")
+	_time_left -= delta
+	if _time_left <= 0.0:
+		visible = not _queue.is_empty()
+		if visible:
+			text.text = _queue.pop_front()
+			_time_left = show_time
+
+
+func clear() -> void:
+	_queue.clear()
+	_time_left = 0.0
+	visible = false
+
+
+func _offer(id: String, now: bool, words: String) -> void:
+	if now and id not in _seen and words:
+		_seen[id] = true
+		_queue.append(words)
+
+
+func _is_noticed() -> bool:
+	var watchers := get_tree().get_nodes_in_group("guards") + get_tree().get_nodes_in_group("cameras")
+	return watchers.any(func(watcher: Node) -> bool:
+		return watcher.noticed.get(multiplayer.get_unique_id(), 0.0) > 0.25)

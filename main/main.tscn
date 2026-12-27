@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://heist/heist.tscn" id="3_heist"]
 [ext_resource type="PackedScene" path="res://ui/hud/heist_hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" path="res://ui/menus/crew_screen.tscn" id="5_crew"]
+[ext_resource type="PackedScene" path="res://ui/menus/help_screen.tscn" id="6_help"]
 
 [node name="Main" type="Node3D" unique_id=1849330572]
 script = ExtResource("1_0wfyh")
@@ -107,6 +108,12 @@ theme_override_font_sizes/font_size = 34
 text = "HEIST GAME"
 horizontal_alignment = 1
 
+[node name="Subtitle" type="Label" parent="UI/Menu/Center/Panel/Margin/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Rob a pawn shop with up to 4 people"
+horizontal_alignment = 1
+
 [node name="HostButton" type="Button" parent="UI/Menu/Center/Panel/Margin/Column" unique_id=1878376902]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
@@ -126,6 +133,12 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "Join"
+
+[node name="MenuHelpButton" type="Button" parent="UI/Menu/Center/Panel/Margin/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "How to play"
 
 [node name="Status" type="Label" parent="UI/Menu/Center/Panel/Margin/Column" unique_id=209974316]
 unique_name_in_owner = true
@@ -168,6 +181,12 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "Resume"
 
+[node name="PauseHelpButton" type="Button" parent="UI/Pause/Center/Panel/Margin/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "How to play (F1)"
+
 [node name="LeaveButton" type="Button" parent="UI/Pause/Center/Panel/Margin/Column" unique_id=530116439]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
@@ -179,7 +198,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 15
 text = "WASD move   Shift sprint
 Ctrl or C crouch   Space jump
-E use   F gear or special move   G drop loot"
+E use   F gear or special move   G drop loot   F1 help"
 horizontal_alignment = 1
 
 [node name="Complete" type="Control" parent="UI"]
@@ -238,3 +257,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "Leave game"
+
+[node name="HelpScreen" parent="UI" instance=ExtResource("6_help")]
+visible = false

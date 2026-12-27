@@ -69,6 +69,7 @@ The question to answer: is robbing the same shop with a different crew actually 
 5. [x] Heat levels 0-2
 6. [x] Safecracker and Muscle, who solve the same safe differently
 7. [x] Two more roles: Hacker and Ghost
-8. [ ] Playtest with four people (see `playtest.md`)
+8. [x] Enough loot and guidance for a session of about five minutes (see `how-to-play.md`)
+9. [ ] Playtest with four people (see `playtest.md`)
 
 Not yet: SWAT, money, unlocks, prep, other levels, final art, Steam.

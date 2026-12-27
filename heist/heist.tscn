@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://heist/police.gd" id="3"]
 
 [sub_resource type="SceneReplicationConfig" id="Replication"]
-properties/0/path = NodePath(".:bonus_escaped")
+properties/0/path = NodePath(".:bags_out")
 properties/0/spawn = true
 properties/0/replication_mode = 2
 properties/1/path = NodePath(".:result")
@@ -26,6 +26,9 @@ properties/5/replication_mode = 2
 properties/6/path = NodePath(".:charge_used")
 properties/6/spawn = true
 properties/6/replication_mode = 2
+properties/7/path = NodePath(".:elapsed")
+properties/7/spawn = true
+properties/7/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="HeatReplication"]
 properties/0/path = NodePath(".:value")

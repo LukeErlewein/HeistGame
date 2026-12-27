@@ -1,10 +1,9 @@
 # Heist Game prototype
 
-A gray-box pawn shop that up to four people can rob together: open the safe, carry out the loot, and get everyone to the escape zone. A guard patrols the ground floor. If they catch you, you drop the loot and go back to the van.
+A gray-box pawn shop that up to four people can rob together. Open the safe, fill the van with loot, and get everyone out past a guard, cameras and the police. A heist is meant to last about five minutes.
 
-Cameras watch the shop and the back hall. The gun cabinet holds extra loot, which you can leave behind.
+**New here? Read [how to play](docs/how-to-play.md).** The game also has a briefing, hints, and a help screen on F1.
 
-Mistakes raise the heat. At Alarm, the back door shutter drops and police arrive at the front. Raise the shutter from the security panel. Police arrest people: hold E on an arrested teammate to free them. If everyone is arrested, the heist fails.
 Made for Godot 4.8 (standard version).
 
 ## Test it alone
@@ -19,7 +18,7 @@ To skip the menu, put `-- --host` in one instance's launch arguments and `-- --j
 
 ## Play with friends
 
-- **Same network:** the host's address is in the top-left corner. Others type it in and click Join. Allow Godot through Windows Firewall if asked.
+- **Same network:** the host's address is on the crew screen, and in the top-left corner while playing. Others type it in and click Join. Allow Godot through Windows Firewall if asked.
 - **Over the internet:** the host has to forward UDP port 7777, or everyone can use a VPN such as Tailscale. Steam can replace this later.
 
 ## Controls
@@ -33,6 +32,7 @@ To skip the menu, put `-- --host` in one instance's launch arguments and `-- --j
 | E | Use what you are looking at |
 | F | Your gear or special move, such as a breaching charge or a shove |
 | G | Drop the loot |
+| F1 | Help |
 | Esc | Free the mouse, leave the game |
 
 ## Where things are
@@ -56,7 +56,22 @@ Files are grouped by feature, so a scene and its script live in the same folder.
 
 Empty folders hold a hidden `.gitkeep` file so Git keeps them. Delete it once a folder has real files.
 
-Movement speeds are in the Inspector when `player/player.tscn` is open.
+## Tune the game
+
+Open the file in Godot, click the node, and change the number in the Inspector.
+
+| To change | Open | Node and setting |
+|---|---|---|
+| Length of a heist | `heist/heist.tscn` | `Heist`, Extra Bags: bags needed on top of one per player |
+| Where loot is | `levels/pawn_shop/pawn_shop.tscn` | `LootCases`: move or duplicate a case, then set its Contents and Title |
+| How long things take, and noise | The scene in `interactables/` | `Interactable`, Options |
+| Guard sight, speed, knockout time | `npcs/guards/guard.tscn` | `Guard` |
+| How fast heat rises and cools | `heist/heist.tscn` | `Heat` |
+| When police arrive, and how many | `heist/heist.tscn` | `Police` |
+| Role speeds, descriptions, tips | `roles/<role>/<role>.tres` | The file itself |
+| Walking and sprinting speed | `player/player.tscn` | `Player` |
+
+If you add loot, also update the words in `ui/menus/crew_screen.gd`, `ui/menus/help_screen.gd` and `docs/how-to-play.md`.
 
 In `levels/pawn_shop/pawn_shop.tscn`, walls and floors are under `Building`. The nodes named `Hole...` cut the doorways and windows, so move one to move a doorway.
 

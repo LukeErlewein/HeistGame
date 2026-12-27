@@ -16,6 +16,8 @@ const TORN_SAFE := preload("res://interactables/torn_safe/torn_safe.tscn")
 const CHARGE := preload("res://equipment/gear/breaching_charge/breaching_charge.tscn")
 
 @export var players: Node3D
+## Bags needed on top of one for each crew member. One is always from the safe.
+@export var extra_bags := 2
 @export_group("In the level")
 @export var safe: Node3D
 @export var escape_zone: Node3D
@@ -32,8 +34,10 @@ const CHARGE := preload("res://equipment/gear/breaching_charge/breaching_charge.
 @export var arrest_spots: Node3D
 
 @export_group("Network")
-## Whether the guns got out too. Listed before `result` so it arrives first.
-@export var bonus_escaped := false
+## Bags that got out. Set just before `result`, for the end screen.
+@export var bags_out := 0
+## Seconds since the heist started.
+@export var elapsed := 0
 @export var result := Result.NONE:
 	set(value):
 		if result == value:
@@ -58,6 +62,7 @@ var complete: bool:
 		return result != Result.NONE
 
 var _last_seen := Vector3.ZERO
+var _clock := 0.0
 var _spawned := 0
 
 @onready var loot: Node3D = $Loot
@@ -79,7 +84,10 @@ func _ready() -> void:
 	shutter.charge_planted.connect(_on_charge_planted)
 	gun_cabinet.charge_planted.connect(_on_charge_planted)
 	gun_cabinet.opened.connect(func() -> void:
-		_spawn_loot(false, gun_cabinet.bag_spawn.global_position, true))
+		_spawn_loot(false, gun_cabinet.bag_spawn.global_position, "the guns"))
+	for case in get_tree().get_nodes_in_group("loot_cases"):
+		case.opened.connect(func() -> void:
+			_spawn_loot(false, case.bag_spawn.global_position, case.contents))
 	for camera in get_tree().get_nodes_in_group("cameras"):
 		camera.spotted.connect(_on_camera_spotted)
 	for guard in get_tree().get_nodes_in_group("guards"):
@@ -100,8 +108,10 @@ func _physics_process(delta: float) -> void:
 		_forget_missing_players()
 	var running := hosting and started and not complete
 	if running:
+		_clock += delta
+		elapsed = int(_clock)
+		bags_out = bags_in_van()
 		if _everyone_escaped():
-			bonus_escaped = _bonus_escaped()
 			result = Result.ESCAPED
 		elif _everyone_arrested():
 			result = Result.FAILED
@@ -185,15 +195,32 @@ func restart() -> void:
 	_send_to_spawn.rpc(false)
 
 
+## How many bags the crew has to get out. Bigger crews need more.
+func bags_needed() -> int:
+	var crew := _crew().size() if started else players.get_child_count()
+	return clampi(crew + extra_bags, 1, bags_in_level())
+
+
+## Everything worth taking: the safe, the gun cabinet and the cases.
+func bags_in_level() -> int:
+	return 2 + get_tree().get_nodes_in_group("loot_cases").size()
+
+
+func bags_in_van() -> int:
+	return _loot_in_zone().size()
+
+
 func objective() -> String:
 	if not arrested.is_empty():
 		return "Free your arrested teammate out front"
+	if _loot_escaped():
+		return "Everyone to the green zone: %d/%d there" % [_players_escaped(), _crew().size()]
 	if not safe.open and not safe.taken:
 		return "Get into the safe" if not code_known else "Get into the safe (you have the code)"
-	if _loot_escaped():
-		return "Wait for the crew: %d/%d at the escape zone" % [
-				_players_escaped(), _crew().size()]
-	return "Get the loot to the escape zone"
+	if not _safe_loot_escaped():
+		return "Take the loot from the safe to the van"
+	var missing := bags_needed() - bags_in_van()
+	return "Get %d more %s to the van" % [missing, "bag" if missing == 1 else "bags"]
 
 
 func _reset() -> void:
@@ -208,6 +235,8 @@ func _reset() -> void:
 		code_note.shuffle()
 	shutter.broken = false
 	gun_cabinet.open = false
+	for case in get_tree().get_nodes_in_group("loot_cases"):
+		case.open = false
 	roof_hatch.open = false
 	safe_key.reset()
 	for camera in get_tree().get_nodes_in_group("cameras"):
@@ -220,7 +249,9 @@ func _reset() -> void:
 	shutter.closed = false
 	arrested = []
 	result = Result.NONE
-	bonus_escaped = false
+	bags_out = 0
+	elapsed = 0
+	_clock = 0.0
 
 
 # Everyone moves their own player, so the host has to ask them to go back.
@@ -319,9 +350,9 @@ func _on_charge_planted(target: Node3D, where: Vector3) -> void:
 	gear_spawner.spawn({"number": _spawned, "target": get_path_to(target), "position": where})
 
 
-func _spawn_loot(is_safe: bool, where: Vector3, is_bonus := false) -> Node3D:
+func _spawn_loot(is_safe: bool, where: Vector3, contents := "") -> Node3D:
 	_spawned += 1
-	return loot_spawner.spawn({"number": _spawned, "is_safe": is_safe, "is_bonus": is_bonus,
+	return loot_spawner.spawn({"number": _spawned, "is_safe": is_safe, "contents": contents,
 			"position": where})
 
 
@@ -329,7 +360,7 @@ func _spawn_loot(is_safe: bool, where: Vector3, is_bonus := false) -> Node3D:
 func _create_loot(data: Dictionary) -> Node:
 	var thing: Node3D = (TORN_SAFE if data.is_safe else LOOT_BAG).instantiate()
 	thing.name = "Loot%d" % data.number
-	thing.is_bonus = data.is_bonus
+	thing.contents = data.contents
 	thing.position = data.position
 	return thing
 
@@ -347,13 +378,13 @@ func _everyone_escaped() -> bool:
 	return _loot_escaped() and _players_escaped() == _crew().size()
 
 
-## Only the safe's loot is needed to win.
+## Enough bags are in the van, and one of them is from the safe.
 func _loot_escaped() -> bool:
-	return _loot_in_zone().any(func(l: Node) -> bool: return not l.is_bonus)
+	return bags_in_van() >= bags_needed() and _safe_loot_escaped()
 
 
-func _bonus_escaped() -> bool:
-	return _loot_in_zone().any(func(l: Node) -> bool: return l.is_bonus)
+func _safe_loot_escaped() -> bool:
+	return _loot_in_zone().any(func(l: Node) -> bool: return l.contents.is_empty())
 
 
 func _loot_in_zone() -> Array[Node]:

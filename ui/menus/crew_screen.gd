@@ -2,6 +2,17 @@ extends Control
 ## Pick a role before the heist. People who join a running heist see it too,
 ## and go straight in once they pick.
 
+signal help_requested
+
+const BRIEFING := """Rob the pawn shop tonight. Get %d of its %d bags of loot to the van, then get everyone out.
+
+- One bag must come from the safe in the office.
+- The rest: the gun cabinet, two display cases and the cash register downstairs, and two boxes upstairs.
+- A guard walks the ground floor, and cameras watch the shop and the back hall.
+- The safe code is written down somewhere upstairs. The guard carries the key.
+
+Bigger crews need more bags. Agree on a plan: who opens the safe, who deals with the guard, and who carries?"""
+
 @export var heist: Node
 
 var _buttons: Dictionary[StringName, Button] = {}
@@ -17,11 +28,18 @@ func _ready() -> void:
 		button.custom_minimum_size = Vector2(0, 54)
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.toggle_mode = true
+		button.add_theme_font_size_override("font_size", 14)
 		button.pressed.connect(func() -> void: heist.choose_role(id))
 		list.add_child(button)
 		_buttons[id] = button
 	start_button.pressed.connect(heist.start)
+	%HelpButton.pressed.connect(help_requested.emit)
 	%CrewLeaveButton.pressed.connect(Network.leave)
+
+
+## Who is here and, for the host, the address friends should type.
+func show_info(text: String) -> void:
+	%CrewInfo.text = text
 
 
 func _process(_delta: float) -> void:
@@ -39,6 +57,7 @@ func _process(_delta: float) -> void:
 				+ (" (%s)" % ", ".join(names) if names else "") + "\n" + role.description
 		_buttons[id].disabled = not heist.is_role_free(id, me)
 		_buttons[id].set_pressed_no_signal(heist.roles.get(me, &"") == id)
+	%BriefingText.text = BRIEFING % [heist.bags_needed(), heist.bags_in_level()]
 	start_button.visible = multiplayer.is_server()
 	wait_label.visible = not multiplayer.is_server()
 	wait_label.text = "The heist is running. Pick a role to join in." if heist.started \

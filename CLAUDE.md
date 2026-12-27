@@ -34,7 +34,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - `Heist.started` is false on the crew screen. Check `player.can_act()` before letting a player do anything.
 - `loot_bag.gd` also runs the torn-out safe (`is_safe`).
 - `safe.gd` and `loot_bag.gd` are the pattern for synced shared state.
-- Physics layers: 1 World, 2 Players, 3 Loot, 4 Guards, 5 Glass (solid, but guards see through it).
+- Physics layers: 1 World, 2 Players, 3 Loot, 4 Guards, 5 Glass (solid, but guards see through it). Players walk through each other, so nobody blocks a doorway.
 
 ## Roles
 
@@ -43,11 +43,17 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - Don't preload role files from `role.gd`: they need that script first, so they load empty.
 - `equipment/gear/breaching_charge/` calls `blast()` on whatever it is planted on.
 
-## Cameras, key and extra loot
+## Guidance for players
+
+- `ui/hud/tips.gd`: hints shown the first time something happens. `ui/menus/help_screen.gd`: the F1 pages. `crew_screen.gd`: the briefing. Role tips are `tips` in each role file.
+- When rules, keys or loot change, update these and `docs/how-to-play.md`.
+
+## Cameras, key and loot
 
 - Cameras are in the `cameras` group. The host runs them; `Heist` turns `active` on and adds heat on `spotted`. They share the guards' `noticed` format, so the HUD meter reads both.
 - `interactables/safe_key/` is on the guard, with a player (`holder_id`) or on the floor. It drops where its holder was caught or left.
-- Loot with `is_bonus` (the guns) is optional: only the safe's loot wins the heist.
+- Winning takes `Heist.bags_needed()` bags (crew size + `extra_bags`), one of them from the safe. A bag's `contents` names it. Empty means it is from the safe.
+- `interactables/loot_case/` is a lockable box with one bag. Cases in the `loot_cases` group are found and reset by `Heist`.
 - A guard's silent takedown sets `went_down_quietly`, which adds no heat.
 
 ## Heat, police and arrests

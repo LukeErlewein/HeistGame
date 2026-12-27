@@ -21,6 +21,7 @@ const PLAYER_SCENE := preload("res://player/player.tscn")
 @onready var heist: Node = $Heist
 @onready var complete_screen: Control = $UI/Complete
 @onready var crew_screen: Control = $UI/CrewScreen
+@onready var help_screen: Control = $UI/HelpScreen
 
 
 func _ready() -> void:
@@ -35,6 +36,10 @@ func _ready() -> void:
 	heist.ended.connect(_on_heist_ended)
 	heist.restarted.connect(_on_heist_restarted)
 	crew_screen.visibility_changed.connect(_update_mouse)
+	help_screen.visibility_changed.connect(_update_mouse)
+	crew_screen.help_requested.connect(help_screen.show)
+	%MenuHelpButton.pressed.connect(help_screen.show)
+	%PauseHelpButton.pressed.connect(help_screen.show)
 	Network.session_started.connect(_on_session_started)
 	Network.session_ended.connect(_on_session_ended)
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -46,7 +51,12 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Network.in_session and not heist.complete and not crew_screen.visible and event.is_action_pressed("pause"):
+	if event.is_action_pressed("help"):
+		help_screen.visible = not help_screen.visible
+	elif help_screen.visible:
+		if event.is_action_pressed("pause"):
+			help_screen.hide()
+	elif Network.in_session and not heist.complete and not crew_screen.visible and event.is_action_pressed("pause"):
 		_set_paused(not pause.visible)
 
 
@@ -143,14 +153,24 @@ func _set_paused(paused: bool) -> void:
 
 ## Captured while playing, free while any menu is up.
 func _update_mouse() -> void:
-	var in_menu := menu.visible or pause.visible or complete_screen.visible or crew_screen.visible
+	info.visible = not crew_screen.visible
+	var in_menu := menu.visible or pause.visible or complete_screen.visible or crew_screen.visible \
+			or help_screen.visible
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if in_menu else Input.MOUSE_MODE_CAPTURED
 
 
 func _on_heist_ended() -> void:
-	%ResultTitle.text = "HEIST COMPLETE" if heist.result == heist.Result.ESCAPED else "HEIST FAILED"
-	%ResultDetail.text = "Everyone got out with the loot%s." % (" and the guns" if heist.bonus_escaped else "") if heist.result == heist.Result.ESCAPED \
-			else "The whole crew was arrested."
+	var won: bool = heist.result == heist.Result.ESCAPED
+	var time: String = "%d:%02d" % [heist.elapsed / 60, heist.elapsed % 60]
+	%ResultTitle.text = "HEIST COMPLETE" if won else "HEIST FAILED"
+	if won:
+		%ResultDetail.text = "Everyone got out in %s with %d of %d bags." % [
+				time, heist.bags_out, heist.bags_in_level()]
+		%ResultDetail.text += "\nYou cleaned the place out!" if heist.bags_out == heist.bags_in_level() \
+				else "\nTry it again with other roles, or go for every bag."
+	else:
+		%ResultDetail.text = "The whole crew was arrested after %s, with %d of %d bags in the van.\nTip: free arrested teammates before going back for loot." % [
+				time, heist.bags_out, heist.bags_needed()]
 	pause.hide()
 	complete_screen.show()
 	%RestartButton.visible = multiplayer.is_server()
@@ -172,6 +192,7 @@ func _update_info() -> void:
 		var addresses := Network.local_addresses()
 		text += "\nHosting at: " + (", ".join(addresses) if addresses else "127.0.0.1")
 	info.text = text
+	crew_screen.show_info(text.replace("Hosting at", "Friends can join at"))
 
 
 ## Lets a test window skip the menu: "-- --host" or "-- --join=127.0.0.1".

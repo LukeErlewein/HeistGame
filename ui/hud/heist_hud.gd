@@ -13,6 +13,8 @@ extends Control
 @onready var heat_name: Label = $HeatName
 @onready var heat_bar: ProgressBar = $HeatBar
 @onready var role: Label = $Role
+@onready var bags: Label = $Bags
+@onready var tips: PanelContainer = $Tips
 
 var _caught_time := 0.0
 
@@ -25,6 +27,11 @@ func _process(delta: float) -> void:
 	visible = not heist.complete and heist.is_playing(multiplayer.get_unique_id())
 	var player := get_tree().get_first_node_in_group("local_player")
 	objective.text = heist.objective()
+	bags.text = "Bags in the van: %d/%d    %s" % [heist.bags_in_van(), heist.bags_needed(), clock(heist.elapsed)]
+	if visible and player:
+		tips.update(delta, heist, player)
+	else:
+		tips.clear()
 	prompt.visible = player != null and player.interactor.target != null
 	progress.visible = player != null and player.interactor.progress() > 0.0
 	carrying.visible = player != null and player.is_carrying()
@@ -46,9 +53,15 @@ func _process(delta: float) -> void:
 		if player.role_id() == &"safecracker":
 			role.text += "\nBreaching charge: " + ("used" if heist.charge_used else "1")
 	if carrying.visible:
-		carrying.text = "Carrying %s   G: Drop" % player.carried_loot().label()
+		var in_zone: bool = heist.escape_zone.contains(player.global_position)
+		carrying.text = "Carrying %s   G: %s" % [player.carried_loot().label(),
+				"Load the van" if in_zone else "Drop"]
 	if progress.visible:
 		progress.value = player.interactor.progress()
+
+
+static func clock(seconds: int) -> String:
+	return "%d:%02d" % [seconds / 60, seconds % 60]
 
 
 func _prompt_text(player: Node3D) -> String:
