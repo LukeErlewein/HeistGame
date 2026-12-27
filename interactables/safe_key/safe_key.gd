@@ -3,7 +3,8 @@ extends StaticBody3D
 ## player or lying on the floor. The host decides which.
 
 @export var guard: Node3D
-@export var belt_offset := Vector3(0.34, 0.9, 0.12)
+## From the middle of their hips: right, up and back.
+@export var belt_offset := Vector3(0.2, -0.06, -0.03)
 
 # Sent to everyone by the MultiplayerSynchronizer.
 @export_group("Network")
@@ -57,9 +58,9 @@ func _physics_process(_delta: float) -> void:
 	interactable.enabled = on_floor
 	visible = on_guard or on_floor
 	if on_guard:
-		global_position = guard.global_transform * belt_offset
+		_hang()
 	elif on_floor:
-		global_position = net_position
+		global_transform = Transform3D(Basis(), net_position)
 	elif multiplayer.is_server():
 		var holder: Node3D = null
 		for player in get_tree().get_nodes_in_group("players"):
@@ -69,3 +70,17 @@ func _physics_process(_delta: float) -> void:
 			_holder_was_at = holder.global_position
 		else:
 			drop_from(holder_id)
+
+
+## Smoother than physics steps, so it does not lag behind their walk.
+func _process(_delta: float) -> void:
+	if on_guard:
+		_hang()
+
+
+## Flat against the hip, wherever the body goes.
+func _hang() -> void:
+	var skeleton: Skeleton3D = guard.rig.skeleton
+	var hips := skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("pelvis"))
+	global_transform = Transform3D(guard.global_basis * Basis(Vector3.UP, PI / 2.0),
+			hips.origin + guard.global_basis * belt_offset)
