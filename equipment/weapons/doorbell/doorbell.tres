@@ -7,7 +7,7 @@
 script = ExtResource("1")
 model = ExtResource("2")
 display_name = "Doorbell"
-description = "The Safecracker's shotgun. Devastating up close, and it opens locked cases. Everyone will know."
+description = "The Safecracker's shotgun. Devastating up close, and it opens locked cases. Very loud."
 slot = 0
 roles = Array[StringName]([&"safecracker"])
 sound = &"shot_shotgun"

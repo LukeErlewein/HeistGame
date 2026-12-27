@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 display_name = "Everything Must Go"
-description = "Safe, gold and nearly every case in the building. Somebody warned the guards, and the police are already nearby."
+description = "The safe, the bullion and nearly every case in the building. Somebody warned them: more guards on edge, and police already nearby."
 must_have = Array[String](["", "the gold"])
 extra_bags = 6
 pay = 2.0

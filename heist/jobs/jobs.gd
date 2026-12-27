@@ -47,10 +47,10 @@ const WORTH: Dictionary[String, int] = {
 
 ## Name, what it does, and price. Used up on one job.
 const PREP: Dictionary[StringName, Array] = {
-	&"side_door": ["Bribe the night staff", "The staff door on the west side is unlocked.", 3000],
-	&"code": ["Buy an old diary", "You know the safe code from the start.", 5000],
+	&"side_door": ["Bribe the night staff", "The staff door in the side alley is unlocked.", 3000],
+	&"code": ["Buy the safe code", "You know the safe code from the start.", 5000],
 	&"jammer": ["Phone jammer", "The first police take 25 seconds longer.", 4000],
-	&"cameras": ["Pay the camera man", "Cameras and lasers are off for the first 75 seconds.", 5000],
+	&"cameras": ["Pay the camera technician", "Cameras and lasers are off for the first 75 seconds.", 5000],
 	&"drill": ["Diamond drill bit", "The vault drill is twice as fast and never jams.", 6000],
 	&"charge": ["Second charge", "The Safecracker brings two breaching charges.", 4500],
 }

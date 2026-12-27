@@ -14,40 +14,64 @@ const PAGES := {
 
 [b]Dares:[/b] each job has three side bets, such as never setting off the alarm. They are in the top right corner during the job, and crossed out once they are lost. Each one you keep pays extra.
 
-[b]Money:[/b] every bag in the van when you leave pays. The gold, the relic and the safe's bag are worth the most. Harder jobs pay more. A failed job pays nothing. The money is saved on the host's computer.""",
-	"The job": """[b]Take what the job asks for and get everyone out.[/b] This page is about Ozmo's Pawn. The bank has its own.
+[b]Money:[/b] every bag in the van when you leave pays. The bullion, the bearer bonds and chips, the master tapes and the safe's bag are worth the most. Harder jobs pay more. A failed job pays nothing. The money is saved on the host's computer.""",
+	"The job": """[b]Take what the job asks for and get everyone out.[/b]
 
-1. Get in. The van and the back door are in the back lot. There is also a front door, a locked staff door down the west lane, and outside stairs to a locked roof hatch.
-2. Get what the job asks for: the bag from the office [b]safe[/b], the [b]gold[/b] in the vault, or both.
-3. Fill the van with more loot. Every extra bag pays. Look for the [b]gun cabinet[/b], the [b]display cases[/b] and the [b]till[/b] downstairs, and two [b]boxes[/b] upstairs, a case in the [b]workshop[/b], and the [b]vault[/b] in the basement. Bigger crews need more bags.
-4. Drop each bag on the [b]green loading pad[/b] by the van.
-5. When enough bags are in, everyone stands on the green loading pad to leave.
+1. Look around first. Without a mask you are a customer, and nobody minds you in public areas.
+2. Get what the job asks for. It is in the office [b]safe[/b], in the [b]vault[/b], or somewhere in the building.
+3. Every extra bag pays. Bigger crews need more bags.
+4. Drop each bag on the [b]green loading pad[/b] behind the van.
+5. When enough bags are in, everyone stands on the pad to leave.
 
-[b]Ways into the safe:[/b] crack it, blow it open, tear it out, force it, find the code upstairs, or take the key from the guard's belt. Some of these need a certain role.
+[b]The safe:[/b] work the dial, blow it open, tear it out, force it, find the code, or take the key from a guard's belt. Some of these need a certain role.
 
-[b]The vault:[/b] get past the lasers (step over, duck under, or time it), then crack it, hack it, blow it, pry it, or set up the drill. The drill jams: kick it. The Hacker's camera switch turns the lasers off too.
+[b]The vault[/b] has more than one way in, in every building:
+[b]Safecracker:[/b] open the door by its dial, or plant a charge on the door, a grating or a weak wall.
+[b]Muscle:[/b] find the weak wall and break through it. Look for cracks.
+[b]Driver:[/b] pull a grating or a wall out with the van's winch.
+[b]Ghost:[/b] crawl through the air duct, drop in, and pull the emergency release.
+[b]Hacker:[/b] plug into a network socket, find a camera that sees the vault, and open it from there.
+[b]Grifter:[/b] record the owner's voice, then speak to the vault with it.
+[b]Anyone:[/b] set up the drill (loud, and it jams), or find the combination in the letters lying around.
 
-[b]Ozmo[/b] sleeps upstairs. Noise wakes him, and then he calls the police. Threaten him, then tie him up. Shooting him costs you his doctor's bill.
-[b]The fuse box[/b] in the back hall cuts the power for a while, once: no cameras, no lasers, and guards see badly. One of them comes to look.""",
-	"The bank": """[b]The Last National Bank[/b] is the harder place. The van waits behind it.
+[b]Lasers:[/b] step over the low ones, duck under the high ones, and time the ones that blink.
+[b]The fuse box[/b] cuts the power for a while, once: no cameras, no lasers, and guards see badly. One of them comes to look.""",
+	"Ozmo's Pawn": """[b]A pawn shop on a street corner.[/b] The van waits in the yard behind it.
 
-[b]Ways in:[/b] the back door, the locked employee door on the west side, the front doors, or the cash machine room beside them.
-[b]Lobby:[/b] teller cash and payroll behind the counter. This guard has the safe key.
-[b]Manager's office:[/b] the safe and some bonds.
-[b]Guard room:[/b] the fuse box. It joins the employee door to the office.
-[b]Back rooms:[/b] the security panel and the archive, with the files.
-[b]Vault:[/b] behind four sets of lasers. Bullion, diamonds and a stolen painting. Six deposit boxes on the walls hold loose cash that needs no bag.""",
-	"The club": """[b]The Flatline[/b] is a nightclub in an old morgue. The van waits behind it.
+[b]Ways in:[/b] the corner door, the side door in the market lane, the workshop's roller door, the yard, the storm drain, or over the terrace and the roof.
+[b]Shop:[/b] two floors high, with a gallery. The till, the display cases and the gun cabinet.
+[b]Back:[/b] hall, office with the safe, store room and a small clinic. The fuse box is here.
+[b]Upstairs:[/b] Ozmo's flat. He sleeps lightly. If he wakes, he runs to the phone. Threaten him, then tie him up. Hurting him costs you his doctor's bill.
+[b]Workshop:[/b] half a floor lower, on the west side. The stairs to the basement start here.
+[b]Basement:[/b] a corridor with lasers, then the vault.
+[b]Duct:[/b] between the back hall and the office, down into the vault.
+[b]Weak wall:[/b] behind the vault, in the storm drain.
+[b]The boss[/b] is the clerk at the counter.""",
+	"The bank": """[b]The Last National Bank[/b] is an eight-sided hall with offices around it. The van waits behind it.
 
-[b]Loud music:[/b] while it plays, noise in the dance hall carries less than a third as far. It stops with the alarm or the power.
+[b]Ways in:[/b] the front doors, the cash machine hall, the staff door in the west alley, the back shutter, the truck dock, or the stairs in the east alley up to the terrace.
+[b]Hall:[/b] the floor in the middle is glass. The vault is right under it. The guard here has the safe key.
+[b]Cash office:[/b] behind the counter, with the cashiers' money and the payroll.
+[b]Corridor behind the hall:[/b] security, the server room with the fuse box, and the stairs down.
+[b]Upstairs:[/b] the manager's office with the safe, and the boardroom. The gallery is reached from the hall.
+[b]Below:[/b] a ring around the vault, with lasers, and an archive of seized goods.
+[b]Cash stair:[/b] from the truck dock straight to the grating on the vault's east side. The winch reaches it.
+[b]Duct:[/b] in the closet at the east end of the corridor.
+[b]Weak wall:[/b] on the south side of the vault, away from the door.
+[b]The boss[/b] is the manager, D. Crake, upstairs.""",
+	"The Flatline": """[b]A club in the old city mortuary.[/b] The dance floor is the bottom of a round lecture theater. The van waits in the yard behind it.
+
+[b]Loud music:[/b] while it plays, noise in the theater carries less than a third as far. It stops with the alarm or the power.
 [b]Dancing:[/b] stand still on the dance floor without a mask. Heat falls faster for everyone who dances.
-[b]Ways in:[/b] the front doors, the loading door at the back, or the locked staff door on the west side.
-[b]Dance hall:[/b] bar cash and good bottles behind the bar, and the voice on the stage. This guard has the safe key.
-[b]Cloakroom:[/b] the door money and the lost property.
-[b]Office:[/b] the safe. You get there from behind the bar.
-[b]Security room:[/b] the fuse box and a spare uniform. It joins the staff door to the office.
-[b]Backstage:[/b] the stage masks in the dressing room, the security panel in the loading bay.
-[b]Cold store:[/b] behind four sets of lasers. The master tapes, the royalties, and six drawers with loose cash that needs no bag.""",
+[b]Ways in:[/b] the door on the corner, the staff door in the west alley, the stage door in the east alley, the loading door in the yard, or the stairs to the roof and the lighting catwalk.
+[b]Theater:[/b] three tiers down to the dance floor, with the stage on the far side. The bar is on the east side. The guard here has the safe key.
+[b]Foyer:[/b] the cloakroom with the door money and the lost property, and the toilets.
+[b]Staff corridor:[/b] security, the office with the safe, and the loading room.
+[b]Behind the stage:[/b] a stair goes down to the cold rooms: dressing room, plant room with the fuse box, and the cold store, which is the vault.
+[b]Hearse ramp:[/b] in the yard, down to the old gate of the cold store. The winch reaches it.
+[b]Duct:[/b] in the closet beside the toilets.
+[b]Weak wall:[/b] on the west side of the cold store.
+[b]The boss[/b] is the owner, S. Voss, on the balcony above the stage.""",
 	"Casing": """[b]You start as a customer.[/b] Your visor is up and nobody minds you in the places where customers belong: the shop floor, the lobby, the street and the lot behind the building. The line above your health says what others think of you.
 
 [b]Staff areas[/b] are different. Without a mask you look lost there: guards take longer to be sure, but they do notice.
@@ -94,12 +118,12 @@ Change any of these keys under [b]Settings[/b], in the main menu or after pressi
 You can't shoot while you carry a bag. Shots also open display cases and break cameras.""",
 	"Getting caught": """[b]Being noticed.[/b] The bar in the middle of the screen fills while a guard or camera can see you. Get out of sight before it is full. Guards also hear sprinting, forcing and falling loot.
 
-[b]The uniform.[/b] A spare guard uniform hangs in the break room at Ozmo's and in the bank's guard room. One player can wear it, and guards and cameras ignore them. Running, crouching, loot, your light, working on something, or standing right in front of a guard makes them look twice. Once someone recognizes you, or you fire a weapon, it is useless. It never fools the police.
+[b]The uniform.[/b] A spare guard uniform hangs in the break room at Ozmo's, by the staff entrance at the bank, and in the security room at The Flatline. One player can wear it, and guards and cameras ignore them. Running, crouching, loot, your light, working on something, or standing right in front of a guard makes them look twice. Once someone recognizes you, or you fire a weapon, it is useless. It never fools the police.
 
 [b]Heat[/b] is in the top left corner.
 [b]Clean:[/b] all quiet.
 [b]Suspicious:[/b] the guard walks faster and spots you faster. It cools down if you lie low.
-[b]Alarm:[/b] the back shutter drops and police come to the front. Raise the shutter at the security panel by the back door.
+[b]Alarm:[/b] the back shutter drops and police come to the front. Raise the shutter at the security panel beside it.
 
 [b]Caught by the guard:[/b] you drop your loot and go back to the van.
 [b]Arrested by police:[/b] you wait out front until a teammate uses {interact} on you. If everyone is arrested, the heist fails.""",

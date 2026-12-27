@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 display_name = "The Gold"
-description = "Under the workshop, behind the lasers, there is a vault. The gold has to come out. The office safe is a bonus."
+description = "There is bullion in a vault under the workshop, behind a laser corridor. It does not belong to Ozmo. The safe is extra."
 must_have = Array[String](["the gold"])
 extra_bags = 3
 pay = 1.5

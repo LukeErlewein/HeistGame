@@ -7,7 +7,7 @@
 script = ExtResource("1")
 model = ExtResource("2")
 display_name = "Needle"
-description = "The Ghost's crossbow. One silent bolt breaks almost anything. Then you wait."
+description = "The Ghost's crossbow. One silent bolt breaks almost anything. Slow to reload."
 slot = 0
 roles = Array[StringName]([&"ghost"])
 sound = &"shot_bolt"

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 display_name = "Smash and Grab"
-description = "Ozmo keeps his takings in the office safe. Get in, empty it, and grab what you can carry. The client asked for you by name."
+description = "Ozmo keeps the takings in his office safe. Empty it, and take whatever else you can carry. The client asked for this crew by name."
 must_have = Array[String]([""])
 extra_bags = 2
 pay = 1.0

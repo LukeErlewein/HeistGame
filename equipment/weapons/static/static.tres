@@ -7,7 +7,7 @@
 script = ExtResource("1")
 model = ExtResource("2")
 display_name = "Static"
-description = "The Hacker's own SMG. Very fast. Shots only switch cameras off, so they come back quietly."
+description = "The Hacker's SMG. Very fast. Shots only switch cameras off, so nobody finds a broken one."
 slot = 0
 roles = Array[StringName]([&"hacker"])
 sound = &"shot_smg"

@@ -5,11 +5,11 @@
 [resource]
 script = ExtResource("1")
 display_name = "Grifter"
-motto = "You never saw a thing, officer"
-description = "Talks past guards, handles crowds, and gets paid for good manners."
-tips = "Keep your visor up and walk around like you own the place: guards take ages to mind you, even in staff areas. Look at a guard and press {power} to send them on an errand. Once it goes wrong, {shout} puts whole rooms on the floor, and your hostages buy the most time."
+motto = "Knows the right name"
+description = "Talks past guards, handles crowds, and borrows the owner's voice."
+tips = "Every place has somebody in charge. Stand close to them without a mask and hold {gear} to record their voice. The vault obeys that voice. Keep your visor up and guards take ages to mind you. {power} sends a guard on an errand, and {shout} puts whole rooms on the floor."
 color = Color(1.000, 0.824, 0.478, 1)
-specials = PackedStringArray("A stolen uniform holds up until a guard is almost touching you", "A shout without a mask never makes guards suspicious, only curious", "Can carry the Parasol, a shotgun nobody recognizes as a weapon", "Can carry Earworms, toy radios that lure guards away")
+specials = PackedStringArray("Records the owner's voice and opens the vault with it", "A stolen uniform holds up until a guard is almost touching you", "Can carry the Parasol, a shotgun nobody recognizes as a weapon", "Can carry Earworms, radios that lure guards away")
 power = 5
 power_name = "Sweet talk"
 power_about = "send the guard you look at away for 25 s, even if they were getting suspicious"

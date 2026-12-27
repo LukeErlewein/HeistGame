@@ -5,11 +5,11 @@
 [resource]
 script = ExtResource("1")
 display_name = "Hacker"
-motto = "Owns the building before you walk in"
-description = "Cameras, lasers, alarms and electronic locks all work for the Hacker."
-tips = "Hold {gear} at the security panel to switch the cameras off for 45 seconds. Hold {interact} on the gun cabinet to open it silently. After an alarm, {gear} at the panel delays the police once. {power} knocks out every camera, laser and guard close to you."
+motto = "In the wires"
+description = "Plugs into the building and works its cameras, doors and lasers from inside."
+tips = "Look for a green network socket and hold {interact} to plug in. You see through the cameras: switch between them, and work any door, laser, light or vault a camera can see. Your body stays behind, so pick a quiet corner. At the security panel, {gear} switches all cameras off for 45 seconds. {power} knocks out everything electronic close to you."
 color = Color(0.490, 1.000, 0.235, 1)
-specials = PackedStringArray("Switches every camera off from the security panel", "Hacks the gun cabinet, the staff door and the vault silently", "Delays the police by 30 s from the panel, once per job", "The Static only switches cameras off, so nobody finds them broken", "Can carry the Static SMG", "Can carry Jitterbug shock drones")
+specials = PackedStringArray("Plugs into sockets and controls whatever the cameras can see, the vault included", "Switches every camera off from the security panel", "Delays the police by 30 s from the panel, once per job", "Can carry the Static SMG and shock drones")
 power = 3
 power_name = "Overload"
 power_about = "cameras and lasers within 18 m die for 12 s, and guards within 6 m fall over"

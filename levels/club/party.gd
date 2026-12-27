@@ -111,7 +111,7 @@ func _notice_voice(delta: float) -> void:
 	var before := _hoarse_for
 	_hoarse_for += delta
 	if before < 2.0 and _hoarse_for >= 2.0 and is_on():
-		get_tree().get_first_node_in_group("radio").say("He sounds terrible. Somebody will come and look at him. Move!")
+		get_tree().get_first_node_in_group("radio").say("The sound is off without it. Somebody will come and check. Move.")
 	if before < check_after and _hoarse_for >= check_after and is_on() and multiplayer.is_server():
 		for guard: Node3D in get_tree().get_first_node_in_group("heist").here(&"guards"):
 			guard.hear(_music.global_position, 14.0 / cover)

@@ -42,7 +42,7 @@ def build(m):
         stage = side in (5, 6, 7)
         cut = 1.02 if side in (3, 9) else 0
         tier(m, r, side, R0, R1, -2, "panels" if stage else "tiles", 1.2, cut)
-        if stage: tier(m, r, side, R1, RW, 0, DARK, .25)
+        if stage: tier(m, r, side, R1, RW, 0, DARK, .11)
         else:
             tier(m, r, side, R1, R2, -1, "tiles", 2.2, cut); tier(m, r, side, R2, RW, 0, DARK, 3.2, cut, 8.28)
         # Light along each edge
@@ -63,7 +63,7 @@ def build(m):
     pts = ring(R1)
     for side in (5, 6, 7):
         a, b = pts[side], pts[(side + 1) % 12]
-        m.wall(r, a, b, C, -.24, "parts_plates", "concrete_stained", .16, [door(2.3, .95, 1.76, y=2.2, kind="open")] if side == 6 else [])
+        m.wall(r, a, b, C, -.1, "parts_plates", "concrete_stained", .16, [door(2.3, .95, 1.89, y=2.2, kind="open")] if side == 6 else [])
     r = "Behind"
     m.shape(r, [pts[5], pts[6], pts[7], pts[8], ring(RW)[8], ring(RW)[7], ring(RW)[6], ring(RW)[5]], C, "concrete_stained", .3)
     for side in (4, 8):   # the ends of the crescent

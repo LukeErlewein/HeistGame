@@ -8,18 +8,18 @@ const NOTHING := 0.2
 
 ## id -> [what the screen says, what Moth says].
 const ALL: Dictionary[StringName, Array] = {
-	&"strike": ["Police strike: they come 30 s later", "The police are on strike tonight. They will still come, just slowly and in a bad mood."],
-	&"cameras": ["Every camera is broken", "Somebody didn't pay the camera company. They are all off tonight. Wave at them."],
+	&"strike": ["Police strike: they come 30 s later", "Half the police are on strike tonight. They'll still come, but not fast."],
+	&"cameras": ["Every camera is broken", "Their camera contract ran out yesterday. Every one of them is dark tonight."],
 	&"jumpy": ["Jumpy guards, everything pays 25% more", "They had a break-in last week and the guards are jumpy. I got the client to pay a quarter more."],
-	&"rich": ["The safe's bag is worth double", "They had a very good week. Whatever is in that safe, count it twice."],
-	&"tired": ["Tired guards: slow to notice, long breaks", "The guards are on their second shift in a row. Even androids get tired, it turns out."],
-	&"storm": ["Loud rain: your steps carry half as far", "Listen to that rain. Nobody in there will hear your shoes."],
+	&"rich": ["The safe's bag is worth double", "They haven't been to deposit all week. Whatever is in that safe, there's double."],
+	&"tired": ["Tired guards: slow to notice, long breaks", "The guards are on their second shift in a row. They're slow tonight."],
+	&"storm": ["Loud rain: your steps carry half as far", "Listen to that rain. They won't hear your steps."],
 	&"blackout": ["The power is out for the first minute", "The whole block just lost power. You have about a minute of dark. Use it."],
-	&"parcel": ["A parcel waits by the front door", "A courier left a parcel at the front door. It isn't for us. Take it anyway."],
+	&"parcel": ["A parcel waits by the front door", "A courier left a parcel at the front door and nobody has signed for it. Take it."],
 }
 ## Where the parcel lies, seen from the middle of the site.
 const PARCEL: Dictionary[StringName, Vector3] = {
-	&"PawnShop": Vector3(-1.5, 0.4, 8.0), &"Bank": Vector3(2.1, 0.4, 11.3), &"Club": Vector3(2.0, 0.4, 11.0),
+	&"PawnShop": Vector3(8.2, 0.4, 7.2), &"Bank": Vector3(1.7, 0.4, 11.3), &"Club": Vector3(-10.6, 0.4, 8.8),
 }
 
 

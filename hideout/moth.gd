@@ -3,12 +3,12 @@ extends Node3D
 ## own: they only talk to whoever asks.
 
 const SMALL_TALK := [
-	"I have watched that shop for a week. The gnome has not blinked.",
-	"Whatever you do in there, do it like you do it every day.",
-	"If anyone asks, we sell noodles.",
-	"I don't do heists anymore. I just know people who do. Loudly.",
-	"The van needs oil. The van always needs oil.",
-	"The coffee is old. So is the plan. Both still work.",
+	"Walk the place once with your masks off. It costs you nothing.",
+	"Guards look at people who stop and stare. Keep moving.",
+	"The van says City Laundry. If anyone asks, we do hotels.",
+	"I did sound for eleven years. You learn who is standing where just by listening.",
+	"There is always a second way in. Usually somebody complained about it to the landlord.",
+	"There's coffee. It's not good.",
 ]
 
 var _rig: CharacterRig
@@ -43,25 +43,25 @@ func _advice(heist: Node) -> Array:
 		lines.append("You read the contract. So now you know who wrote them. It's nice when somebody knows.")
 		lines.append("Norbert taught me to solder. I hope they let him rest now.")
 	if heist.jobs_done.get("scoop_bank", 0) > 0:
-		lines.append("Crake is on the front page. She called here, you know. I told her we only sell noodles.")
+		lines.append("Crake is on the front page. She called here twice. I let it ring.")
 	if heist.jobs_done.get("scoop_pawnshop", 0) > 0:
-		lines.append("Ozmo sent a postcard. Two people on a beach. One of them is a gnome.")
+		lines.append("Ozmo sent a card. No address. Two sets of footprints on a beach. I think he got his son out.")
 	var taken: Array = heist.roles.values()
 	if job.site == &"Bank":
-		lines.append("The bank keeps hostages polite and cameras everywhere. Find the panel before you find the vault.")
+		lines.append("At the bank, look down before you go down. The floor in the hall is glass, and the vault is right under it.")
 	elif job.site == &"Club":
 		lines.append("The Flatline is loud. On that floor nobody hears you break anything. Until the music stops.")
 		lines.append("I used to work there. I wrote... never mind what I wrote. Read what you find.")
 	else:
-		lines.append("Ozmo sleeps right above the shop. Be nice to his floorboards.")
+		lines.append("Ozmo sleeps right above the shop, and he wakes easily. Mind the floor.")
 	if &"safecracker" not in taken and &"muscle" not in taken:
 		lines.append("Nobody here opens safes for a living? Then find the code or the key. Somebody always writes it down.")
 	if &"hacker" not in taken:
 		lines.append("No Hacker tonight. Mind the cameras, or pay the man who runs them.")
 	if &"grifter" in taken:
-		lines.append("Let the Grifter do the talking. Guards walk away from that one looking thoughtful.")
+		lines.append("Get the Grifter close to whoever runs the place, and let them talk. We can use that voice at the vault.")
 	if &"driver" in taken:
-		lines.append("With the Driver along, the police get lost at least once. Use the time.")
+		lines.append("With the Driver along we have the winch. Look for anything with bars on it.")
 	if heist.fund - Jobs.price(heist.prep) > 3000:
 		lines.append("There's money in the pot. Spend some at the bench, it makes the whole crew better.")
 	return lines

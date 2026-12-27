@@ -5,11 +5,11 @@
 [resource]
 script = ExtResource("1")
 display_name = "Ghost"
-motto = "Was never here"
-description = "Takes guards down from behind, steals keys, and comes in through the roof."
-tips = "Sneak up behind a guard. Hold {gear} to knock them out silently, or {interact} to steal the safe key from their belt. You pick the roof hatch and other locks quickly, and free arrested teammates fast. {power} makes you almost invisible for a moment."
+motto = "Never there"
+description = "Climbs where nobody else can, crawls through ducts and opens doors from the inside."
+tips = "You climb twice as high as the others, and only you can open the air ducts. In every building one of them ends above the vault: drop in and pull the emergency release from the inside. From behind, hold {gear} to knock a guard out, or {interact} to steal the safe key. {power} makes you almost invisible for a moment."
 color = Color(0.902, 0.941, 1.000, 1)
-specials = PackedStringArray("Knocks guards out silently from behind for 45 s", "Steals the safe key off a guard's belt", "Picks the roof hatch in seconds", "Can carry the Needle crossbow", "Can carry the silenced Hush pistol")
+specials = PackedStringArray("Opens air ducts and crawls through them, all the way into the vault", "Climbs 2.7 m", "Knocks guards out silently from behind for 45 s", "Steals the safe key off a guard's belt", "Can carry the Needle crossbow and the silenced Hush pistol")
 power = 4
 power_name = "Fade"
 power_about = "nobody can see you for 6 s, until you attack"

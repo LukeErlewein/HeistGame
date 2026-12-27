@@ -6,7 +6,7 @@
 script = ExtResource("1")
 display_name = "The Files"
 site = &"Bank"
-description = "The bank keeps files on half the city, and the client wants them back. The manager's safe has the other half of the story."
+description = "The bank keeps files on half the city, and the client wants hers back. What is in the manager's safe goes with it."
 must_have = Array[String](["", "the blackmail files"])
 extra_bags = 2
 pay = 1.6

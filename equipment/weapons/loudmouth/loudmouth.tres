@@ -7,7 +7,7 @@
 script = ExtResource("1")
 model = ExtResource("2")
 display_name = "Loudmouth"
-description = "Five huge shots. Everyone in the city hears each one."
+description = "Five heavy rounds. Hits very hard. Can be heard for blocks."
 slot = 1
 roles = Array[StringName]([])
 sound = &"shot_heavy"

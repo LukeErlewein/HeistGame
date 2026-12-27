@@ -4,14 +4,14 @@ class_name Dares
 
 ## id -> [name, what to do].
 const ALL: Dictionary[StringName, Array] = {
-	&"quiet": ["Not a sound", "Never set off the alarm."],
-	&"faceless": ["Nobody you know", "Nobody is recognized without a mask."],
-	&"clean": ["Empty shelves", "Take every single bag."],
-	&"fast": ["Parked badly", "Be out within %s."],
-	&"gentle": ["Good manners", "Put nobody on the floor: no guard, no officer."],
-	&"no_guns": ["Hearing damage", "Never fire a loud gun."],
+	&"quiet": ["Silent", "Never set off the alarm."],
+	&"faceless": ["Unidentified", "Nobody is recognized without a mask."],
+	&"clean": ["Clean sweep", "Take every single bag."],
+	&"fast": ["In and out", "Be out within %s."],
+	&"gentle": ["No violence", "Put nobody on the floor: no guard, no officer."],
+	&"no_guns": ["Cold barrels", "Never fire a loud gun."],
 	&"no_downs": ["Still standing", "Nobody in the crew goes down or gets arrested."],
-	&"nosy": ["Nosy", "Read every clue in the building."],
+	&"nosy": ["Informed", "Read every clue in the building."],
 	&"polite": ["No hostages", "Tie nobody up."],
 	&"tipsy": ["Loose change", "Pocket $1,500 in loose cash."],
 }

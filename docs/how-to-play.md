@@ -8,9 +8,9 @@ You start in the **hideout**. Walk around, try your weapons at the range, and ge
 
 1. **Pick a job** at the table in the middle, and buy preparations with the crew's money. See [Jobs and money](#jobs-and-money).
 2. **Pick roles** at the lockers, and **weapons** at the weapon wall. One of each role, and any number of plain Crew. See [Weapons](#weapons).
-3. **Drive off.** The host uses the van. You arrive in the back lot behind the shop. There is a back door, a front door, a locked staff door down the lane on the west side, and outside stairs up to a locked roof hatch.
+3. **Drive off.** The host uses the van. You arrive in the yard behind the building.
 4. **Look around first.** You arrive as customers. See [Casing the place](#casing-the-place).
-5. **Get what the job asks for:** the bag from the office safe, the gold from the vault, or both.
+5. **Get what the job asks for:** the bag from the safe, something from the vault, or both.
 6. **Fill the van.** Drop bags on the green loading pad with G.
 7. **Leave.** Once enough bags are in, everyone stands on the loading pad.
 
@@ -32,15 +32,15 @@ Only the host picks the job. Anyone can buy or cancel a preparation until you le
 
 Ozmo's has 11 bags to take, the bank and the club have 9.
 
-The gold, the bullion, the diamonds and the relic are worth the most, and the till the least. The money goes into the crew fund, which is saved on the host's computer. A failed job pays nothing. Finished jobs leave a trophy on the shelf.
+The bullion, the gold, the master tapes and the diamonds are worth the most, and the till the least. The money goes into the crew fund, which is saved on the host's computer. A failed job pays nothing. Finished jobs leave a trophy on the shelf.
 
 | Preparation | Price | For one job |
 |---|---|---|
-| Bribe the night staff | $3,000 | The staff door on the west side is unlocked |
+| Bribe the night staff | $3,000 | The staff door in the side alley is unlocked |
 | Phone jammer | $4,000 | The first police take 25 seconds longer |
 | Second charge | $4,500 | The Safecracker brings two breaching charges |
-| Buy an old diary | $5,000 | You know the safe code from the start |
-| Pay the camera man | $5,000 | Cameras and lasers are off for the first 75 seconds |
+| Buy the safe code | $5,000 | You know the safe code from the start |
+| Pay the camera technician | $5,000 | Cameras and lasers are off for the first 75 seconds |
 | Diamond drill bit | $6,000 | The vault drill is twice as fast and never jams |
 
 ### How bad is the night?
@@ -125,79 +125,84 @@ You start without a mask, and nobody minds a customer. On the shop floor, in the
 
 **Customers and clerks** who see a mask, a weapon or a body freeze, run and call the police. Shout at them with V: they get down and stay there for a while. Hold E to tie them up, and you have a hostage. Hostages make the police slower. While the alarm is on, hold F on one to let them go for 30 more seconds, or for an arrested teammate. Hurting them costs you their doctor's bill.
 
-**Moth** is the voice on your radio. Moth has been in this business a long time and mostly wants you home on time.
+**Moth** is the voice on your radio. Moth used to do sound for a living, and hears a lot.
 
 People talk. Stand near a customer or a teller and listen: some of what they say is a real hint. Guards grumble too, and you can hear when one starts looking for you.
 
-## Where the loot is
+## Every role's way into the vault
 
-| Loot | Where | Ways in |
+Each building has a vault, and each vault has a way in for every role. This is where crews differ most, so talk about it before you split up.
+
+| Role | What they do | Noise |
 |---|---|---|
-| Safe | Office, ground floor | See below |
-| Guns | Gun cabinet behind the counter | Hacker 2.5 s, Muscle 2 s (loud), charge, anyone 20 s (noisy) |
-| Chrome hands, memory chips | On the two display cases in the shop | Safecracker 2 s, Ghost 2.5 s, Muscle 1 s (loud), anyone 8 s (noisy) |
-| Till money | Till on the counter | Same |
-| Savings, heirlooms | Two boxes upstairs | Same |
-| Stolen parts | Workshop, west of the shop | Same |
-| Gold, bearer chips, relic | The vault, in the basement | Get into the vault first |
+| Safecracker | Works the dial (hold E on the door). Turn it with A and D, slowly, and stop on each notch. The dial shakes and clicks near one. | Silent |
+| Safecracker | Plants a breaching charge (F) on the door, a grating or a weak wall. 4 second fuse. | Very loud |
+| Muscle | Breaks through the weak wall (hold F). It has cracks, and it is on the side of the vault nobody walks past. | Loud |
+| Driver | Takes the winch cable from the front of the van (E), hooks it to a grating, and starts the winch. Some walls come out this way too. | Loud |
+| Ghost | Takes the cover off an air duct (E), crawls to the vault, drops in and pulls the emergency release from the inside. | Silent |
+| Hacker | Plugs into a green network socket (E) and looks through the cameras. Whatever a camera sees can be worked from there, the vault door included. | Silent |
+| Grifter | Stands close to the person in charge, without a mask, and records their voice (F). The vault door obeys it. | Silent |
+| Anyone | Sets up the drill on the door. About a minute. It jams, and needs a kick (E). | Noisy |
+| Anyone | Finds the combination in the letters lying around. See [Stories](#stories). | Silent |
 
-### The vault
-
-Take the stairs down from the hall behind the workshop. A corridor of lasers comes first: step over the low beams, crouch under the high ones, and wait for the last gate to blink off. Touching a beam adds heat. The Hacker's camera switch turns the lasers off too.
-
-| How | Who | Time | Noise |
-|---|---|---|---|
-| Crack it | Safecracker | 8 s | Silent |
-| Hack it | Hacker | 6 s | Silent |
-| Breaching charge | Safecracker, once per heist | 1 s, then a 4 s fuse | Very loud |
-| Pry it open | Muscle | 6 s | Loud |
-| Drill | Anyone | About a minute | Noisy. It jams, and needs a kick (E) to go on. |
+**Lasers** guard the way to the door. Step over the low beams, crouch under the high ones, and wait for the others to blink off. Touching one adds heat. The Hacker can turn them off.
 
 ### Ways into the safe
 
-Times are for the role named. Where it says anyone, some roles are a bit faster or slower.
+| How | Who | Noise |
+|---|---|---|
+| Work the dial | Safecracker | Silent |
+| Breaching charge | Safecracker | Very loud |
+| Tear it out and carry it | Muscle | Loud |
+| The code, from a note somewhere in the building | Anyone | Silent |
+| The key, from a guard's belt | Anyone who has it | Silent |
+| Force it | Anyone, slowly | Noisy |
 
-| How | Who | Time | Noise |
-|---|---|---|---|
-| Crack it | Safecracker | 3.5 s | Silent |
-| Breaching charge | Safecracker, once | 1 s, then a 4 s fuse | Very loud |
-| Tear it out and carry it | Muscle | 2.5 s | Loud |
-| The code, from a note upstairs | Anyone | 3 s | Silent |
-| The key, from the guard's belt | Anyone who has it | 3 s | Silent |
-| Force it | Anyone | 20 s, Muscle 12 s | Noisy |
+## Ozmo's Pawn
 
-## The bank
+A pawn shop on a street corner. The van waits in the yard behind it.
 
-The van waits in the lot behind the **Last National Bank**. Ways in: the back door, the employee door on the west side (locked), the front doors, and the cash machine room next to them, which has a locked door to the lobby.
+- **Ways in:** the corner door, the side door in the market lane, the workshop's roller door, the yard, the storm drain, and the terrace and roof.
+- **Shop:** two floors high, with a gallery around it. The till, two display cases and the gun cabinet.
+- **Back:** the hall with the fuse box, the office with the safe, a store room, and a clinic.
+- **Upstairs:** Ozmo's flat, with two boxes to take.
+- **Workshop:** half a floor lower, on the west side, with a case of stolen parts. The basement stairs start here.
+- **Basement:** a corridor with lasers, then the vault. Gold, bearer chips and a relic.
+- **For the roles:** the duct runs between the back hall and the office. The weak wall is in the storm drain behind the vault. The person in charge is the clerk at the counter.
 
-- **Lobby and tellers:** the teller cash and the payroll are behind the counter. One guard walks here and carries the safe key.
-- **Manager's office:** the safe and the bearer bonds.
-- **Guard room:** the fuse box, and sometimes the safe code. It joins the employee door to the office.
-- **Back rooms:** the security panel, the archive with the blackmail files, and a second guard.
-- **Laser hall and vault:** four sets of lasers, then the vault door. It opens the same ways as Ozmo's. Bullion, diamonds and a stolen painting inside.
-- **Deposit boxes:** six boxes in the vault can be opened for loose cash. It needs no bag and counts at once, if you get away. The Safecracker and Ghost pick them quietly, the Muscle rips them open fast and loud, anyone else pries them open.
+## The Last National Bank
 
-There is no gun cabinet and nobody sleeps upstairs.
+An eight-sided hall with offices around it. The van waits behind it.
+
+- **Ways in:** the front doors, the cash machine hall, the staff door in the west alley, the back shutter, the truck dock, and the iron stairs in the east alley up to the terrace and the offices.
+- **Hall:** the floor in the middle is glass, and the vault is right under it. One guard walks here and carries the safe key.
+- **Cash office:** behind the counter, with the cashiers' money and the payroll. The machine cassette stands in the cash machine hall.
+- **Corridor behind the hall:** security, the server room with the fuse box, and the stairs down.
+- **Upstairs:** the manager's office with the safe and the files, and the boardroom with the bonds. A stair in the hall leads up to the gallery.
+- **Below:** a ring around the vault, with lasers, and an archive of seized goods with a stolen painting.
+- **Vault:** bullion, diamonds and six deposit boxes with loose cash.
+- **For the roles:** the winch reaches the grating on the vault's east side, down the cash stair in the truck dock. The duct is in the closet at the east end of the corridor. The weak wall is on the south side of the vault. The person in charge is the manager, upstairs.
 
 ## The Flatline
 
-A nightclub in the city's old morgue. The van waits behind it. Ways in: the front doors, the loading door at the back, and the staff door on the west side (locked).
+A nightclub in the old city mortuary. The dance floor is the bottom of a round lecture theater. The van waits in the yard behind it.
 
-- **The music covers you.** While it plays, noise in the dance hall carries less than a third as far, even drills and landings. It stops when the alarm goes off or the power is cut, and then the white lights come on.
-- **Dance:** stand still on the dance floor without a mask or a weapon. Everyone who dances makes the crew's heat fall faster, even right after trouble.
-- **Dance hall, toilets and coat desk:** open to guests. Behind the bar, on the stage and through the staff doors you don't belong.
-- **Bar:** the bar cash and the good bottles, in front of everybody. The door behind it leads to the office.
-- **Stage:** the voice, next to the DJ. Without it he plays on, badly, and a guard comes to see what is wrong with him. Taking it without a mask gets you recognized, so think about who is looking.
-- **Cloakroom:** the door money and the lost property, behind the coats.
-- **Office and security room:** the safe, and next door the fuse box, the cameras and the uniform.
-- **Backstage:** the stage masks in the dressing room, and the security panel in the loading bay.
-- **Cold store:** four sets of lasers, then the vault door. The master tapes, the royalties and six drawers with loose cash.
+- **The music covers you.** While it plays, noise in the theater carries less than a third as far. It stops when the alarm goes off or the power is cut, and then the white lights come on.
+- **Dance:** stand still on the dance floor without a mask or a weapon. Everyone who dances makes the crew's heat fall faster.
+- **Ways in:** the door on the corner, the staff door in the west alley, the stage door in the east alley, the loading door in the yard, and the stairs to the roof, where a window opens onto the lighting catwalk.
+- **Theater:** three tiers down to the dance floor. The bar is on the east side, with the bar cash, and the good bottles in the store room next to it.
+- **Stage:** the voice, on the decks. Without it the music drags, and a guard comes to see why.
+- **Foyer:** the cloakroom, with the door money and the lost property, and the toilets.
+- **Staff corridor:** security, the office with the safe, and the loading room with the shutter.
+- **Below:** a door behind the stage and a stair by the staff door both lead to the cold rooms: the dressing room with the stage masks, the plant room with the fuse box, and the cold store.
+- **Cold store:** the vault. The master tapes, the royalties and six drawers with loose cash.
+- **For the roles:** the winch reaches the old hearse gate, down the ramp in the yard. The duct is in the closet beside the toilets. The weak wall is on the west side of the cold store. The person in charge is the owner, on the balcony above the stage.
 
-One guard walks the dance hall and carries the safe key, another works backstage. Eight people are in the club, and all of them can call the police.
+**Deposit boxes**, in the bank and the club, hold loose cash. It needs no bag and counts at once, if you get away. The Safecracker and Ghost pick them quietly, the Muscle rips them open, anyone else pries them open.
 
 ## The uniform
 
-Each place has one spare guard uniform on a hook: in the break room at Ozmo's, in the guard room at the bank, in the security room at the club. One player can wear it. Guards and cameras then ignore you, as long as you act normal. Running, crouching, carrying loot, using your light, working on a lock, or standing right in front of a guard makes them look at you properly. If a guard or camera recognizes you, or you fire a weapon, the uniform is useless for the rest of the job. The police are never fooled.
+Each place has one spare guard uniform on a hook: in the break room at Ozmo's, by the staff entrance at the bank, in the security room at the club. One player can wear it. Guards and cameras then ignore you, as long as you act normal. Running, crouching, carrying loot, using your light, working on a lock, or standing right in front of a guard makes them look at you properly. If a guard or camera recognizes you, or you fire a weapon, the uniform is useless for the rest of the job. The police are never fooled.
 
 ## Stories
 
@@ -206,29 +211,29 @@ Every place has a story, told in letters, tapes and photos. A small amber light 
 When you have every clue of a story, there is something you can do with it. All of these are quiet, and anyone can do them.
 
 - **Ozmo's:** send the guards out to the street, make sure Ozmo sleeps through anything, or open the vault with its combination.
-- **The bank:** send the guards to face a wall, switch off the cameras and lasers, or open the vault with its combination.
+- **The bank:** send the guards to the staff room, switch off the cameras and lasers, or open the vault with its combination.
+- **The Flatline:** call security to the stage, switch off the cameras and lasers, or open the vault with its combination.
 
 A loud noise still brings guards back. Read everything in one place and a newspaper pays $5,000 for it, if you get away. The front page goes up on the hideout's wall.
 
 ## Ozmo and the fuse box
 
-**Ozmo** sleeps upstairs, above the shop. Noise near him makes him restless; enough of it, or the alarm, wakes him. He runs to the red phone by the bedroom door and calls the police. Press E to threaten him, which stops him for 9 seconds, then hold F to tie him up. You can also tie him up in his sleep. Shooting him costs the crew $5,000 for his doctor.
+**Ozmo** sleeps upstairs, above the shop. Noise near him makes him restless; enough of it, or the alarm, wakes him. He runs to the red phone and calls the police. Press E to threaten him, which stops him for 9 seconds, then hold F to tie him up. You can also tie him up in his sleep. Shooting him costs the crew $5,000 for his doctor.
 
-**The fuse box** in Ozmo's back hall, in the bank's guard room, and in the club's security room, cuts the power for 45 seconds, once per job. No lights, cameras or lasers, and guards see less than half as far, unless your flashlight is on. A guard nearby comes to look.
+**The fuse box** in Ozmo's back hall, in the bank's server room, and in the club's plant room, cuts the power for 45 seconds, once per job. No lights, cameras or lasers, and guards see less than half as far, unless your flashlight is on. A guard nearby comes to look.
 
 ## Roles
 
 Six classes, one of each per crew, and any number of plain Crew. The role page in the hideout shows the same lists.
 
-### Safecracker: opens anything, quietly
+### Safecracker: listens
 
-Locks, safes and explosives. The quickest way into anything worth stealing.
+Opens safes and vaults by feel, and brings the explosives.
 
 **Power, Z. Appraise: see everything worth stealing through walls for 12 s** (ready again after 40 s)
 
-- Cracks the office safe without a sound
-- Cracks the vault without a drill
-- Brings the crew's breaching charge for safes, vaults, cabinets and shutters
+- Opens safes and vaults silently by the dial
+- Brings breaching charges for vaults, gratings, weak walls and the shutter
 - Can carry the Doorbell shotgun, which opens locked cases
 - Their drill never jams
 - Sees loot and safes through walls within 7 m
@@ -241,18 +246,16 @@ Locks, safes and explosives. The quickest way into anything worth stealing.
 - The whole haul pays 5% more
 - *Worse:* 5% sprinting speed
 
-### Muscle: carries the job, sometimes literally
+### Muscle: makes a door
 
-Strong, tough and loud. Moves the most loot and stands in front when it goes wrong.
+Breaks weak walls by hand, carries the most, and stands in front when it goes wrong.
 
 **Power, Z. Bulldoze: 7 s of taking a quarter of the damage, sprinting with a bag and knocking over any guard you run into** (ready again after 55 s)
 
+- Breaks through weak walls by hand
 - Tears the whole safe out and carries it away
-- Smashes cases, cabinets and cameras with bare hands
-- Shoves guards onto the floor
-- Lifts the steel shutter without the panel
-- Can carry the Lullaby machine gun
-- Can carry the Front Door riot shield
+- Smashes cases, cabinets and cameras, and lifts the steel shutter
+- Can carry the Lullaby machine gun and the Front Door shield
 - +50 health
 - +30 armor
 - Lasts 40% longer when down
@@ -266,18 +269,16 @@ Strong, tough and loud. Moves the most loot and stands in front when it goes wro
 - +35% spare ammo
 - *Worse:* Picks locks 30% slower; 30% louder footsteps; Guards need 17% longer to notice them
 
-### Hacker: owns the building before you walk in
+### Hacker: in the wires
 
-Cameras, lasers, alarms and electronic locks all work for the Hacker.
+Plugs into the building and works its cameras, doors and lasers from inside.
 
 **Power, Z. Overload: cameras and lasers within 18 m die for 12 s, and guards within 6 m fall over** (ready again after 50 s)
 
+- Plugs into sockets and controls whatever the cameras can see, the vault included
 - Switches every camera off from the security panel
-- Hacks the gun cabinet, the staff door and the vault silently
 - Delays the police by 30 s from the panel, once per job
-- The Static only switches cameras off, so nobody finds them broken
-- Can carry the Static SMG
-- Can carry Jitterbug shock drones
+- Can carry the Static SMG and shock drones
 - Sees cameras, lasers and panels through walls within 20 m
 - Armor starts coming back 20% sooner
 - Hacks and types 50% faster
@@ -288,17 +289,17 @@ Cameras, lasers, alarms and electronic locks all work for the Hacker.
 - The first police come 8 s later
 - *Worse:* 10 health
 
-### Ghost: was never here
+### Ghost: never there
 
-Takes guards down from behind, steals keys, and comes in through the roof.
+Climbs where nobody else can, crawls through ducts and opens doors from the inside.
 
 **Power, Z. Fade: nobody can see you for 6 s, until you attack** (ready again after 45 s)
 
+- Opens air ducts and crawls through them, all the way into the vault
+- Climbs 2.7 m
 - Knocks guards out silently from behind for 45 s
 - Steals the safe key off a guard's belt
-- Picks the roof hatch in seconds
-- Can carry the Needle crossbow
-- Can carry the silenced Hush pistol
+- Can carry the Needle crossbow and the silenced Hush pistol
 - Sees guards through walls within 9 m
 - +8% sprinting speed
 - +25% jump height
@@ -311,16 +312,16 @@ Takes guards down from behind, steals keys, and comes in through the roof.
 - Draws weapons 30% faster
 - *Worse:* 15 armor; 8% speed with a bag
 
-### Grifter: you never saw a thing, officer
+### Grifter: knows the right name
 
-Talks past guards, handles crowds, and gets paid for good manners.
+Talks past guards, handles crowds, and borrows the owner's voice.
 
 **Power, Z. Sweet talk: send the guard you look at away for 25 s, even if they were getting suspicious** (ready again after 35 s)
 
+- Records the owner's voice and opens the vault with it
 - A stolen uniform holds up until a guard is almost touching you
-- A shout without a mask never makes guards suspicious, only curious
 - Can carry the Parasol, a shotgun nobody recognizes as a weapon
-- Can carry Earworms, toy radios that lure guards away
+- Can carry Earworms, radios that lure guards away
 - Ties people up 50% faster
 - Revives and frees teammates 15% faster
 - Cameras take 25% longer to notice them
@@ -333,12 +334,13 @@ Talks past guards, handles crowds, and gets paid for good manners.
 - Being recognized never costs hush money
 - *Worse:* 10 armor; Pries and breaks things 20% slower
 
-### Driver: gets everyone home
+### Driver: gets everyone out
 
-Fast on foot, deadly at a distance, and the reason the police are late.
+Fast, a good shot, and the only one who can work the van's winch.
 
 **Power, Z. Floor it: the whole crew runs 30% faster for 10 s and gets their armor back** (ready again after 60 s)
 
+- Pulls gratings and weak walls out with the van's winch
 - Can carry the Toll, a marksman rifle that breaks a guard with one shot to the head
 - Sprints with a bag on their back
 - Sees guards through walls within 6 m
@@ -446,8 +448,8 @@ Game slow? Lower **Quality** first, then **Picture detail**.
 ## Tips for a first heist
 
 - Watch the guard for one lap before you go in.
-- Send one person upstairs early. The guards never go there.
-- A second guard walks the workshop, the break room and the basement. Learn that lap too.
+- Every place has two or three guards, and one of them stays near the vault. Learn that lap too.
+- Decide which way you take into the vault, and keep a second one in mind.
 - Decide who carries. Someone with free hands can warn, distract or rescue.
 - After a scare, wait outside until the heat drops.
 

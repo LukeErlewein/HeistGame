@@ -29,7 +29,9 @@ Try all three places too: "Smash and Grab" at the pawn shop first, then "The Fil
 - Does the crew talk and make plans?
 - After the alarm, do they keep going or give up?
 - Does the Ghost make the guard too easy?
-- Does anyone go upstairs, or use the roof?
+- Which ways into the vault do they find? Does every role find its own?
+- Is the Safecracker's dial tense or just slow? Does the Hacker feel left out of the walking?
+- Does anyone get lost? Where?
 - Do they understand that they look like customers until they put a mask on? Does being noticed ever feel unfair?
 - Does anyone find a story clue, and then use it?
 - Does anyone dance at the club without being told?

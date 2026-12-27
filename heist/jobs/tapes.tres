@@ -6,7 +6,7 @@
 script = ExtResource("1")
 display_name = "The Afterlife"
 site = &"Club"
-description = "Everything NULL ever recorded lies in the cold store of the old morgue, behind the lasers. The crew that carries it out owns a dead man's songs."
+description = "Every recording NULL ever made is in the old cold store under The Flatline. Whoever holds the masters owns the songs."
 must_have = Array[String](["the master tapes"])
 extra_bags = 4
 pay = 1.8

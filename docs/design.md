@@ -29,6 +29,27 @@ Your crew choice should change how a heist plays out.
 
 Possible later roles: Chemist, Inside Man, Engineer, Animal Handler, Forger.
 
+### One verb per role
+
+Every vault can be opened in at least eight ways, and each role has one nobody else has.
+
+| Role | Verb | Needs in the level |
+|---|---|---|
+| Safecracker | Feels the dial, plants charges | A vault door |
+| Muscle | Breaks weak walls | `WeakWall`, on a side guards don't pass |
+| Driver | Winches gratings and walls out | A grating within 30 m of the van |
+| Ghost | Climbs and crawls | A duct that ends above the vault |
+| Hacker | Plugs in and works what cameras see | Sockets, and a camera on the vault door |
+| Grifter | Borrows the boss's voice | A person with `boss` on |
+
+A new site needs all six. `docs/playtest.md` asks whether people find them.
+
+### What makes a place
+
+- One big room nobody forgets (the corner shop with its gallery, the hall over the vault, the dissecting theater), and small, crooked rooms around it.
+- At least three heights, and a loop on each, so no plan is a straight line.
+- Signs say what a real sign there would say. The story is in documents, never in jokes on the wall.
+
 ### Design rules
 
 - Dabbling is slower, louder or riskier, not blocked.

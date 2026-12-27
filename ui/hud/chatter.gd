@@ -7,48 +7,47 @@ const REACH := 3.4
 const FAR := 13.0
 const PAUSE := 9.0
 const GUARD_GREETS := [
-	"Evening. Look with your eyes, not with your hands.", "You are being watched. That is included in the price.",
-	"Keep walking. Slowly. Good.", "I have forty days of battery and no hobbies.",
-	"Nice coat. Is it paid for?", "The staff door is for staff. You are not staff. I checked.",
+	"Evening.", "Keep the walkway clear, please.", "Staff only past that door.",
+	"Can I help you find something?", "We close in an hour.", "Bags stay closed in here.",
 ]
 const GUARD_STATES := {
-	1: ["What was that?", "Hello? Is that the cat again?", "I heard something. I am paid to hear things."],
-	3: ["You! Stop!", "Intruder! I always wanted to say that.", "Put that down!"],
-	2: ["Come out. I have all night. Literally.", "They were right here.", "Must have been the pipes."],
+	1: ["Hello? Who's there?", "I heard something. Checking.", "Control, one moment."],
+	3: ["Stop! Stay where you are!", "Intruder, I have eyes on!", "Hands! Show me your hands!"],
+	2: ["I know you're in here.", "They were right here.", "Nothing. Going to look around again."],
 }
 const TALK := {
 	&"PawnShop": [
-		"I heard the owner sleeps right upstairs. He wakes up from everything.",
-		"The guard has a key on his belt. It has been jingling all evening.",
-		"That guard keeps a spare uniform in the break room, out west.",
-		"Somebody told me there is a vault under this place. Under a pawn shop!",
-		"He writes the code of his safe on a note. I saw him carry it upstairs.",
-		"The lights went out last week. The fuse box is in the back hall, wide open.",
-		"I sold them my arm in March. Now they want double for it.",
-		"Is this gnome looking at me? It is looking at me.",
+		"The owner sleeps right above us. My sister rents next door, she says he's up at every noise.",
+		"That guard has a key on his belt. You can hear him coming.",
+		"They change in the break room at the back. Uniforms just hang there.",
+		"There's a cellar under the workshop. They take crates down there at night.",
+		"There's a gap between the walls back there, for the pipes. You can feel the draft.",
+		"The power failed last week. The fuse box is in the back hall, anyone could reach it.",
+		"I sold them my arm in March. They want twice that to give it back.",
+		"My ring is in that case. They won't tell me who brought it in.",
 	],
 	&"Bank": [
-		"They keep spare uniforms in the guard room. Anyone could just walk in.",
-		"The manager's cat died. Big funeral. He uses its dates for everything now.",
-		"Kevin quit today. He ran all the cameras. Nobody has changed his password.",
-		"When the microphone says audit, the guards go and stand facing a wall. I saw it.",
-		"The cash machine room has its own way into the lobby, if you can open a lock.",
-		"I have been in this line since Tuesday.",
-		"They charged me a fee for asking about the fee.",
-		"My account is so empty it has an echo.",
+		"They change shifts by the staff entrance. There's always a spare uniform on the hook.",
+		"You know the manager lost her daughter? That's what the plaque is for.",
+		"The systems man left this week. They towed his boat.",
+		"When they announce an audit, the guards all leave the floor. I saw it in spring.",
+		"The trucks back right up to the dock. There's a stair there, straight down to the vault.",
+		"Look down through the glass. You can see the boxes from here.",
+		"I'm here about a letter. It says they can take the furniture.",
+		"Forty minutes for one signature.",
 	],
 	&"Club": [
-		"Ask the DJ for Last Breath. Security loves that one, they come right up to the stage.",
-		"He never blinks. I have been watching him for two years.",
-		"The bouncers hang a spare uniform in their room, by the west door.",
-		"The office is behind the bar. The boss walks through there with bags all night.",
-		"This used to be a morgue. The cold part still works.",
-		"His real name is Norbert. Don't tell anyone.",
-		"What? I can't hear you! Nobody can hear anybody in here!",
-		"I came for one song in October.",
+		"Ask for Last Breath at the decks. All of security comes down to the stage for it.",
+		"He hasn't changed the set in months. Same songs, same order.",
+		"Security keeps their jackets in the room next to the office.",
+		"This was the city mortuary. We're standing where they used to do the lectures.",
+		"There's an old ramp in the yard, for the hearses. The gate's rusted right through.",
+		"His name's Norbert. We went to the same school. He looked straight through me.",
+		"What? Say that again? It's so loud in here.",
+		"The owner always stands up there behind the stage. Voss. He doesn't dance.",
 	],
 }
-const SCARED := ["Please, I only came for a refund!", "Take my wallet. It is empty anyway.", "I didn't see anything. I never see anything."]
+const SCARED := ["Please. I have kids.", "Take it. Take whatever you want.", "I didn't see your face. I swear."]
 
 @export var heist: Node
 

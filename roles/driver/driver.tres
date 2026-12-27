@@ -5,11 +5,11 @@
 [resource]
 script = ExtResource("1")
 display_name = "Driver"
-motto = "Gets everyone home"
-description = "Fast on foot, deadly at a distance, and the reason the police are late."
-tips = "You run faster than anyone and carry bags quickly. Watch the street with the Toll rifle and call out trouble with {shout}. The police start later when you are along. {power} gives the whole crew a burst of speed and fresh armor, best saved for the way out."
+motto = "Gets everyone out"
+description = "Fast, a good shot, and the only one who can work the van's winch."
+tips = "Take the winch cable from the front of the van, hook it to a grating or a weak wall, and start the winch: it pulls a way in for the whole crew. The Toll rifle breaks a guard from far away. The police start later when you are along. {power} gives everyone speed and fresh armor for the way out."
 color = Color(1.000, 0.612, 0.251, 1)
-specials = PackedStringArray("Can carry the Toll, a marksman rifle that breaks a guard with one shot to the head", "Sprints with a bag on their back")
+specials = PackedStringArray("Pulls gratings and weak walls out with the van's winch", "Can carry the Toll, a marksman rifle that breaks a guard with one shot to the head", "Sprints with a bag on their back")
 power = 6
 power_name = "Floor it"
 power_about = "the whole crew runs 30% faster for 10 s and gets their armor back"

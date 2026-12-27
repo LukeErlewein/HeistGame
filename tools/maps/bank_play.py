@@ -58,7 +58,7 @@ def play(tops):
     m.person("Teller1", "TellerA", (.09, .14, .1), (.07, .07, .08), "teller", 1); m.person("Teller2", "TellerB", (.09, .14, .1), (.07, .07, .08), "teller", 0)
     m.group("Story")
     m.put("Uniform", "interactables/disguise/disguise.tscn", (-10.6, 1.4, -10.84), "S", parent="Story")
-    m.clue("k_memo", "Paper", (-5.0, tops["security"], -9.7), 170); m.clue("k_order", "Paper", (-13.8, tops["repo"], 7.1), 190); m.clue("k_resign", "Paper", (-9.6, tops["cashdesk"], 9.0), 170); m.clue("k_boat", "Photo", (-5.2, tops["manager"], -8.95), 180)
+    m.clue("k_memo", "Paper", (-5.0, tops["security"], -9.7), 170); m.clue("k_order", "Paper", (-5.2, tops["manager"], -8.95), 180); m.clue("k_resign", "Paper", (-9.6, tops["cashdesk"], 9.0), 170); m.clue("k_boat", "Photo", (-13.8, tops["repo"], 7.1), 190)
     m.clue("k_obituary", "Paper", (-13.0, tops["kitchen"], 2.0), 20); m.clue("k_plaque", "Plaque", (3.4, tops["writing"], 5.05), 90)
     m.clue("k_policy", "Paper", (11.8, tops["consult"], .5), 170); m.clue("k_ozmo", "Paper", (2.2, tops["board"], -7.0), 10)
     m.spots("AuditPosts", [(-11, .1, -7.8), (-13, .1, -8.6), (-12, .1, -9.6)], "Story")

@@ -631,7 +631,7 @@ clue = &"k_memo"
 look = "Paper"
 
 [node name="Clue_k_order" parent="Story" instance=ExtResource("r28")]
-transform = Transform3D(-0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, -0.9848, -13.8, 0.76, 7.1)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5.2, 4.76, -8.95)
 clue = &"k_order"
 look = "Paper"
 
@@ -641,7 +641,7 @@ clue = &"k_resign"
 look = "Paper"
 
 [node name="Clue_k_boat" parent="Story" instance=ExtResource("r28")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5.2, 4.76, -8.95)
+transform = Transform3D(-0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, -0.9848, -13.8, 0.76, 7.1)
 clue = &"k_boat"
 look = "Photo"
 

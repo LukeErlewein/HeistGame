@@ -48,10 +48,11 @@ def furnish(m):
     x, z = spoke(6, R1 * K - .1, 0)
     for side in (5, 7):
         x, z = spoke(side, R1 * K - .1, 0); m.screen(r, x, -.98, z, side * 30 + 180, 2.6, 1.5, "green" if side == 5 else "amber", "NULL", .34)
-    for side, al in ((5, -1.1), (7, 1.1), (5, 1.15), (7, -1.15)):
-        x, z = spoke(side, R1 * K - .55, al * .95); t = m.made(r, "speaker", x, -2, z, .6, 1.25, .5, side * 30 + 180)
+    for side in (5, 6, 7): m.railing(r, spoke(side, R1 * K + .1, -1.5), spoke(side, R1 * K + .1, 1.5), 0, 1.0, fill="glass")
+    for side, al in ((5, -1.1), (7, 1.1), (5, 1.1), (7, -1.1)):
+        x, z = spoke(side, R1 * K + .5, al * .95); t = m.made(r, "speaker", x, 0, z, .6, 1.25, .5, side * 30 + 180)
         m.part(r, t, (0, .62, 0), (.6, 1.25, .5), "parts_dark", .03, shadow=True)
-        for y, rad in ((.36, .23), (.86, .16)): m.rod(r, (*[t.at(0, .25)[0]], -2 + y, t.at(0, .25)[1]), (t.at(0, .27)[0], -2 + y, t.at(0, .27)[1]), rad, "gunmetal", sides=20); m.rod(r, (t.at(0, .27)[0], -2 + y, t.at(0, .27)[1]), (t.at(0, .28)[0], -2 + y, t.at(0, .28)[1]), rad * .4, "parts_steel", sides=14)
+        for y, rad in ((.36, .23), (.86, .16)): m.rod(r, (*[t.at(0, .25)[0]], y, t.at(0, .25)[1]), (t.at(0, .27)[0], y, t.at(0, .27)[1]), rad, "gunmetal", sides=20); m.rod(r, (t.at(0, .27)[0], y, t.at(0, .27)[1]), (t.at(0, .28)[0], y, t.at(0, .28)[1]), rad * .4, "parts_steel", sides=14)
     d = m.made(r, "decks", 3, -2, -1.27, 1.7, .86, .5, "S"); m.part(r, d, (0, .42, 0), (1.7, .84, .46), "parts_plates", .03, shadow=True); m.part(r, d, (0, .845, 0), (1.7, .03, .5), "gunmetal"); m.part(r, d, (0, .2, .235), (1.5, .04, .02), "glow_red"); m.tops["decks"] = d.top
     m.text(r, "NULL", 3, -1.52, -1.03, "S", "neon", .34, (2.0, .35, .15), True)
     for s in (-.5, .5): m.cyl(r, (3 + s, d.top + .02, -1.27), .17, .03, "parts_dark"); m.cyl(r, (3 + s, d.top + .04, -1.27), .05, .01, "glow_red")

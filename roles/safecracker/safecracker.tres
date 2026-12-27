@@ -5,11 +5,11 @@
 [resource]
 script = ExtResource("1")
 display_name = "Safecracker"
-motto = "Opens anything, quietly"
-description = "Locks, safes and explosives. The quickest way into anything worth stealing."
-tips = "Hold {interact} on the safe or the vault to crack it silently. You have one breaching charge ({gear}) for when silence is over. {power} shows all the loot around you through the walls."
+motto = "Listens"
+description = "Opens safes and vaults by feel, and brings the explosives."
+tips = "Hold {interact} on a safe or the vault to work the dial: turn slowly, watch and listen for the notch, and stop on it. No noise at all, but nobody can help you. Your breaching charge ({gear}) opens safes, vaults, gratings and weak walls when quiet is over. {power} shows all the loot around you through the walls."
 color = Color(1.000, 0.690, 0.290, 1)
-specials = PackedStringArray("Cracks the office safe without a sound", "Cracks the vault without a drill", "Brings the crew's breaching charge for safes, vaults, cabinets and shutters", "Can carry the Doorbell shotgun, which opens locked cases", "Their drill never jams")
+specials = PackedStringArray("Opens safes and vaults silently by the dial", "Brings breaching charges for vaults, gratings, weak walls and the shutter", "Can carry the Doorbell shotgun, which opens locked cases", "Their drill never jams")
 power = 1
 power_name = "Appraise"
 power_about = "see everything worth stealing through walls for 12 s"

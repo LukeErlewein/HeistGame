@@ -7,7 +7,7 @@
 script = ExtResource("1")
 model = ExtResource("2")
 display_name = "Toll"
-description = "The Driver's long rifle. Slow and heavy, but one shot to the head ends the conversation. Look down the scope."
+description = "The Driver's marksman rifle. Slow and heavy. One shot to the head breaks a guard. Has a scope."
 slot = 0
 roles = Array[StringName]([&"driver"])
 sound = &"shot_heavy"

@@ -40,9 +40,9 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 	_offer("gunfire", heist.gunfire,
 			"Shots fired! Guards and police shoot back now. Stay behind cover, and hold {interact} on teammates who go down.")
 	_offer("carrying", player.is_carrying(),
-			"Loot slows you down. Take it to the green loading pad by the van in the back lot. {drop} drops it. Hold {drop} to throw it.")
+			"Loot slows you down. Take it to the green loading pad behind the van. {drop} drops it. Hold {drop} to throw it.")
 	_offer("ozmo", _awake("civilians"),
-			"Ozmo woke up! He is running to the phone upstairs. Use {interact} on him to threaten him, then hold {gear} to tie him up.")
+			"Ozmo woke up! He is running to the phone. Use {interact} on him to threaten him, then hold {gear} to tie him up.")
 	_offer("dark", get_tree().get_nodes_in_group("fuse_boxes").any(func(b: Node) -> bool: return b.out),
 			"The power is out. Cameras and lasers are dead and guards see badly. {flashlight} turns on your light, but it gives you away.")
 	_offer("lasers", _is_near(heist.here(&"lasers"), player, 6.0),
@@ -60,7 +60,7 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 	_offer("suspicious", heist.heat.level == heist.heat.Level.SUSPICIOUS,
 			"The guard is on edge: faster, and quicker to spot you. Lie low and the heat cools down.")
 	_offer("alarm", heist.heat.level == heist.heat.Level.ALARM,
-			"ALARM! Police are coming to the front, and the back shutter dropped. Raise it at the security panel by the back door, or leave through the front.")
+			"ALARM! Police are coming to the front, and the back shutter dropped. Raise it at the security panel beside it, or leave another way.")
 	_offer("arrested", heist.arrested.any(func(id: int) -> bool: return id != multiplayer.get_unique_id()),
 			"A teammate was arrested. They are out front: use {interact} on them to free them. If everyone is arrested, the heist fails.")
 	_offer("mark", heist.elapsed > 40.0 and get_tree().get_nodes_in_group("players").size() > 1,

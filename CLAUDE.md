@@ -40,8 +40,11 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 
 - Each place to rob has `levels/site.gd` (`Site`) on its root, which points at its safe, van, guards and so on. All sites are always loaded, 150 m apart, and listed in `Heist.sites`. A job's `site` is the node name.
 - `Heist.safe`, `.shutter`, `.escape_zone` and the rest always mean the site in play. Use `heist.here(group)` instead of `get_nodes_in_group` when the other site must not count.
-- Set up a new site like `levels/bank/bank.tscn`: rooms in one scene with `merge_meshes.gd`, what does something in another, the root in the group `navigation_source`, and its own baked navmesh.
-- Each site's `surroundings.tscn` is the district around it: buildings, roadblocks, lamps, parked cars, rain. `Limits` holds the invisible walls. Players reach about 90 x 56 m at Ozmo's and 76 x 50 m at the bank, and the navmesh covers all of it (`filter_baking_aabb`).
+- **The three maps are written by Python scripts in `tools/maps/`** (see `tools/README.md`). Change the script and run it: edits in the scenes themselves get lost. `python tools/maps/bank.py` prints anything that sticks into a wall or blocks a door. Keep that at 0, then bake the navmesh.
+- A site is `shell.tscn` (walls and furniture), `outside.tscn` (street and yard, with the invisible walls) and the scene with everything that does something. `far_city.tscn` is the skyline.
+- Positions in the scripts are meters from the middle of the site. +Z is the street, -Z the yard. Things face "S" (+Z), "E", "N", "W" or degrees.
+- Every site needs a way into the vault for each role: `WaysIn` (weak wall, grating for the winch, duct, sockets), a camera that sees the vault door, a `Winch` on the van, and one customer with `boss`.
+- Signs and papers say what a real one would say. No jokes on walls.
 - `levels/shared/traffic.gd` and `passerby.gd` move cars, trains and people nobody can reach. They run on each machine by themselves and are not synced: never let gameplay depend on them. Passers-by run away during an alarm.
 
 ## Stories
@@ -69,6 +72,12 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - `Heist.roles` maps peer id to role id. Assign a new dictionary to change it. One of each role, any number of `crew`. Late joiners pick before they can play.
 - Don't preload role files from `role.gd`: they need that script first, so they load empty.
 - `equipment/gear/breaching_charge/` calls `blast()` on whatever it is planted on.
+
+## What only one role can do
+
+- `interactables/breach/` is a weak wall, grating or duct (`kind`). `by_hand` and `by_winch` say who may open it.
+- `player/dial.gd`: the Safecracker's dial. `player/netrunner.gd`: the Hacker in the cameras, with `net_use()` on whatever a camera sees. `interactables/winch/`: the Driver's cable. `player.climb_reach()`: how high someone climbs. Customers with `boss` give the Grifter a voice (`Heist.voices`).
+- `vault_door.gd` has an emergency release on the inside.
 
 ## Weapons and health
 
@@ -125,18 +134,15 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 
 - `npcs/guards/guard.gd` thinks on the host only, and only while `Heist` sets `active`. `state` and `noticed` (peer id -> 0 to 1) are synced.
 - To make a noise, on the host: `get_tree().call_group("guards", "hear", position, radius)`.
-- Patrol routes are the children of `PatrolRoutes` in the level. One is picked at random per heist. Keep them on the ground floor.
-- **After moving walls or solid props, bake again:** select `Navigation` in `pawn_shop.tscn`, click Bake NavigationMesh, and save.
+- Patrol routes are the children of `PatrolRoutes` in the level. One is picked at random per heist.
+- **After moving walls or solid props, bake again:** select `Navigation` in the site's scene, click Bake NavigationMesh, and save.
 - Guards ignore players within 2 m of their own spawn point.
 
 ## Level
 
-- `levels/pawn_shop/pawn_shop.tscn` is built from CSG boxes. Under `Building`, nodes named `Hole...` cut the doorways.
-- `Markers` holds labels too, some with the same names as props.
-- `west_wing.tscn` is the workshop, break room, basement and vault. Its `Play` node holds everything that does something: doors, lasers, loot, a guard and cameras. `clutter.tscn` is furniture for the older rooms.
-- The wing and basement have OccluderInstance3D boxes, so hidden rooms are not drawn. Move them along with their wall.
-- `dressing.tscn` is only for looks. Its few `Solid` bodies are outside the guard's routes. The van is dressing around the `VanBody` and `VanHood` colliders.
-- Room lights hang in `dressing.tscn` next to the lamp they come from. Only some cast shadows: those are the expensive ones.
+- Each child of a `shell.tscn` is a room, and `merge_meshes.gd` joins its meshes by material when it loads.
+- The sky, fog and glow are in `main/night.tres`, for all sites.
+- Lamps that belong to a sign only shine away from the wall (`glare()` in `kit.py`), so light doesn't leak through.
 - People are a `CharacterRig` at `Body/Rig` in the player and guard scenes. A child of the rig with `bone` in its metadata is worn on that bone. Player gear named `<role id>_...` shows only for that role.
 - Bodies are only for show: animations follow how far someone really moved, so nothing about them is synced.
 

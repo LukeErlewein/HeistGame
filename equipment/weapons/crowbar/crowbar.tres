@@ -7,7 +7,7 @@
 script = ExtResource("1")
 model = ExtResource("2")
 display_name = "Crowbar"
-description = "No bullets, no noise. Knocks a guard out for 14 seconds from arm's length."
+description = "Silent. Knocks a guard out for 14 seconds from arm's length."
 slot = 0
 roles = Array[StringName]([])
 sound = &"swing"

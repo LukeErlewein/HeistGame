@@ -5,11 +5,11 @@
 [resource]
 script = ExtResource("1")
 display_name = "Muscle"
-motto = "Carries the job, sometimes literally"
-description = "Strong, tough and loud. Moves the most loot and stands in front when it goes wrong."
-tips = "Hold {gear} on the safe to tear it out and carry it, or on cases to smash them. {gear} also shoves a guard who gets close, lifts the shutter and smashes cameras. {power} makes you nearly unstoppable for a few seconds. All of it is loud."
+motto = "Makes a door"
+description = "Breaks weak walls by hand, carries the most, and stands in front when it goes wrong."
+tips = "Look for cracks: every building has one weak wall, and you can break through it with {gear}. Loud, but nobody guards a wall. {gear} on the safe tears it out so you can carry it. It also smashes cases, lifts the shutter and shoves guards. {power} makes you nearly unstoppable for a few seconds."
 color = Color(1.000, 0.353, 0.235, 1)
-specials = PackedStringArray("Tears the whole safe out and carries it away", "Smashes cases, cabinets and cameras with bare hands", "Shoves guards onto the floor", "Lifts the steel shutter without the panel", "Can carry the Lullaby machine gun", "Can carry the Front Door riot shield")
+specials = PackedStringArray("Breaks through weak walls by hand", "Tears the whole safe out and carries it away", "Smashes cases, cabinets and cameras, and lifts the steel shutter", "Can carry the Lullaby machine gun and the Front Door shield")
 power = 2
 power_name = "Bulldoze"
 power_about = "7 s of taking a quarter of the damage, sprinting with a bag and knocking over any guard you run into"

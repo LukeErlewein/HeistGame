@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 display_name = "Earworm"
-description = "A toy radio with one terrible song. Throw it, and guards who hear it go and look. Bring three."
+description = "A cheap radio stuck on one station. Throw it, and guards who hear it go and look. Carries three."
 slot = 2
 roles = Array[StringName]([&"grifter"])
 gear = &"decoy"

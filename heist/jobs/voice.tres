@@ -6,7 +6,7 @@
 script = ExtResource("1")
 display_name = "Solo Career"
 site = &"Club"
-description = "The famous DJ is a machine, and its voice is in a box on the stage. Take it while the whole floor watches. The masks backstage come too."
+description = "NULL has not been a person for some time. The voice is a module on the decks. Take it, and the stage masks from the dressing room."
 must_have = Array[String](["the voice", "the stage masks"])
 extra_bags = 2
 pay = 1.5

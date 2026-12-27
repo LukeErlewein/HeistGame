@@ -7,7 +7,7 @@
 script = ExtResource("1")
 model = ExtResource("2")
 display_name = "Parasol"
-description = "The Grifter's umbrella. Nobody looks twice at it, until it goes off. Two very loud surprises, then you need a moment."
+description = "The Grifter's umbrella, with a shotgun inside. Nobody takes it for a weapon. Two very loud shots."
 slot = 0
 roles = Array[StringName]([&"grifter"])
 sound = &"shot_shotgun"

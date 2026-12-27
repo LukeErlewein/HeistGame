@@ -6,22 +6,22 @@ extends HudDraw
 const STAY := 5.5
 const LETTERS := 42.0
 const LINES := {
-	"start": ["Moth here. You look like customers. Keep it that way.", "Moth on the radio. Walk in, look bored, find what we need.", "Okay, crew. Nobody knows you yet. Look around before the masks go on."],
-	"mask": ["Masks on. No more window shopping.", "And there go the masks. Good luck, everyone in there."],
+	"start": ["Moth here. As far as they know you're customers. Keep it that way.", "Radio check. Go in, take your time, find out where everything is.", "Nobody knows you yet. Look around before the masks go on."],
+	"mask": ["Masks on. From here on they'll remember you.", "Masks are on. Stay close to each other."],
 	"suspicious": ["Somebody noticed something. Slow down a little.", "They are twitchy in there. Let it cool off."],
-	"cool": ["They calmed down. Lucky you."],
-	"alarm": ["That's the alarm. New plan: hurry.", "Police are on the way. Grab what you can carry.", "Alarm is live. Hostages will slow them down."],
-	"hostage": ["A hostage. The police will think twice now.", "Be nice to them. They are worth time."],
-	"bag": ["First bag in the van. I can hear the money from here.", "One bag down. Keep them coming."],
-	"half": ["Halfway there. Don't get greedy yet."],
-	"enough": ["That's what we came for. Leave now, or stay and get greedy. Your call.", "The van is full enough. I'm keeping the engine warm."],
+	"cool": ["They're settling down. Go on."],
+	"alarm": ["That's the alarm. Get what we came for and get out.", "Police are on the way. Grab what you can carry.", "Alarm is live. Hostages will slow them down."],
+	"hostage": ["A hostage. The police will think twice now.", "Keep them calm and out of the way."],
+	"bag": ["First bag is in the van.", "That's one. Keep them coming."],
+	"half": ["That's half of it."],
+	"enough": ["That's what we came for. Leave now, or stay for more. Your call.", "That covers the job. Engine's running."],
 	"arrest": ["They got one of ours. Go and get them back.", "We lost somebody. Trade a hostage or cut them loose."],
-	"down": ["Crew member down! Get to them.", "Somebody is bleeding on my radio. Help them up."],
+	"down": ["Crew member down! Get to them.", "Somebody's hurt. Help them up."],
 	"heavy": ["Big one coming in. Aim for the head."],
-	"shield": ["They brought a shield. Get around it, don't shoot the door."],
+	"shield": ["Shield coming in. Get around it, the front won't give."],
 	"spark": ["Careful, that one has coils on its back. Keep your distance."],
 	"dark": ["Lights out. Cameras are blind for a while."],
-	"story": ["Interesting reading. Somebody could use that."],
+	"story": ["Hold on to that. We can use it."],
 }
 
 @export var heist: Node

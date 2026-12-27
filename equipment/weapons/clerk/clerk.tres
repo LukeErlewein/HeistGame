@@ -7,7 +7,7 @@
 script = ExtResource("1")
 model = ExtResource("2")
 display_name = "Clerk"
-description = "A plain, dependable carbine. Good at everything, best at nothing."
+description = "A plain, dependable carbine. No weakness, no specialty."
 slot = 0
 roles = Array[StringName]([])
 sound = &"shot_rifle"
