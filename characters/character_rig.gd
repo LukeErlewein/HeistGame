@@ -18,6 +18,19 @@ const HAIR: Array[String] = [
 	"res://assets/characters/hair/Hair_Buns.gltf",
 ]
 const MOVES: Array[String] = ["res://assets/characters/moves_1.glb", "res://assets/characters/moves_2.glb"]
+## What only the crew wears.
+const ARMOR: Array[String] = [
+	"chest_plate", "belly_plate", "back_plate", "shoulder_l", "shoulder_r", "forearm_l", "forearm_r",
+	"thigh_plate_l", "thigh_plate_r", "knee_l", "knee_r", "shin_l", "shin_r",
+	"visor", "visor_light", "chest_light", "back_light",
+]
+const SKIN := Color(0.52, 0.34, 0.25)
+## Skin and hair for people who aren't crew: [tint, hair].
+const LOOKS := [
+	[Color(1, 1, 1), Color(0.16, 0.12, 0.1)], [Color(0.62, 0.52, 0.47), Color(0.05, 0.045, 0.04)],
+	[Color(1, 0.96, 0.92), Color(0.42, 0.2, 0.09)], [Color(0.8, 0.7, 0.62), Color(0.1, 0.08, 0.07)],
+	[Color(1, 1, 1), Color(0.5, 0.5, 0.48)], [Color(0.45, 0.36, 0.32), Color(0.03, 0.03, 0.03)],
+]
 ## How fast each walk covers ground, in meters per second, so feet don't slide.
 const PACE := {
 	&"Walk": 0.97, &"Walk_Formal": 0.95, &"Jog_Fwd": 5.36, &"Sprint": 8.25,
@@ -193,6 +206,38 @@ func wear(clothes: Mesh, cut_for := kind) -> MeshInstance3D:
 	skeleton.add_child(worn)
 	worn.skeleton = NodePath("..")
 	return worn
+
+
+## Street clothes: the crew's outfit without the armor and the visor, and perhaps
+## a `garment` from `tailor.gd` over it. `look` picks skin and hair.
+func dress_down(coat: Color, trousers: Color, garment := &"", look := 0) -> void:
+	var bare := StandardMaterial3D.new()
+	bare.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	bare.albedo_color.a = 0.0
+	recolor(ARMOR, bare)
+	var tint: Color = LOOKS[look % LOOKS.size()][0]
+	for part: Array in [[["jacket", "collar"], coat], [["trousers"], trousers], [["gloves_l", "gloves_r"], SKIN * tint]]:
+		var cloth := StandardMaterial3D.new()
+		cloth.albedo_color = part[1]
+		cloth.roughness = 0.85
+		var pieces: Array[String] = []
+		pieces.assign(part[0])
+		recolor(pieces, cloth)
+	var face: StandardMaterial3D = _body.mesh.surface_get_material(0).duplicate()
+	face.albedo_color = tint
+	recolor(["head"], face)
+	for mesh: MeshInstance3D in skeleton.find_children("Hair*", "MeshInstance3D", false, false):
+		mesh.material_override = mesh.material_override.duplicate()
+		mesh.material_override.albedo_color = LOOKS[look % LOOKS.size()][1]
+	if garment:
+		wear(load("res://assets/characters/kit_%s_%s.res" % [garment, NAMES[kind]]))
+	if garment == &"suit":
+		recolor(["collar"], bare)
+
+
+func put_on_cap() -> void:
+	wear(load("res://assets/characters/kit_cap_%s.res" % NAMES[kind]))
+	hide_hair()
 
 
 func hide_hair() -> void:

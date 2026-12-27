@@ -19,10 +19,7 @@ func _ready() -> void:
 	_rig = CharacterRig.new()
 	_rig.kind = CharacterRig.Kind.FEMALE
 	add_child(_rig)
-	var coat := StandardMaterial3D.new()
-	coat.albedo_color = Color(0.2, 0.24, 0.12)
-	coat.roughness = 0.85
-	_rig.recolor(["jacket", "collar"], coat)
+	_rig.dress_down(Color(0.2, 0.24, 0.12), Color(0.08, 0.08, 0.09), &"puffer", 3)
 	_add_headset()
 
 

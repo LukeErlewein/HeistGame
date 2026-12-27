@@ -18,14 +18,8 @@ const WORDS := {
 const SOUNDS := {
 	State.TIED: &"tie", State.SHOCKED: &"gasp", State.FLEEING: &"scream", State.DOWN: &"whimper", State.FAINTED: &"body_fall",
 }
-const ARMOR: Array[String] = [
-	"chest_plate", "belly_plate", "back_plate", "shoulder_l", "shoulder_r", "forearm_l", "forearm_r",
-	"thigh_plate_l", "thigh_plate_r", "knee_l", "knee_r", "shin_l", "shin_r",
-	"visor", "visor_light", "chest_light", "back_light",
-]
 const IDLES: Array[StringName] = [&"Idle", &"Idle_FoldArms", &"Idle_Talking", &"Idle_FoldArms", &"Idle_TalkingPhone"]
 const EYE_HEIGHT := 1.6
-const SKIN := Color(0.52, 0.34, 0.25)
 
 @export var kind := CharacterRig.Kind.MALE
 @export var coat := Color(0.3, 0.3, 0.32)
@@ -90,29 +84,13 @@ func _ready() -> void:
 	reset()
 
 
-## Street clothes: the crew's outfit without the armor and the visor.
 func _dress() -> void:
-	var bare := StandardMaterial3D.new()
-	bare.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	bare.albedo_color.a = 0.0
-	rig.recolor(ARMOR, bare)
 	for thing in rig.extras:
 		rig.extras[thing].visible = String(thing).ends_with("_" + wears)
-	for part in [[["jacket", "collar"], coat], [["trousers"], trousers], [["gloves_l", "gloves_r"], SKIN]]:
-		var cloth := StandardMaterial3D.new()
-		cloth.albedo_color = part[1]
-		cloth.roughness = 0.85
-		var pieces: Array[String] = []
-		pieces.assign(part[0])
-		rig.recolor(pieces, cloth)
-	var garment: String = {"a": "puffer", "b": "apron", "c": "suit", "d": "suit", "teller": "suit"}.get(wears, "")
-	if garment:
-		rig.wear(load("res://assets/characters/kit_%s_%s.res" % [garment, CharacterRig.NAMES[kind]]))
-	if garment == "suit":
-		rig.recolor(["collar"], bare)
+	var garment: StringName = {"a": &"puffer", "b": &"apron", "c": &"suit", "d": &"suit", "teller": &"suit"}.get(wears, &"")
+	rig.dress_down(coat, trousers, garment, get_index())
 	if wears == "a":
-		rig.wear(load("res://assets/characters/kit_cap_%s.res" % CharacterRig.NAMES[kind]))
-		rig.hide_hair()
+		rig.put_on_cap()
 
 
 func reset() -> void:

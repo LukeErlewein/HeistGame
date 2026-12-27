@@ -15,11 +15,6 @@ const WORDS := {
 const SOUNDS := {
 	State.WAKING: &"ozmo_huh", State.RUNNING: &"ozmo_yell", State.SCARED: &"ozmo_whimper", State.FAINTED: &"body_fall",
 }
-const ARMOR: Array[String] = [
-	"chest_plate", "belly_plate", "back_plate", "shoulder_l", "shoulder_r", "forearm_l", "forearm_r",
-	"thigh_plate_l", "thigh_plate_r", "knee_l", "knee_r", "shin_l", "shin_r",
-	"visor", "visor_light", "chest_light", "back_light",
-]
 ## How much of the noise gets through the floor to his bed.
 const SLEEPER := 0.75
 
@@ -67,7 +62,7 @@ func _ready() -> void:
 	var bare := StandardMaterial3D.new()
 	bare.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	bare.albedo_color.a = 0.0
-	rig.recolor(ARMOR, bare)
+	rig.recolor(CharacterRig.ARMOR, bare)
 	var cloth := StandardMaterial3D.new()
 	cloth.albedo_color = Color(0.46, 0.42, 0.3)
 	cloth.roughness = 0.95

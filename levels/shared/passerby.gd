@@ -37,10 +37,8 @@ func _ready() -> void:
 		_rig.add_child(canopy)
 	add_child(_rig)
 	if kind != CharacterRig.Kind.ANDROID:
-		var cloth := StandardMaterial3D.new()
-		cloth.albedo_color = coat
-		cloth.roughness = 0.75
-		_rig.recolor(["jacket", "collar"], cloth)
+		var garment: StringName = [&"puffer", &"", &"suit", &"puffer"][get_index() % 4]
+		_rig.dress_down(coat, coat.darkened(0.4), garment, get_index() + 1)
 	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_at = randf() * length
