@@ -54,7 +54,7 @@
 [ext_resource type="PackedScene" path="res://assets/props/magnifying_glass_01/magnifying_glass_01.gltf" id="art_magnifying_glass_01_magnifying_glass_01"]
 [ext_resource type="PackedScene" path="res://assets/props/vintage_oil_lamp/vintage_oil_lamp.gltf" id="art_vintage_oil_lamp_vintage_oil_lamp"]
 [ext_resource type="PackedScene" path="res://assets/props/garden_gnome/garden_gnome.gltf" id="art_garden_gnome_garden_gnome"]
-[ext_resource type="Material" path="res://assets/surfaces/dark_glass.tres" id="art_surfaces_dark_glass"]
+[ext_resource type="PackedScene" path="res://interactables/disguise/disguise.tscn" id="art_disguise_disguise"]
 [ext_resource type="PackedScene" path="res://story/clue/clue.tscn" id="art_clue_clue"]
 [ext_resource type="PackedScene" path="res://story/lead_prop/lead_prop.tscn" id="art_lead_prop_lead_prop"]
 
@@ -2145,39 +2145,9 @@ size = Vector3(0.5, 0.3, 0.004)
 bevel = 0.001
 
 
-[sub_resource type="PrimitiveMesh" id="Art296"]
-material = ExtResource("art_surfaces_dark_glass")
-script = ExtResource("art_characters_bevel_box")
-size = Vector3(1.6, 0.003, 0.96)
-bevel = 0.001
 
 
-[sub_resource type="PrimitiveMesh" id="Art297"]
-material = ExtResource("art_surfaces_dark_glass")
-script = ExtResource("art_characters_bevel_box")
-size = Vector3(1.2, 0.003, 0.72)
-bevel = 0.001
 
-
-[sub_resource type="PrimitiveMesh" id="Art298"]
-material = ExtResource("art_surfaces_dark_glass")
-script = ExtResource("art_characters_bevel_box")
-size = Vector3(1.4, 0.003, 0.84)
-bevel = 0.001
-
-
-[sub_resource type="PrimitiveMesh" id="Art299"]
-material = ExtResource("art_surfaces_dark_glass")
-script = ExtResource("art_characters_bevel_box")
-size = Vector3(1.8, 0.003, 1.08)
-bevel = 0.001
-
-
-[sub_resource type="PrimitiveMesh" id="Art300"]
-material = ExtResource("art_surfaces_dark_glass")
-script = ExtResource("art_characters_bevel_box")
-size = Vector3(0.9, 0.003, 0.54)
-bevel = 0.001
 
 
 [node name="Details" type="Node3D"]
@@ -6728,32 +6698,10 @@ mesh = SubResource("Art42")
 [node name="potted_plant_02" parent="StreetBits" instance=ExtResource("art_potted_plant_02_potted_plant_02")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.7, 0.04, 7.4)
 
-[node name="Puddle" type="MeshInstance3D" parent="StreetBits"]
-transform = Transform3D(0.9934, 0, -0.1145, 0, 1, 0, 0.1145, 0, 0.9934, -2, 0.026, 11.2)
-cast_shadow = 0
-mesh = SubResource("Art296")
-
-[node name="Puddle2" type="MeshInstance3D" parent="StreetBits"]
-transform = Transform3D(0.9974, 0, -0.0724, 0, 1, 0, 0.0724, 0, 0.9974, 6, 0.026, 12.2)
-cast_shadow = 0
-mesh = SubResource("Art297")
-
-[node name="Puddle3" type="MeshInstance3D" parent="StreetBits"]
-transform = Transform3D(0.8768, 0, -0.4809, 0, 1, 0, 0.4809, 0, 0.8768, 3, 0.026, -9.5)
-cast_shadow = 0
-mesh = SubResource("Art298")
-
-[node name="Puddle4" type="MeshInstance3D" parent="StreetBits"]
-transform = Transform3D(0.9945, 0, -0.105, 0, 1, 0, 0.105, 0, 0.9945, -8, 0.026, -10)
-cast_shadow = 0
-mesh = SubResource("Art299")
-
-[node name="Puddle5" type="MeshInstance3D" parent="StreetBits"]
-transform = Transform3D(0.9189, 0, -0.3945, 0, 1, 0, 0.3945, 0, 0.9189, -17.6, 0.026, -6.8)
-cast_shadow = 0
-mesh = SubResource("Art300")
-
 [node name="Story" type="Node3D" parent="."]
+
+[node name="Uniform" parent="Story" instance=ExtResource("art_disguise_disguise")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.87, 1.4, -5.42)
 
 [node name="Clue_o_letter" parent="Story" instance=ExtResource("art_clue_clue")]
 transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, -3.2, 0.884, -1.2)

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/room.gdshader" id="0"]
+
+[resource]
+resource_name = "shop_rooms"
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/lit = 1
+shader_parameter/shop = 1.0
+shader_parameter/power = 1.25

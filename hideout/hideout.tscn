@@ -74,6 +74,7 @@
 [ext_resource type="PackedScene" path="res://assets/props/bronze_shark_statue/bronze_shark_statue.gltf" id="art_bronze_shark_statue_bronze_shark_statue"]
 [ext_resource type="PackedScene" path="res://assets/props/cassette_player/cassette_player.gltf" id="art_cassette_player_cassette_player"]
 [ext_resource type="PackedScene" path="res://assets/props/concrete_cat_statue/concrete_cat_statue.gltf" id="art_concrete_cat_statue_concrete_cat_statue"]
+[ext_resource type="PackedScene" path="res://hideout/details.tscn" id="art_hideout_details"]
 
 [sub_resource type="PrimitiveMesh" id="Art0"]
 material = ExtResource("art_surfaces_concrete")
@@ -1036,6 +1037,46 @@ material = ExtResource("art_surfaces_steel")
 script = ExtResource("art_characters_bevel_box")
 size = Vector3(0.05, 0.28, 0.2)
 bevel = 0.02
+
+
+[sub_resource type="StandardMaterial3D" id="Art154"]
+albedo_color = Color(0.8, 0.76, 0.64, 1)
+roughness = 0.9
+
+
+[sub_resource type="PrimitiveMesh" id="Art155"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.62, 0.8, 0.03)
+bevel = 0.006
+
+
+[sub_resource type="PrimitiveMesh" id="Art156"]
+material = SubResource("Art154")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.54, 0.72, 0.004)
+bevel = 0.001
+
+
+[sub_resource type="PrimitiveMesh" id="Art157"]
+material = ExtResource("art_surfaces_worn_plates")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.38, 0.2, 0.002)
+bevel = 0.0005
+
+
+[sub_resource type="PrimitiveMesh" id="Art158"]
+material = ExtResource("art_surfaces_rubber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.46, 0.007, 0.001)
+bevel = 0.0003
+
+
+[sub_resource type="PrimitiveMesh" id="Art159"]
+material = ExtResource("art_surfaces_rubber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.36, 0.007, 0.001)
+bevel = 0.0003
 
 
 [node name="Hideout" type="Node3D"]
@@ -2964,6 +3005,165 @@ transform = Transform3D(1.0337, 0, 0.3762, 0, 1.1, 0, -0.3762, 0, 1.0337, 0.2, 0
 
 [node name="Deposit" parent="Trophies" instance=ExtResource("art_concrete_cat_statue_concrete_cat_statue")]
 transform = Transform3D(-0.6, 0, 0, 0, 0.6, 0, -0, 0, -0.6, 1, 0, 0)
+
+[node name="Scoop_PawnShop" type="Node3D" parent="Trophies"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -1.75, 0.35, 0.185)
+
+[node name="Frame" type="MeshInstance3D" parent="Trophies/Scoop_PawnShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+mesh = SubResource("Art155")
+
+[node name="Paper" type="MeshInstance3D" parent="Trophies/Scoop_PawnShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.027)
+cast_shadow = 0
+mesh = SubResource("Art156")
+
+[node name="Picture" type="MeshInstance3D" parent="Trophies/Scoop_PawnShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, -0.08, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art157")
+
+[node name="Column" type="MeshInstance3D" parent="Trophies/Scoop_PawnShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Column2" type="MeshInstance3D" parent="Trophies/Scoop_PawnShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.245, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Column3" type="MeshInstance3D" parent="Trophies/Scoop_PawnShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art159")
+
+[node name="Column4" type="MeshInstance3D" parent="Trophies/Scoop_PawnShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.295, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Column5" type="MeshInstance3D" parent="Trophies/Scoop_PawnShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Words" type="Label3D" parent="Trophies/Scoop_PawnShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.031)
+pixel_size = 0.00040
+alpha_cut = 1
+shaded = true
+modulate = Color(0.05, 0.05, 0.06, 1)
+text = "THE MORNING SMOG"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0
+
+[node name="Words2" type="Label3D" parent="Trophies/Scoop_PawnShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.031)
+pixel_size = 0.00062
+alpha_cut = 1
+shaded = true
+modulate = Color(0.05, 0.05, 0.06, 1)
+text = "BANK SOLD\nYOUR RINGS"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0
+
+[node name="Words3" type="Label3D" parent="Trophies/Scoop_PawnShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0.031)
+pixel_size = 0.00024
+alpha_cut = 1
+shaded = true
+modulate = Color(0.05, 0.05, 0.06, 1)
+text = "PAWNBROKER TELLS ALL. GNOME SILENT."
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0
+
+[node name="Scoop_Bank" type="Node3D" parent="Trophies"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -2.6, 0.35, 0.185)
+
+[node name="Frame" type="MeshInstance3D" parent="Trophies/Scoop_Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+mesh = SubResource("Art155")
+
+[node name="Paper" type="MeshInstance3D" parent="Trophies/Scoop_Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.027)
+cast_shadow = 0
+mesh = SubResource("Art156")
+
+[node name="Picture" type="MeshInstance3D" parent="Trophies/Scoop_Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, -0.08, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art157")
+
+[node name="Column" type="MeshInstance3D" parent="Trophies/Scoop_Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Column2" type="MeshInstance3D" parent="Trophies/Scoop_Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.245, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Column3" type="MeshInstance3D" parent="Trophies/Scoop_Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art159")
+
+[node name="Column4" type="MeshInstance3D" parent="Trophies/Scoop_Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.295, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Column5" type="MeshInstance3D" parent="Trophies/Scoop_Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0.0295)
+cast_shadow = 0
+mesh = SubResource("Art158")
+
+[node name="Words" type="Label3D" parent="Trophies/Scoop_Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.031)
+pixel_size = 0.00040
+alpha_cut = 1
+shaded = true
+modulate = Color(0.05, 0.05, 0.06, 1)
+text = "THE MORNING SMOG"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0
+
+[node name="Words2" type="Label3D" parent="Trophies/Scoop_Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.031)
+pixel_size = 0.00062
+alpha_cut = 1
+shaded = true
+modulate = Color(0.05, 0.05, 0.06, 1)
+text = "BANKER ROBS\nHERSELF"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0
+
+[node name="Words3" type="Label3D" parent="Trophies/Scoop_Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0.031)
+pixel_size = 0.00024
+alpha_cut = 1
+shaded = true
+modulate = Color(0.05, 0.05, 0.06, 1)
+text = "NOODLE VAN CREW IS INNOCENT-ISH"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0
+
+[node name="Details" parent="." instance=ExtResource("art_hideout_details")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Lights" type="Node3D" parent="."]
 

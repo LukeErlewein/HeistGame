@@ -65,6 +65,8 @@ func _process(delta: float) -> void:
 		role.text = player.role().display_name
 		if player.role_id() == &"hacker":
 			role.text += "\nPolice delay: " + ("used" if heist.police.delay_used else "1")
+		if heist.in_uniform(player):
+			role.text += "\nIn uniform: " + ("this looks suspicious!" if player.looks_suspicious() else "act normal")
 		if heist.safe_key.holder_id == player.name.to_int():
 			role.text += "\nYou have the safe key"
 		if player.role_id() == &"safecracker":

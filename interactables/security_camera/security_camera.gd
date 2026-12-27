@@ -127,7 +127,7 @@ func _can_see(player: Node3D) -> bool:
 		return false
 	var target: Vector3 = player.head.global_position
 	var offset := target - head.global_position
-	if offset.length() > sight_range:
+	if offset.length() > sight_range or player.heist.fools(player, offset.length()):
 		return false
 	if SmokeBomb.blocks(get_tree(), head.global_position, target):
 		return false

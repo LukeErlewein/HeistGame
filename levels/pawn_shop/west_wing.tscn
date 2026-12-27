@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="Material" path="res://assets/surfaces/brick_old.tres" id="skin_brick_old"]
+[ext_resource type="Material" path="res://assets/surfaces/brick_red.tres" id="skin_brick_red"]
+[ext_resource type="Material" path="res://assets/surfaces/plaster_rough.tres" id="skin_plaster_rough"]
 [ext_resource type="Script" path="res://levels/merge_meshes.gd" id="root_script"]
 [ext_resource type="Material" path="res://assets/surfaces/concrete.tres" id="art_surfaces_concrete"]
 [ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
@@ -1754,6 +1757,7 @@ shape = SubResource("Art7")
 [node name="Wall" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.95, 1.6, 7)
 mesh = SubResource("Art8")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1769,6 +1773,7 @@ occluder = SubResource("Art10")
 [node name="Wall2" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3, 7)
 mesh = SubResource("Art11")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1780,6 +1785,7 @@ shape = SubResource("Art12")
 [node name="Wall3" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 1.6, 7)
 mesh = SubResource("Art13")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1795,6 +1801,7 @@ occluder = SubResource("Art15")
 [node name="Wall4" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 2.7, 7)
 mesh = SubResource("Art16")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1806,6 +1813,7 @@ shape = SubResource("Art17")
 [node name="Wall5" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 0.55, 7)
 mesh = SubResource("Art18")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall5"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1817,6 +1825,7 @@ shape = SubResource("Art19")
 [node name="Wall6" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 1.6, 7)
 mesh = SubResource("Art20")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall6"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1828,6 +1837,7 @@ shape = SubResource("Art21")
 [node name="Wall7" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.45, 1.6, -6.9)
 mesh = SubResource("Art22")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall7"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1843,6 +1853,7 @@ occluder = SubResource("Art24")
 [node name="Wall8" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.7, -6.9)
 mesh = SubResource("Art16")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall8"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1854,6 +1865,7 @@ shape = SubResource("Art17")
 [node name="Wall9" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.65, -6.9)
 mesh = SubResource("Art25")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall9"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1865,6 +1877,7 @@ shape = SubResource("Art26")
 [node name="Wall10" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 1.6, -6.9)
 mesh = SubResource("Art27")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall10"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1880,6 +1893,7 @@ occluder = SubResource("Art29")
 [node name="Wall11" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.6, -5.875)
 mesh = SubResource("Art30")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall11"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1895,6 +1909,7 @@ occluder = SubResource("Art32")
 [node name="Wall12" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 2.75, -4.2)
 mesh = SubResource("Art33")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall12"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1906,6 +1921,7 @@ shape = SubResource("Art34")
 [node name="Wall13" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.6, -0.625)
 mesh = SubResource("Art35")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall13"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1921,6 +1937,7 @@ occluder = SubResource("Art37")
 [node name="Wall14" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 2.75, 3.6)
 mesh = SubResource("Art38")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall14"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1932,6 +1949,7 @@ shape = SubResource("Art39")
 [node name="Wall15" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.75, 3.6)
 mesh = SubResource("Art40")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall15"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1943,6 +1961,7 @@ shape = SubResource("Art41")
 [node name="Wall16" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.6, 5.9)
 mesh = SubResource("Art42")
+material_override = ExtResource("skin_brick_red")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall16"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1958,6 +1977,7 @@ occluder = SubResource("Art44")
 [node name="Wall17" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 1.5, 0)
 mesh = SubResource("Art45")
+material_override = ExtResource("skin_plaster_rough")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall17"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1973,6 +1993,7 @@ occluder = SubResource("Art47")
 [node name="Wall18" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 2.65, 0)
 mesh = SubResource("Art48")
+material_override = ExtResource("skin_plaster_rough")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall18"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1984,6 +2005,7 @@ shape = SubResource("Art49")
 [node name="Wall19" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.55, 1.5, 0)
 mesh = SubResource("Art50")
+material_override = ExtResource("skin_plaster_rough")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall19"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -1995,6 +2017,7 @@ shape = SubResource("Art51")
 [node name="Wall20" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 1.5, -4.175)
 mesh = SubResource("Art52")
+material_override = ExtResource("skin_plaster_rough")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall20"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2010,6 +2033,7 @@ occluder = SubResource("Art54")
 [node name="Wall21" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2.65, -1)
 mesh = SubResource("Art55")
+material_override = ExtResource("skin_plaster_rough")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall21"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2021,6 +2045,7 @@ shape = SubResource("Art56")
 [node name="Wall22" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 1.5, -0.275)
 mesh = SubResource("Art57")
+material_override = ExtResource("skin_plaster_rough")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall22"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2146,6 +2171,7 @@ occluder = SubResource("Art76")
 [node name="Wall27" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.625, -1.9, 0)
 mesh = SubResource("Art77")
+material_override = ExtResource("skin_brick_old")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall27"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2161,6 +2187,7 @@ occluder = SubResource("Art79")
 [node name="Wall28" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, -0.775, 0)
 mesh = SubResource("Art80")
+material_override = ExtResource("skin_brick_old")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall28"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2172,6 +2199,7 @@ shape = SubResource("Art81")
 [node name="Wall29" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.525, -1.9, 0)
 mesh = SubResource("Art82")
+material_override = ExtResource("skin_brick_old")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall29"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2183,6 +2211,7 @@ shape = SubResource("Art83")
 [node name="Wall30" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, -1.9, -3.25)
 mesh = SubResource("Art84")
+material_override = ExtResource("skin_brick_old")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall30"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2198,6 +2227,7 @@ occluder = SubResource("Art86")
 [node name="Wall31" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -1.9, 2.65)
 mesh = SubResource("Art87")
+material_override = ExtResource("skin_brick_old")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall31"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2213,6 +2243,7 @@ occluder = SubResource("Art89")
 [node name="Wall32" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -0.775, 5.9)
 mesh = SubResource("Art90")
+material_override = ExtResource("skin_brick_old")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall32"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2224,6 +2255,7 @@ shape = SubResource("Art91")
 [node name="Wall33" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -1.9, 6.75)
 mesh = SubResource("Art92")
+material_override = ExtResource("skin_brick_old")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall33"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -2505,6 +2537,7 @@ mesh = SubResource("Art113")
 [node name="Wall37" type="MeshInstance3D" parent="Shell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, -2.8, -4.6)
 mesh = SubResource("Art114")
+material_override = ExtResource("skin_brick_old")
 
 [node name="Solid" type="StaticBody3D" parent="Shell/Wall37"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -3857,7 +3890,7 @@ line_spacing = -20.0
 outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="medical_box" parent="BreakRoom" instance=ExtResource("art_medical_box_medical_box")]
-transform = Transform3D(0, 0.8, 0, 0, 0, -0.8, -0.8, 0, 0, -15.83, 1.5, -5.6)
+transform = Transform3D(0, 0.8, 0, 0, 0, -0.8, -0.8, 0, 0, -15.83, 1.5, -6.2)
 
 [node name="Locker" type="MeshInstance3D" parent="BreakRoom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.35, 1, -2.65)

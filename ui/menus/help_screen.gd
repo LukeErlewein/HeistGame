@@ -59,6 +59,8 @@ Change any of these keys under [b]Settings[/b], in the main menu or after pressi
 You can't shoot while you carry a bag. Shots also open display cases and break cameras.""",
 	"Getting caught": """[b]Being noticed.[/b] The bar in the middle of the screen fills while a guard or camera can see you. Get out of sight before it is full. Guards also hear sprinting, forcing and falling loot.
 
+[b]The uniform.[/b] A spare guard uniform hangs in the break room at Ozmo's and in the bank's guard room. One player can wear it, and guards and cameras ignore them. Running, crouching, loot, your light, working on something, or standing right in front of a guard makes them look twice. Once someone recognizes you, or you fire a weapon, it is useless. It never fools the police.
+
 [b]Heat[/b] is in the top right corner.
 [b]Clean:[/b] all quiet.
 [b]Suspicious:[/b] the guard walks faster and spots you faster. It cools down if you lie low.

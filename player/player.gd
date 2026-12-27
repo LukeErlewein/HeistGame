@@ -53,6 +53,7 @@ var _step_time := 0.0
 var _walked := 0.0
 var _walked_from := Vector3.ZERO
 var _dropping := false
+var _uniformed := false
 var _work_sounds: Array[AudioStreamPlayer3D] = []
 ## Only used when these are set to "Press once".
 var _crouch_on := false
@@ -276,6 +277,13 @@ func _follow_network(delta: float) -> void:
 	crouching = net_crouching
 
 
+## What a guard would not do. Gives a uniform away (see disguise.gd).
+func looks_suspicious() -> bool:
+	var speed := _ground_speed if multiplayer.is_server() else _real_speed
+	return is_carrying() or crouching or net_torch or net_working > 0 \
+			or speed > (walk_speed + sprint_speed) / 2.0
+
+
 ## What everyone hears of this player. Runs on every machine.
 func _make_sounds(delta: float) -> void:
 	for i in _work_sounds.size():
@@ -329,6 +337,8 @@ func _make_noise(delta: float) -> void:
 	if _step_time < 0.4 or crouching or _ground_speed < 1.2:
 		return
 	_step_time = 0.0
+	if heist.in_uniform(self) and not looks_suspicious():
+		return  # Just a colleague walking by.
 	var radius := SPRINT_NOISE if _ground_speed > (walk_speed + sprint_speed) / 2.0 else WALK_NOISE
 	get_tree().call_group("ears", "hear", position, radius)
 
@@ -354,7 +364,7 @@ func _dress() -> void:
 	glow.emission_energy_multiplier = 2.2
 	rig.recolor(["visor_light", "chest_light", "back_light"], glow)
 	var jacket: StandardMaterial3D = load("res://assets/surfaces/jacket.tres").duplicate()
-	jacket.albedo_color = Color(1.5, 1.4, 1.3).lerp(color * 2.2, 0.35)
+	jacket.albedo_color = Color(3.4, 3.2, 2.8) if _uniformed else Color(1.5, 1.4, 1.3).lerp(color * 2.2, 0.35)
 	rig.recolor(["jacket", "collar"], jacket)
 	$NameTag.modulate = color.lightened(0.4)
 
@@ -363,8 +373,11 @@ func _dress() -> void:
 func _animate(delta: float) -> void:
 	if is_multiplayer_authority():
 		return
-	# Each role wears gear of its own, named after the role.
-	var id := String(role_id())
+	if heist.in_uniform(self) != _uniformed:
+		_uniformed = not _uniformed
+		_dress()
+	# Each role wears gear of its own, named after the role. A uniform hides it.
+	var id := "" if _uniformed else String(role_id())
 	for gear in rig.extras:
 		rig.extras[gear].visible = id != "" and String(gear).begins_with(id + "_")
 	_shown_speed = lerpf(_shown_speed, _real_speed, 1.0 - exp(-12.0 * delta))

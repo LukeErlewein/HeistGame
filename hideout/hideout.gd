@@ -34,4 +34,9 @@ func _process(_delta: float) -> void:
 	job_text.text = "%d bags\npays x%s\n%d prepared" % [heist.bags_needed(), heist.contract().pay, heist.prep.size()]
 	van_sign.text = "START THE JOB" if not Network.in_session or multiplayer.is_server() else "HOST DRIVES"
 	for trophy in trophies.get_children():
-		trophy.visible = heist.jobs_done.get(StringName(trophy.name.to_lower()), 0) > 0
+		trophy.visible = _has_done(trophy.name.to_lower())
+
+
+## A job id, or "scoop_" + site for a story that made the front page.
+func _has_done(id: String) -> bool:
+	return heist.jobs_done.get(id, heist.jobs_done.get(StringName(id), 0)) > 0

@@ -19,7 +19,8 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 - `characters/bevel_box.gd` (`BevelBox`) is a box with soft edges that catch the light. Pick it as a mesh.
 - `characters/character_rig.gd` (`CharacterRig`) is a dressed, animated body. Call `move(speed)` every frame and `play_once("Interact")` for actions. To hang something on it, add it as a child with `bone` in its metadata, placed as if the body stood in a T-pose facing +Z.
 - `characters/tailor.gd` cuts the jackets, plates and visors out of the bodies. Change its `PIECES` list, run Godot with `--headless --path . -s characters/tailor.gd`, and reopen the project.
-- `art/shaders/` holds the wet road, the far buildings and the screens.
+- `art/shaders/` holds the wet road, the screens, the wire fence, the giant animated adverts (`ad`) and the lit rooms behind windows (`room`), which are painted on flat glass.
+- `assets/buildings/` and `assets/vehicles/` hold whole buildings and vehicles as one mesh each: drag one into a scene. Buildings face +Z, vehicles +X. `tools/README.md` says how to change them.
 - `assets/fonts/make_font.py` draws both fonts. Edit a letter, then run `python assets/fonts/make_font.py`.
 - `ui/theme.tres` styles every menu. HUD text uses its `HudLabel` type, titles use `TitleLabel`.
 - `assets/props/` holds furniture: drag a `.gltf` file into a scene. It has no collision of its own.
@@ -30,10 +31,15 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 
 `levels/look_test/look_test.tscn` is the small scene where this style was tried out. Open it and press F6 to walk around in third person. It is not part of the game.
 
+## The city
+
+Every place is part of a city that goes on past what you can reach. Old brick and concrete at the bottom, with what the future bolted on: metal pods, cable bundles, neon edges and giant screens. Towers full of lit windows behind that, and flying cars between them. Close a street with something that belongs there, such as a roadblock or a fence, never with a plain wall. Avoid bare boxes: round or bevel them, or use a mesh from `assets/`.
+
 ## Where the free art comes from
 
 All of it is CC0: free to use, change and sell, with no credit required.
 
 - Bodies, hair and animations: Quaternius, *Universal Base Characters* and *Universal Animation Library* 1 and 2 (quaternius.com).
-- Furniture and clutter in `assets/props/`: Poly Haven (polyhaven.com), 121 models with textures halved to 512 pixels. Each folder is named after its page there.
-- Surface photos: ambientCG (ambientcg.com): Asphalt025C, Concrete042C, CorrugatedSteel007A, Leather026, Metal050C, MetalPlates003, MetalPlates013, Rubber004, Tiles133D.
+- Furniture and clutter in `assets/props/`: Poly Haven (polyhaven.com), 131 models with textures halved to 512 pixels. Each folder is named after its page there.
+- Surface photos: ambientCG (ambientcg.com): Asphalt025C, Concrete042C, CorrugatedSteel007A, Leather026, Metal050C, MetalPlates003, MetalPlates013, Rubber004, Tiles133D, Bricks061, Bricks082C, Bricks097, Concrete035, PaintedPlaster006, 010, 016 and 017, and the tower fronts Facade018B, 020B, 022B, 023B and 025B.
+- Walls, windows, shutters and fire escapes of the buildings in `assets/buildings/`: Poly Haven kits, listed in `tools/README.md`. The metal pods, cables, neon and screens on them, and all vehicles, are made by our own scripts.

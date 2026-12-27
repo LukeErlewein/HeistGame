@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/buildings/textures/modular_factory_facade_brick_diff_1k.jpg" id="0"]
+[ext_resource type="Texture2D" path="res://assets/buildings/textures/modular_factory_facade_brick_arm_1k.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/buildings/textures/modular_factory_facade_brick_nor_gl_1k.jpg" id="2"]
+
+[resource]
+resource_name = "modular_factory_facade_brick"
+albedo_texture = ExtResource("0")
+orm_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")

@@ -6,7 +6,7 @@
 script = ExtResource("1")
 display_name = "Night Deposit"
 site = &"Bank"
-description = "The Last National Bank. The bullion sits behind four sets of lasers and a vault door. Bigger building, better money, more police."
+description = "The Last National Bank. The bullion sits behind four sets of lasers and a vault door. The client is oddly calm about the guards."
 must_have = Array[String](["the bullion"])
 extra_bags = 3
 pay = 1.2

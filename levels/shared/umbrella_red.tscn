@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/surfaces/steel.tres" id="art_surfaces_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/rubber.tres" id="art_surfaces_rubber"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+
+[sub_resource type="CylinderMesh" id="Art0"]
+material = ExtResource("art_surfaces_steel")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.9
+radial_segments = 8
+
+
+[sub_resource type="CylinderMesh" id="Art1"]
+material = ExtResource("art_surfaces_rubber")
+top_radius = 0.03
+bottom_radius = 0.58
+height = 0.2
+radial_segments = 9
+
+
+[sub_resource type="CylinderMesh" id="Art2"]
+material = ExtResource("art_surfaces_glow_red")
+top_radius = 0.017
+bottom_radius = 0.017
+height = 0.75
+radial_segments = 8
+
+
+[sub_resource type="CylinderMesh" id="Art3"]
+material = ExtResource("art_surfaces_glow_red")
+top_radius = 0.575
+bottom_radius = 0.575
+height = 0.008
+radial_segments = 9
+
+
+[node name="Umbrella" type="Node3D"]
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 1.72, 0.16)
+mesh = SubResource("Art0")
+
+[node name="Canopy" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 2.12, 0.1)
+mesh = SubResource("Art1")
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 1.7, 0.16)
+mesh = SubResource("Art2")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 2.022, 0.1)
+mesh = SubResource("Art3")

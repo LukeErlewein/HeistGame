@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://levels/bank/surroundings.tscn" id="around"]
 [ext_resource type="Script" path="res://levels/site.gd" id="root_script"]
 [ext_resource type="PackedScene" path="res://levels/bank/bank_rooms.tscn" id="art_bank_bank_rooms"]
 [ext_resource type="PackedScene" path="res://levels/bank/details.tscn" id="art_bank_details"]
@@ -381,3 +382,5 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.76, 1.72, -5.6)
 [node name="Navigation" type="NavigationRegion3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 navigation_mesh = ExtResource("art_bank_bank_navmesh")
+
+[node name="Surroundings" parent="." instance=ExtResource("around")]

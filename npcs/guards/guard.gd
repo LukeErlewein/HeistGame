@@ -472,6 +472,9 @@ func _can_see(player: Node3D) -> bool:
 		return false
 	var offset := player.global_position - global_position
 	var flat := Vector3(offset.x, 0, offset.z)
+	# The police know every guard by name, so a uniform is no use against them.
+	if not arrests and state != State.CHASE and player.heist.fools(player, offset.length()):
+		return false
 	var dark: bool = in_dark and not player.net_torch
 	if offset.length() > sight_range * (sight_in_dark if dark else 1.0):
 		return false
@@ -514,6 +517,7 @@ func _think(delta: float) -> void:
 	elif spotted and noticed[spotted.name.to_int()] >= 1.0:
 		_target_id = spotted.name.to_int()
 		_goal = spotted.global_position
+		spotted.heist.blow_cover(spotted)
 		_enter(State.CHASE)
 	elif spotted and noticed[spotted.name.to_int()] >= SUSPICIOUS_AT:
 		_goal = spotted.global_position

@@ -287,6 +287,8 @@ func _get_paid() -> void:
 	fund += take
 	var done := jobs_done.duplicate()
 	done[job] = done.get(job, 0) + 1
+	if _read_everything():
+		done["scoop_" + site.name.to_lower()] = 1
 	jobs_done = done
 	CrewFund.store(fund, jobs_done)
 
@@ -298,13 +300,40 @@ func _worth_in_van() -> int:
 	return maxi(int(total * contract().pay) + pocketed - fines, 0)
 
 
+# --- Uniforms ---
+
+func _uniform_on(player: Node3D) -> Node:
+	for uniform in here(&"disguises"):
+		if uniform.wearer == player.name.to_int():
+			return uniform
+	return null
+
+
+func in_uniform(player: Node3D) -> bool:
+	return _uniform_on(player) != null
+
+
+## Host only. Whether someone looking from `distance` meters takes this player
+## for a guard.
+func fools(player: Node3D, distance: float) -> bool:
+	var uniform := _uniform_on(player)
+	return uniform != null and distance > uniform.FACE_TO_FACE and not player.looks_suspicious()
+
+
+## Host only. The guards know who is in the uniform now.
+func blow_cover(player: Node3D) -> void:
+	var uniform := _uniform_on(player)
+	if uniform:
+		uniform.blow()
+
+
 # --- Stories ---
 
 ## Host only.
 func read_clue(clue: StringName, player: Node3D) -> void:
 	if clue not in clues:
 		clues = clues + [clue]
-		if Stories.clues_at(site.name).all(func(id: StringName) -> bool: return id in clues):
+		if _read_everything():
 			pocketed += Stories.SCOOP
 	_open_page.rpc_id(player.name.to_int(), clue)
 
@@ -312,6 +341,10 @@ func read_clue(clue: StringName, player: Node3D) -> void:
 @rpc("authority", "call_local", "reliable")
 func _open_page(clue: StringName) -> void:
 	page_opened.emit(clue)
+
+
+func _read_everything() -> bool:
+	return Stories.clues_at(site.name).all(func(id: StringName) -> bool: return id in clues)
 
 
 ## The crew has every clue of this story.
@@ -406,6 +439,7 @@ func _request_weapon(weapon: StringName) -> void:
 
 ## Host only. A player fired or swung something.
 func on_shot(player: Node3D, weapon: Weapon) -> void:
+	blow_cover(player)
 	get_tree().call_group("ears", "hear", player.global_position, weapon.noise)
 	if weapon.is_loud():
 		_last_seen = player.global_position
@@ -639,6 +673,7 @@ func _on_guard_broke(quietly: bool, guard: Node3D) -> void:
 
 
 func _on_camera_spotted(player: Node3D) -> void:
+	blow_cover(player)
 	_last_seen = player.global_position
 	heat.add(heat.seen_on_camera)
 

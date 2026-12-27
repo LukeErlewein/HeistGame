@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/Bricks061/Color.jpg" id="Color"]
+[ext_resource type="Texture2D" path="res://assets/textures/Bricks061/NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" path="res://assets/textures/Bricks061/Roughness.jpg" id="Roughness"]
+
+[resource]
+resource_name = "brick_grey"
+albedo_texture = ExtResource("Color")
+albedo_color = Color(0.8, 0.76, 0.7, 1)
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+normal_scale = 1.0
+roughness_texture = ExtResource("Roughness")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true

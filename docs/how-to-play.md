@@ -110,6 +110,10 @@ The van waits in the lot behind the **Last National Bank**. Ways in: the back do
 
 There is no gun cabinet and nobody sleeps upstairs.
 
+## The uniform
+
+Each place has one spare guard uniform on a hook: in the break room at Ozmo's, in the guard room at the bank. One player can wear it. Guards and cameras then ignore you, as long as you act normal. Running, crouching, carrying loot, using your light, working on a lock, or standing right in front of a guard makes them look at you properly. If a guard or camera recognizes you, or you fire a weapon, the uniform is useless for the rest of the job. The police are never fooled.
+
 ## Stories
 
 Every place has a story, told in letters, tapes and photos. A small amber light marks what nobody has read yet. Look at it and use it to read it. The crew shares what it finds, and your leads are in the top left corner. The Stories page in the help screen keeps everything you read on this job.
@@ -119,7 +123,7 @@ When you have every clue of a story, there is something you can do with it. All 
 - **Ozmo's:** send the guards out to the street, make sure Ozmo sleeps through anything, or open the vault with its combination.
 - **The bank:** send the guards to face a wall, switch off the cameras and lasers, or open the vault with its combination.
 
-A loud noise still brings guards back. Read everything in one place and a newspaper pays $5,000 for it, if you get away.
+A loud noise still brings guards back. Read everything in one place and a newspaper pays $5,000 for it, if you get away. The front page goes up on the hideout's wall.
 
 ## Ozmo and the fuse box
 

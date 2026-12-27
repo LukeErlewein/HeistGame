@@ -41,6 +41,8 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - Each place to rob has `levels/site.gd` (`Site`) on its root, which points at its safe, van, guards and so on. All sites are always loaded, 150 m apart, and listed in `Heist.sites`. A job's `site` is the node name.
 - `Heist.safe`, `.shutter`, `.escape_zone` and the rest always mean the site in play. Use `heist.here(group)` instead of `get_nodes_in_group` when the other site must not count.
 - Set up a new site like `levels/bank/bank.tscn`: rooms in one scene with `merge_meshes.gd`, what does something in another, the root in the group `navigation_source`, and its own baked navmesh.
+- Each site's `surroundings.tscn` is the district around it: buildings, roadblocks, lamps, parked cars, rain. `Limits` holds the invisible walls. Players reach about 90 x 56 m at Ozmo's and 76 x 50 m at the bank, and the navmesh covers all of it (`filter_baking_aabb`).
+- `levels/shared/traffic.gd` and `passerby.gd` move cars, trains and people nobody can reach. They run on each machine by themselves and are not synced: never let gameplay depend on them. Passers-by run away during an alarm.
 
 ## Stories
 
@@ -48,6 +50,11 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - `Heist.clues` holds what was read, plus `used_<story>`. It is synced, so clues and props need no synchronizer.
 - The plot: Ozmo sells what the bank repossesses. Its manager, Delphine Crake, wants her own vault robbed and Ozmo blamed. She is the client on the crew's job board. New texts must fit that.
 - Keep clues where a player can stand and look at them. Check it in the game.
+
+## Uniforms
+
+- Each site has one `interactables/disguise/disguise.tscn` in the group `disguises`. `wearer` and `blown` are the host's.
+- Anything that looks for players asks `heist.fools(player, distance)` first, and calls `heist.blow_cover(player)` when it recognizes them. What gives a player away is in `Player.looks_suspicious()`.
 
 ## Hideout, jobs and money
 

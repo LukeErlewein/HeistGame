@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/ad.gdshader" id="0"]
+
+[resource]
+resource_name = "ad_eye"
+render_priority = 0
+shader = ExtResource("0")
+shader_parameter/motif = 0
+shader_parameter/color = Color(0.45, 1, 0.12, 1)
+shader_parameter/second = Color(1, 0.1, 0.04, 1)
+shader_parameter/dots = Vector2(110, 80)
+shader_parameter/power = 1.7

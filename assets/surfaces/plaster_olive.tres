@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/PaintedPlaster010/Color.jpg" id="Color"]
+[ext_resource type="Texture2D" path="res://assets/textures/PaintedPlaster010/NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" path="res://assets/textures/PaintedPlaster010/Roughness.jpg" id="Roughness"]
+
+[resource]
+resource_name = "plaster_olive"
+albedo_texture = ExtResource("Color")
+albedo_color = Color(0.75, 0.68, 0.5, 1)
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+normal_scale = 1.0
+roughness_texture = ExtResource("Roughness")
+uv1_scale = Vector3(0.32, 0.32, 0.32)
+uv1_triplanar = true
+uv1_world_triplanar = true

@@ -12,13 +12,44 @@ extends PrimitiveMesh
 		bevel = value
 		request_update()
 
+# Every box has the same corners and triangles, only stretched. There are
+# thousands of them, so this is worked out once. Filled in by _prepare().
+static var _corners := PackedVector3Array()
+static var _normals := PackedVector3Array()
+static var _tangents := PackedFloat32Array()
+static var _indices := PackedInt32Array()
+
 
 func _create_mesh_array() -> Array:
+	if _indices.is_empty():
+		_prepare()
 	var half := size / 2.0
 	var cut := minf(bevel, minf(half.x, minf(half.y, half.z)) * 0.95)
+	var inner := half - Vector3.ONE * cut
+	var points := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	points.resize(24)
+	uvs.resize(24)
+	for i in 24:
+		var at := _corners[i] * inner + _normals[i] * cut
+		points[i] = at
+		# Three points per corner: facing X, Y and Z.
+		var axis := i % 3
+		uvs[i] = Vector2(at.z if axis == 0 else at.x, -at.z if axis == 1 else -at.y)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_NORMAL] = _normals
+	arrays[Mesh.ARRAY_TANGENT] = _tangents
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = _indices
+	return arrays
+
+
+static func _prepare() -> void:
+	var corners := PackedVector3Array()
 	var points := PackedVector3Array()
 	var normals := PackedVector3Array()
-	var uvs := PackedVector2Array()
 	var tangents := PackedFloat32Array()
 	var indices := PackedInt32Array()
 	var ids := {}
@@ -28,14 +59,12 @@ func _create_mesh_array() -> Array:
 			for z: int in [-1, 1]:
 				var corner := Vector3i(x, y, z)
 				for axis in 3:
-					var at := Vector3(corner) * (half - Vector3.ONE * cut)
-					at[axis] = corner[axis] * half[axis]
 					var normal := Vector3.ZERO
 					normal[axis] = corner[axis]
-					ids[[corner, axis]] = points.size()
-					points.append(at)
+					ids[[corner, axis]] = corners.size()
+					corners.append(Vector3(corner))
 					normals.append(normal)
-					uvs.append(Vector2(at.z if axis == 0 else at.x, -at.z if axis == 1 else -at.y))
+					points.append(Vector3(corner) * 0.8 + normal * 0.2)
 					var along := Vector3.BACK if axis == 0 else Vector3.RIGHT
 					tangents.append_array([along.x, along.y, along.z, 1.0])
 	var add := func(shape: Array) -> void:
@@ -73,11 +102,7 @@ func _create_mesh_array() -> Array:
 			for z: int in [-1, 1]:
 				var corner := Vector3i(x, y, z)
 				add.call([ids[[corner, 0]], ids[[corner, 1]], ids[[corner, 2]]])
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = points
-	arrays[Mesh.ARRAY_NORMAL] = normals
-	arrays[Mesh.ARRAY_TANGENT] = tangents
-	arrays[Mesh.ARRAY_TEX_UV] = uvs
-	arrays[Mesh.ARRAY_INDEX] = indices
-	return arrays
+	_corners = corners
+	_normals = normals
+	_tangents = tangents
+	_indices = indices
