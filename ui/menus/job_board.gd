@@ -4,9 +4,11 @@ extends VBoxContainer
 @export var heist: Node
 
 var _jobs: Dictionary[StringName, Button] = {}
+var _nights: Array[Button] = []
 var _prep: Dictionary[StringName, Button] = {}
 
 @onready var job_row: GridContainer = $Jobs
+@onready var night_row: HBoxContainer = $Nights
 @onready var about: Label = $About
 @onready var dares: RichTextLabel = $Dares
 @onready var fund: Label = $Fund
@@ -20,6 +22,12 @@ func _ready() -> void:
 		button.pressed.connect(func() -> void: heist.choose_job(id))
 		job_row.add_child(button)
 		_jobs[id] = button
+	for level in Nights.ALL.size():
+		var button := _button(Nights.ALL[level].name, 30)
+		button.add_theme_font_size_override("font_size", 13)
+		button.pressed.connect(func() -> void: heist.choose_night(level))
+		night_row.add_child(button)
+		_nights.append(button)
 	for id in Jobs.PREP:
 		var button := _button("%s   %s\n%s" % [Jobs.PREP[id][0], Jobs.money(Jobs.PREP[id][2]), Jobs.PREP[id][1]], 52)
 		button.add_theme_font_size_override("font_size", 12)
@@ -36,9 +44,15 @@ func _process(_delta: float) -> void:
 		_jobs[id].disabled = not multiplayer.is_server() and heist.job != id
 	var left: int = heist.fund - Jobs.price(heist.prep)
 	about.text = "%s\nBags: %d of %d.  Pays x%s.%s" % [heist.contract().description, heist.bags_needed(),
-			heist.bags_in_level(), heist.contract().pay,
-			"" if multiplayer.is_server() else "  The host picks the job."]
-	dares.text = "DARES, %s each\n" % Jobs.money(Dares.pay(heist.job))
+			heist.bags_in_level(), snappedf(heist.pay_rate(), 0.01),
+			"" if multiplayer.is_server() else "  The host picks."]
+	about.text += "\n%s: %s." % [heist.tonight().name, heist.tonight().about]
+	var best := Nights.best(heist.job, heist.jobs_done)
+	for level in _nights.size():
+		_nights[level].set_pressed_no_signal(heist.night == level)
+		_nights[level].disabled = not multiplayer.is_server() and heist.night != level
+		_nights[level].text = "%s  x%s%s" % [Nights.ALL[level].name, Nights.ALL[level].pay, "  DONE" if level <= best else ""]
+	dares.text = "DARES, %s each\n" % Jobs.money(Dares.pay(heist))
 	for id: StringName in Dares.BY_JOB[heist.job]:
 		dares.text += "%s  %s: %s\n" % ["[color=#a6ff4d]DONE[/color]" if Dares.is_done(id, heist.job, heist.jobs_done) else "[color=#9a9c98]OPEN[/color]",
 				Dares.ALL[id][0], Dares.text(id, heist.job)]

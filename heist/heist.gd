@@ -65,6 +65,8 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 		job = value
 		if is_node_ready():
 			_use_site()
+## How hard tonight is. See Nights.
+@export var night := 0
 ## What the crew bought for the next job. Always assign a new array.
 @export var prep: Array = []
 ## The crew's money, kept on the host's computer.
@@ -263,6 +265,22 @@ func contract() -> Job:
 	return Jobs.find(job)
 
 
+## The numbers of tonight. See Nights.
+func tonight() -> Dictionary:
+	return Nights.ALL[night]
+
+
+## What everything is multiplied by: the job and the night.
+func pay_rate() -> float:
+	return contract().pay * tonight().pay
+
+
+## Only the host picks the night, like the job.
+func choose_night(level: int) -> void:
+	if multiplayer.is_server() and in_hideout() and level >= 0 and level < Nights.ALL.size():
+		night = level
+
+
 func has_prep(id: StringName) -> bool:
 	return id in prep
 
@@ -317,8 +335,12 @@ func _heard_buying() -> void:
 func _use_prep() -> void:
 	fund -= Jobs.price(prep)
 	CrewFund.store(fund, jobs_done)
-	police.extra_officers = contract().extra_officers
-	police.head_start = -contract().faster_police + (25.0 if has_prep(&"jammer") else 0.0) + _crew_sum("police_delay")
+	police.extra_officers = contract().extra_officers + tonight().officers
+	police.heavies_from = tonight().heavies_from
+	police.toughness = [tonight().damage, tonight().health]
+	for guard in here(&"guards"):
+		guard.eyes = tonight().eyes
+	police.head_start = -contract().faster_police - tonight().early + (25.0 if has_prep(&"jammer") else 0.0) + _crew_sum("police_delay")
 	if contract().on_edge:
 		heat.add(heat.suspicious_at)
 	if has_prep(&"code"):
@@ -359,10 +381,11 @@ func _get_paid() -> void:
 			fines += HUSH_MONEY
 			bill.hush += HUSH_MONEY
 	take = _worth_in_van()
-	fund += take + bill.dares.size() * Dares.pay(job)
+	fund += take + bill.dares.size() * Dares.pay(self)
 	var done := jobs_done.duplicate()
 	for id: StringName in bill.dares:
 		Dares.mark(id, job, done)
+	Nights.mark(job, night, done)
 	done[job] = done.get(job, 0) + 1
 	if read_everything():
 		done["scoop_" + site.name.to_lower()] = 1
@@ -386,7 +409,7 @@ func _worth_in_van() -> int:
 	var total := 0
 	for bag in _loot_in_zone():
 		total += Jobs.worth(bag.contents)
-	return maxi(int(total * contract().pay * (1.0 + _crew_sum("pay_bonus"))) + pocketed - fines, 0)
+	return maxi(int(total * pay_rate() * (1.0 + _crew_sum("pay_bonus"))) + pocketed - fines, 0)
 
 
 ## Adds up one number of everyone's role, and what the crew bought.

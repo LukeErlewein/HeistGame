@@ -28,8 +28,8 @@ const LOOSE_CASH := 1500
 const PAY := 4000
 
 
-static func pay(job: StringName) -> int:
-	return int(PAY * Jobs.find(job).pay)
+static func pay(heist: Node) -> int:
+	return int(PAY * heist.pay_rate())
 
 
 static func text(id: StringName, job: StringName) -> String:

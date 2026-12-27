@@ -150,6 +150,8 @@ var _walking_to := Vector3.INF
 var _down_for := 0.0
 var _state_time := 0.0
 var _look_time := 0.0
+## How fast they notice, on top of everything else. Host only, set by the Heist.
+var eyes := 1.0
 var _look_yaw := 0.0
 var _stuck_time := 0.0
 var _walked := 0.0
@@ -203,6 +205,7 @@ func reset() -> void:
 	noticed = {}
 	velocity = Vector3.ZERO
 	can_be_shoved = true
+	eyes = 1.0
 	health = max_health
 	was_found = false
 	radio_call = -1
@@ -531,7 +534,7 @@ func _look(delta: float) -> void:
 				rate *= crouch_multiplier
 			if player.net_torch:
 				rate *= 1.4
-			rate *= player.role().guard_visibility
+			rate *= player.role().guard_visibility * eyes
 			if player.looks_innocent():
 				rate *= player.role().lost_visibility
 			if on_edge:

@@ -41,7 +41,7 @@ func _process(_delta: float) -> void:
 	for id in ["PawnShop", "Bank"]:
 		$Decor/City.get_node(id).material_override = TARGET if heist.contract().site == StringName(id) else REST
 	job_sign.text = heist.contract().display_name
-	job_text.text = "%d bags\npays x%s\n%d prepared" % [heist.bags_needed(), heist.contract().pay, heist.prep.size()]
+	job_text.text = "%d bags, pays x%s\n%s\n%d prepared" % [heist.bags_needed(), snappedf(heist.pay_rate(), 0.01), heist.tonight().name.to_lower(), heist.prep.size()]
 	van_sign.text = "START THE JOB" if not Network.in_session or multiplayer.is_server() else "HOST DRIVES"
 	for trophy in trophies.get_children():
 		trophy.visible = _has_done(trophy.name.to_lower())

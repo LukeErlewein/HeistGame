@@ -60,6 +60,7 @@ The crew arrives as customers. Public places are safe until someone wears a mask
 - Failing loses the prep and loot, never weapons or gear.
 - A shared crew fund pays for prep and for upgrades that help every role.
 - Dares are side bets that give a reason to play a job again in another way.
+- The host picks how bad the night is (slow, busy, bad). A worse night means sharper guards and more, tougher police, and pays up to 2.25 times as much. Its numbers are in `heist/nights.gd`.
 
 ### Levels
 

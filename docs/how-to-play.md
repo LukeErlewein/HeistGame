@@ -41,6 +41,16 @@ The gold, the bullion, the diamonds and the relic are worth the most, and the ti
 | Pay the camera man | $5,000 | Cameras and lasers are off for the first 75 seconds |
 | Diamond drill bit | $6,000 | The vault drill is twice as fast and never jams |
 
+### How bad is the night?
+
+Next to the job, the host picks the night. A worse night pays more for every bag and dare. The board shows which ones you got away with.
+
+| Night | Pays | What changes |
+|---|---|---|
+| Slow night | x1 | Nothing |
+| Busy night | x1.5 | Guards notice you a fifth faster. Police come 6 s sooner, with one more officer, who hits harder and takes more |
+| Bad night | x2.25 | Guards notice you almost half as fast again. Police come 10 s sooner, with two more officers, and heavies from the first wave |
+
 ### Dares
 
 Each job has three side bets. They are listed on the job board and in the top right corner during the job, and crossed out once they are lost. Each one you keep pays $4,000 times the job's pay, and gets a tick on the board.

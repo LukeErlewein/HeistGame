@@ -72,9 +72,12 @@ properties/20/replication_mode = 2
 properties/21/path = NodePath(".:dares_lost")
 properties/21/spawn = true
 properties/21/replication_mode = 2
-properties/22/path = NodePath(".:result")
+properties/22/path = NodePath(".:night")
 properties/22/spawn = true
 properties/22/replication_mode = 2
+properties/23/path = NodePath(".:result")
+properties/23/spawn = true
+properties/23/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="HeatReplication"]
 properties/0/path = NodePath(".:value")

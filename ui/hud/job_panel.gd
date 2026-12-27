@@ -18,7 +18,7 @@ func _draw() -> void:
 		plate(Rect2(right - 230, 14, 230, 62), AMBER, true)
 		words("CREW FUND", Vector2(right - 216, 20), 12, DIM)
 		words(Jobs.money(heist.fund), Vector2(right - 16, 32), 28, ACID, READOUT, true)
-		words("Next: " + heist.contract().display_name, Vector2(right - 16, 82), 13, BONE, MENU, true)
+		words("Next: %s, %s" % [heist.contract().display_name, heist.tonight().name.to_lower()], Vector2(right - 16, 82), 13, BONE, MENU, true)
 		return
 	plate(Rect2(right - 230, 14, 230, 82), AMBER, true)
 	words("BAGS IN THE VAN", Vector2(right - 216, 19), 12, DIM)

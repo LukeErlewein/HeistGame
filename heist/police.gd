@@ -22,6 +22,8 @@ const OFFICER := preload("res://npcs/police/officer.tscn")
 ## wave, and officers added to every wave.
 var head_start := 0.0
 var extra_officers := 0
+## Host only, set by the Heist: how hard officers hit and how much they take.
+var toughness := [1.0, 1.0]
 ## Host only, set by the Heist. The police take it slower with hostages inside.
 var hostages := 0
 
@@ -53,6 +55,8 @@ func reset() -> void:
 		officer.queue_free()
 	head_start = 0.0
 	extra_officers = 0
+	toughness = [1.0, 1.0]
+	heavies_from = 2
 	_countdown = delay
 	arriving_in = -1
 	delay_used = false
@@ -104,7 +108,7 @@ func update(delta: float, alarm: bool, last_seen: Vector3, gunfire := false) -> 
 		for i in count:
 			_sent += 1
 			var point: Node3D = spawn_points.get_child(i % spawn_points.get_child_count())
-			var officer := spawner.spawn({"number": _sent, "unit": _unit_for(i) if gunfire else 0,
+			var officer := spawner.spawn({"number": _sent, "unit": _unit_for(i) if gunfire else 0, "tough": toughness,
 					"position": point.global_position + Vector3(0, 0, floorf(i / 2.0) * 1.1)})
 			officer_arrived.emit(officer)
 			officer.respond(last_seen)
@@ -129,4 +133,6 @@ func _create_officer(data: Dictionary) -> Node:
 	officer.position = data.position
 	officer.routes = routes
 	officer.make_unit(data.unit)
+	officer.shot_damage *= data.tough[0]
+	officer.max_health *= data.tough[1]
 	return officer
