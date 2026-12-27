@@ -5,6 +5,11 @@ extends CharacterBody3D
 const COLORS: Array[Color] = [
 	Color("ff8c1f"), Color("6dff2e"), Color("e6f0ff"), Color("ff3a22"),
 ]
+const LIGHTS: Array[String] = ["visor_light", "chest_light", "back_light"]
+const PLATES: Array[String] = [
+	"chest_plate", "belly_plate", "back_plate", "shoulder_l", "shoulder_r", "forearm_l", "forearm_r",
+	"thigh_plate_l", "thigh_plate_r", "knee_l", "knee_r", "shin_l", "shin_r", "visor",
+]
 const STAND_HEIGHT := 1.8
 const CROUCH_HEIGHT := 1.1
 const EYE_OFFSET := 0.15
@@ -34,6 +39,12 @@ const LANDING_NOISE := 6.0
 @export var net_crouching := false
 ## 0: not busy, 1: a quiet job such as a lock, 2: a loud one.
 @export var net_working := 0
+## Crew members look like anyone else until they put their visor down.
+@export var net_masked := false:
+	set(value):
+		if value != net_masked and is_node_ready():
+			Sound.play_at(&"mask", head.global_position)
+		net_masked = value
 @export var net_torch := false:
 	set(value):
 		if value != net_torch and is_node_ready():
@@ -54,11 +65,15 @@ var _walked := 0.0
 var _walked_from := Vector3.ZERO
 var _dropping := false
 var _uniformed := false
+var _dressed_as := []
+var _next_shout := 0.0
 var _work_sounds: Array[AudioStreamPlayer3D] = []
 ## Only used when these are set to "Press once".
 var _crouch_on := false
 var _sprint_on := false
 var _tilt := 0.0
+## Extra roll of the view, from the arms.
+var sway := 0.0
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
@@ -94,7 +109,8 @@ func _ready() -> void:
 	# Teammates use this to free an arrested player.
 	interactable.condition = func(rescuer: Node3D, option: StringName) -> bool:
 		return rescuer.can_act() and (is_down() if option == &"revive" else is_arrested())
-	interactable.interacted.connect(func(_rescuer: Node3D, option: StringName) -> void:
+	interactable.interacted.connect(func(rescuer: Node3D, option: StringName) -> void:
+		heist.tally(rescuer, "saves")
 		if option == &"revive":
 			vitals.revive()
 		else:
@@ -124,7 +140,7 @@ func role_id() -> StringName:
 
 
 func role() -> Role:
-	return Roles.find(role_id())
+	return Upgrades.on(Roles.find(role_id()), heist.jobs_done)
 
 
 ## Whether they can do anything: in the heist, on their feet, not under arrest.
@@ -214,6 +230,15 @@ func _move(delta: float) -> void:
 	var has_control := has_control() and can_act()
 	if has_control and Input.is_action_just_pressed("flashlight"):
 		net_torch = not net_torch
+	if has_control and Input.is_action_just_pressed("mask"):
+		wear_mask(not net_masked)
+	if has_control and Input.is_action_just_pressed("power"):
+		_request_power.rpc_id(1)
+	_next_shout -= delta
+	if has_control and Input.is_action_just_pressed("shout") and _next_shout <= 0.0:
+		_next_shout = 0.9
+		arms.show_shout()
+		_request_shout.rpc_id(1, -camera.global_basis.z)
 	var wants_crouch := has_control and Input.is_action_pressed("crouch")
 	if Settings.get_value("toggle_crouch"):
 		if has_control and Input.is_action_just_pressed("crouch"):
@@ -227,22 +252,28 @@ func _move(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	elif has_control and Input.is_action_just_pressed("jump"):
-		velocity.y = jump_velocity
+		velocity.y = jump_velocity * sqrt(role().jump)
 
 	var input := Vector2.ZERO
 	if has_control:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var speed := walk_speed
+	var hurry := 1.3 if vitals.rushing else 1.0
+	var speed := walk_speed * role().walk_speed * hurry
 	var loot := carried_loot()
 	if loot:
 		speed = role().safe_speed if loot.is_safe else role().bag_speed
+		speed *= hurry
 		if crouching:
 			speed = minf(speed, role().crouch_speed)
+		elif _runs_with_loot() and has_control and _wants_sprint(input):
+			speed = sprint_speed * 0.8 * hurry
 	elif crouching:
 		speed = role().crouch_speed
 	elif has_control and not arms.aiming and _wants_sprint(input):
-		speed = sprint_speed
+		speed = sprint_speed * role().sprint_speed * hurry
 	speed *= arms.move_speed()
+	if vitals.shocked:
+		speed *= 0.15
 
 	var target := basis * Vector3(input.x, 0, input.y) * speed
 	var rate := acceleration if is_on_floor() else air_acceleration
@@ -254,6 +285,11 @@ func _move(delta: float) -> void:
 	if position.y < FALL_LIMIT:
 		position = heist.home_of(slot).origin
 		velocity = Vector3.ZERO
+
+
+## Most people can only trudge along with a bag.
+func _runs_with_loot() -> bool:
+	return vitals.using(Role.Power.BULLDOZE) or (role_id() == &"driver" and not carried_loot().is_safe)
 
 
 func _wants_sprint(input: Vector2) -> bool:
@@ -275,6 +311,42 @@ func _follow_network(delta: float) -> void:
 	rotation.y = lerp_angle(rotation.y, net_yaw, weight)
 	head.rotation.x = lerp_angle(head.rotation.x, net_pitch, weight)
 	crouching = net_crouching
+
+
+## Only call this on the machine that owns the player.
+func wear_mask(on: bool) -> void:
+	if on != net_masked:
+		net_masked = on
+		arms.show_mask(on)
+
+
+## Whether anyone can see at a glance what they are here for.
+func looks_like_a_robber() -> bool:
+	return net_masked or is_carrying() or (arms.net_hands != 0 and not arms.weapon().harmless)
+
+
+## Nothing about them stands out, so in a public place nobody minds them.
+func looks_innocent() -> bool:
+	return not looks_like_a_robber() and net_working == 0 and not crouching
+
+
+@rpc("authority", "call_local", "reliable")
+func _request_shout(direction: Vector3) -> void:
+	if multiplayer.is_server() and can_act() and heist.started and direction.is_finite():
+		heist.shout(self, direction.normalized())
+		_hear_shout.rpc(net_masked)
+
+
+@rpc("authority", "call_local", "reliable")
+func _request_power() -> void:
+	if multiplayer.is_server():
+		vitals.use_power()
+
+
+@rpc("any_peer", "call_local", "unreliable")
+func _hear_shout(angry: bool) -> void:
+	if multiplayer.get_remote_sender_id() == 1:
+		Sound.play_at(&"shout" if angry else &"psst", head.global_position, 0.0, 1.22 if slot % 2 else 0.98)
 
 
 ## What a guard would not do. Gives a uniform away (see disguise.gd).
@@ -331,16 +403,16 @@ func _make_noise(delta: float) -> void:
 		_falling = true
 	elif _falling and moved.y > -0.5:
 		_falling = false
-		get_tree().call_group("ears", "hear", position, LANDING_NOISE)
+		get_tree().call_group("ears", "hear", position, LANDING_NOISE * role().step_noise)
 
 	_step_time += delta
 	if _step_time < 0.4 or crouching or _ground_speed < 1.2:
 		return
 	_step_time = 0.0
-	if heist.in_uniform(self) and not looks_suspicious():
-		return  # Just a colleague walking by.
+	if heist.tolerates(self) or (heist.in_uniform(self) and not looks_suspicious()):
+		return  # Just a customer, or a colleague, walking by.
 	var radius := SPRINT_NOISE if _ground_speed > (walk_speed + sprint_speed) / 2.0 else WALK_NOISE
-	get_tree().call_group("ears", "hear", position, radius)
+	get_tree().call_group("ears", "hear", position, radius * role().step_noise)
 
 
 func _update_height(delta: float) -> void:
@@ -351,7 +423,7 @@ func _update_height(delta: float) -> void:
 	var eyes := 0.45 if is_down() else height - EYE_OFFSET
 	head.position.y = move_toward(head.position.y, eyes, 5.0 * delta)
 	_tilt = move_toward(_tilt, 0.5 if is_down() else 0.0, 2.0 * delta)
-	camera.rotation.z = _tilt
+	camera.rotation.z = _tilt + sway
 
 
 ## The lights on a player's clothes and the tint of their jacket show who it is.
@@ -362,22 +434,55 @@ func _dress() -> void:
 	glow.emission_enabled = true
 	glow.emission = color
 	glow.emission_energy_multiplier = 2.2
-	rig.recolor(["visor_light", "chest_light", "back_light"], glow)
+	rig.recolor(LIGHTS, glow)
 	var jacket: StandardMaterial3D = load("res://assets/surfaces/jacket.tres").duplicate()
 	jacket.albedo_color = Color(3.4, 3.2, 2.8) if _uniformed else Color(1.5, 1.4, 1.3).lerp(color * 2.2, 0.35)
 	rig.recolor(["jacket", "collar"], jacket)
 	$NameTag.modulate = color.lightened(0.4)
+	# Without the visor and the armor they pass for a customer.
+	var plain := not net_masked or _uniformed
+	var bare: StandardMaterial3D = null
+	if plain:
+		bare = StandardMaterial3D.new()
+		bare.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		bare.albedo_color.a = 0.0
+	rig.recolor(PLATES, bare)
+	if plain:
+		rig.recolor(LIGHTS, bare)
+
+
+## Small things others should see this player do.
+enum Act { RELOAD, THROW, SHOUT, SWING, MASK, GRAB, FLINCH }
+
+
+@rpc("authority", "call_remote", "unreliable")
+func act_out(what: Act, seconds := 0.0) -> void:
+	match what:
+		Act.RELOAD:
+			rig.gesture(&"Pistol_Reload", clampf(seconds, 0.4, 6.0))
+		Act.THROW:
+			rig.gesture(&"OverhandThrow", 0.9, 0.0, 0.0, true)
+		Act.SHOUT:
+			rig.gesture(&"Interact", 0.9)
+		Act.SWING:
+			rig.gesture(&"Melee_Hook", 0.6, 0.0, 0.0, true)
+		Act.MASK:
+			rig.gesture(&"Idle_TalkingPhone", 0.7, 0.4, 0.9)
+		Act.GRAB:
+			rig.gesture(&"PickUp_Table", 0.7, 0.0, 0.0, true)
 
 
 ## What others see of this player. Works from how far they really moved.
 func _animate(delta: float) -> void:
 	if is_multiplayer_authority():
 		return
-	if heist.in_uniform(self) != _uniformed:
-		_uniformed = not _uniformed
+	var clothes := [heist.in_uniform(self), net_masked]
+	if clothes != _dressed_as:
+		_dressed_as = clothes
+		_uniformed = clothes[0]
 		_dress()
 	# Each role wears gear of its own, named after the role. A uniform hides it.
-	var id := "" if _uniformed else String(role_id())
+	var id := "" if _uniformed or not net_masked else String(role_id())
 	for gear in rig.extras:
 		rig.extras[gear].visible = id != "" and String(gear).begins_with(id + "_")
 	_shown_speed = lerpf(_shown_speed, _real_speed, 1.0 - exp(-12.0 * delta))

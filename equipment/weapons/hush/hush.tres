@@ -20,3 +20,5 @@ reload_time = 1.4
 noise = 5.0
 recoil = 0.7
 zoom = 1.35
+drift = 0.1
+throws_casings = true

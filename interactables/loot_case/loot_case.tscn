@@ -119,12 +119,6 @@ mesh = SubResource("Art1")
 [node name="BagSpawn" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.75)
 
-[node name="Label" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-pixel_size = 0.003
-billboard = 1
-outline_size = 10
-
 [node name="Interactable" type="Node3D" parent="."]
 script = ExtResource("2")
 options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option1"), SubResource("Option2")])

@@ -127,7 +127,7 @@ func _can_use(_player: Node3D, option: StringName) -> bool:
 	return true
 
 
-func _on_interacted(_player: Node3D, option: StringName) -> void:
+func _on_interacted(player: Node3D, option: StringName) -> void:
 	match option:
 		&"combination":
 			heist.use_story(heist.vault_story())
@@ -137,7 +137,7 @@ func _on_interacted(_player: Node3D, option: StringName) -> void:
 		&"drill":
 			_drilled = 0.0
 			_jam_at.clear()
-			for i in (0 if heist.has_prep(&"drill") else jams):
+			for i in (0 if heist.has_prep(&"drill") or player.role_id() == &"safecracker" else jams):
 				_jam_at.append(drill_time * (i + randf_range(0.35, 0.85)) / jams)
 			drill = Drill.RUNNING
 		&"unjam":

@@ -25,7 +25,7 @@ var heist: Node
 
 func _ready() -> void:
 	interactable.enabled = not open
-	interactable.interacted.connect(func(_player: Node3D, _option: StringName) -> void: _empty())
+	interactable.interacted.connect(func(player: Node3D, _option: StringName) -> void: _empty(player.role().cash))
 
 
 func _process(delta: float) -> void:
@@ -37,6 +37,6 @@ func reset() -> void:
 
 
 ## Host only.
-func _empty() -> void:
+func _empty(luck: float) -> void:
 	open = true
-	heist.pocketed += snappedi(randi_range(least, most), 100)
+	heist.pocketed += snappedi(int(randi_range(least, most) * luck), 100)

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://equipment/weapons/toll/toll.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+display_name = "Toll"
+description = "The Driver's long rifle. Slow and heavy, but one shot to the head ends the conversation. Look down the scope."
+slot = 0
+roles = Array[StringName]([&"driver"])
+sound = &"shot_heavy"
+damage = 62.0
+headshot = 3.5
+spread = 0.35
+fire_time = 0.95
+magazine = 5
+spare = 30
+reload_time = 2.4
+noise = 50.0
+recoil = 4.6
+drift = 0.15
+zoom = 3.6
+move_speed = 0.9
+throws_casings = true

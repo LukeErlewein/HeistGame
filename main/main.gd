@@ -157,12 +157,18 @@ func _set_menu_enabled(enabled: bool) -> void:
 	join_button.disabled = not enabled
 
 
+func _process(_delta: float) -> void:
+	info.visible = not crew_screen.visible and heist.in_hideout()
+	$UI/HUD/HeistHUD.modulate.a = 0.0 if crew_screen.visible else 1.0
+
+
 ## Names the keys the player really uses.
 func _show_keys() -> void:
 	%PauseHelpButton.text = Settings.with_keys("How to play ({help})")
 	%Controls.text = Settings.with_keys("""{move_forward} {move_left} {move_back} {move_right} move   {sprint} sprint
 {crouch} crouch   {jump} jump   {interact} use
-{gear} special move   {drop} drop loot   {gadget} gadget
+{gear} special move   {power} role power   {gadget} gadget
+{mask} mask   {shout} shout   {drop} drop loot
 {fire} shoot   {aim} aim   {reload} reload
 {weapon_main} {weapon_sidearm} weapons   {holster} put away""")
 
@@ -175,7 +181,6 @@ func _set_paused(paused: bool) -> void:
 
 ## Captured while playing, free while any menu is up.
 func _update_mouse() -> void:
-	info.visible = not crew_screen.visible
 	var in_menu := menu.visible or pause.visible or complete_screen.visible or crew_screen.visible \
 			or help_screen.visible or settings_screen.visible
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if in_menu else Input.MOUSE_MODE_CAPTURED
@@ -193,6 +198,9 @@ func _on_heist_ended() -> void:
 	else:
 		%ResultDetail.text = "The whole crew was arrested after %s, with %d of %d bags in the van.\nTip: free arrested teammates before going back for loot." % [
 				time, heist.bags_out, heist.bags_needed()]
+	if heist.bill.get("fines", 0) + heist.bill.get("hush", 0) > 0:
+		%ResultDetail.text += "\nTaken off: %s for doctors and damage, %s so nobody remembers a face." % [Jobs.money(heist.bill.fines), Jobs.money(heist.bill.hush)]
+	%ResultTable.fill(heist)
 	pause.hide()
 	complete_screen.show()
 	%RestartButton.visible = multiplayer.is_server()

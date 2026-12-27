@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://equipment/gear/ammo_clip/ammo_clip.gd" id="root_script"]
+[ext_resource type="Material" path="res://assets/surfaces/canvas.tres" id="art_surfaces_canvas"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/boots.tres" id="art_surfaces_boots"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="art_surfaces_glow_amber"]
+
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_canvas")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.17, 0.13, 0.08)
+bevel = 0.02
+
+
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.176, 0.05, 0.075)
+bevel = 0.012
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.034, 0.09, 0.05)
+bevel = 0.006
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.012, 0.02, 0.03)
+bevel = 0.004
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.08, 0.012, 0.006)
+bevel = 0.002
+
+
+[node name="AmmoClip" type="Node3D"]
+script = ExtResource("root_script")
+
+[node name="Body" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+
+[node name="Pouch" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+cast_shadow = 0
+mesh = SubResource("Art0")
+
+[node name="Flap" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.012)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Mag" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.9986, 0.0523, 0, -0.0523, 0.9986, 0, 0, 0, 1, -0.05, 0.1, -0.005)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Round" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.9986, 0.0523, 0, -0.0523, 0.9986, 0, 0, 0, 1, -0.05, 0.15, -0.005)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Mag2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.005)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Round2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.005)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Mag3" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.9986, -0.0523, 0, 0.0523, 0.9986, 0, 0, 0, 1, 0.05, 0.1, -0.005)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Round3" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.9986, -0.0523, 0, 0.0523, 0.9986, 0, 0, 0, 1, 0.05, 0.15, -0.005)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Tag" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.043)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Glow" type="OmniLight3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 0.35
+light_volumetric_fog_energy = 1.0
+omni_range = 1.4
+light_size = 0.25
+light_specular = 0.0

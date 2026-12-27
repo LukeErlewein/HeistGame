@@ -10,7 +10,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - One prototype step at a time (list in `docs/design.md`). Agree on a short plan before building a step.
 - Each step must work in multiplayer, including for someone who joins late.
 - Keep a scene and its script together in its feature folder.
-- Follow `docs/art-style.md`: wet cyberpunk city, dark steel, and light in amber, acid green and hot red. No pink, purple or cyan. Our own fonts. Ask before adding plugins or outside assets.
+- Follow `docs/art-style.md`: wet cyberpunk city, dark steel, and light in amber, acid green and hot red. No pink, purple or cyan. Each font has its own job, see the list there. Ask before adding plugins or outside assets.
 - Run the game and check for errors before saying something works. Say what couldn't be tested.
 - Say when to close or reload Godot before changing files it has open. The editor can overwrite outside changes to open scenes and `project.godot`.
 - Commit after each working step.

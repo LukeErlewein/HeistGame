@@ -34,10 +34,15 @@ func _physics_process(delta: float) -> void:
 		_update_host(delta)
 
 
+## How long this player takes for something, in seconds.
+func time_of(option: UseOption) -> float:
+	return option.hold_time * player.role().time_for(option)
+
+
 func progress() -> float:
 	if holding == null or holding.hold_time <= 0.0:
 		return 0.0
-	return minf(held_for / holding.hold_time, 1.0)
+	return minf(held_for / time_of(holding), 1.0)
 
 
 ## 0: not busy, 1: a quiet job, 2: a loud one. Everyone hears which.
@@ -70,6 +75,8 @@ func _update_local(delta: float) -> void:
 					break
 				holding = target.option_for(player, key)
 				held_for = 0.0
+				if holding.hold_time <= 0.0:
+					player.arms.show_grab()
 				_request_start.rpc_id(1, target.get_path(), key)
 				break
 
@@ -152,8 +159,8 @@ func _update_host(delta: float) -> void:
 	_host_noise_time -= delta
 	if _host_option.noise > 0.0 and _host_noise_time <= 0.0:
 		_host_noise_time = 1.0
-		get_tree().call_group("ears", "hear", player.global_position, _host_option.noise)
-	if _host_held_for >= _host_option.hold_time - TIME_SLACK:
+		get_tree().call_group("ears", "hear", player.global_position, _host_option.noise * player.role().force_noise)
+	if _host_held_for >= time_of(_host_option) - TIME_SLACK:
 		var used := _host_option
 		_host_option = null
 		_host_target.interacted.emit(player, used.id)

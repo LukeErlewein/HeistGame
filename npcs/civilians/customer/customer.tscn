@@ -1,0 +1,378 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://npcs/civilians/customer/customer.gd" id="1"]
+[ext_resource type="Script" path="res://characters/character_rig.gd" id="rig"]
+[ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="use"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="amber"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_white.tres" id="art_surfaces_glow_white"]
+[ext_resource type="Material" path="res://assets/surfaces/canvas.tres" id="art_surfaces_canvas"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_red.tres" id="art_surfaces_parts_red"]
+[ext_resource type="Material" path="res://assets/surfaces/leather.tres" id="art_surfaces_leather"]
+[ext_resource type="Material" path="res://assets/surfaces/dark_glass.tres" id="art_surfaces_dark_glass"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/boots.tres" id="art_surfaces_boots"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="art_surfaces_glow_amber"]
+
+[sub_resource type="CapsuleShape3D" id="Shape"]
+radius = 0.28
+height = 1.75
+
+[sub_resource type="Resource" id="TieFast"]
+script = ExtResource("opt")
+id = &"tie"
+key = &"interact"
+prompt = "Tie up"
+hold_time = 0.9
+roles = Array[StringName]([&"muscle", &"grifter"])
+
+[sub_resource type="Resource" id="Tie"]
+script = ExtResource("opt")
+id = &"tie"
+key = &"interact"
+prompt = "Tie up"
+hold_time = 1.8
+
+[sub_resource type="Resource" id="Release"]
+script = ExtResource("opt")
+id = &"release"
+key = &"gear"
+prompt = "Let the hostage go, in trade with the police"
+hold_time = 1.5
+
+[sub_resource type="TorusMesh" id="Band"]
+material = ExtResource("amber")
+inner_radius = 0.05
+outer_radius = 0.066
+rings = 16
+ring_segments = 6
+
+[sub_resource type="SceneReplicationConfig" id="Sync"]
+properties/0/path = NodePath(".:net_position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:net_yaw")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:state")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:pose")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[sub_resource type="PrimitiveMesh" id="Cls0"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.13, 0.012, 0.065)
+bevel = 0.004
+
+
+[sub_resource type="PrimitiveMesh" id="Cls1"]
+material = ExtResource("art_surfaces_glow_white")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.115, 0.003, 0.055)
+bevel = 0.001
+
+
+[sub_resource type="CylinderMesh" id="Cls2"]
+material = ExtResource("art_surfaces_canvas")
+top_radius = 0.09
+bottom_radius = 0.112
+height = 0.09
+radial_segments = 24
+
+
+[sub_resource type="PrimitiveMesh" id="Cls3"]
+material = ExtResource("art_surfaces_canvas")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.15, 0.012, 0.1)
+bevel = 0.005
+
+
+[sub_resource type="CylinderMesh" id="Cls4"]
+material = ExtResource("art_surfaces_parts_red")
+top_radius = 0.075
+bottom_radius = 0.118
+height = 0.11
+radial_segments = 24
+
+
+[sub_resource type="CylinderMesh" id="Cls5"]
+material = ExtResource("art_surfaces_leather")
+top_radius = 0.122
+bottom_radius = 0.122
+height = 0.035
+radial_segments = 24
+
+
+[sub_resource type="PrimitiveMesh" id="Cls6"]
+material = ExtResource("art_surfaces_dark_glass")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.05, 0.035, 0.008)
+bevel = 0.004
+
+
+[sub_resource type="PrimitiveMesh" id="Cls7"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.03, 0.006, 0.008)
+bevel = 0.002
+
+
+[sub_resource type="PrimitiveMesh" id="Cls8"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.005, 0.008, 0.11)
+bevel = 0.002
+
+
+[sub_resource type="PrimitiveMesh" id="Cls9"]
+material = ExtResource("art_surfaces_leather")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.09, 0.24, 0.3)
+bevel = 0.03
+
+
+[sub_resource type="PrimitiveMesh" id="Cls10"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.012, 0.13, 0.28)
+bevel = 0.005
+
+
+[sub_resource type="PrimitiveMesh" id="Cls11"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.008, 0.03, 0.04)
+bevel = 0.002
+
+
+[sub_resource type="PrimitiveMesh" id="Cls12"]
+material = ExtResource("art_surfaces_canvas")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.28, 0.38, 0.14)
+bevel = 0.05
+
+
+[sub_resource type="PrimitiveMesh" id="Cls13"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.2, 0.15, 0.04)
+bevel = 0.02
+
+
+[sub_resource type="PrimitiveMesh" id="Cls14"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.035, 0.24, 0.012)
+bevel = 0.004
+
+
+[sub_resource type="TorusMesh" id="Cls15"]
+material = ExtResource("art_surfaces_canvas")
+inner_radius = 0.085
+outer_radius = 0.14
+rings = 24
+ring_segments = 12
+
+
+[sub_resource type="PrimitiveMesh" id="Cls16"]
+material = ExtResource("art_surfaces_parts_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.035, 0.03, 0.02)
+bevel = 0.008
+
+
+[sub_resource type="PrimitiveMesh" id="Cls17"]
+material = ExtResource("art_surfaces_parts_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.05, 0.26, 0.01)
+bevel = 0.004
+
+
+[sub_resource type="PrimitiveMesh" id="Cls18"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.055, 0.03, 0.006)
+bevel = 0.002
+
+
+[node name="Customer" type="CharacterBody3D" groups=["heist_extras", "ears", "customers"]]
+collision_layer = 8
+collision_mask = 17
+script = ExtResource("1")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("Shape")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Rig" type="Node3D" parent="Body"]
+transform = Transform3D(-0.93, 0, 0, 0, 0.98, 0, 0, 0, -0.93, 0, 0, 0)
+script = ExtResource("rig")
+relaxed = true
+
+[node name="Tie" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.36)
+visible = false
+mesh = SubResource("Band")
+
+[node name="Mark" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+pixel_size = 0.0032
+billboard = 1
+outline_modulate = Color(0.02, 0.024, 0.028, 1)
+font_size = 64
+outline_size = 18
+
+[node name="Interactable" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("use")
+options = Array[ExtResource("opt")]([SubResource("TieFast"), SubResource("Tie"), SubResource("Release")])
+
+[node name="Agent" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.4
+target_desired_distance = 0.35
+radius = 0.3
+height = 1.75
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_interval = 0.05
+replication_config = SubResource("Sync")
+
+[node name="phone" type="Node3D" parent="Body/Rig"]
+metadata/bone = "hand_r"
+
+[node name="Slab" type="MeshInstance3D" parent="Body/Rig/phone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.485, -0.03)
+cast_shadow = 0
+mesh = SubResource("Cls0")
+
+[node name="Glass" type="MeshInstance3D" parent="Body/Rig/phone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.4775, -0.03)
+cast_shadow = 0
+mesh = SubResource("Cls1")
+
+[node name="cap_a" type="Node3D" parent="Body/Rig"]
+metadata/bone = "Head"
+
+[node name="Dome" type="MeshInstance3D" parent="Body/Rig/cap_a"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.83, -0.01)
+cast_shadow = 0
+mesh = SubResource("Cls2")
+
+[node name="Peak" type="MeshInstance3D" parent="Body/Rig/cap_a"]
+transform = Transform3D(1, 0, 0, 0, 0.9903, -0.1392, 0, 0.1392, 0.9903, 0, 1.795, 0.13)
+cast_shadow = 0
+mesh = SubResource("Cls3")
+
+[node name="beanie_b" type="Node3D" parent="Body/Rig"]
+metadata/bone = "Head"
+
+[node name="Knit" type="MeshInstance3D" parent="Body/Rig/beanie_b"]
+transform = Transform3D(1, 0, 0, 0, 0.9945, 0.1045, 0, -0.1045, 0.9945, 0, 1.83, -0.015)
+cast_shadow = 0
+mesh = SubResource("Cls4")
+
+[node name="Roll" type="MeshInstance3D" parent="Body/Rig/beanie_b"]
+transform = Transform3D(1, 0, 0, 0, 0.9945, 0.1045, 0, -0.1045, 0.9945, 0, 1.785, -0.01)
+cast_shadow = 0
+mesh = SubResource("Cls5")
+
+[node name="glasses_c" type="Node3D" parent="Body/Rig"]
+metadata/bone = "Head"
+
+[node name="Lens" type="MeshInstance3D" parent="Body/Rig/glasses_c"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034, 1.715, 0.125)
+cast_shadow = 0
+mesh = SubResource("Cls6")
+
+[node name="Lens2" type="MeshInstance3D" parent="Body/Rig/glasses_c"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.034, 1.715, 0.125)
+cast_shadow = 0
+mesh = SubResource("Cls6")
+
+[node name="Bridge" type="MeshInstance3D" parent="Body/Rig/glasses_c"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.722, 0.127)
+cast_shadow = 0
+mesh = SubResource("Cls7")
+
+[node name="Arm" type="MeshInstance3D" parent="Body/Rig/glasses_c"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.062, 1.722, 0.07)
+cast_shadow = 0
+mesh = SubResource("Cls8")
+
+[node name="Arm2" type="MeshInstance3D" parent="Body/Rig/glasses_c"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.062, 1.722, 0.07)
+cast_shadow = 0
+mesh = SubResource("Cls8")
+
+[node name="satchel_c" type="Node3D" parent="Body/Rig"]
+metadata/bone = "spine_02"
+
+[node name="Bag" type="MeshInstance3D" parent="Body/Rig/satchel_c"]
+transform = Transform3D(0.9976, -0.0698, 0, 0.0698, 0.9976, 0, 0, 0, 1, 0.2, 1, -0.03)
+cast_shadow = 0
+mesh = SubResource("Cls9")
+
+[node name="Flap" type="MeshInstance3D" parent="Body/Rig/satchel_c"]
+transform = Transform3D(0.9976, -0.0698, 0, 0.0698, 0.9976, 0, 0, 0, 1, 0.247, 1.05, -0.03)
+cast_shadow = 0
+mesh = SubResource("Cls10")
+
+[node name="Buckle" type="MeshInstance3D" parent="Body/Rig/satchel_c"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.256, 1, -0.03)
+cast_shadow = 0
+mesh = SubResource("Cls11")
+
+[node name="backpack_a" type="Node3D" parent="Body/Rig"]
+metadata/bone = "spine_03"
+
+[node name="Pack" type="MeshInstance3D" parent="Body/Rig/backpack_a"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, -0.2)
+cast_shadow = 0
+mesh = SubResource("Cls12")
+
+[node name="Pocket" type="MeshInstance3D" parent="Body/Rig/backpack_a"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.19, -0.28)
+cast_shadow = 0
+mesh = SubResource("Cls13")
+
+[node name="Strap" type="MeshInstance3D" parent="Body/Rig/backpack_a"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 1.36, 0.145)
+cast_shadow = 0
+mesh = SubResource("Cls14")
+
+[node name="Strap2" type="MeshInstance3D" parent="Body/Rig/backpack_a"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 1.36, 0.145)
+cast_shadow = 0
+mesh = SubResource("Cls14")
+
+[node name="scarf_d" type="Node3D" parent="Body/Rig"]
+metadata/bone = "spine_03"
+
+[node name="Wrap" type="MeshInstance3D" parent="Body/Rig/scarf_d"]
+transform = Transform3D(1, 0, 0, 0, 0.9945, -0.0993, 0, 0.1045, 0.9448, 0, 1.5, 0)
+mesh = SubResource("Cls15")
+
+[node name="tie_teller" type="Node3D" parent="Body/Rig"]
+metadata/bone = "spine_03"
+
+[node name="Knot" type="MeshInstance3D" parent="Body/Rig/tie_teller"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.47, 0.128)
+cast_shadow = 0
+mesh = SubResource("Cls16")
+
+[node name="Tie" type="MeshInstance3D" parent="Body/Rig/tie_teller"]
+transform = Transform3D(1, 0, 0, 0, 0.9976, 0.0698, 0, -0.0698, 0.9976, 0, 1.33, 0.15)
+cast_shadow = 0
+mesh = SubResource("Cls17")
+
+[node name="Badge" type="MeshInstance3D" parent="Body/Rig/tie_teller"]
+transform = Transform3D(0.9848, -0.0121, 0.1732, 0, 0.9976, 0.0698, -0.1736, -0.0687, 0.9824, 0.09, 1.36, 0.147)
+cast_shadow = 0
+mesh = SubResource("Cls18")

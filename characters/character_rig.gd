@@ -20,13 +20,15 @@ const HAIR: Array[String] = [
 const MOVES: Array[String] = ["res://assets/characters/moves_1.glb", "res://assets/characters/moves_2.glb"]
 ## How fast each walk covers ground, in meters per second, so feet don't slide.
 const PACE := {
-	&"Walk": 0.97, &"Jog_Fwd": 5.36, &"Sprint": 8.25,
+	&"Walk": 0.97, &"Walk_Formal": 0.95, &"Jog_Fwd": 5.36, &"Sprint": 8.25,
 	&"Crouch_Fwd": 0.75, &"Walk_Carry": 0.65,
 }
 
 @export var kind := Kind.MALE
 ## Another skin for an android, such as the police's black one.
 @export var shell: Material
+## Strolls like someone with nothing to hide.
+@export var relaxed := false
 
 var skeleton: Skeleton3D
 var player: AnimationPlayer
@@ -42,6 +44,7 @@ var extras: Dictionary[StringName, Node3D] = {}
 var _speed := 0.0
 var _hand: BoneAttachment3D
 var _aim: AimPose
+var _posture: Posture
 
 
 func _ready() -> void:
@@ -82,6 +85,8 @@ func _ready() -> void:
 	player.animation_finished.connect(_on_finished)
 	player.play(&"Idle")
 	player.seek(randf() * 2.0)
+	_posture = Posture.new()
+	skeleton.add_child(_posture)
 
 
 ## The skinned mesh of the body and its clothes.
@@ -143,7 +148,8 @@ func move(speed: float, crouching := false, carrying := false, idle := &"Idle") 
 	elif speed > 2.6:
 		id = &"Jog_Fwd"
 	elif speed > 0.2:
-		id = &"Walk"
+		id = &"Walk_Formal" if relaxed else &"Walk"
+	_posture.calm = move_toward(_posture.calm, 1.0 if id == idle and not String(id).begins_with("Crouch") and not String(id).begins_with("Fix") else 0.0, 0.06)
 	if player.current_animation != id:
 		player.play(id, 0.25)
 	player.speed_scale = speed / PACE[id] if id in PACE else 1.0
@@ -156,6 +162,16 @@ func play_once(id: StringName, speed := 1.0, hold := false) -> void:
 	player.play(id, 0.15)
 	if not hold and player.get_animation(id).loop_mode != Animation.LOOP_NONE:
 		push_warning("%s loops: call stop_action() to end it" % id)
+
+
+## A short movement of the arms while the legs go on. See posture.gd.
+func gesture(id: StringName, seconds: float, from := 0.0, to := 0.0, back := false) -> void:
+	_posture.gesture(player.get_animation(id), seconds, from, to, back)
+
+
+## The weapon they hold went off.
+func kick(strength := 1.0) -> void:
+	_posture.kick(strength)
 
 
 func stop_action() -> void:
@@ -184,6 +200,7 @@ func hold(scene: PackedScene) -> Node3D:
 	if _aim == null:
 		_aim = AimPose.new()
 		skeleton.add_child(_aim)
+		skeleton.move_child(_posture, -1)
 		_aim.setup(player.get_animation(&"Pistol_Aim_Neutral"))
 		_hand = BoneAttachment3D.new()
 		_hand.bone_name = "hand_r"

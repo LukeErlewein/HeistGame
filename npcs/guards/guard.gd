@@ -16,9 +16,15 @@ signal found_body
 signal radio_unanswered
 
 enum State { PATROL, SUSPICIOUS, SEARCH, CHASE, LEAVE, STUNNED, BROKEN, ERRAND }
+## Kinds of police. A SHIELD has to be flanked, and a SPARK shocks whoever it
+## gets close to, so they can hardly move for a moment.
+enum Unit { PATROL, HEAVY, SHIELD, SPARK }
 
 const EYE_HEIGHT := 1.65
 const BLOCKS_SIGHT := 1  # World only, so guards see through glass.
+const SHOCK_RANGE := 9.0
+const SHOCK_TIME := 2.4
+const SHOCK_PAUSE := 8.0
 const SUSPICIOUS_AT := 0.4
 const CATCH_DISTANCE := 1.1
 const MARKS := {
@@ -71,6 +77,7 @@ const RADIO_TIME := 18.0
 @export var sight_in_dark := 0.45
 @export_group("Fighting")
 @export var max_health := 100.0
+@export var unit := Unit.PATROL
 @export var shot_damage := 9.0
 ## Seconds between shots in a burst, shots in a burst, and the pause after it.
 @export var shot_time := 0.28
@@ -93,6 +100,8 @@ const RADIO_TIME := 18.0
 	set(value):
 		if value != state and is_node_ready() and value in SOUNDS:
 			Sound.play_at(SOUNDS[value], global_position)
+		if value != state and is_node_ready():
+			_act_out(value)
 		state = value
 ## How much each player has been noticed: network id -> 0 to 1.
 @export var noticed := {}
@@ -127,6 +136,7 @@ var _route: Array[Node] = []
 var _point := 0
 var _goal := Vector3.ZERO
 var _errand_left := 0.0
+var _shock_in := 0.0
 var _errand_yaw := 0.0
 var _target_id := 0
 var _visible_ids: Array[int] = []
@@ -160,6 +170,9 @@ var _is_holding := false
 
 
 func _ready() -> void:
+	for thing in rig.extras:
+		if String(thing).get_slice("_", 0) in ["shield", "spark", "heavy"]:
+			rig.extras[thing].visible = String(thing).begins_with(["patrol", "heavy", "shield", "spark"][unit] + "_")
 	_home = global_position
 	health = max_health
 	interactable.condition = _can_use
@@ -206,6 +219,22 @@ func send_to(post: Node3D, seconds: float) -> void:
 	_errand_left = seconds
 	noticed = {}
 	_enter(State.ERRAND)
+
+
+## Host only. Someone talked them into looking at something far away.
+func charm(player: Node3D, seconds: float) -> void:
+	var best: Node3D = null
+	for route in routes.get_children():
+		for point: Node3D in route.get_children():
+			if best == null or point.global_position.distance_to(player.global_position) > best.global_position.distance_to(player.global_position):
+				best = point
+	if best:
+		send_to(best, seconds)
+
+
+## Host only.
+func sees_through_glass(point: Vector3) -> bool:
+	return _has_line_to(point)
 
 
 ## Host only. Walk back to where they came from, then disappear.
@@ -273,16 +302,21 @@ func take_hit(player: Node3D, weapon: Weapon, where: Vector3) -> int:
 	if weapon.stun_time > 0.0:
 		stun(weapon.stun_time * stun_factor, unaware)
 		return 2
-	var amount := weapon.damage
+	var amount: float = weapon.damage * player.role().damage
 	if where.y - global_position.y > 1.5:
 		amount *= weapon.headshot
 	if unaware:
 		amount *= 2.0
+	if _shield_stops(player.global_position):
+		amount *= 0.12
+		_show_block.rpc()
 	health -= amount
 	if health <= 0.0:
 		var quietly := unaware and not weapon.is_loud()
 		_break(quietly)
+		player.heist.tally(player, "guards")
 		return 2
+	_flinch.rpc()
 	_target_id = player.name.to_int()
 	noticed[_target_id] = 1.0
 	_goal = player.global_position
@@ -309,14 +343,32 @@ func down_time() -> float:
 
 ## A bigger, tougher officer. Call before adding them, on every machine.
 func make_heavy() -> void:
-	max_health = 320.0
-	chase_speed = 3.6
-	shot_damage = 15.0
-	burst = 7
-	shot_time = 0.14
-	burst_pause = 2.0
-	stun_factor = 0.2
-	$Body.scale = Vector3.ONE * 1.14
+	make_unit(Unit.HEAVY)
+
+
+## What an officer is for. Call it before they enter the tree.
+func make_unit(kind: Unit) -> void:
+	unit = kind
+	match kind:
+		Unit.HEAVY:
+			max_health = 320.0
+			chase_speed = 3.6
+			shot_damage = 15.0
+			burst = 7
+			shot_time = 0.14
+			burst_pause = 2.0
+			stun_factor = 0.2
+			$Body.scale = Vector3.ONE * 1.14
+		Unit.SHIELD:
+			max_health = 110.0
+			chase_speed = 3.4
+			shot_damage = 8.0
+			burst = 2
+			shoot_range = 11.0
+		Unit.SPARK:
+			max_health = 100.0
+			chase_speed = 6.0
+			shot_damage = 7.0
 
 
 func is_down() -> bool:
@@ -333,6 +385,11 @@ func ignore(id: int, seconds: float) -> void:
 	noticed[id] = 0.0
 
 
+## Host only. The network id of whoever they are after.
+func target_id() -> int:
+	return _target_id
+
+
 ## Where the guard is heading, which is also where they last noticed someone.
 func goal() -> Vector3:
 	return _goal
@@ -341,6 +398,16 @@ func goal() -> Vector3:
 func _pick_route() -> void:
 	_route = routes.get_children().pick_random().get_children()
 	_point = 0
+
+
+## Host only. Someone called them over. They come, but think nothing of it.
+func come_and_look(where: Vector3) -> void:
+	if not active or arrests or state in [State.CHASE, State.LEAVE, State.STUNNED, State.BROKEN]:
+		return
+	_goal = where
+	_errand_yaw = rotation.y
+	_errand_left = 9.0
+	_enter(State.ERRAND)
 
 
 ## Host only. Something made a noise that carries `radius` meters.
@@ -377,6 +444,33 @@ func _physics_process(delta: float) -> void:
 	mark.modulate = Color("ff4a30") if state == State.CHASE else Color("ffb04a")
 
 
+## A shield covers the front, and only while they stand behind it.
+func _shield_stops(from: Vector3) -> bool:
+	var way := from - global_position
+	return unit == Unit.SHIELD and state != State.STUNNED \
+			and (-global_basis.z).angle_to(Vector3(way.x, 0, way.z)) < deg_to_rad(65.0)
+
+
+@rpc("authority", "call_local", "unreliable")
+func _show_block() -> void:
+	Sound.play_at(&"shield_hit", global_position + Vector3.UP * 1.2)
+
+
+@rpc("authority", "call_local", "unreliable")
+func _flinch() -> void:
+	rig.gesture(&"Hit_Chest", 0.45, 0.0, 0.0, true)
+
+
+## What a change of mind looks like. Runs on every machine.
+func _act_out(now: State) -> void:
+	if now == State.CHASE and not shooting:
+		rig.gesture(&"Interact", 0.9)
+	elif now == State.SUSPICIOUS:
+		rig.gesture(&"Idle_Torch", 1.6, 0.2, 1.4)
+	elif now == State.SEARCH:
+		rig.gesture(&"Idle_TalkingPhone", 2.4, 0.4, 2.4)
+
+
 ## Runs on every machine.
 func _animate(delta: float) -> void:
 	_shown_speed = lerpf(_shown_speed, _real_speed, 1.0 - exp(-12.0 * delta))
@@ -390,7 +484,10 @@ func _animate(delta: float) -> void:
 		rig.play_once(&"Death01", 1.4, true)
 	elif not down:
 		rig.stop_action()
-		rig.move(_shown_speed)
+		var idle := &"Idle"
+		if state in [State.PATROL, State.ERRAND] and not arrests:
+			idle = [&"Idle_FoldArms", &"Idle", &"Idle_Talking"][absi(roundi(position.x * 3.0 + position.z)) % 3] if state == State.PATROL else &"Idle_FoldArms"
+		rig.move(_shown_speed, false, false, idle)
 
 
 ## Runs on every machine, from how far they really moved.
@@ -424,6 +521,9 @@ func _look(delta: float) -> void:
 				rate *= crouch_multiplier
 			if player.net_torch:
 				rate *= 1.4
+			rate *= player.role().guard_visibility
+			if player.looks_innocent():
+				rate *= player.role().lost_visibility
 			if on_edge:
 				rate /= edgy_notice_time
 			level += rate * delta
@@ -468,12 +568,14 @@ func _run_radio(delta: float) -> void:
 
 func _can_see(player: Node3D) -> bool:
 	# The crew is safe at their own starting spot, so nobody is caught on arrival.
-	if player.is_at_spawn() or player.is_arrested() or player.is_down() or _ignored.get(player.name.to_int(), 0.0) > 0.0:
+	if player.vitals.using(Role.Power.FADE) or player.is_at_spawn() or player.is_arrested() or player.is_down() or _ignored.get(player.name.to_int(), 0.0) > 0.0:
 		return false
 	var offset := player.global_position - global_position
 	var flat := Vector3(offset.x, 0, offset.z)
 	# The police know every guard by name, so a uniform is no use against them.
 	if not arrests and state != State.CHASE and player.heist.fools(player, offset.length()):
+		return false
+	if state != State.CHASE and player.heist.tolerates(player):
 		return false
 	var dark: bool = in_dark and not player.net_torch
 	if offset.length() > sight_range * (sight_in_dark if dark else 1.0):
@@ -559,6 +661,12 @@ func _chase(spotted: Node3D, delta: float) -> void:
 
 func _shoot_at(target: Node3D, delta: float) -> void:
 	var distance := global_position.distance_to(target.global_position)
+	_shock_in -= delta
+	if unit == Unit.SPARK and distance < SHOCK_RANGE and _shock_in <= 0.0 and _aim_time > 0.9:
+		_shock_in = SHOCK_PAUSE
+		target.vitals.shock(SHOCK_TIME)
+		_show_shock.rpc(target.global_position + Vector3.UP * 1.1)
+		return
 	_aim_time += delta
 	_next_shot -= delta
 	if _aim_time < 0.7 or _next_shot > 0.0 or distance > shoot_range:
@@ -581,12 +689,25 @@ func _shoot_at(target: Node3D, delta: float) -> void:
 
 
 @rpc("authority", "call_local", "unreliable")
+func _show_shock(at: Vector3) -> void:
+	var from := global_position + Vector3.UP * 1.45 - global_basis.z * 0.5
+	Sound.play_at(&"zap", from)
+	rig.kick(2.0)
+	for i in 3:
+		var bend := from.lerp(at, 0.5) + Vector3(randf_range(-0.4, 0.4), randf_range(-0.3, 0.3), randf_range(-0.4, 0.4))
+		ShotEffects.tracer(get_parent(), from, bend, Color(1, 0.8, 0.4))
+		ShotEffects.tracer(get_parent(), bend, at, Color(1, 0.8, 0.4))
+
+
+@rpc("authority", "call_local", "unreliable")
 func _show_shot(at: Vector3) -> void:
 	var muzzle := global_position + Vector3.UP * 1.45 - global_basis.z * 0.6
 	Sound.play_at(&"shot_rifle" if arrests else &"shot_pistol", muzzle, -2.0, randf_range(0.9, 1.0))
 	ShotEffects.flash(rig)
+	rig.kick(1.4)
 	var beyond := muzzle + (at - muzzle) * 1.6
 	ShotEffects.tracer(get_parent(), muzzle, beyond, Color(1, 0.35, 0.25))
+	ShotEffects.near_miss(self, muzzle, beyond)
 
 
 func _most_noticed_visible() -> Node3D:

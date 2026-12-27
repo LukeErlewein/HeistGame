@@ -5,7 +5,7 @@ extends Control
 signal help_requested
 signal settings_requested
 
-enum Tab { JOB, ROLE, ARSENAL }
+enum Tab { JOB, ROLE, ARSENAL, UPGRADES }
 
 const BRIEFING := """Rob %s tonight. Get %d of its %d bags of loot to the van, then get everyone out.
 
@@ -23,8 +23,10 @@ var tab := Tab.JOB
 var _buttons: Dictionary[StringName, Button] = {}
 
 @onready var list: VBoxContainer = %RoleList
+@onready var card: Control = %RoleCard
 @onready var arsenal: Control = %Arsenal
 @onready var job_board: Control = %JobBoard
+@onready var upgrades: Control = %Upgrades
 @onready var start_button: Button = %StartButton
 @onready var wait_label: Label = %CrewWaitLabel
 
@@ -32,18 +34,24 @@ var _buttons: Dictionary[StringName, Button] = {}
 func _ready() -> void:
 	for id in Roles.ALL:
 		var button := Button.new()
-		button.custom_minimum_size = Vector2(0, 54)
-		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.custom_minimum_size = Vector2(190, 52)
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.toggle_mode = true
 		button.add_theme_font_size_override("font_size", 14)
-		button.pressed.connect(func() -> void: heist.choose_role(id))
+		button.pressed.connect(func() -> void:
+			heist.choose_role(id)
+			card.show_role(Roles.find(id)))
+		button.mouse_entered.connect(func() -> void: card.show_role(Roles.find(id)))
+		button.focus_entered.connect(func() -> void: card.show_role(Roles.find(id)))
 		list.add_child(button)
 		_buttons[id] = button
 	arsenal.heist = heist
 	job_board.heist = heist
+	upgrades.heist = heist
 	%JobTab.pressed.connect(show_tab.bind(Tab.JOB))
 	%RoleTab.pressed.connect(show_tab.bind(Tab.ROLE))
 	%ArsenalTab.pressed.connect(show_tab.bind(Tab.ARSENAL))
+	%UpgradesTab.pressed.connect(show_tab.bind(Tab.UPGRADES))
 	%LookAroundButton.pressed.connect(close)
 	Network.session_ended.connect(func(_reason: String) -> void: open = false)
 	show_tab(Tab.JOB)
@@ -67,11 +75,15 @@ func close() -> void:
 func show_tab(which: Tab) -> void:
 	tab = which
 	job_board.visible = tab == Tab.JOB
-	list.visible = tab == Tab.ROLE
+	%RolePage.visible = tab == Tab.ROLE
+	if tab == Tab.ROLE:
+		card.show_role(Roles.find(heist.roles.get(multiplayer.get_unique_id(), Roles.ALL.keys()[0])))
 	arsenal.visible = tab == Tab.ARSENAL
+	upgrades.visible = tab == Tab.UPGRADES
 	%JobTab.set_pressed_no_signal(tab == Tab.JOB)
 	%RoleTab.set_pressed_no_signal(tab == Tab.ROLE)
 	%ArsenalTab.set_pressed_no_signal(tab == Tab.ARSENAL)
+	%UpgradesTab.set_pressed_no_signal(tab == Tab.UPGRADES)
 
 
 ## Who is here and, for the host, the address friends should type.
@@ -93,9 +105,10 @@ func _process(_delta: float) -> void:
 	visible = Network.in_session and not heist.complete and (open or (heist.started and not heist.is_playing(me)))
 	if not visible:
 		return
-	if heist.started and tab == Tab.JOB:
+	if heist.started and tab in [Tab.JOB, Tab.UPGRADES]:
 		show_tab(Tab.ROLE)
 	%JobTab.visible = not heist.started
+	%UpgradesTab.visible = not heist.started
 	%LookAroundButton.visible = not heist.started
 	for id in _buttons:
 		var names := PackedStringArray()
@@ -104,7 +117,7 @@ func _process(_delta: float) -> void:
 				names.append("Player %d" % (player.slot + 1))
 		var role := Roles.find(id)
 		_buttons[id].text = role.display_name \
-				+ (" (%s)" % ", ".join(names) if names else "") + "\n" + role.description
+				+ "\n" + (", ".join(names) if names else role.motto)
 		_buttons[id].disabled = not heist.is_role_free(id, me)
 		_buttons[id].set_pressed_no_signal(heist.roles.get(me, &"") == id)
 	%HelpButton.text = Settings.with_keys("How to play ({help})")

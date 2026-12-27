@@ -1,0 +1,212 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/leather.tres" id="art_surfaces_leather"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/suit.tres" id="art_surfaces_suit"]
+[ext_resource type="Material" path="res://assets/surfaces/canvas.tres" id="art_surfaces_canvas"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_red.tres" id="art_surfaces_parts_red"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="art_surfaces_glow_amber"]
+
+[sub_resource type="CylinderMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.62
+radial_segments = 32
+
+
+[sub_resource type="CylinderMesh" id="Art1"]
+material = ExtResource("art_surfaces_leather")
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.1
+radial_segments = 32
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_leather")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.024, 0.026, 0.024)
+bevel = 0.01
+
+
+[sub_resource type="CylinderMesh" id="Art3"]
+material = ExtResource("art_surfaces_suit")
+top_radius = 0.055
+bottom_radius = 0.018
+height = 0.4
+radial_segments = 16
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_surfaces_suit")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.012, 0.03, 0.38)
+bevel = 0.005
+
+
+[sub_resource type="PrimitiveMesh" id="Art5"]
+material = ExtResource("art_surfaces_canvas")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.012, 0.03, 0.38)
+bevel = 0.005
+
+
+[sub_resource type="PrimitiveMesh" id="Art6"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.05, 0.05, 0.07)
+bevel = 0.016
+
+
+[sub_resource type="CylinderMesh" id="Art7"]
+material = ExtResource("art_surfaces_parts_red")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.02
+radial_segments = 32
+
+
+[sub_resource type="CylinderMesh" id="Art8"]
+material = ExtResource("art_surfaces_parts_dark")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.06
+radial_segments = 20
+
+
+[sub_resource type="PrimitiveMesh" id="Art9"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.007, 0.024, 0.007)
+bevel = 0.002
+
+
+[sub_resource type="PrimitiveMesh" id="Art10"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.026, 0.026, 0.02)
+bevel = 0.006
+
+
+[node name="Parasol" type="Node3D"]
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.02, -0.3)
+mesh = SubResource("Art0")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8829, -0.4695, 0, 0.4695, 0.8829, 0, -0.012, 0.03)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Hook" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.062, 0.055)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Hook2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8253, -0.5646, 0, 0.5646, 0.8253, 0, -0.0789, 0.0602)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Hook3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.3624, -0.932, 0, 0.932, 0.3624, 0, -0.09, 0.0741)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Hook4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.2272, -0.9738, 0, 0.9738, -0.2272, 0, -0.0912, 0.0918)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Hook5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.7374, -0.6755, 0, 0.6755, -0.7374, 0, -0.0823, 0.1071)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Hook6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.99, -0.1411, 0, 0.1411, -0.99, 0, -0.0662, 0.1147)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Cone" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.02, -0.36)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Fold" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.034, 0.02, -0.35)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Fold2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, -0.7071, 0, 0.7071, 0.7071, 0, 0, 0, 1, 0.024, 0.044, -0.35)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Fold3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.054, -0.35)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Fold4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7071, -0.7071, 0, 0.7071, -0.7071, 0, 0, 0, 1, -0.024, 0.044, -0.35)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Fold5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, -0, 0, 0, -1, 0, 0, 0, 1, -0.034, 0.02, -0.35)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Fold6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.7071, 0.7071, 0, -0.7071, -0.7071, 0, 0, 0, 1, -0.024, -0.004, -0.35)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Fold7" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0, 1, 0, -1, -0, 0, 0, 0, 1, -0, -0.014, -0.35)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Fold8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 0, 0, 1, 0.024, -0.004, -0.35)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Pump" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.12)
+cast_shadow = 0
+mesh = SubResource("Art6")
+
+[node name="Strap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.02, -0.42)
+cast_shadow = 0
+mesh = SubResource("Art7")
+
+[node name="Ferrule" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.02, -0.6)
+cast_shadow = 0
+mesh = SubResource("Art8")
+
+[node name="Trigger" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9781, -0.2079, 0, 0.2079, 0.9781, 0, 0, -0.02)
+cast_shadow = 0
+mesh = SubResource("Art9")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.07)
+cast_shadow = 0
+mesh = SubResource("Art10")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.65)
+
+[node name="Sight" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.02)
+
+[node name="Left" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.12)

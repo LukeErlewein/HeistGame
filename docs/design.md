@@ -20,9 +20,9 @@ Your crew choice should change how a heist plays out.
 
 | Role | Specialty | Weapons and gear |
 |---|---|---|
-| Hacker | Cameras, alarms, electronic locks | SMG, shock drone |
+| Hacker | Cameras, alarms, electronic locks | SMG, shock drones |
 | Safecracker | Safes, mechanical locks, explosives | Shotgun, breaching charges |
-| Grifter | Disguises, distracting and talking past people | Hidden pistol, smoke |
+| Grifter | Disguises, distracting and talking past people, hostages | Umbrella shotgun, decoy radios |
 | Ghost | Climbing, vents, pickpocketing, silent takedowns | Suppressed pistol, crossbow, knife |
 | Muscle | Crowd control, combat, heavy loot | LMG, riot shield |
 | Driver | Vehicle, overwatch, escape routes | Marksman rifle |
@@ -34,6 +34,7 @@ Possible later roles: Chemist, Inside Man, Engineer, Animal Handler, Forger.
 - Dabbling is slower, louder or riskier, not blocked.
 - Build obstacles with 3-4 solutions instead of scripting a route per crew. Six roles make 15 possible crews, and all should be able to win.
 - Every role needs something useful to do both quietly and loudly.
+- Every role has a power on a timer and at least ten numbers or abilities of its own, all in its file in `roles/`. The game writes the lists players read from those numbers.
 - Gear is mostly sidegrades.
 - Randomize some details each run, such as guard routes and who holds the keycard.
 
@@ -48,6 +49,10 @@ Possible later roles: Chemist, Inside Man, Engineer, Animal Handler, Forger.
 | 4 | Manhunt | Heavy units. Get out. |
 
 Heat should change the map, not just add enemies.
+
+### Casing
+
+The crew arrives as customers. Public places are safe until someone wears a mask, shows a weapon or acts strangely. Bystanders can call the police, or become hostages that buy time or teammates.
 
 ### Money
 
@@ -69,10 +74,10 @@ The question to answer: is robbing the same shop with a different crew actually 
 4. [x] One guard who patrols, sees and hears
 5. [x] Heat levels 0-2
 6. [x] Safecracker and Muscle, who solve the same safe differently
-7. [x] Two more roles: Hacker and Ghost
+7. [x] All six roles, each with a power
 8. [x] Enough loot and guidance for a session of about five minutes (see `how-to-play.md`)
 9. [x] Arsenal, shooting, health and bigger police waves
 10. [x] Bigger pawn shop: workshop, basement, lasers and a vault
 11. [ ] Playtest with four people (see `playtest.md`)
 
-Also in: a hideout, money and preparations, five jobs in two places (Ozmo's and a bank), a civilian who calls the police, a power cut, stories to find in each place that open new ways to do the job, and a guard uniform to sneak around in. Not yet: SWAT, unlocks, Steam.
+Also in: a hideout, money and preparations, five jobs in two places (Ozmo's and a bank), a civilian who calls the police, a power cut, stories to find in each place that open new ways to do the job, and a guard uniform to sneak around in. Police come in assaults with heavies, shields and sparks. Not yet: SWAT, unlocks, Steam.

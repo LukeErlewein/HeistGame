@@ -17,6 +17,16 @@
 [ext_resource type="Material" path="res://assets/surfaces/suit.tres" id="art_surfaces_suit"]
 [ext_resource type="Material" path="res://assets/surfaces/canvas.tres" id="art_surfaces_canvas"]
 [ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+[ext_resource type="Material" path="res://assets/surfaces/suit.tres" id="art_surfaces_suit"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_red.tres" id="art_surfaces_parts_red"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="art_surfaces_glow_amber"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/canvas.tres" id="art_surfaces_canvas"]
+[ext_resource type="Material" path="res://assets/surfaces/boots.tres" id="art_surfaces_boots"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+[ext_resource type="FontFile" path="res://assets/fonts/ozmo_text.ttf" id="art_fonts_ozmo_text"]
 
 [sub_resource type="Resource" id="Option0"]
 script = ExtResource("opt")
@@ -53,6 +63,18 @@ properties/2/replication_mode = 2
 properties/3/path = NodePath(".:bleeding")
 properties/3/spawn = true
 properties/3/replication_mode = 2
+properties/4/path = NodePath(".:power_left")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:power_wait")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath(".:rushing")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath(".:shocked")
+properties/7/spawn = true
+properties/7/replication_mode = 2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2els"]
 radius = 0.3
@@ -80,6 +102,9 @@ properties/5/replication_mode = 2
 properties/6/path = NodePath(".:net_torch")
 properties/6/spawn = true
 properties/6/replication_mode = 2
+properties/7/path = NodePath(".:net_masked")
+properties/7/spawn = true
+properties/7/replication_mode = 2
 
 [sub_resource type="CylinderMesh" id="Art0"]
 material = ExtResource("art_surfaces_parts_dark")
@@ -245,6 +270,112 @@ material = ExtResource("art_surfaces_parts_dark")
 script = ExtResource("art_characters_bevel_box")
 size = Vector3(0.3, 0.07, 0.12)
 bevel = 0.025
+
+
+[sub_resource type="CylinderMesh" id="Cls0"]
+material = ExtResource("art_surfaces_suit")
+top_radius = 0.185
+bottom_radius = 0.185
+height = 0.014
+radial_segments = 32
+
+
+[sub_resource type="CylinderMesh" id="Cls1"]
+material = ExtResource("art_surfaces_suit")
+top_radius = 0.1
+bottom_radius = 0.115
+height = 0.13
+radial_segments = 32
+
+
+[sub_resource type="CylinderMesh" id="Cls2"]
+material = ExtResource("art_surfaces_parts_red")
+top_radius = 0.1175
+bottom_radius = 0.1175
+height = 0.03
+radial_segments = 32
+
+
+[sub_resource type="PrimitiveMesh" id="Cls3"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.004, 0.05, 0.035)
+bevel = 0.001
+
+
+[sub_resource type="TorusMesh" id="Cls4"]
+material = ExtResource("art_surfaces_parts_red")
+inner_radius = 0.085
+outer_radius = 0.15
+rings = 24
+ring_segments = 12
+
+
+[sub_resource type="PrimitiveMesh" id="Cls5"]
+material = ExtResource("art_surfaces_parts_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.09, 0.3, 0.02)
+bevel = 0.01
+
+
+[sub_resource type="PrimitiveMesh" id="Cls6"]
+material = ExtResource("art_surfaces_canvas")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.09, 0.03, 0.022)
+bevel = 0.008
+
+
+[sub_resource type="SphereMesh" id="Cls7"]
+material = ExtResource("art_surfaces_boots")
+radius = 0.13
+height = 0.13
+radial_segments = 24
+rings = 8
+is_hemisphere = true
+
+
+[sub_resource type="PrimitiveMesh" id="Cls8"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.19, 0.014, 0.11)
+bevel = 0.006
+
+
+[sub_resource type="CylinderMesh" id="Cls9"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.03
+radial_segments = 32
+
+
+[sub_resource type="CylinderMesh" id="Cls10"]
+material = ExtResource("art_surfaces_glow_amber")
+top_radius = 0.029
+bottom_radius = 0.029
+height = 0.012
+radial_segments = 32
+
+
+[sub_resource type="PrimitiveMesh" id="Cls11"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.26, 0.3, 0.09)
+bevel = 0.03
+
+
+[sub_resource type="PrimitiveMesh" id="Cls12"]
+material = ExtResource("art_surfaces_glow_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.07, 0.03, 0.012)
+bevel = 0.004
+
+
+[sub_resource type="PrimitiveMesh" id="Cls13"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.2, 0.07, 0.006)
+bevel = 0.002
 
 
 [node name="Player" type="CharacterBody3D" unique_id=1760422640 groups=["players"]]
@@ -501,3 +632,109 @@ script = ExtResource("vitals")
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="Vitals"]
 replication_config = SubResource("VitalsReplication")
+
+[node name="grifter_hat" type="Node3D" parent="Body/Rig"]
+metadata/bone = "Head"
+
+[node name="Brim" type="MeshInstance3D" parent="Body/Rig/grifter_hat"]
+transform = Transform3D(1, 0, 0, 0, 0.9976, 0.0698, 0, -0.0698, 0.9976, 0, 1.8, 0)
+cast_shadow = 0
+mesh = SubResource("Cls0")
+
+[node name="Crown" type="MeshInstance3D" parent="Body/Rig/grifter_hat"]
+transform = Transform3D(1, 0, 0, 0, 0.9976, 0.0698, 0, -0.0698, 0.9976, 0, 1.865, -0.005)
+cast_shadow = 0
+mesh = SubResource("Cls1")
+
+[node name="Band" type="MeshInstance3D" parent="Body/Rig/grifter_hat"]
+transform = Transform3D(1, 0, 0, 0, 0.9976, 0.0698, 0, -0.0698, 0.9976, 0, 1.822, 0)
+cast_shadow = 0
+mesh = SubResource("Cls2")
+
+[node name="Card" type="MeshInstance3D" parent="Body/Rig/grifter_hat"]
+transform = Transform3D(0.8403, -0.2095, -0.5, 0.2419, 0.9703, 0, 0.4851, -0.121, 0.866, 0.105, 1.85, 0.06)
+cast_shadow = 0
+mesh = SubResource("Cls3")
+
+[node name="grifter_scarf" type="Node3D" parent="Body/Rig"]
+metadata/bone = "spine_03"
+
+[node name="Wrap" type="MeshInstance3D" parent="Body/Rig/grifter_scarf"]
+transform = Transform3D(1, 0, 0, 0, 0.9945, -0.0993, 0, 0.1045, 0.9448, 0, 1.5, 0)
+mesh = SubResource("Cls4")
+
+[node name="Tail" type="MeshInstance3D" parent="Body/Rig/grifter_scarf"]
+transform = Transform3D(0.9962, -0.0872, 0, 0.0867, 0.9907, 0.1045, -0.0091, -0.1041, 0.9945, 0.07, 1.33, 0.165)
+cast_shadow = 0
+mesh = SubResource("Cls5")
+
+[node name="Tail2" type="MeshInstance3D" parent="Body/Rig/grifter_scarf"]
+transform = Transform3D(0.9962, -0.0872, 0, 0.0867, 0.9907, 0.1045, -0.0091, -0.1041, 0.9945, 0.075, 1.18, 0.18)
+cast_shadow = 0
+mesh = SubResource("Cls6")
+
+[node name="driver_cap" type="Node3D" parent="Body/Rig"]
+metadata/bone = "Head"
+
+[node name="Dome" type="MeshInstance3D" parent="Body/Rig/driver_cap"]
+transform = Transform3D(1, 0, 0, 0, 0.9976, 0.0767, 0, -0.0698, 1.0973, 0, 1.765, -0.015)
+mesh = SubResource("Cls7")
+
+[node name="Peak" type="MeshInstance3D" parent="Body/Rig/driver_cap"]
+transform = Transform3D(1, 0, 0, 0, 0.9848, -0.1736, 0, 0.1736, 0.9848, 0, 1.775, 0.16)
+cast_shadow = 0
+mesh = SubResource("Cls8")
+
+[node name="Goggle" type="MeshInstance3D" parent="Body/Rig/driver_cap"]
+transform = Transform3D(1, 0, 0, 0, 0.3746, -0.9272, 0, 0.9272, 0.3746, -0.043, 1.835, 0.115)
+cast_shadow = 0
+mesh = SubResource("Cls9")
+
+[node name="Goggle2" type="MeshInstance3D" parent="Body/Rig/driver_cap"]
+transform = Transform3D(1, 0, 0, 0, 0.3746, -0.9272, 0, 0.9272, 0.3746, 0.043, 1.835, 0.115)
+cast_shadow = 0
+mesh = SubResource("Cls9")
+
+[node name="Lens" type="MeshInstance3D" parent="Body/Rig/driver_cap"]
+transform = Transform3D(1, 0, 0, 0, 0.3746, -0.9272, 0, 0.9272, 0.3746, -0.043, 1.842, 0.129)
+cast_shadow = 0
+mesh = SubResource("Cls10")
+
+[node name="Lens2" type="MeshInstance3D" parent="Body/Rig/driver_cap"]
+transform = Transform3D(1, 0, 0, 0, 0.3746, -0.9272, 0, 0.9272, 0.3746, 0.043, 1.842, 0.129)
+cast_shadow = 0
+mesh = SubResource("Cls10")
+
+[node name="driver_harness" type="Node3D" parent="Body/Rig"]
+metadata/bone = "spine_03"
+
+[node name="Tank" type="MeshInstance3D" parent="Body/Rig/driver_harness"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.19)
+cast_shadow = 0
+mesh = SubResource("Cls11")
+
+[node name="Tail" type="MeshInstance3D" parent="Body/Rig/driver_harness"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 1.2, -0.24)
+cast_shadow = 0
+mesh = SubResource("Cls12")
+
+[node name="Tail2" type="MeshInstance3D" parent="Body/Rig/driver_harness"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 1.2, -0.24)
+cast_shadow = 0
+mesh = SubResource("Cls12")
+
+[node name="Plate" type="MeshInstance3D" parent="Body/Rig/driver_harness"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, -0.238)
+cast_shadow = 0
+mesh = SubResource("Cls13")
+
+[node name="Number" type="Label3D" parent="Body/Rig/driver_harness"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 1.36, -0.243)
+pixel_size = 0.00036
+alpha_cut = 1
+modulate = Color(0.05, 0.04, 0.03, 1)
+text = "NO 1 HOME"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0

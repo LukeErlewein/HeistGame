@@ -9,6 +9,8 @@ const ALL: Dictionary[StringName, Role] = {
 	&"muscle": preload("res://roles/muscle/muscle.tres"),
 	&"hacker": preload("res://roles/hacker/hacker.tres"),
 	&"ghost": preload("res://roles/ghost/ghost.tres"),
+	&"grifter": preload("res://roles/grifter/grifter.tres"),
+	&"driver": preload("res://roles/driver/driver.tres"),
 	&"crew": preload("res://roles/crew.tres"),
 }
 

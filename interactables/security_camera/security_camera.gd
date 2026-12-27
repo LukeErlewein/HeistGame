@@ -123,11 +123,12 @@ func _look(delta: float) -> void:
 
 
 func _can_see(player: Node3D) -> bool:
-	if player.is_at_spawn() or not player.can_act():
+	if player.is_at_spawn() or not player.can_act() or player.vitals.using(Role.Power.FADE):
 		return false
 	var target: Vector3 = player.head.global_position
 	var offset := target - head.global_position
-	if offset.length() > sight_range or player.heist.fools(player, offset.length()):
+	if offset.length() > sight_range or player.heist.fools(player, offset.length()) \
+			or player.heist.tolerates(player):
 		return false
 	if SmokeBomb.blocks(get_tree(), head.global_position, target):
 		return false

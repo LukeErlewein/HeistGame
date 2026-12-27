@@ -22,3 +22,5 @@ noise = 50.0
 recoil = 0.85
 zoom = 1.25
 move_speed = 0.8
+drift = 0.5
+throws_casings = true

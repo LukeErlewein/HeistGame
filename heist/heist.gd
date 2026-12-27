@@ -13,15 +13,20 @@ signal page_opened(clue: StringName)
 
 enum Result { NONE, ESCAPED, FAILED }
 
+const SHOUT_NOISE := 11.0
+## What it costs to have a face forgotten.
+const HUSH_MONEY := 750
 const LOOT_BAG := preload("res://interactables/loot_bag/loot_bag.tscn")
 const TORN_SAFE := preload("res://interactables/torn_safe/torn_safe.tscn")
 ## Things that gadgets and roles put in the world.
 const GEAR: Dictionary[StringName, PackedScene] = {
 	&"charge": preload("res://equipment/gear/breaching_charge/breaching_charge.tscn"),
+	&"decoy": preload("res://equipment/gear/decoy/decoy.tscn"),
 	&"smoke": preload("res://equipment/gear/smoke_bomb/smoke_bomb.tscn"),
 	&"drone": preload("res://equipment/gear/shock_drone/shock_drone.tscn"),
 	&"medic": preload("res://equipment/gear/supply_bag/medic_bag.tscn"),
 	&"ammo": preload("res://equipment/gear/supply_bag/ammo_bag.tscn"),
+	&"clip": preload("res://equipment/gear/ammo_clip/ammo_clip.tscn"),
 }
 
 @export var players: Node3D
@@ -46,6 +51,10 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 			ended.emit()
 		else:
 			restarted.emit()
+## What everyone did, network id -> counts. See Score. Sent when it is over.
+@export var report := {}
+## What was taken off the pay: "fines" and "hush".
+@export var bill := {}
 ## Network ids. Always assign a new array, so the change is noticed and sent.
 @export var arrested: Array = []
 ## False while the crew is in the hideout.
@@ -60,7 +69,7 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 @export var prep: Array = []
 ## The crew's money, kept on the host's computer.
 @export var fund := 0
-## Job id -> how often it was done.
+## Job id -> how often it was done. Also what the crew bought, see Upgrades.
 @export var jobs_done := {}
 ## What the bags in the van are worth. Set just before `result` too.
 @export var take := 0
@@ -79,6 +88,11 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 @export var roles := {}
 ## Network id -> the weapon and gadget ids they asked for. See loadout_of().
 @export var loadouts := {}
+## Network ids of crew members whose face the guards know. Always assign a new
+## array.
+@export var known_faces: Array = []
+## Hostages the police got back. Always goes up during a heist.
+@export var traded := 0
 ## Someone fired a loud gun. From here on guards and police shoot back.
 @export var gunfire := false
 @export var code_known := false:
@@ -107,8 +121,12 @@ var arrest_spots: Node3D
 ## Null where there is none.
 var gun_cabinet: Node3D
 
+## Whether people without a mask are left alone in public places.
+var casing := true
+
 var _last_seen := Vector3.ZERO
 var _clock := 0.0
+var _counts := {}
 var _spawned := 0
 ## Host only. Network id -> gadgets used.
 var _gadgets_used := {}
@@ -202,8 +220,10 @@ func _physics_process(delta: float) -> void:
 		take = _worth_in_van()
 		if _everyone_escaped():
 			_get_paid()
+			_write_report()
 			result = Result.ESCAPED
 		elif _everyone_arrested():
+			_write_report()
 			result = Result.FAILED
 		running = not complete
 	for camera in get_tree().get_nodes_in_group("cameras"):
@@ -221,6 +241,7 @@ func _physics_process(delta: float) -> void:
 			_last_seen = guard.goal()
 	if running:
 		heat.update(delta, chase_on)
+		police.hostages = hostages()
 		police.update(delta, heat.level == heat.Level.ALARM, _last_seen, gunfire)
 
 
@@ -264,12 +285,37 @@ func _request_prep(id: StringName) -> void:
 		prep = prep + [id]
 
 
+## Buy something the crew keeps for good. Anyone may.
+func buy_upgrade(id: StringName) -> void:
+	_request_upgrade.rpc_id(1, id)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _request_upgrade(id: StringName) -> void:
+	if not multiplayer.is_server() or not in_hideout() or id not in Upgrades.ALL:
+		return
+	var price := Upgrades.price_of(id, jobs_done)
+	if price == 0 or price > fund - Jobs.price(prep):
+		return
+	fund -= price
+	var done := jobs_done.duplicate()
+	done["up_" + id] = Upgrades.level_of(id, jobs_done) + 1
+	jobs_done = done
+	CrewFund.store(fund, jobs_done)
+	_heard_buying.rpc()
+
+
+@rpc("authority", "call_local", "reliable")
+func _heard_buying() -> void:
+	Sound.play(&"cash")
+
+
 ## Host only. Pays for the prep and puts it to work.
 func _use_prep() -> void:
 	fund -= Jobs.price(prep)
 	CrewFund.store(fund, jobs_done)
 	police.extra_officers = contract().extra_officers
-	police.head_start = -contract().faster_police + (25.0 if has_prep(&"jammer") else 0.0)
+	police.head_start = -contract().faster_police + (25.0 if has_prep(&"jammer") else 0.0) + _crew_sum("police_delay")
 	if contract().on_edge:
 		heat.add(heat.suspicious_at)
 	if has_prep(&"code"):
@@ -282,8 +328,34 @@ func _use_prep() -> void:
 			thing.switch_off(75.0)
 
 
+## Host only. Counts something a player did, for the last screen.
+func tally(player: Node3D, what: String, amount := 1) -> void:
+	if not started or player == null:
+		return
+	var id := player.name.to_int()
+	if id not in _counts:
+		_counts[id] = Score.blank()
+	_counts[id][what] += amount
+
+
+func _write_report() -> void:
+	for bag in _loot_in_zone():
+		var mover := players.get_node_or_null(str(bag.moved_by))
+		if mover:
+			tally(mover, "bags")
+	for player in _crew():
+		tally(player, "bags", 0)
+	report = _counts.duplicate(true)
+
+
 ## Host only.
 func _get_paid() -> void:
+	bill = {"fines": fines, "hush": 0}
+	for id: int in known_faces:
+		if not Roles.find(roles.get(id, Roles.NONE)).forgettable:
+			fines += HUSH_MONEY
+			bill.hush += HUSH_MONEY
+	take = _worth_in_van()
 	fund += take
 	var done := jobs_done.duplicate()
 	done[job] = done.get(job, 0) + 1
@@ -293,11 +365,24 @@ func _get_paid() -> void:
 	CrewFund.store(fund, jobs_done)
 
 
+## What the crew would be paid if it left now, before fines.
+func worth_so_far() -> int:
+	return _worth_in_van()
+
+
 func _worth_in_van() -> int:
 	var total := 0
 	for bag in _loot_in_zone():
 		total += Jobs.worth(bag.contents)
-	return maxi(int(total * contract().pay) + pocketed - fines, 0)
+	return maxi(int(total * contract().pay * (1.0 + _crew_sum("pay_bonus"))) + pocketed - fines, 0)
+
+
+## Adds up one number of everyone's role, and what the crew bought.
+func _crew_sum(what: String) -> float:
+	var sum := Upgrades.crew_bonus(what, jobs_done)
+	for id: int in roles:
+		sum += Roles.find(roles[id]).get(what)
+	return sum
 
 
 # --- Uniforms ---
@@ -317,7 +402,8 @@ func in_uniform(player: Node3D) -> bool:
 ## for a guard.
 func fools(player: Node3D, distance: float) -> bool:
 	var uniform := _uniform_on(player)
-	return uniform != null and distance > uniform.FACE_TO_FACE and not player.looks_suspicious()
+	var close: float = uniform.FACE_TO_FACE * (0.55 if player.role_id() == &"grifter" else 1.0) if uniform else 0.0
+	return uniform != null and distance > close and not player.looks_suspicious()
 
 
 ## Host only. The guards know who is in the uniform now.
@@ -325,6 +411,64 @@ func blow_cover(player: Node3D) -> void:
 	var uniform := _uniform_on(player)
 	if uniform:
 		uniform.blow()
+
+
+# --- Faces and masks ---
+
+## Host only. Nobody minds this player where they are now.
+func tolerates(player: Node3D) -> bool:
+	return casing and started and not gunfire and heat.level != heat.Level.ALARM \
+			and player.name.to_int() not in known_faces \
+			and player.looks_innocent() and site.is_public(player.global_position)
+
+
+## Host only. A guard or camera made out who this is.
+func recognize(player: Node3D) -> void:
+	var id := player.name.to_int()
+	if not player.net_masked and id not in known_faces and not in_uniform(player):
+		known_faces = known_faces + [id]
+		tally(player, "spotted")
+
+
+# --- Bystanders and hostages ---
+
+func hostages() -> int:
+	return here(&"customers").filter(func(c: Node) -> bool: return c.is_hostage()).size()
+
+
+## Host only. In a mask it puts people on the floor. Without one it only makes
+## guards come and look.
+func shout(player: Node3D, direction: Vector3) -> void:
+	var from: Vector3 = player.head.global_position
+	if player.net_masked:
+		for person in here(&"customers"):
+			var offset: Vector3 = person.global_position + Vector3.UP - from
+			if offset.length() < player.role().shout_range and direction.angle_to(offset) < deg_to_rad(50.0):
+				person.obey()
+		get_tree().call_group("ears", "hear", from, SHOUT_NOISE)
+	elif player.role_id() == &"grifter":
+		for guard in here(&"guards"):
+			if guard.global_position.distance_to(from) < SHOUT_NOISE:
+				guard.come_and_look(player.global_position)
+	else:
+		get_tree().call_group("ears", "hear", from, SHOUT_NOISE)
+
+
+## The police want something back: a hostage for time, or for a teammate.
+func can_trade() -> bool:
+	return heat.level == heat.Level.ALARM or not arrested.is_empty()
+
+
+## Host only.
+func trade_hostage(person: Node3D, player: Node3D) -> void:
+	traded += 1
+	person.let_go()
+	if not arrested.is_empty():
+		for mate in _crew():
+			if mate.name.to_int() == arrested[0]:
+				free_player(mate)
+				return
+	police.stall(30.0 * player.role().stall)
 
 
 # --- Stories ---
@@ -386,6 +530,8 @@ func start() -> void:
 			filled[player.name.to_int()] = Roles.NONE
 	roles = filled
 	started = true
+	for player in players.get_children():
+		player.vitals.reset()
 	_use_prep()
 	_send_to_spawn.rpc(false, true, job)
 
@@ -440,6 +586,8 @@ func _request_weapon(weapon: StringName) -> void:
 ## Host only. A player fired or swung something.
 func on_shot(player: Node3D, weapon: Weapon) -> void:
 	blow_cover(player)
+	if player.vitals.using(Role.Power.FADE):
+		player.vitals.end_power()
 	get_tree().call_group("ears", "hear", player.global_position, weapon.noise)
 	if weapon.is_loud():
 		_last_seen = player.global_position
@@ -456,7 +604,7 @@ func _go_loud() -> void:
 func use_gadget(player: Node3D, direction: Vector3) -> bool:
 	var id := player.name.to_int()
 	var gadget := Weapons.find(loadout_of(id)[Weapon.Slot.GADGET])
-	if _gadgets_used.get(id, 0) >= gadget.uses:
+	if _gadgets_used.get(id, 0) >= gadget.uses + player.role().extra_gadgets:
 		return false
 	_gadgets_used[id] = _gadgets_used.get(id, 0) + 1
 	_spawned += 1
@@ -466,7 +614,7 @@ func use_gadget(player: Node3D, direction: Vector3) -> bool:
 		var ahead := Vector3(direction.x, 0, direction.z).normalized()
 		data.position = _floor_below(player.global_position + ahead * 0.9, player.global_position)
 	var thing := gear_spawner.spawn(data)
-	if gadget.gear in [&"smoke", &"drone"]:
+	if gadget.gear in [&"smoke", &"drone", &"decoy"]:
 		thing.velocity = direction * 9.0 + Vector3.UP * 1.5
 		if thing is RigidBody3D:
 			thing.linear_velocity = thing.velocity
@@ -488,6 +636,7 @@ func _floor_below(wanted: Vector3, fallback: Vector3) -> Vector3:
 
 ## Host only. Shot down. They drop everything and wait for a teammate.
 func on_player_down(player: Node3D) -> void:
+	tally(player, "downs")
 	player.drop_loot()
 	safe_key.drop_from(player.name.to_int())
 
@@ -589,6 +738,8 @@ func _reset() -> void:
 	fines = 0
 	pocketed = 0
 	clues = []
+	known_faces = []
+	traded = 0
 	if multiplayer.is_server():
 		prep = []
 	for place in sites:
@@ -617,6 +768,7 @@ func _reset() -> void:
 		place.shutter.closed = false
 	arrested = []
 	result = Result.NONE
+	_counts = {}
 	bags_out = 0
 	elapsed = 0
 	_clock = 0.0
@@ -634,6 +786,8 @@ func _send_to_spawn(was_caught: bool, on_the_job: bool, for_job: StringName) -> 
 		player.place(home.global_position, home.global_rotation.y)
 		if was_caught:
 			i_was_caught.emit()
+		else:
+			player.net_masked = false
 
 
 @rpc("authority", "call_local", "reliable")
@@ -656,6 +810,9 @@ func _watch(guard: Node3D) -> void:
 func _on_guard_state_changed(from: int, to: int, guard: Node3D) -> void:
 	if to == guard.State.CHASE:
 		heat.add(heat.chasing)
+		var seen := players.get_node_or_null(str(guard.target_id()))
+		if seen:
+			recognize(seen)
 	elif to == guard.State.SUSPICIOUS and from == guard.State.PATROL and not guard.arrests:
 		_last_seen = guard.goal()
 		heat.add(heat.investigating)
@@ -666,14 +823,13 @@ func _on_guard_state_changed(from: int, to: int, guard: Node3D) -> void:
 func _on_guard_broke(quietly: bool, guard: Node3D) -> void:
 	if not quietly:
 		_go_loud()
-	# Whoever is close takes the ammo off them.
-	for player in _crew():
-		if player.global_position.distance_to(guard.global_position) < 25.0:
-			player.arms.refill.rpc_id(player.name.to_int(), 0.15)
+	_spawned += 1
+	gear_spawner.spawn({"number": _spawned, "kind": &"clip", "position": guard.global_position + Vector3.UP * 0.9})
 
 
 func _on_camera_spotted(player: Node3D) -> void:
 	blow_cover(player)
+	recognize(player)
 	_last_seen = player.global_position
 	heat.add(heat.seen_on_camera)
 

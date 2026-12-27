@@ -33,12 +33,25 @@ const PAGES := {
 [b]Guard room:[/b] the fuse box. It joins the employee door to the office.
 [b]Back rooms:[/b] the security panel and the archive, with the files.
 [b]Vault:[/b] behind four sets of lasers. Bullion, diamonds and a stolen painting. Six deposit boxes on the walls hold loose cash that needs no bag.""",
+	"Casing": """[b]You start as a customer.[/b] Your visor is up and nobody minds you in the places where customers belong: the shop floor, the lobby, the street and the lot behind the building. The line above your health says what others think of you.
+
+[b]Staff areas[/b] are different. Without a mask you look lost there: guards take longer to be sure, but they do notice.
+[b]What gives you away anywhere:[/b] a mask, a weapon in your hands, loot on your back, crouching, or working on something.
+[b]{mask}[/b] puts the mask on or takes it off. Take it off out of sight and you are a customer again, unless your face is known.
+[b]Your face:[/b] if they catch you doing something without a mask, they remember you. Guards know you for the rest of the job, and it costs hush money at the end.
+
+[b]Customers and clerks[/b] who see a mask or a weapon freeze, run, and call the police. Hold them up: point yourself at them and press [b]{shout}[/b]. On the floor they stay put for a while. Tie them up with [b]{interact}[/b] and they are hostages.
+[b]Hostages[/b] slow the police down. While the alarm is on, hold [b]{gear}[/b] on one to let them go in return for more time, or for an arrested teammate.
+Hurting bystanders costs you their doctor's bill.""",
 	"Controls": """[b]{move_forward}, {move_left}, {move_back}, {move_right}[/b] and [b]mouse[/b]: move and look
 [b]{sprint}[/b]: sprint (loud)
 [b]{crouch}[/b]: crouch (quiet, and harder to spot)
 [b]{jump}[/b]: jump
 [b]{interact}[/b]: use what you are looking at. Hold it if the prompt says Hold.
 [b]{gear}[/b]: your role's special move or gear, when a prompt shows it
+[b]{power}[/b]: your role's power, such as the Ghost's Fade
+[b]{mask}[/b]: mask on or off
+[b]{shout}[/b]: shout. With a mask on, people get down.
 [b]{drop}[/b]: drop what you carry. Hold it to throw a bag.
 [b]{flashlight}[/b]: flashlight on or off. Guards notice it.
 [b]{weapon_main}[/b] and [b]{weapon_sidearm}[/b]: take out your main weapon or sidearm. [b]{holster}[/b]: put it away
@@ -50,7 +63,11 @@ const PAGES := {
 Change any of these keys under [b]Settings[/b], in the main menu or after pressing Esc. That is also where sound, graphics and accessibility are.""",
 	"Weapons": """[b]Before the heist,[/b] pick a main weapon, a sidearm and a gadget at the [b]weapon wall[/b] in the hideout. Some belong to one role only.
 
-[b]Quiet or loud.[/b] Darts, bolts, the crowbar and the Ghost's Hush make little noise. Any other gun sets off the alarm, and from then on guards and police shoot back. Each police wave is bigger than the last.
+[b]Quiet or loud.[/b] Darts, bolts, the crowbar and the Ghost's Hush make little noise. Any other gun sets off the alarm, and from then on guards and police shoot back. Each police assault is bigger than the last.
+
+[b]Kinds of police.[/b] The [b]heavy[/b] is slow and tough: aim for the head. The [b]shield[/b] can't be hurt much from the front: get around it. The [b]spark[/b] has glowing coils on its back and shocks anyone within 9 meters.
+
+[b]Recoil[/b] pushes your aim up, and the crosshair opens while you fire. Short bursts, aiming and crouching all help.
 
 [b]Broken guards.[/b] Another guard who finds one raises the heat. A moment after a guard breaks, their radio calls: hold {gear} next to them to answer it, or the heat rises.
 
@@ -61,7 +78,7 @@ You can't shoot while you carry a bag. Shots also open display cases and break c
 
 [b]The uniform.[/b] A spare guard uniform hangs in the break room at Ozmo's and in the bank's guard room. One player can wear it, and guards and cameras ignore them. Running, crouching, loot, your light, working on something, or standing right in front of a guard makes them look twice. Once someone recognizes you, or you fire a weapon, it is useless. It never fools the police.
 
-[b]Heat[/b] is in the top right corner.
+[b]Heat[/b] is in the top left corner.
 [b]Clean:[/b] all quiet.
 [b]Suspicious:[/b] the guard walks faster and spots you faster. It cools down if you lie low.
 [b]Alarm:[/b] the back shutter drops and police come to the front. Raise the shutter at the security panel by the back door.
@@ -69,7 +86,7 @@ You can't shoot while you carry a bag. Shots also open display cases and break c
 [b]Caught by the guard:[/b] you drop your loot and go back to the van.
 [b]Arrested by police:[/b] you wait out front until a teammate uses {interact} on you. If everyone is arrested, the heist fails.""",
 	"Roles": "",
-	"Playing together": """[b]Host:[/b] click Host. Your address is in the top left corner.
+	"Playing together": """[b]Host:[/b] click Host. Your address is in the top left corner of the hideout.
 [b]Same network:[/b] friends type that address and click Join. If Windows Firewall asks, allow the game.
 [b]Over the internet:[/b] everyone uses a VPN such as Tailscale, or the host forwards UDP port 7777.
 
@@ -110,7 +127,9 @@ func _role_page() -> String:
 	var parts := PackedStringArray()
 	for id in Roles.ALL:
 		var role := Roles.find(id)
-		parts.append("[b]%s[/b]\n%s" % [role.display_name, role.tips])
+		parts.append("[b]%s: %s[/b]\n%s" % [role.display_name, role.motto, role.tips])
+		if role.perks():
+			parts.append("+ " + "\n+ ".join(role.perks()))
 	return "\n\n".join(parts)
 
 

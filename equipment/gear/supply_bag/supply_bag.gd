@@ -12,7 +12,7 @@ extends StaticBody3D
 func _ready() -> void:
 	interactable.options[0].prompt = "Patch yourself up" if kind == "medic" else "Take ammo"
 	interactable.condition = func(player: Node3D, _option: StringName) -> bool:
-		return left > 0 and (kind == "ammo" or player.vitals.health < player.vitals.MAX_HEALTH)
+		return left > 0 and (kind == "ammo" or player.vitals.health < player.vitals.max_health())
 	interactable.interacted.connect(_on_used)
 
 

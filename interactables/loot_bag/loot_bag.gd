@@ -23,6 +23,8 @@ const LANDING_NOISE := 7.0
 	set(value):
 		if value != carrier_id and is_inside_tree():
 			Sound.play_at(&"bag_up" if value else &"bag_drop", global_position)
+			if value:
+				Sound.play_at(&"zipper", global_position)
 		carrier_id = value
 		if is_node_ready():
 			interactable.enabled = carrier_id == 0
@@ -30,6 +32,8 @@ const LANDING_NOISE := 7.0
 var _spawn_position := Vector3.ZERO
 var _last_safe_spot := Vector3.ZERO
 var _falling := false
+## Host only. Who had it last.
+var moved_by := 0
 
 @onready var interactable: Interactable = $Interactable
 @onready var collider: CollisionShape3D = $Collider
@@ -49,7 +53,9 @@ func _ready() -> void:
 	interactable.enabled = carrier_id == 0
 	interactable.condition = func(player: Node3D, _option: StringName) -> bool: return not player.is_carrying()
 	interactable.interacted.connect(
-			func(player: Node3D, _option: StringName) -> void: carrier_id = player.name.to_int())
+			func(player: Node3D, _option: StringName) -> void:
+				carrier_id = player.name.to_int()
+				moved_by = carrier_id)
 
 
 func _physics_process(delta: float) -> void:

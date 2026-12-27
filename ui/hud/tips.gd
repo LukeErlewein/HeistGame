@@ -2,6 +2,9 @@ extends PanelContainer
 ## Explains things the first time they happen. Each hint shows once per run of
 ## the game, and role tips show once per role.
 
+## These go before anything else that is waiting.
+const URGENT := ["suspicious", "alarm", "down", "arrested", "shocked", "known"]
+
 var _seen := {}
 var _queue: Array[String] = []
 var _time_left := 0.0
@@ -16,6 +19,18 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 		return
 	_offer("role_" + player.role_id(), true,
 			"%s: %s" % [player.role().display_name, player.role().tips])
+	_offer("casing", true,
+			"Nobody knows you are robbers yet. In the shop and the lobby you are just a customer. Staff areas, running, crouching and weapons draw attention. {mask} puts your mask on.")
+	_offer("customers", _is_near(heist.here(&"customers"), player, 5.0) and player.net_masked,
+			"Customers run and call the police when they see a mask or a gun. {shout} makes them get down. Then hold {interact} to tie them up.")
+	_offer("hostage", heist.hostages() > 0,
+			"Hostages make the police slower. Once they are outside, hold {gear} on a hostage to trade them for time, or for an arrested teammate.")
+	_offer("known", multiplayer.get_unique_id() in heist.known_faces,
+			"They have seen your face. Guards know you now, and it costs hush money at the end. Next time, wear the mask before you do something illegal.")
+	_offer("power", heist.elapsed > 25.0 and player.role().power != Role.Power.NONE,
+			"{power}: %s. %s." % [player.role().power_name, player.role().power_about.left(1).to_upper() + player.role().power_about.substr(1)])
+	_offer("shocked", player.vitals.shocked,
+			"A police spark shocked you. You can hardly move for a moment. Shoot them first, or keep more than 9 meters away.")
 	_offer("armed", heist.elapsed > 9.0,
 			"{weapon_main} and {weapon_sidearm} take out your weapons, {holster} puts them away, {gadget} uses your gadget. Loud guns set off the alarm.")
 	_offer("radio", get_tree().get_nodes_in_group("guards").any(func(g: Node) -> bool: return g.radio_call > 0.0),
@@ -87,7 +102,11 @@ func clear() -> void:
 func _offer(id: String, now: bool, words: String) -> void:
 	if now and id not in _seen and words:
 		_seen[id] = true
-		_queue.append(words)
+		if id in URGENT:
+			_queue.push_front(words)
+			_time_left = minf(_time_left, 1.0)
+		else:
+			_queue.append(words)
 
 
 func _is_noticed() -> bool:

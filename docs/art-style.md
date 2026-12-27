@@ -11,7 +11,7 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 | Hot red | Danger, locks, guards' eyes, cameras |
 | Cold white | Work lights and glass cases |
 
-**Crew** wear leather and metal plates. The lights on their clothes and their name are in their own color: amber, green, white or red. Each role wears its own gear, so you can tell roles apart by shape: headphones and a tool roll (Safecracker), aerial and back screen (Hacker), hood and mantle (Ghost), shoulder plates (Muscle). **Guards** are chrome androids with one red eye. **Police** are black ones with lights on their heads.
+**Crew** wear leather and metal plates. The lights on their clothes and their name are in their own color: amber, green, white or red. Each role wears its own gear, so you can tell roles apart by shape: headphones and a tool roll (Safecracker), aerial and back screen (Hacker), hood and mantle (Ghost), shoulder plates (Muscle), hat and red scarf (Grifter), goggles and a tail light on the back (Driver). They only wear it with the mask on. **Guards** are chrome androids with one red eye. **Police** are black ones with lights on their heads.
 
 ## Making new things
 
@@ -21,7 +21,18 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 - `characters/tailor.gd` cuts the jackets, plates and visors out of the bodies. Change its `PIECES` list, run Godot with `--headless --path . -s characters/tailor.gd`, and reopen the project.
 - `art/shaders/` holds the wet road, the screens, the wire fence, the giant animated adverts (`ad`) and the lit rooms behind windows (`room`), which are painted on flat glass.
 - `assets/buildings/` and `assets/vehicles/` hold whole buildings and vehicles as one mesh each: drag one into a scene. Buildings face +Z, vehicles +X. `tools/README.md` says how to change them.
-- `assets/fonts/make_font.py` draws both fonts. Edit a letter, then run `python assets/fonts/make_font.py`.
+- **Fonts**, each with its own job. Don't mix them up:
+
+| File in `assets/fonts/` | For |
+|---|---|
+| `ozmo_poster.ttf`, `ozmo_text.ttf` | Titles, role names and Ozmo's signs. Ours, drawn by `make_font.py`. |
+| `menu.ttf`, `menu_bold.ttf` | Menus and HUD text |
+| `readout.ttf` | Numbers: ammo, money, time |
+| `typewriter.ttf`, `handwriting.ttf` | Letters and notes |
+| `neon.ttf` | Neon signs in the city |
+| `bank.ttf` | The Last National Bank |
+| `stencil.ttf` | Warnings painted on walls, doors and crates |
+
 - `ui/theme.tres` styles every menu. HUD text uses its `HudLabel` type, titles use `TitleLabel`.
 - `assets/props/` holds furniture: drag a `.gltf` file into a scene. It has no collision of its own.
 - `levels/merge_meshes.gd` on a scene full of small pieces joins them when the level loads, so they draw fast.
@@ -36,6 +47,10 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 Every place is part of a city that goes on past what you can reach. Old brick and concrete at the bottom, with what the future bolted on: metal pods, cable bundles, neon edges and giant screens. Towers full of lit windows behind that, and flying cars between them. Close a street with something that belongs there, such as a roadblock or a fence, never with a plain wall. Avoid bare boxes: round or bevel them, or use a mesh from `assets/`.
 
 ## Where the free art comes from
+
+The fonts other than our own come from Google Fonts and may be used freely in a game, also a sold one: Chakra Petch (`menu`), Share Tech Mono (`readout`), Reenie Beanie (`handwriting`), Tilt Neon (`neon`), Limelight (`bank`) and Big Shoulders Stencil (`stencil`) under the Open Font License, and Special Elite (`typewriter`) under the Apache license. The licenses are in `assets/fonts/licenses/` and have to stay with the game.
+
+Everything below is different:
 
 All of it is CC0: free to use, change and sell, with no credit required.
 

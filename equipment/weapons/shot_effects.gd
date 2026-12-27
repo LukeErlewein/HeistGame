@@ -57,6 +57,8 @@ static func impact(world: Node, at: Vector3, normal: Vector3, on_android: bool) 
 	world.get_tree().create_timer(0.8).timeout.connect(sparks.queue_free)
 	if on_android:
 		return
+	if randf() < 0.35:
+		Sound.play_at(&"ricochet", at, 0.0, randf_range(0.85, 1.2))
 	if _hole == null:
 		_hole = StandardMaterial3D.new()
 		_hole.albedo_color = Color(0.01, 0.01, 0.01, 0.85)
@@ -101,3 +103,13 @@ static func _glowing() -> StandardMaterial3D:
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.albedo_color = Color.WHITE
 	return material
+
+
+## A bullet that just misses you hisses past.
+static func near_miss(world: Node, from: Vector3, to: Vector3) -> void:
+	var ears := world.get_viewport().get_camera_3d()
+	if ears == null:
+		return
+	var close := Geometry3D.get_closest_point_to_segment(ears.global_position, from, to)
+	if close.distance_to(ears.global_position) < 1.6 and close.distance_to(from) > 1.5:
+		Sound.play_at(&"whiz", close, 0.0, randf_range(0.85, 1.25))

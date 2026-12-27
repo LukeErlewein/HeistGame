@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Earworm"
+description = "A toy radio with one terrible song. Throw it, and guards who hear it go and look. Bring three."
+slot = 2
+roles = Array[StringName]([&"grifter"])
+gear = &"decoy"
+uses = 3
+magazine = 0
+spare = 0
+noise = 0.0
+damage = 0.0

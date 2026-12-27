@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Role" format=3]
+
+[ext_resource type="Script" path="res://roles/role.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Driver"
+motto = "Gets everyone home"
+description = "Fast on foot, deadly at a distance, and the reason the police are late."
+tips = "You run faster than anyone and carry bags quickly. Watch the street with the Toll rifle and call out trouble with {shout}. The police start later when you are along. {power} gives the whole crew a burst of speed and fresh armor, best saved for the way out."
+color = Color(1.000, 0.612, 0.251, 1)
+specials = PackedStringArray("Can carry the Toll, a marksman rifle that breaks a guard with one shot to the head", "Sprints with a bag on their back")
+power = 6
+power_name = "Floor it"
+power_about = "the whole crew runs 30% faster for 10 s and gets their armor back"
+power_time = 10.0
+power_cooldown = 60.0
+police_delay = 20.0
+sprint_speed = 1.15
+walk_speed = 1.08
+bag_speed = 3.0
+throw_speed = 8.0
+spare_ammo = 1.25
+recoil = 0.85
+swap_time = 0.85
+sees_guards = 6.0
+help_time = 0.8
+bleed_time = 1.25
+armor_delay = 0.75
+step_noise = 1.1

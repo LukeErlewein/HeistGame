@@ -9,9 +9,10 @@ You start in the **hideout**. Walk around, try your weapons at the range, and ge
 1. **Pick a job** at the table in the middle, and buy preparations with the crew's money. See [Jobs and money](#jobs-and-money).
 2. **Pick roles** at the lockers, and **weapons** at the weapon wall. One of each role, and any number of plain Crew. See [Weapons](#weapons).
 3. **Drive off.** The host uses the van. You arrive in the back lot behind the shop. There is a back door, a front door, a locked staff door down the lane on the west side, and outside stairs up to a locked roof hatch.
-4. **Get what the job asks for:** the bag from the office safe, the gold from the vault, or both.
-5. **Fill the van.** Drop bags on the green loading pad with G.
-6. **Leave.** Once enough bags are in, everyone stands on the loading pad.
+4. **Look around first.** You arrive as customers. See [Casing the place](#casing-the-place).
+5. **Get what the job asks for:** the bag from the office safe, the gold from the vault, or both.
+6. **Fill the van.** Drop bags on the green loading pad with G.
+7. **Leave.** Once enough bags are in, everyone stands on the loading pad.
 
 Every extra bag in the van is extra money, so decide together when to stop.
 
@@ -52,6 +53,9 @@ Every key except Esc can be changed under **Settings**.
 | Space | Jump |
 | E | Use what you are looking at |
 | F | Your role's special move, when a prompt shows it |
+| Z | Your role's power |
+| X | Mask on or off |
+| V | Shout. With a mask on, people get down. |
 | G | Drop your loot. Hold to throw a bag; the Muscle throws furthest. |
 | 1, 2 | Main weapon, sidearm |
 | 3 | Put your weapon away |
@@ -61,6 +65,19 @@ Every key except Esc can be changed under **Settings**.
 | T | Flashlight. Guards notice it. |
 | F1 | Help |
 | Esc | Free the mouse, change settings, leave the game |
+
+## Casing the place
+
+You start without a mask, and nobody minds a customer. On the shop floor, in the lobby, on the street and in the lot behind the building, guards and cameras ignore you. The line above your health says how you look to others.
+
+- **Staff areas:** without a mask you look lost. Guards take longer to be sure, but they do notice.
+- **What gives you away anywhere:** a mask, a weapon in your hands, loot on your back, crouching, or working on something.
+- **Mask, X:** nobody learns your face. Take it off out of sight and you are a customer again.
+- **Your face:** if they catch you without a mask, guards know you for the rest of the job, and it costs $750 of hush money at the end.
+
+**Customers and clerks** who see a mask, a weapon or a body freeze, run and call the police. Shout at them with V: they get down and stay there for a while. Hold E to tie them up, and you have a hostage. Hostages make the police slower. While the alarm is on, hold F on one to let them go for 30 more seconds, or for an arrested teammate. Hurting them costs you their doctor's bill.
+
+**Moth** is the voice on your radio. Moth has been in this business a long time and mostly wants you home on time.
 
 ## Where the loot is
 
@@ -116,7 +133,7 @@ Each place has one spare guard uniform on a hook: in the break room at Ozmo's, i
 
 ## Stories
 
-Every place has a story, told in letters, tapes and photos. A small amber light marks what nobody has read yet. Look at it and use it to read it. The crew shares what it finds, and your leads are in the top left corner. The Stories page in the help screen keeps everything you read on this job.
+Every place has a story, told in letters, tapes and photos. A small amber light marks what nobody has read yet. Look at it and use it to read it. The crew shares what it finds, and your leads are on the left, under the heat. The Stories page in the help screen keeps everything you read on this job.
 
 When you have every clue of a story, there is something you can do with it. All of these are quiet, and anyone can do them.
 
@@ -133,11 +150,146 @@ A loud noise still brings guards back. Read everything in one place and a newspa
 
 ## Roles
 
-- **Safecracker:** cracks the safe, picks cases fast, and has one breaching charge for the safe, the gun cabinet or the back shutter.
-- **Muscle:** tears out the safe, smashes cases and cameras, carries bags fastest, shoves guards, and lifts the shutter.
-- **Hacker:** switches the cameras off for 45 seconds, opens the gun cabinet silently, and can delay the police once.
-- **Ghost:** knocks the guard out from behind for 45 seconds, steals the safe key, picks cases and the roof hatch fast, and frees teammates fast.
-- **Crew:** no specialty. Slower and noisier at most things.
+Six classes, one of each per crew, and any number of plain Crew. The role page in the hideout shows the same lists.
+
+### Safecracker: opens anything, quietly
+
+Locks, safes and explosives. The quickest way into anything worth stealing.
+
+**Power, Z. Appraise: see everything worth stealing through walls for 12 s** (ready again after 40 s)
+
+- Cracks the office safe without a sound
+- Cracks the vault without a drill
+- Brings the crew's breaching charge for safes, vaults, cabinets and shutters
+- Can carry the Doorbell shotgun, which opens locked cases
+- Their drill never jams
+- Sees loot and safes through walls within 7 m
+- Picks locks 45% faster
+- Pries and breaks things 15% faster
+- 40% less noise when forcing things
+- 15% steadier aim
+- Reloads 20% faster
+- +50% cash from deposit boxes
+- The whole haul pays 5% more
+- *Worse:* 5% sprinting speed
+
+### Muscle: carries the job, sometimes literally
+
+Strong, tough and loud. Moves the most loot and stands in front when it goes wrong.
+
+**Power, Z. Bulldoze: 7 s of taking a quarter of the damage, sprinting with a bag and knocking over any guard you run into** (ready again after 55 s)
+
+- Tears the whole safe out and carries it away
+- Smashes cases, cabinets and cameras with bare hands
+- Shoves guards onto the floor
+- Lifts the steel shutter without the panel
+- Can carry the Lullaby machine gun
+- Can carry the Front Door riot shield
+- +50 health
+- +30 armor
+- Lasts 40% longer when down
+- +40% speed with a bag
+- +40% speed with the whole safe
+- Throws bags 50% harder
+- Pries and breaks things 40% faster
+- Ties people up 40% faster
+- +33% shouting range
+- 35% less recoil
+- +35% spare ammo
+- *Worse:* Picks locks 30% slower; 30% louder footsteps; Guards need 17% longer to notice them
+
+### Hacker: owns the building before you walk in
+
+Cameras, lasers, alarms and electronic locks all work for the Hacker.
+
+**Power, Z. Overload: cameras and lasers within 18 m die for 12 s, and guards within 6 m fall over** (ready again after 50 s)
+
+- Switches every camera off from the security panel
+- Hacks the gun cabinet, the staff door and the vault silently
+- Delays the police by 30 s from the panel, once per job
+- The Static only switches cameras off, so nobody finds them broken
+- Can carry the Static SMG
+- Can carry Jitterbug shock drones
+- Sees cameras, lasers and panels through walls within 20 m
+- Armor starts coming back 20% sooner
+- Hacks and types 50% faster
+- Cameras take 43% longer to notice them
+- Reloads 15% faster
+- Draws weapons 20% faster
+- Carries 1 more of any gadget
+- The first police come 8 s later
+- *Worse:* 10 health
+
+### Ghost: was never here
+
+Takes guards down from behind, steals keys, and comes in through the roof.
+
+**Power, Z. Fade: nobody can see you for 6 s, until you attack** (ready again after 45 s)
+
+- Knocks guards out silently from behind for 45 s
+- Steals the safe key off a guard's belt
+- Picks the roof hatch in seconds
+- Can carry the Needle crossbow
+- Can carry the silenced Hush pistol
+- Sees guards through walls within 9 m
+- +8% sprinting speed
+- +25% jump height
+- +50% sneaking speed
+- Picks locks 20% faster
+- Revives and frees teammates 30% faster
+- 50% quieter footsteps
+- Guards take 43% longer to notice them
+- Cameras take 100% longer to notice them
+- Draws weapons 30% faster
+- *Worse:* 15 armor; 8% speed with a bag
+
+### Grifter: you never saw a thing, officer
+
+Talks past guards, handles crowds, and gets paid for good manners.
+
+**Power, Z. Sweet talk: send the guard you look at away for 25 s, even if they were getting suspicious** (ready again after 35 s)
+
+- A stolen uniform holds up until a guard is almost touching you
+- A shout without a mask never makes guards suspicious, only curious
+- Can carry the Parasol, a shotgun nobody recognizes as a weapon
+- Can carry Earworms, toy radios that lure guards away
+- Ties people up 50% faster
+- Revives and frees teammates 15% faster
+- Cameras take 25% longer to notice them
+- Looks lost in staff areas: noticed 200% slower without a mask
+- +56% shouting range
+- +20% cash from deposit boxes
+- +70% more time for a traded hostage
+- Carries 1 more of any gadget
+- The whole haul pays 8% more
+- Being recognized never costs hush money
+- *Worse:* 10 armor; Pries and breaks things 20% slower
+
+### Driver: gets everyone home
+
+Fast on foot, deadly at a distance, and the reason the police are late.
+
+**Power, Z. Floor it: the whole crew runs 30% faster for 10 s and gets their armor back** (ready again after 60 s)
+
+- Can carry the Toll, a marksman rifle that breaks a guard with one shot to the head
+- Sprints with a bag on their back
+- Sees guards through walls within 6 m
+- Armor starts coming back 25% sooner
+- Lasts 25% longer when down
+- +8% walking speed
+- +15% sprinting speed
+- +20% speed with a bag
+- Throws bags 33% harder
+- Revives and frees teammates 20% faster
+- 15% less recoil
+- Draws weapons 15% faster
+- +25% spare ammo
+- The first police come 20 s later
+- *Worse:* 10% louder footsteps
+
+### Crew: an extra pair of hands
+
+No specialty. Can do the slow, risky version of most jobs.
 
 ## Weapons
 
@@ -151,6 +303,8 @@ Everyone takes one main weapon, one sidearm and one gadget.
 | Static | Hacker | Very fast submachine gun | Alarm |
 | Needle | Ghost | Crossbow | Quiet |
 | Lullaby | Muscle | Machine gun, 80 rounds | Alarm |
+| Parasol | Grifter | Umbrella with two shotgun shells. Nobody thinks it is a weapon. | Alarm |
+| Toll | Driver | Long rifle with a scope. One shot to the head breaks a guard. | Alarm |
 | Front Door | Muscle | Riot shield. Stops shots from the front. | Quiet |
 
 | Sidearm | Who | What it is | Noise |
@@ -165,17 +319,28 @@ Everyone takes one main weapon, one sidearm and one gadget.
 | Smoke bomb, two | Anyone | Nobody sees through the cloud |
 | Medic bag | Anyone | Three heals for the crew |
 | Ammo bag | Anyone | Three refills for the crew |
-| Jitterbug, two | Hacker | A drone that shocks the nearest guard |
+| Earworm, four | Grifter | A toy radio. Guards go and look at it. |
+| Jitterbug, three | Hacker | A drone that shocks the nearest guard |
 
 - **A loud shot is an alarm.** From then on guards and police shoot back, and every police wave is bigger than the last.
 - **Broken guards get found.** A moment after one breaks, their radio calls. Hold F next to them to answer it.
 - **Down?** A teammate can hold E on you within 45 seconds. After that, you are arrested.
 - You can't shoot while carrying a bag.
+- **Recoil** pushes your aim up and opens the crosshair. Short bursts, aiming and crouching help.
+
+### Kinds of police
+
+| Who | How to know them | What to do |
+|---|---|---|
+| Officer | Black shell, lights on the head | Anything |
+| Heavy | Big shoulder armor | Slow and tough. Aim for the head. |
+| Shield | You can't miss it | Hardly takes damage from the front. Get around it. |
+| Spark | Glowing coils on the back | Shocks anyone within 9 meters, who then can hardly move |
 
 ## Staying out of trouble
 
 - **The bar in the middle of the screen** fills while a guard or camera sees you. Break their line of sight before it is full.
-- **Heat** is in the top right corner. It cools down while nothing happens.
+- **Heat** is in the top left corner. It cools down while nothing happens.
 
 | Heat | What happens |
 |---|---|
@@ -185,7 +350,7 @@ Everyone takes one main weapon, one sidearm and one gadget.
 
 - **Shutter down?** Raise it at the security panel by the back door, or leave through the front.
 - **Caught by the guard:** you drop your loot and go back to the van.
-- **Arrested by police:** you wait out front until a teammate holds E on you. If everyone is arrested, the heist fails.
+- **Arrested by police:** you wait out front until a teammate holds E on you, or trades a hostage for you. If everyone is arrested, the heist fails.
 
 ## What you hear
 

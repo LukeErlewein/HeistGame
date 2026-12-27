@@ -7,11 +7,7 @@ signal opened
 
 ## What the bag is called, such as "the watches".
 @export var contents := "the loot"
-@export var title := "Case":
-	set(value):
-		title = value
-		if is_node_ready():
-			label.text = title
+@export var title := "Case"
 @export var open := false:
 	set(value):
 		if value and not open:
@@ -19,17 +15,13 @@ signal opened
 		open = value
 		if is_node_ready():
 			interactable.enabled = not open
-			label.visible = not open
 
 @onready var interactable: Interactable = $Interactable
 @onready var lid: Node3D = $Lid
 @onready var bag_spawn: Marker3D = $BagSpawn
-@onready var label: Label3D = $Label
 
 
 func _ready() -> void:
-	label.text = title
-	label.visible = not open
 	interactable.enabled = not open
 	interactable.interacted.connect(_on_interacted)
 

@@ -54,14 +54,6 @@ shape = SubResource("Shape")
 [node name="Mesh" type="MeshInstance3D" parent="."]
 mesh = SubResource("Art0")
 
-[node name="Label" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-pixel_size = 0.003
-billboard = 1
-text = "Safe Code"
-font_size = 48
-outline_size = 14
-
 [node name="Interactable" type="Node3D" parent="."]
 script = ExtResource("2")
 prompt = "Read the safe code"

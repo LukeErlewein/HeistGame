@@ -9,7 +9,7 @@ signal trouble(amount: float)
 enum State { ASLEEP, WAKING, RUNNING, CALLING, SCARED, TIED, FAINTED }
 
 const WORDS := {
-	State.ASLEEP: "z z z", State.WAKING: "?", State.RUNNING: "!", State.CALLING: "Calling the police",
+	State.ASLEEP: "", State.WAKING: "?", State.RUNNING: "!", State.CALLING: "Calling the police",
 	State.SCARED: "Don't shoot!", State.TIED: "", State.FAINTED: "",
 }
 const SOUNDS := {

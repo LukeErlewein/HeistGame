@@ -38,6 +38,7 @@ func reset() -> void:
 
 
 func _cut() -> void:
+	_pull.rpc()
 	used = true
 	out = true
 	_left = dark_time
@@ -90,3 +91,8 @@ func _is_working_part(thing: Node, part: Node) -> bool:
 			return true
 		above = above.get_parent()
 	return false
+
+
+@rpc("authority", "call_local", "unreliable")
+func _pull() -> void:
+	Sound.play_at(&"lever", global_position)

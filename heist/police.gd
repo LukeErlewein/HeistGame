@@ -4,6 +4,8 @@ extends Node
 
 signal officer_arrived(officer: Node3D)
 
+## More hostages than this make no difference.
+const MOST_HOSTAGES := 4.0
 const OFFICER := preload("res://npcs/police/officer.tscn")
 
 @export var delay := 20.0
@@ -20,6 +22,8 @@ const OFFICER := preload("res://npcs/police/officer.tscn")
 ## wave, and officers added to every wave.
 var head_start := 0.0
 var extra_officers := 0
+## Host only, set by the Heist. The police take it slower with hostages inside.
+var hostages := 0
 
 ## Seconds until they arrive, or -1. Sent to everyone.
 @export var arriving_in := -1
@@ -65,27 +69,32 @@ func hold_off() -> void:
 	_countdown += hacker_delay
 
 
+## Host only. A hostage came out, so they wait a little longer.
+func stall(seconds: float) -> void:
+	_countdown += seconds
+
+
 ## Host only. `last_seen` is where the crew was last spotted.
 func update(delta: float, alarm: bool, last_seen: Vector3, gunfire := false) -> void:
 	for officer in officers.get_children():
 		if officer.state == officer.State.BROKEN and officer.down_time() > clear_after:
 			officer.queue_free()
-	var present := officers.get_children().filter(
+	var standing := officers.get_children().filter(
 			func(o: Node) -> bool: return not o.is_queued_for_deletion() and o.state != o.State.BROKEN)
 	if not alarm:
 		_countdown = maxf(delay + (head_start if wave == 0 else 0.0), 6.0)
 		arriving_in = -1
-		for officer in present:
+		for officer in standing:
 			if officer.state != officer.State.STUNNED:
 				officer.leave()
 		return
-	if not present.is_empty():
+	if not standing.is_empty():
 		arriving_in = -1
-		for officer in present:
+		for officer in standing:
 			if officer.is_leaving():
 				officer.respond(last_seen)
 		return
-	_countdown -= delta
+	_countdown -= delta / (1.0 + 0.2 * minf(hostages, MOST_HOSTAGES))
 	arriving_in = ceili(maxf(_countdown, 0.0))
 	if _countdown <= 0.0:
 		_countdown = delay
@@ -95,10 +104,22 @@ func update(delta: float, alarm: bool, last_seen: Vector3, gunfire := false) -> 
 		for i in count:
 			_sent += 1
 			var point: Node3D = spawn_points.get_child(i % spawn_points.get_child_count())
-			var officer := spawner.spawn({"number": _sent, "heavy": gunfire and wave >= heavies_from and i == 0,
+			var officer := spawner.spawn({"number": _sent, "unit": _unit_for(i) if gunfire else 0,
 					"position": point.global_position + Vector3(0, 0, floorf(i / 2.0) * 1.1)})
 			officer_arrived.emit(officer)
 			officer.respond(last_seen)
+
+
+## The first of each wave is a heavy. Later waves bring a shield, then a spark.
+func _unit_for(i: int) -> int:
+	if wave < heavies_from:
+		return 0
+	return [1, 2, 3 if wave > heavies_from else 0][i] if i < 3 else 0
+
+
+## Officers who are still standing. Works on every machine.
+func present() -> int:
+	return officers.get_children().filter(func(o: Node) -> bool: return not o.is_queued_for_deletion() and not o.is_down()).size()
 
 
 ## Runs on every machine.
@@ -107,6 +128,5 @@ func _create_officer(data: Dictionary) -> Node:
 	officer.name = "Officer%d" % data.number
 	officer.position = data.position
 	officer.routes = routes
-	if data.heavy:
-		officer.make_heavy()
+	officer.make_unit(data.unit)
 	return officer
