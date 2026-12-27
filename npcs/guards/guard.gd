@@ -452,7 +452,7 @@ func _physics_process(delta: float) -> void:
 			position = position.lerp(net_position, weight)
 		rotation.y = lerp_angle(rotation.y, net_yaw, weight)
 	_make_step_sounds(delta)
-	mark.text = MARKS[state]
+	mark.text = MARKS[state] if not arrests else ""
 	_animate(delta)
 	mark.modulate = Color("ff4a30") if state == State.CHASE else Color("ffb04a")
 

@@ -1,7 +1,7 @@
 extends Node3D
 ## Makes its child lights pulse while the alarm is on.
 
-@export var energy := 3.0
+@export var energy := 2.3
 
 var on := false
 

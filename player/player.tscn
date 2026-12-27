@@ -420,12 +420,14 @@ prompt = "Free teammate"
 options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option1"), SubResource("Option2")])
 
 [node name="NameTag" type="Label3D" parent="." unique_id=1987700369]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38, 0)
-pixel_size = 0.004
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.12, 0)
+pixel_size = 0.0008
 billboard = 1
-text = "Player"
-font_size = 48
-outline_size = 14
+no_depth_test = true
+fixed_size = true
+text = "P1"
+font_size = 44
+outline_size = 12
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1156332226]
 replication_interval = 0.033333

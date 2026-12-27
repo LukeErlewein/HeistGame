@@ -223,7 +223,7 @@ func _physics_process(delta: float) -> void:
 		_follow_network(delta)
 	_update_height(delta)
 	_make_sounds(delta)
-	$NameTag.text = "Player %d\n%s" % [slot + 1, role().display_name]
+	$NameTag.text = "P%d %s" % [slot + 1, role().display_name]
 	_animate(delta)
 	if multiplayer.is_server():
 		_make_noise(delta)

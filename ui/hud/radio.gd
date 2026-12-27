@@ -140,7 +140,7 @@ func _draw() -> void:
 	if _banner_time < 4.0:
 		var show := smoothstep(0.0, 0.25, _banner_time) * (1.0 - smoothstep(3.4, 4.0, _banner_time))
 		var color := Settings.warning_color(1.0) if _banner.begins_with("POLICE") else ACID
-		var middle := size.y * 0.24
+		var middle := size.y * 0.31
 		var half := size.x * 0.5 * show
 		draw_rect(Rect2(size.x / 2.0 - half, middle - 30, half * 2.0, 60), Color(0.02, 0.024, 0.028, 0.72 * show))
 		for edge in [-30.0, 28.0]:
