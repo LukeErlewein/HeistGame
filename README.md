@@ -21,6 +21,10 @@ To skip the menu, put `-- --host` in one instance's launch arguments and `-- --j
 - **Same network:** the host's address is on the crew screen, and in the top-left corner while playing. Others type it in and click Join. Allow Godot through Windows Firewall if asked.
 - **Over the internet:** the host has to forward UDP port 7777, or everyone can use a VPN such as Tailscale. Steam can replace this later.
 
+## Build a copy for friends
+
+In Godot, choose **Project > Export**, pick **Windows**, click **Export Project** and save. By default it goes to `builds/windows/`, next to the project folder. Friends don't need Godot. Everyone needs the same build, so send a new one after each change.
+
 ## Controls
 
 | Key | Action |
