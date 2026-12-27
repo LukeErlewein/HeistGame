@@ -1,40 +1,36 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://bgmragvj7xrec"]
 
-[ext_resource type="FontFile" path="res://assets/fonts/menu.ttf" id="text"]
-[ext_resource type="FontFile" path="res://assets/fonts/menu_bold.ttf" id="bold"]
-[ext_resource type="FontFile" path="res://assets/fonts/readout.ttf" id="readout"]
-[ext_resource type="FontFile" path="res://assets/fonts/typewriter.ttf" id="typewriter"]
-[ext_resource type="FontFile" path="res://assets/fonts/handwriting.ttf" id="handwriting"]
-[ext_resource type="FontFile" path="res://assets/fonts/ozmo_poster.ttf" id="poster"]
+[ext_resource type="FontFile" uid="uid://bsdcqldt5sibg" path="res://assets/fonts/menu_bold.ttf" id="bold"]
+[ext_resource type="FontFile" uid="uid://cfian1dl5bs1b" path="res://assets/fonts/handwriting.ttf" id="handwriting"]
+[ext_resource type="FontFile" uid="uid://c36p6qqpqval6" path="res://assets/fonts/ozmo_poster.ttf" id="poster"]
+[ext_resource type="FontFile" uid="uid://6ypaghwelux0" path="res://assets/fonts/menu.ttf" id="text"]
+[ext_resource type="FontFile" uid="uid://cuhedc1l51cdj" path="res://assets/fonts/typewriter.ttf" id="typewriter"]
 
-[sub_resource type="StyleBoxFlat" id="Panel"]
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
 content_margin_left = 14.0
 content_margin_top = 8.0
 content_margin_right = 14.0
 content_margin_bottom = 8.0
-bg_color = Color(0.045, 0.052, 0.06, 0.97)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.27, 0.3, 0.33, 1)
-corner_radius_top_right = 22
-corner_radius_bottom_left = 22
-corner_detail = 1
-shadow_color = Color(0, 0, 0, 0.55)
-shadow_size = 14
-
-[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
-bg_color = Color(0.105, 0.118, 0.13, 1)
+bg_color = Color(0.07, 0.077, 0.083, 1)
 border_width_left = 4
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.62, 0.4, 0.16, 1)
+border_color = Color(0.17, 0.18, 0.19, 1)
+corner_radius_bottom_right = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.62, 0.2, 1)
 corner_radius_bottom_right = 10
 corner_detail = 1
 
@@ -66,19 +62,57 @@ border_color = Color(1, 0.8, 0.5, 1)
 corner_radius_bottom_right = 10
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
 content_margin_left = 14.0
 content_margin_top = 8.0
 content_margin_right = 14.0
 content_margin_bottom = 8.0
-bg_color = Color(0.07, 0.077, 0.083, 1)
+bg_color = Color(0.105, 0.118, 0.13, 1)
 border_width_left = 4
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.17, 0.18, 0.19, 1)
+border_color = Color(0.62, 0.4, 0.16, 1)
 corner_radius_bottom_right = 10
 corner_detail = 1
+
+[sub_resource type="Gradient" id="Ink"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.93, 0.91, 0.86, 1)
+
+[sub_resource type="GradientTexture2D" id="Knob"]
+gradient = SubResource("Ink")
+width = 14
+height = 26
+
+[sub_resource type="Gradient" id="Red"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 0.62, 0.2, 1)
+
+[sub_resource type="GradientTexture2D" id="KnobOn"]
+gradient = SubResource("Red")
+width = 14
+height = 26
+
+[sub_resource type="StyleBoxFlat" id="TrackFill"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 0.62, 0.2, 1)
+border_color = Color(0.27, 0.3, 0.33, 1)
+
+[sub_resource type="StyleBoxFlat" id="Track"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.02, 0.024, 0.028, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.27, 0.3, 0.33, 1)
 
 [sub_resource type="StyleBoxFlat" id="Edit"]
 content_margin_left = 14.0
@@ -86,6 +120,81 @@ content_margin_top = 8.0
 content_margin_right = 14.0
 content_margin_bottom = 8.0
 bg_color = Color(0.02, 0.024, 0.028, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.27, 0.3, 0.33, 1)
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.045, 0.052, 0.06, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.27, 0.3, 0.33, 1)
+corner_radius_top_right = 22
+corner_radius_bottom_left = 22
+corner_detail = 1
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="ListHover"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.24, 0.17, 0.09, 1)
+border_color = Color(0.27, 0.3, 0.33, 1)
+
+[sub_resource type="StyleBoxFlat" id="List"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.068, 0.076, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.62, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="BarBack"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.02, 0.024, 0.028, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.48, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="BarFill"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.95, 0.95, 0.95, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.02, 0.024, 0.028, 0)
+
+[sub_resource type="StyleBoxEmpty" id="None"]
+
+[sub_resource type="StyleBoxFlat" id="TabPanel"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.075, 0.084, 0.093, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -118,96 +227,12 @@ border_color = Color(0.27, 0.3, 0.33, 1)
 corner_radius_top_right = 10
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="TabPanel"]
-content_margin_left = 20.0
-content_margin_top = 16.0
-content_margin_right = 20.0
-content_margin_bottom = 16.0
-bg_color = Color(0.075, 0.084, 0.093, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.27, 0.3, 0.33, 1)
-
-[sub_resource type="StyleBoxFlat" id="BarBack"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.02, 0.024, 0.028, 0.85)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.45, 0.48, 0.5, 1)
-
-[sub_resource type="StyleBoxFlat" id="BarFill"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.95, 0.95, 0.95, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.02, 0.024, 0.028, 0)
-
-[sub_resource type="StyleBoxEmpty" id="None"]
-
-[sub_resource type="StyleBoxFlat" id="Focus"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.62, 0.2, 1)
-corner_radius_bottom_right = 10
-corner_detail = 1
-
-[sub_resource type="StyleBoxFlat" id="Track"]
+[sub_resource type="StyleBoxFlat" id="BarGrab"]
 content_margin_left = 5.0
 content_margin_top = 5.0
 content_margin_right = 5.0
 content_margin_bottom = 5.0
-bg_color = Color(0.02, 0.024, 0.028, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.27, 0.3, 0.33, 1)
-
-[sub_resource type="StyleBoxFlat" id="TrackFill"]
-content_margin_left = 5.0
-content_margin_top = 5.0
-content_margin_right = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(1, 0.62, 0.2, 1)
-border_color = Color(0.27, 0.3, 0.33, 1)
-
-[sub_resource type="StyleBoxFlat" id="List"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.06, 0.068, 0.076, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.62, 0.2, 1)
-
-[sub_resource type="StyleBoxFlat" id="ListHover"]
-content_margin_left = 2.0
-content_margin_top = 2.0
-content_margin_right = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(0.24, 0.17, 0.09, 1)
+bg_color = Color(0.36, 0.39, 0.42, 1)
 border_color = Color(0.27, 0.3, 0.33, 1)
 
 [sub_resource type="StyleBoxFlat" id="Bar"]
@@ -217,32 +242,6 @@ content_margin_right = 5.0
 content_margin_bottom = 5.0
 bg_color = Color(0.02, 0.024, 0.028, 1)
 border_color = Color(0.27, 0.3, 0.33, 1)
-
-[sub_resource type="StyleBoxFlat" id="BarGrab"]
-content_margin_left = 5.0
-content_margin_top = 5.0
-content_margin_right = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0.36, 0.39, 0.42, 1)
-border_color = Color(0.27, 0.3, 0.33, 1)
-
-[sub_resource type="Gradient" id="Ink"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.93, 0.91, 0.86, 1)
-
-[sub_resource type="GradientTexture2D" id="Knob"]
-gradient = SubResource("Ink")
-width = 14
-height = 26
-
-[sub_resource type="Gradient" id="Red"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(1, 0.62, 0.2, 1)
-
-[sub_resource type="GradientTexture2D" id="KnobOn"]
-gradient = SubResource("Red")
-width = 14
-height = 26
 
 [resource]
 default_font = ExtResource("text")
@@ -260,25 +259,29 @@ Button/styles/hover = SubResource("ButtonHover")
 Button/styles/hover_pressed = SubResource("ButtonPressed")
 Button/styles/normal = SubResource("ButtonNormal")
 Button/styles/pressed = SubResource("ButtonPressed")
-HudLabel/base_type = &"Label"
-HudLabel/colors/font_color = Color(0.93, 0.91, 0.86, 1)
-HudLabel/colors/font_outline_color = Color(0.02, 0.024, 0.028, 0.9)
-HudLabel/fonts/font = ExtResource("bold")
-HudLabel/constants/outline_size = 7
-Label/colors/font_color = Color(0.93, 0.91, 0.86, 1)
 HSlider/icons/grabber = SubResource("Knob")
 HSlider/icons/grabber_disabled = SubResource("Knob")
 HSlider/icons/grabber_highlight = SubResource("KnobOn")
 HSlider/styles/grabber_area = SubResource("TrackFill")
 HSlider/styles/grabber_area_highlight = SubResource("TrackFill")
 HSlider/styles/slider = SubResource("Track")
+HandLabel/base_type = &"Label"
+HandLabel/colors/font_color = Color(0.1, 0.12, 0.24, 1)
+HandLabel/font_sizes/font_size = 26
+HandLabel/fonts/font = ExtResource("handwriting")
+HudLabel/base_type = &"Label"
+HudLabel/colors/font_color = Color(0.93, 0.91, 0.86, 1)
+HudLabel/colors/font_outline_color = Color(0.02, 0.024, 0.028, 0.9)
+HudLabel/constants/outline_size = 7
+HudLabel/fonts/font = ExtResource("bold")
+Label/colors/font_color = Color(0.93, 0.91, 0.86, 1)
 LineEdit/colors/caret_color = Color(0.93, 0.91, 0.86, 1)
 LineEdit/colors/font_color = Color(0.93, 0.91, 0.86, 1)
 LineEdit/colors/font_placeholder_color = Color(0.5, 0.52, 0.53, 1)
 LineEdit/styles/focus = SubResource("Focus")
 LineEdit/styles/normal = SubResource("Edit")
-PanelContainer/styles/panel = SubResource("Panel")
 OptionButton/constants/modulate_arrow = 1
+PanelContainer/styles/panel = SubResource("Panel")
 PopupMenu/colors/font_color = Color(0.93, 0.91, 0.86, 1)
 PopupMenu/colors/font_disabled_color = Color(0.5, 0.52, 0.53, 1)
 PopupMenu/colors/font_hover_color = Color(0.93, 0.91, 0.86, 1)
@@ -301,17 +304,6 @@ TabContainer/styles/tab_hovered = SubResource("ButtonHover")
 TabContainer/styles/tab_selected = SubResource("TabOn")
 TabContainer/styles/tab_unselected = SubResource("TabOff")
 TabContainer/styles/tabbar_background = SubResource("None")
-VScrollBar/styles/grabber = SubResource("BarGrab")
-VScrollBar/styles/grabber_highlight = SubResource("TrackFill")
-VScrollBar/styles/grabber_pressed = SubResource("TrackFill")
-VScrollBar/styles/scroll = SubResource("Bar")
-TypedLabel/base_type = &"Label"
-TypedLabel/colors/font_color = Color(0.12, 0.1, 0.08, 1)
-TypedLabel/fonts/font = ExtResource("typewriter")
-HandLabel/base_type = &"Label"
-HandLabel/colors/font_color = Color(0.1, 0.12, 0.24, 1)
-HandLabel/font_sizes/font_size = 26
-HandLabel/fonts/font = ExtResource("handwriting")
 TitleLabel/base_type = &"Label"
 TitleLabel/colors/font_color = Color(1, 0.27, 0.16, 1)
 TitleLabel/colors/font_shadow_color = Color(0.45, 0.06, 0.03, 1)
@@ -319,3 +311,10 @@ TitleLabel/constants/shadow_offset_x = 3
 TitleLabel/constants/shadow_offset_y = 3
 TitleLabel/font_sizes/font_size = 32
 TitleLabel/fonts/font = ExtResource("poster")
+TypedLabel/base_type = &"Label"
+TypedLabel/colors/font_color = Color(0.12, 0.1, 0.08, 1)
+TypedLabel/fonts/font = ExtResource("typewriter")
+VScrollBar/styles/grabber = SubResource("BarGrab")
+VScrollBar/styles/grabber_highlight = SubResource("TrackFill")
+VScrollBar/styles/grabber_pressed = SubResource("TrackFill")
+VScrollBar/styles/scroll = SubResource("Bar")
