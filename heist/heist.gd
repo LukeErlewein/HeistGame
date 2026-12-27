@@ -136,6 +136,8 @@ var gun_cabinet: Node3D
 ## Whether people without a mask are left alone in public places.
 var casing := true
 
+var _here := {}
+var _here_when := []
 var _last_seen := Vector3.ZERO
 var _clock := 0.0
 var _counts := {}
@@ -216,8 +218,15 @@ func _use_site() -> void:
 
 ## Everything in this group, except what is at another site.
 func here(group: StringName) -> Array[Node]:
-	return get_tree().get_nodes_in_group(group).filter(func(n: Node) -> bool:
-		return not sites.any(func(place: Site) -> bool: return place != site and place.is_ancestor_of(n)))
+	# Asked many times a frame, so the answer is kept until the next one.
+	var now := [Engine.get_process_frames(), Engine.get_physics_frames(), site]
+	if now != _here_when:
+		_here_when = now
+		_here.clear()
+	if not _here.has(group):
+		_here[group] = get_tree().get_nodes_in_group(group).filter(func(n: Node) -> bool:
+			return not sites.any(func(place: Site) -> bool: return place != site and place.is_ancestor_of(n)))
+	return _here[group].filter(is_instance_valid)
 
 
 func _physics_process(delta: float) -> void:

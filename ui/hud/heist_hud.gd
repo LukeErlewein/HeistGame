@@ -15,6 +15,7 @@ extends Control
 @onready var tips: PanelContainer = $Tips
 
 var _caught_time := 0.0
+var _tip_wait := 0.0
 
 
 func _enter_tree() -> void:
@@ -35,7 +36,11 @@ func _process(delta: float) -> void:
 	if at_home:
 		tips.welcome(delta)
 	elif visible and player:
-		tips.update(delta, heist, player)
+		# Hints look at a lot, so five times a second is plenty.
+		_tip_wait += delta
+		if _tip_wait >= 0.2:
+			tips.update(_tip_wait, heist, player)
+			_tip_wait = 0.0
 	else:
 		tips.clear()
 	prompt.visible = player != null and player.interactor.target != null
@@ -53,15 +58,17 @@ func _process(delta: float) -> void:
 	if prompt.visible:
 		prompt.text = _prompt_text(player)
 	if player:
-		role.text = ""
+		var lines := ""
 		if player.role_id() == &"hacker":
-			role.text += "\nPolice delay: " + ("used" if heist.police.delay_used else "1")
+			lines += "\nPolice delay: " + ("used" if heist.police.delay_used else "1")
 		if heist.in_uniform(player):
-			role.text += "\nIn uniform: " + ("this looks suspicious!" if player.looks_suspicious() else "act normal")
+			lines += "\nIn uniform: " + ("this looks suspicious!" if player.looks_suspicious() else "act normal")
 		if heist.safe_key.holder_id == player.name.to_int():
-			role.text += "\nYou have the safe key"
+			lines += "\nYou have the safe key"
 		if player.role_id() == &"safecracker":
-			role.text += "\nBreaching charge: " + ("used" if heist.charge_used else "1")
+			lines += "\nBreaching charge: " + ("used" if heist.charge_used else "1")
+		# Set once: every change makes the label lay out its text again.
+		role.text = lines
 	if carrying.visible:
 		var in_zone: bool = heist.escape_zone.contains(player.global_position)
 		carrying.text = "Carrying %s   %s: %s" % [player.carried_loot().label(), Settings.key_name("drop"),

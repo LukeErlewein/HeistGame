@@ -102,6 +102,10 @@ func _ready() -> void:
 	player.seek(randf() * 2.0)
 	_posture = Posture.new()
 	skeleton.add_child(_posture)
+	# Nobody sees people on a site that is not in play, so they stand still.
+	var rest := func() -> void: player.active = is_visible_in_tree()
+	visibility_changed.connect(rest)
+	rest.call()
 
 
 ## The skinned mesh of the body and its clothes.

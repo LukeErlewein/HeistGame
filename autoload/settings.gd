@@ -405,6 +405,15 @@ func _set_up_light(light: Light3D) -> void:
 	if not light.has_meta("casts_shadow"):
 		light.set_meta("casts_shadow", light.shadow_enabled)
 	light.shadow_enabled = light.get_meta("casts_shadow") and _values.shadows > 0
+	if light is OmniLight3D:
+		# Two pictures of the room per lamp instead of six.
+		light.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
+	if light is DirectionalLight3D:
+		# The city's glow: no shadows beyond the end of the street.
+		light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		light.directional_shadow_max_distance = 60.0
+	elif light.distance_fade_enabled:
+		light.distance_fade_shadow = 13.0
 
 
 ## Effects can only be turned down here. A level decides which it has.
