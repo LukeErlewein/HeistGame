@@ -108,6 +108,8 @@ You start without a mask, and nobody minds a customer. On the shop floor, in the
 
 **Moth** is the voice on your radio. Moth has been in this business a long time and mostly wants you home on time.
 
+People talk. Stand near a customer or a teller and listen: some of what they say is a real hint. Guards grumble too, and you can hear when one starts looking for you.
+
 ## Where the loot is
 
 | Loot | Where | Ways in |

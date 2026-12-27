@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/hud/radio.gd" id="radio"]
+[ext_resource type="Script" path="res://ui/hud/chatter.gd" id="chatter"]
 [ext_resource type="Script" path="res://ui/hud/sight.gd" id="sight"]
 [ext_resource type="Script" path="res://ui/hud/crew_panel.gd" id="crew_panel"]
 [ext_resource type="Script" path="res://ui/hud/gear_panel.gd" id="gear_panel"]
@@ -299,3 +300,6 @@ layout_mode = 2
 theme_type_variation = &"TypedLabel"
 theme_override_font_sizes/font_size = 15
 autowrap_mode = 3
+
+[node name="Chatter" type="Node" parent="."]
+script = ExtResource("chatter")

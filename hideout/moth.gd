@@ -25,7 +25,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if is_visible_in_tree():
-		_rig.move(0.0, false, false, &"Sitting_Talking" if get_tree().get_first_node_in_group("radio").is_talking() else &"Sitting_Idle")
+		_rig.move(0.0, false, false, &"Sitting_Talking" if _is_talking() else &"Sitting_Idle")
 
 
 ## A useful line about the job on the board, or some small talk.
@@ -80,3 +80,8 @@ func _add_headset() -> void:
 	band.scale = Vector3(1, 1, 1.05)
 	phones.add_child(band)
 	_rig.attach(phones, "Head", Transform3D.IDENTITY)
+
+
+func _is_talking() -> bool:
+	var radio := get_tree().get_first_node_in_group("radio")
+	return radio != null and radio.is_talking()

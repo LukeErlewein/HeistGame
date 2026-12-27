@@ -28,6 +28,7 @@ const LINES := {
 
 var _said := {}
 var _line := ""
+var _who := "MOTH"
 var _time := 0.0
 var _banner := ""
 var _under := ""
@@ -96,15 +97,24 @@ func _say(id: String) -> void:
 		return
 	_said[id] = _said.get(id, 0) + 1
 	_line = LINES[id].pick_random()
+	_who = "MOTH"
 	_time = 0.0
 	Sound.play(&"radio_beep", -8.0)
+	Sound.play(&"moth_talk")
 
 
-## In the hideout, Moth says things out loud.
-func say(line: String) -> void:
+## Something said out loud. Whoever says it makes their own sound.
+func say(line: String, who := "MOTH") -> void:
 	_line = line
+	_who = who
 	_time = 0.0
-	Sound.play(&"radio_beep", -14.0)
+	if who == "MOTH":
+		Sound.play(&"moth_talk")
+
+
+## False while there is still something to read.
+func is_quiet() -> bool:
+	return _line == "" or _time > STAY + _line.length() / LETTERS + 0.5
 
 
 func is_talking() -> bool:
@@ -122,9 +132,10 @@ func _draw() -> void:
 	if _line and _time < STAY + _line.length() / LETTERS:
 		var shown := _line.left(int(_time * LETTERS))
 		var width := minf(MENU.get_string_size(_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, 600.0)
+		var name_width := POSTER.get_string_size(_who, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 14.0
 		var at := Vector2(size.x / 2.0 - width / 2.0, 58)
-		draw_rect(Rect2(at + Vector2(-58, -2), Vector2(width + 74, 28)), PLATE)
-		words("MOTH", at + Vector2(-50, 3), 14, ACID, POSTER)
+		draw_rect(Rect2(at + Vector2(-name_width - 8, -2), Vector2(width + name_width + 24, 28)), PLATE)
+		words(_who, at + Vector2(-name_width, 3), 14, ACID if _who == "MOTH" else AMBER, POSTER)
 		words(shown, at + Vector2(4, 1), 16)
 	if _banner_time < 4.0:
 		var show := smoothstep(0.0, 0.25, _banner_time) * (1.0 - smoothstep(3.4, 4.0, _banner_time))

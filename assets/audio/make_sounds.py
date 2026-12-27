@@ -641,6 +641,33 @@ def ozmo_whimper():
     return _voice([(i * 0.24, 0.2, 230 - i * 12, 200 - i * 12, 420, 1900) for i in range(4)], 1.05, 94, 0.25)
 
 
+def _babble(seed, pitch, syllables, spread=0.22, gap=0.03):
+    """Speech without words: a row of vowels that rises and falls like a sentence."""
+    rng = random.Random(seed)
+    vowels = ((730, 1090), (270, 2290), (530, 1840), (300, 870), (570, 840), (440, 1020), (660, 1720))
+    notes, at = [], 0.0
+    for i in range(syllables):
+        long = rng.uniform(0.07, 0.15) * (1.5 if i == syllables - 1 else 1)
+        base = pitch * (1.12 - 0.25 * i / syllables) * rng.uniform(1 - spread, 1 + spread)
+        notes.append((at, long, base, base * rng.uniform(0.85, 1.12), *rng.choice(vowels)))
+        at += long + gap * rng.uniform(0.3, 2.2)
+    return _voice(notes, at + 0.12, seed, 0.14)
+
+
+def _through_speaker(sound, hum, low):
+    out = [v * (0.55 + 0.45 * math.cos(2 * math.pi * hum * i / RATE)) for i, v in enumerate(sound)]
+    deep = smooth(out, low)
+    return [max(-0.6, min(0.6, (v - d) * 2.2)) for v, d in zip(out, deep)]
+
+
+def guard_talk_1(): return _through_speaker(_babble(111, 96, 9, 0.08), 58, 180)
+def guard_talk_2(): return _through_speaker(_babble(112, 92, 7, 0.08), 58, 180)
+def person_talk_1(): return _babble(113, 150, 9)
+def person_talk_2(): return _babble(114, 155, 7)
+def moth_talk_1(): return _through_speaker(_babble(115, 205, 11, 0.16), 0.0, 420)
+def moth_talk_2(): return _through_speaker(_babble(116, 200, 8, 0.16), 0.0, 420)
+
+
 def power_off():
     track = silence(1.6)
     add(track, metal(210, 0.3, 14), gain=0.9)
@@ -974,6 +1001,7 @@ EFFECTS = (
     mag_out, mag_in, bolt, pump, shell_in, string, casing, casings, mask, throw, tie, shout, psst, gasp, scream, whimper,
     crowd_loop, phone_ring, whiz, ricochet, armor_break, armor_back, heart_loop, wave_start, wave_end, zipper, lever, typing_loop,
     power_up, power_ready, decoy_loop,
+    guard_talk_1, guard_talk_2, person_talk_1, person_talk_2, moth_talk_1, moth_talk_2,
 )
 MUSIC = (music_base, music_tune, music_tense, music_alarm)
 
