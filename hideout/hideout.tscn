@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://hideout/decor.tscn" id="decor"]
 [ext_resource type="Material" path="res://assets/surfaces/brick_old.tres" id="skin_brick_old"]
 [ext_resource type="Material" path="res://assets/surfaces/brick_red.tres" id="skin_brick_red"]
 [ext_resource type="PackedScene" path="res://levels/shared/getaway_van.tscn" id="getaway"]
@@ -78,6 +79,10 @@
 [ext_resource type="PackedScene" path="res://assets/props/cassette_player/cassette_player.gltf" id="art_cassette_player_cassette_player"]
 [ext_resource type="PackedScene" path="res://assets/props/concrete_cat_statue/concrete_cat_statue.gltf" id="art_concrete_cat_statue_concrete_cat_statue"]
 [ext_resource type="PackedScene" path="res://hideout/details.tscn" id="art_hideout_details"]
+
+[ext_resource type="FontFile" path="res://assets/fonts/handwriting.ttf" id="sign_handwriting"]
+[ext_resource type="FontVariation" path="res://assets/fonts/stencil.tres" id="sign_stencil"]
+[ext_resource type="FontFile" path="res://assets/fonts/typewriter.ttf" id="sign_typewriter"]
 
 [sub_resource type="PrimitiveMesh" id="Art0"]
 material = ExtResource("art_surfaces_concrete")
@@ -1264,63 +1269,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 0.985, 0)
 cast_shadow = 0
 mesh = SubResource("Art47")
 
-[node name="House" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.12, 0)
-mesh = SubResource("Art48")
-
-[node name="HouseGlow" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.146, 0.302)
-cast_shadow = 0
-mesh = SubResource("Art49")
-
-[node name="House2" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.06, 0.02)
-mesh = SubResource("Art50")
-
-[node name="HouseGlow2" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.074, 0.297)
-cast_shadow = 0
-mesh = SubResource("Art51")
-
-[node name="House3" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.19, -0.3)
-cast_shadow = 0
-mesh = SubResource("Art52")
-
-[node name="HouseGlow3" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.23, -0.148)
-cast_shadow = 0
-mesh = SubResource("Art53")
-
-[node name="House4" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.16, 0.3)
-cast_shadow = 0
-mesh = SubResource("Art54")
-
-[node name="HouseGlow4" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.194, 0.482)
-cast_shadow = 0
-mesh = SubResource("Art55")
-
-[node name="House5" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 1.09, 0.32)
-cast_shadow = 0
-mesh = SubResource("Art56")
-
-[node name="HouseGlow5" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 1.11, 0.432)
-cast_shadow = 0
-mesh = SubResource("Art57")
-
-[node name="House6" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 1.22, -0.34)
-mesh = SubResource("Art58")
-
-[node name="HouseGlow6" type="MeshInstance3D" parent="JobTable"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 1.266, -0.218)
-cast_shadow = 0
-mesh = SubResource("Art59")
-
 [node name="Interactable" type="Node3D" parent="JobTable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("art_interactables_interactable")
@@ -1678,15 +1626,15 @@ for_me_only = true
 
 [node name="WeaponSign" type="Label3D" parent="WeaponWall"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.1, 2.85, 0)
-pixel_size = 0.00289
+pixel_size = 0.00390
 alpha_cut = 1
-modulate = Color(2.6, 1.5, 1.35, 1)
+modulate = Color(0.82, 0.72, 0.5, 1)
+shaded = true
 text = "TOOLS OF THE TRADE"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_stencil")
 font_size = 128
-outline_size = 26
+outline_size = 0
 line_spacing = -20.0
-outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="WallLight" type="SpotLight3D" parent="WeaponWall"]
 transform = Transform3D(0, -0.7071, 0.7071, 0, 0.7071, 0.7071, -1, -0, 0, 1.7, 3.5, 0)
@@ -1733,15 +1681,15 @@ shape = SubResource("Art87")
 
 [node name="RangeSign" type="Label3D" parent="Range"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0.13)
-pixel_size = 0.00300
+pixel_size = 0.00405
 alpha_cut = 1
-modulate = Color(2.6, 1.5, 1.35, 1)
+modulate = Color(0.82, 0.72, 0.5, 1)
+shaded = true
 text = "SHOOT THE LANDLORD"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_stencil")
 font_size = 128
-outline_size = 26
+outline_size = 0
 line_spacing = -20.0
-outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="RangeGlow" type="MeshInstance3D" parent="Range"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.56, 0.12)
@@ -2132,22 +2080,6 @@ transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 2.4, 0.8
 [node name="office_notepads" parent="Workbench" instance=ExtResource("art_office_notepads_office_notepads")]
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 1.35, 0.79, -5.2)
 
-[node name="tool_cart" parent="Workbench" instance=ExtResource("art_tool_cart_tool_cart")]
-transform = Transform3D(0.9976, 0, 0.0698, 0, 1, 0, -0.0698, 0, 0.9976, 4.4, 0, -5.3)
-
-[node name="Block2" type="Node3D" parent="Workbench"]
-transform = Transform3D(0.9976, 0, 0.0698, 0, 1, 0, -0.0698, 0, 0.9976, 4.4, 0, -5.3)
-
-[node name="Solid" type="StaticBody3D" parent="Workbench/Block2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
-
-[node name="Shape" type="CollisionShape3D" parent="Workbench/Block2/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("Art134")
-
-[node name="metal_tool_chest" parent="Workbench" instance=ExtResource("art_metal_tool_chest_metal_tool_chest")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 1.15, -5.3)
-
 [node name="worn_metal_rack" parent="Workbench" instance=ExtResource("art_worn_metal_rack_worn_metal_rack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -5.55)
 
@@ -2160,9 +2092,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 [node name="Shape" type="CollisionShape3D" parent="Workbench/Block3/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("Art135")
-
-[node name="cardboard_box_01" parent="Workbench" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
-transform = Transform3D(0.8863, 0, 0.1563, 0, 0.9, 0, -0.1563, 0, 0.8863, -0.6, 0.55, -5.5)
 
 [node name="metal_toolbox" parent="Workbench" instance=ExtResource("art_metal_toolbox_metal_toolbox")]
 transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, -0.7, 1.05, -5.5)
@@ -2266,15 +2195,15 @@ mesh = SubResource("Art140")
 
 [node name="PlanSign" type="Label3D" parent="Workbench"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 2.95, -5.84)
-pixel_size = 0.00222
+pixel_size = 0.00302
 alpha_cut = 1
-modulate = Color(2.6, 2.2, 1.5, 1)
+modulate = Color(0.82, 0.72, 0.5, 1)
+shaded = true
 text = "THE PLAN (DRAFT 9)"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_handwriting")
 font_size = 128
-outline_size = 26
-line_spacing = -20.0
-outline_modulate = Color(1.35, 0.55, 0.06, 1)
+outline_size = 0
+line_spacing = 0.0
 
 [node name="DeskLight" type="OmniLight3D" parent="Workbench"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 2.3, -4.4)
@@ -2285,17 +2214,8 @@ omni_range = 4
 light_size = 0.25
 light_specular = 0.0
 
-[node name="old_tyre" parent="Workbench" instance=ExtResource("art_old_tyre_old_tyre")]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 6.9, 0.1, -5.2)
-
-[node name="old_tyre2" parent="Workbench" instance=ExtResource("art_old_tyre_old_tyre")]
-transform = Transform3D(0.6428, 0.766, 0, 0, 0, -1, -0.766, 0.6428, 0, 6.85, 0.27, -5.25)
-
-[node name="metal_jerrycan_green" parent="Workbench" instance=ExtResource("art_metal_jerrycan_green_metal_jerrycan_green")]
-transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 6.1, 0, -5.5)
-
 [node name="sledgehammer_01" parent="Workbench" instance=ExtResource("art_sledgehammer_01_sledgehammer_01")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.8, 0.9, -4.6)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.8, 0.9, -5.4)
 
 [node name="Lounge" type="Node3D" parent="."]
 
@@ -2338,25 +2258,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("Art143")
 
-[node name="television_02" parent="Lounge" instance=ExtResource("art_television_02_television_02")]
-transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 5.6, 0.92, 1.45)
-
-[node name="wooden_crate_02" parent="Lounge" instance=ExtResource("art_wooden_crate_02_wooden_crate_02")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5.6, 0, 1.45)
-
-[node name="Block4" type="Node3D" parent="Lounge"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5.6, 0, 1.45)
-
-[node name="Solid" type="StaticBody3D" parent="Lounge/Block4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
-
-[node name="Shape" type="CollisionShape3D" parent="Lounge/Block4/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("Art144")
-
-[node name="wooden_crate_022" parent="Lounge" instance=ExtResource("art_wooden_crate_02_wooden_crate_02")]
-transform = Transform3D(-0.0349, 0, 0.9994, 0, 1, 0, -0.9994, 0, -0.0349, 5.6, 0.46, 1.45)
-
 [node name="gaming_console" parent="Lounge" instance=ExtResource("art_gaming_console_gaming_console")]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 5.2, 0.49, 3.8)
 
@@ -2365,9 +2266,6 @@ transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 5.8, 0.49, 3.5)
 
 [node name="dartboard" parent="Lounge" instance=ExtResource("art_dartboard_dartboard")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.88, 1.75, 1.04)
-
-[node name="boombox" parent="Lounge" instance=ExtResource("art_boombox_boombox")]
-transform = Transform3D(-0.6428, 0, -0.766, 0, 1, 0, 0.766, 0, -0.6428, 7.5, 0, 5.4)
 
 [node name="Rug" type="MeshInstance3D" parent="Lounge"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.008, 3.6)
@@ -2385,15 +2283,15 @@ light_specular = 0.0
 
 [node name="SofaSign" type="Label3D" parent="Lounge"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 5.8, 2.5, 5.86)
-pixel_size = 0.00300
+pixel_size = 0.00429
 alpha_cut = 1
-modulate = Color(2.6, 2.2, 1.5, 1)
+modulate = Color(0.82, 0.72, 0.5, 1)
+shaded = true
 text = "HOME SWEET HOLE"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_handwriting")
 font_size = 128
-outline_size = 26
-line_spacing = -20.0
-outline_modulate = Color(1.35, 0.55, 0.06, 1)
+outline_size = 0
+line_spacing = 0.0
 
 [node name="Kitchen" type="Node3D" parent="."]
 
@@ -2452,15 +2350,15 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -2.4, 0, 5.7)
 
 [node name="KitchenSign" type="Label3D" parent="Kitchen"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -5.6, 2.75, 5.87)
-pixel_size = 0.00200
+pixel_size = 0.00277
 alpha_cut = 1
-modulate = Color(1.9, 2.6, 1.5, 1)
+modulate = Color(0.82, 0.72, 0.5, 1)
+shaded = true
 text = "WASH YOUR OWN CUP"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_handwriting")
 font_size = 128
-outline_size = 26
-line_spacing = -20.0
-outline_modulate = Color(0.32, 1.2, 0.08, 1)
+outline_size = 0
+line_spacing = 0.0
 
 [node name="KitchenLight" type="OmniLight3D" parent="Kitchen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 2.3, 4.5)
@@ -2579,27 +2477,27 @@ mesh = SubResource("Art158")
 
 [node name="Words" type="Label3D" parent="Trophies/Scoop_PawnShop"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.031)
-pixel_size = 0.00040
+pixel_size = 0.00041
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "THE MORNING SMOG"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Words2" type="Label3D" parent="Trophies/Scoop_PawnShop"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.031)
-pixel_size = 0.00062
+pixel_size = 0.00064
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "BANK SOLD\nYOUR RINGS"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Words3" type="Label3D" parent="Trophies/Scoop_PawnShop"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0.031)
@@ -2608,10 +2506,10 @@ alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "PAWNBROKER TELLS ALL. GNOME SILENT."
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Scoop_Bank" type="Node3D" parent="Trophies"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -2.6, 0.35, 0.185)
@@ -2657,27 +2555,27 @@ mesh = SubResource("Art158")
 
 [node name="Words" type="Label3D" parent="Trophies/Scoop_Bank"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.031)
-pixel_size = 0.00040
+pixel_size = 0.00041
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "THE MORNING SMOG"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Words2" type="Label3D" parent="Trophies/Scoop_Bank"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.031)
-pixel_size = 0.00062
+pixel_size = 0.00064
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "BANKER ROBS\nHERSELF"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Words3" type="Label3D" parent="Trophies/Scoop_Bank"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0.031)
@@ -2686,13 +2584,15 @@ alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "NOODLE VAN CREW IS INNOCENT-ISH"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Details" parent="." instance=ExtResource("art_hideout_details")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Decor" parent="." instance=ExtResource("decor")]
 
 [node name="Lights" type="Node3D" parent="."]
 

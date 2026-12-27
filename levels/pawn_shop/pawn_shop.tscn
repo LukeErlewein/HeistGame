@@ -1,9 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://levels/sound_spot.gd" id="sound_spot"]
+[ext_resource type="Script" path="res://levels/zone.gd" id="zone"]
+[ext_resource type="PackedScene" path="res://npcs/civilians/customer/customer.tscn" id="customer"]
 [ext_resource type="Material" path="res://assets/surfaces/brick_red.tres" id="skin_brick_red"]
 [ext_resource type="Material" path="res://assets/surfaces/plaster_rough.tres" id="skin_plaster_rough"]
 [ext_resource type="PackedScene" path="res://levels/pawn_shop/surroundings.tscn" id="around"]
 [ext_resource type="PackedScene" path="res://levels/pawn_shop/details.tscn" id="details"]
+[ext_resource type="PackedScene" path="res://levels/pawn_shop/stock.tscn" id="stock"]
 [ext_resource type="Script" path="res://levels/site.gd" id="site"]
 [ext_resource type="PackedScene" path="res://npcs/civilians/ozmo/ozmo.tscn" id="ozmo"]
 [ext_resource type="PackedScene" path="res://interactables/fuse_box/fuse_box.tscn" id="fuses"]
@@ -372,6 +376,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0.88, 4.5)
 use_collision = true
 size = Vector3(0.5999999, 1.6400001, 2.1999998)
 material = ExtResource("s_gunmetal")
+visible = false
 
 [node name="GunCabinet" parent="Props" unique_id=1384616935 instance=ExtResource("9_cabinet")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 1.03, 0.36)
@@ -429,61 +434,6 @@ shape = SubResource("VanHoodShape")
 
 [node name="EscapeZone" parent="Markers" unique_id=903201704 instance=ExtResource("2_zone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.055, -10.799999)
-
-[node name="@Label3D@2" type="Label3D" parent="Markers" unique_id=1557607995]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.2, -10.8)
-pixel_size = 0.0035
-billboard = 1
-modulate = Color(1, 0.72, 0.36, 1)
-outline_modulate = Color(0.02, 0.024, 0.028, 1)
-text = "Getaway Van"
-font = ExtResource("poster")
-font_size = 48
-outline_size = 18
-
-[node name="Safe" type="Label3D" parent="Markers" unique_id=1579747131]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.65, -6.2)
-pixel_size = 0.0035
-billboard = 1
-modulate = Color(1, 0.72, 0.36, 1)
-outline_modulate = Color(0.02, 0.024, 0.028, 1)
-text = "Safe"
-font = ExtResource("poster")
-font_size = 48
-outline_size = 18
-
-[node name="GunCabinet" type="Label3D" parent="Markers" unique_id=1070075923]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 2.3, 0.5)
-pixel_size = 0.0035
-billboard = 1
-modulate = Color(1, 0.72, 0.36, 1)
-outline_modulate = Color(0.02, 0.024, 0.028, 1)
-text = "Gun Cabinet"
-font = ExtResource("poster")
-font_size = 48
-outline_size = 18
-
-[node name="SecurityPanel" type="Label3D" parent="Markers" unique_id=162991075]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 2.15, -5.2)
-pixel_size = 0.0035
-billboard = 1
-modulate = Color(1, 0.72, 0.36, 1)
-outline_modulate = Color(0.02, 0.024, 0.028, 1)
-text = "Security Panel"
-font = ExtResource("poster")
-font_size = 48
-outline_size = 18
-
-[node name="RoofHatch" type="Label3D" parent="Markers" unique_id=592662159]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 7.2, -4)
-pixel_size = 0.0035
-billboard = 1
-modulate = Color(1, 0.72, 0.36, 1)
-outline_modulate = Color(0.02, 0.024, 0.028, 1)
-text = "Roof Hatch"
-font = ExtResource("poster")
-font_size = 48
-outline_size = 18
 
 [node name="SpawnPoints" type="Node3D" parent="." unique_id=1378173055]
 
@@ -686,4 +636,87 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.11, 1.6, -1.1)
 
 [node name="Details" parent="." instance=ExtResource("details")]
 
+[node name="Stock" parent="." instance=ExtResource("stock")]
+
 [node name="Surroundings" parent="." instance=ExtResource("around")]
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Building" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.05, 3, 0.03)
+script = ExtResource("zone")
+kind = 1
+size = Vector3(21.7, 14, 14.0)
+
+[node name="ShopFloor" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4.85)
+script = ExtResource("zone")
+kind = 0
+size = Vector3(11, 3.4, 4.5)
+
+[node name="ShopSide" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 1.5, 1.6)
+script = ExtResource("zone")
+kind = 0
+size = Vector3(3.6, 3.4, 2.2)
+
+[node name="People" type="Node3D" parent="."]
+
+[node name="ShopSpots" type="Node3D" parent="People"]
+
+[node name="Spot1" type="Marker3D" parent="People/ShopSpots"]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, -3.6, 0.05, 5.2)
+
+[node name="Spot2" type="Marker3D" parent="People/ShopSpots"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.6, 0.05, 3.4)
+
+[node name="Spot3" type="Marker3D" parent="People/ShopSpots"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0.2, 0.05, 3.4)
+
+[node name="Spot4" type="Marker3D" parent="People/ShopSpots"]
+transform = Transform3D(0.0000, 0, -1.0000, 0, 1, 0, 1.0000, 0, 0.0000, 4.2, 0.05, 5.6)
+
+[node name="Spot5" type="Marker3D" parent="People/ShopSpots"]
+transform = Transform3D(0.0000, 0, -1.0000, 0, 1, 0, 1.0000, 0, 0.0000, 2.4, 0.05, 3.9)
+
+[node name="Spot6" type="Marker3D" parent="People/ShopSpots"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.2, 0.05, 6.0)
+
+[node name="Exit" type="Marker3D" parent="People"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.05, 14.5)
+
+[node name="Customers" type="Node3D" parent="People"]
+
+[node name="Punter1" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("customer")]
+kind = 1
+coat = Color(0.42, 0.2, 0.13, 1)
+trousers = Color(0.1, 0.1, 0.12, 1)
+spots = NodePath("../../ShopSpots")
+exit = NodePath("../../Exit")
+wears = "a"
+
+[node name="Punter2" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("customer")]
+kind = 0
+coat = Color(0.2, 0.25, 0.2, 1)
+trousers = Color(0.2, 0.17, 0.13, 1)
+spots = NodePath("../../ShopSpots")
+exit = NodePath("../../Exit")
+wears = "c"
+
+[node name="Sounds" type="Node3D" parent="."]
+
+[node name="Hum" type="Node3D" parent="Sounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 4)
+script = ExtResource("sound_spot")
+sound = &"hum_loop"
+every = 1
+softer = -6.0
+calm_only = false
+
+[node name="Phone" type="Node3D" parent="Sounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, -3)
+script = ExtResource("sound_spot")
+sound = &"phone_ring"
+every = 80.0
+softer = -4.0
+calm_only = true

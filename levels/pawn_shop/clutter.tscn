@@ -60,6 +60,8 @@
 [ext_resource type="PackedScene" path="res://assets/props/rusted_wheel_rim_01/rusted_wheel_rim_01.gltf" id="art_rusted_wheel_rim_01_rusted_wheel_rim_01"]
 [ext_resource type="PackedScene" path="res://assets/props/sledgehammer_01/sledgehammer_01.gltf" id="art_sledgehammer_01_sledgehammer_01"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/handwriting.ttf" id="sign_handwriting"]
+
 [sub_resource type="BoxShape3D" id="Art0"]
 size = Vector3(0.6, 0.46, 0.45)
 
@@ -152,29 +154,11 @@ transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 4.72, 0.
 [node name="boombox" parent="Shop" instance=ExtResource("art_boombox_boombox")]
 transform = Transform3D(0.7981, 0, -0.0558, 0, 0.8, 0, 0.0558, 0, 0.7981, 4.75, 0.93, 0.5)
 
-[node name="vintage_suitcase" parent="Shop" instance=ExtResource("art_vintage_suitcase_vintage_suitcase")]
-transform = Transform3D(0.9994, 0, 0.0349, 0, 1, 0, -0.0349, 0, 0.9994, 3.6, 0.06, 0.4)
-
-[node name="concrete_cat_statue" parent="Shop" instance=ExtResource("art_concrete_cat_statue_concrete_cat_statue")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.3, 1.235, 4.05)
-
-[node name="ceramic_vase_01" parent="Shop" instance=ExtResource("art_ceramic_vase_01_ceramic_vase_01")]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -5.3, 1.235, 5.55)
-
-[node name="gaming_console" parent="Shop" instance=ExtResource("art_gaming_console_gaming_console")]
-transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -5.3, 1.235, 4.25)
-
-[node name="horse_statue_01" parent="Shop" instance=ExtResource("art_horse_statue_01_horse_statue_01")]
-transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -5.25, 1.235, 6)
-
 [node name="fancy_picture_frame_01" parent="Shop" instance=ExtResource("art_fancy_picture_frame_01_fancy_picture_frame_01")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.79, 1.95, 3)
 
 [node name="dartboard" parent="Shop" instance=ExtResource("art_dartboard_dartboard")]
 transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -5.79, 1.9, 6.35)
-
-[node name="marble_bust_01" parent="Shop" instance=ExtResource("art_marble_bust_01_marble_bust_01")]
-transform = Transform3D(0.7518, 0, 0.2736, 0, 0.8, 0, -0.2736, 0, 0.7518, 2.7, 1.74, 5.35)
 
 [node name="fire_alarm" parent="Shop" instance=ExtResource("art_fire_alarm_fire_alarm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.5, 0.11)
@@ -198,9 +182,6 @@ transform = Transform3D(0.8863, 0, 0.1563, 0, 0.9, 0, -0.1563, 0, 0.8863, -1.15,
 
 [node name="trashbag" parent="Front" instance=ExtResource("art_trashbag_trashbag")]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 6.6, 0.04, 7.6)
-
-[node name="trashbag2" parent="Front" instance=ExtResource("art_trashbag_trashbag")]
-transform = Transform3D(-0.425, 0, 0.7361, 0, 0.85, 0, -0.7361, 0, -0.425, 7.05, 0.04, 7.75)
 
 [node name="metal_trash_can" parent="Front" instance=ExtResource("art_metal_trash_can_metal_trash_can")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.04, 7.6)
@@ -356,15 +337,15 @@ mesh = SubResource("Art9")
 
 [node name="PhoneSign" type="Label3D" parent="Bedroom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 4.95, 0.11)
-pixel_size = 0.00100
+pixel_size = 0.00129
 alpha_cut = 1
-modulate = Color(2.6, 2.2, 1.5, 1)
+modulate = Color(0.82, 0.72, 0.5, 1)
+shaded = true
 text = "IN CASE OF YOU"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_handwriting")
 font_size = 128
-outline_size = 26
-line_spacing = -20.0
-outline_modulate = Color(1.35, 0.55, 0.06, 1)
+outline_size = 0
+line_spacing = 0.0
 
 [node name="modern_arm_chair_01" parent="Bedroom" instance=ExtResource("art_modern_arm_chair_01_modern_arm_chair_01")]
 transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 1.6, 3.2, 5.7)
@@ -401,9 +382,6 @@ transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, -3.05, 3
 [node name="rubber_duck_toy" parent="Bedroom" instance=ExtResource("art_rubber_duck_toy_rubber_duck_toy")]
 transform = Transform3D(-0.4698, 0, 0.171, 0, 0.5, 0, -0.171, 0, -0.4698, -3.35, 3.8, 6.15)
 
-[node name="vintage_suitcase" parent="Bedroom" instance=ExtResource("art_vintage_suitcase_vintage_suitcase")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 3.2, 0.45)
-
 [node name="antique_katana_01" parent="Bedroom" instance=ExtResource("art_antique_katana_01_antique_katana_01")]
 transform = Transform3D(0, -0, 1, 1, 0, 0, -0, 1, 0, -5.78, 5, 4.6)
 
@@ -421,28 +399,6 @@ transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, -3.3, 4.9, 0.11)
 
 [node name="Store" type="Node3D" parent="."]
 
-[node name="worn_metal_rack" parent="Store" instance=ExtResource("art_worn_metal_rack_worn_metal_rack")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.4, 3.2, -2.9)
-
-[node name="Block" type="Node3D" parent="Store"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.4, 3.2, -2.9)
-
-[node name="Solid" type="StaticBody3D" parent="Store/Block"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-
-[node name="Shape" type="CollisionShape3D" parent="Store/Block/Solid"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("Art11")
-
-[node name="industrial_microscope" parent="Store" instance=ExtResource("art_industrial_microscope_industrial_microscope")]
-transform = Transform3D(0.4, 0, 0.6928, 0, 0.8, 0, -0.6928, 0, 0.4, -5.4, 3.75, -2.7)
-
-[node name="circuit_board" parent="Store" instance=ExtResource("art_circuit_board_circuit_board")]
-transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -5.4, 4.25, -3)
-
-[node name="cassette_player" parent="Store" instance=ExtResource("art_cassette_player_cassette_player")]
-transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, -5.4, 4.86, -2.7)
-
 [node name="cardboard_box_01" parent="Store" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 3.2, -6.4)
 
@@ -451,9 +407,6 @@ transform = Transform3D(0.8457, 0, 0.3078, 0, 0.9, 0, -0.3078, 0, 0.8457, -3.35,
 
 [node name="metal_tool_chest" parent="Store" instance=ExtResource("art_metal_tool_chest_metal_tool_chest")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.2, -6.45)
-
-[node name="horse_head" parent="Store" instance=ExtResource("art_horse_head_horse_head")]
-transform = Transform3D(0.7518, 0, 0.2736, 0, 0.8, 0, -0.2736, 0, 0.7518, -2.6, 3.85, -6.45)
 
 [node name="Barrel_01" parent="Store" instance=ExtResource("art_Barrel_01_Barrel_01")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.2, -0.6)

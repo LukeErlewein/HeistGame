@@ -8,6 +8,8 @@ extends Node3D
 
 ## Furniture smaller than this, in meters, casts no shadow.
 @export var smallest_shadow := 0.75
+## Small furniture is not drawn from farther away than this.
+@export var farthest_small := 32.0
 
 
 func _ready() -> void:
@@ -23,6 +25,7 @@ func _drop_small_shadows(room: Node) -> void:
 			for piece: MeshInstance3D in thing.find_children("*", "MeshInstance3D", true, false):
 				if piece.get_aabb().get_longest_axis_size() < smallest_shadow:
 					piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+					piece.visibility_range_end = farthest_small
 
 
 func _merge(room: Node) -> void:

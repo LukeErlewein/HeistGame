@@ -16,6 +16,9 @@
 [ext_resource type="PackedScene" path="res://assets/props/baseball_bat/baseball_bat.gltf" id="art_baseball_bat_baseball_bat"]
 [ext_resource type="PackedScene" path="res://assets/props/mousetrap/mousetrap.gltf" id="art_mousetrap_mousetrap"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/handwriting.ttf" id="sign_handwriting"]
+[ext_resource type="FontFile" path="res://assets/fonts/typewriter.ttf" id="sign_typewriter"]
+
 [sub_resource type="StandardMaterial3D" id="Art0"]
 albedo_color = Color(0.8, 0.76, 0.64, 1)
 roughness = 0.9
@@ -715,15 +718,15 @@ mesh = SubResource("Art23")
 
 [node name="PosterText" type="Label3D" parent="Walls/OnWall2/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00056
+pixel_size = 0.00057
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "JOB ORDER\nPAWN SHOP FIRST.\nTHEN THE BANK.\nASK NO QUESTIONS.\n\nYOUR CLIENT"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="Walls/OnWall2/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.28, 0.3, 0.006)
@@ -775,15 +778,15 @@ mesh = SubResource("Art27")
 
 [node name="PosterText" type="Label3D" parent="Walls/OnWall4/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00067
+pixel_size = 0.00092
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "RULE 1: NO NAMES\nRULE 2: STEVE, STOP\nSAYING NAMES"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_handwriting")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="Walls/OnWall4/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.445, 0.2, 0.006)

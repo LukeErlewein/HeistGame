@@ -50,6 +50,12 @@
 [ext_resource type="PackedScene" path="res://levels/shared/umbrella_amber.tscn" id="art_shared_umbrella_amber"]
 [ext_resource type="PackedScene" path="res://levels/shared/umbrella_acid.tscn" id="art_shared_umbrella_acid"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/neon.ttf" id="sign_neon"]
+[ext_resource type="FontVariation" path="res://assets/fonts/stencil.tres" id="sign_stencil"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="sgn_surfaces_parts_dark"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="sgn_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="sgn_surfaces_glow_red"]
+
 [sub_resource type="ShaderMaterial" id="Art0"]
 render_priority = 0
 shader = ExtResource("art_shaders_chainlink")
@@ -652,6 +658,20 @@ initial_velocity_max = 16.0
 gravity = Vector3(0, -4, 0)
 
 
+[sub_resource type="PrimitiveMesh" id="Sgn0"]
+material = ExtResource("sgn_surfaces_parts_dark")
+script = ExtResource("sgn_characters_bevel_box")
+size = Vector3(0.09, 0.62, 3.4)
+bevel = 0.02
+
+
+[sub_resource type="PrimitiveMesh" id="Sgn1"]
+material = ExtResource("sgn_surfaces_glow_red")
+script = ExtResource("sgn_characters_bevel_box")
+size = Vector3(0.012, 0.02, 3.2)
+bevel = 0.002
+
+
 [node name="Surroundings" type="Node3D"]
 
 [node name="Buildings" type="Node3D" parent="."]
@@ -1103,16 +1123,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.7, 0.9, 19.3)
 mesh = SubResource("Art21")
 
 [node name="Closed" type="Label3D" parent="Bits/Limits"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -39.63, 2.15, 16.625)
-pixel_size = 0.00467
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -39.638000000000005, 2.2, 16.625)
+pixel_size = 0.00630
 alpha_cut = 1
-modulate = Color(2.6, 1.5, 1.35, 1)
+modulate = Color(0.82, 0.72, 0.5, 1)
+shaded = true
 text = "ROAD CLOSED"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_stencil")
 font_size = 128
-outline_size = 26
+outline_size = 0
 line_spacing = -20.0
-outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Glow" type="OmniLight3D" parent="Bits/Limits"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 1.8, 16.625)
@@ -1174,16 +1194,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.7, 0.9, 19.3)
 mesh = SubResource("Art21")
 
 [node name="Closed2" type="Label3D" parent="Bits/Limits"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 39.63, 2.15, 16.625)
-pixel_size = 0.00467
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 39.638000000000005, 2.2, 16.625)
+pixel_size = 0.00630
 alpha_cut = 1
-modulate = Color(2.6, 1.5, 1.35, 1)
+modulate = Color(0.82, 0.72, 0.5, 1)
+shaded = true
 text = "BANK PARKING ONLY"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_stencil")
 font_size = 128
-outline_size = 26
+outline_size = 0
 line_spacing = -20.0
-outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Glow2" type="OmniLight3D" parent="Bits/Limits"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 1.8, 16.625)
@@ -1388,16 +1408,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.7, 0.9, -20.7)
 mesh = SubResource("Art21")
 
 [node name="Closed3" type="Label3D" parent="Bits/Limits"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -28.63, 2.15, -24)
-pixel_size = 0.00467
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -28.637999999999998, 2.2, -24)
+pixel_size = 0.00630
 alpha_cut = 1
-modulate = Color(2.6, 1.5, 1.35, 1)
+modulate = Color(0.82, 0.72, 0.5, 1)
+shaded = true
 text = "STAFF ONLY"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_stencil")
 font_size = 128
-outline_size = 26
+outline_size = 0
 line_spacing = -20.0
-outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Glow3" type="OmniLight3D" parent="Bits/Limits"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.4, 1.8, -24)
@@ -1462,16 +1482,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.7, 0.9, -20.7)
 mesh = SubResource("Art21")
 
 [node name="Closed4" type="Label3D" parent="Bits/Limits"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28.63, 2.15, -24)
-pixel_size = 0.00467
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28.637999999999998, 2.2, -24)
+pixel_size = 0.00630
 alpha_cut = 1
-modulate = Color(2.6, 1.5, 1.35, 1)
+modulate = Color(0.82, 0.72, 0.5, 1)
+shaded = true
 text = "STAFF ONLY"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_stencil")
 font_size = 128
-outline_size = 26
+outline_size = 0
 line_spacing = -20.0
-outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Glow4" type="OmniLight3D" parent="Bits/Limits"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.4, 1.8, -24)
@@ -1698,11 +1718,11 @@ mesh = SubResource("Art42")
 
 [node name="Letter" type="Label3D" parent="Bits/FarSide/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 1.24, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00663
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "H"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1710,11 +1730,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter2" type="Label3D" parent="Bits/FarSide/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.24, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00663
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "H"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1722,11 +1742,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter3" type="Label3D" parent="Bits/FarSide/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0.62, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00628
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "O"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1734,11 +1754,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter4" type="Label3D" parent="Bits/FarSide/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.62, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00628
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "O"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1746,11 +1766,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter5" type="Label3D" parent="Bits/FarSide/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00808
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "T"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1758,11 +1778,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter6" type="Label3D" parent="Bits/FarSide/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00808
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "T"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1770,11 +1790,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter7" type="Label3D" parent="Bits/FarSide/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, -0.62, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00776
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "E"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1782,11 +1802,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter8" type="Label3D" parent="Bits/FarSide/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.62, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00776
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "E"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1794,11 +1814,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter9" type="Label3D" parent="Bits/FarSide/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, -1.24, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00780
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "L"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1806,11 +1826,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter10" type="Label3D" parent="Bits/FarSide/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -1.24, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00780
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "L"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1856,11 +1876,11 @@ mesh = SubResource("Art42")
 
 [node name="Letter" type="Label3D" parent="Bits/FarSide/Blade2"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0.93, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00808
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "S"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1868,11 +1888,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter2" type="Label3D" parent="Bits/FarSide/Blade2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.93, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00808
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "S"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1880,11 +1900,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter3" type="Label3D" parent="Bits/FarSide/Blade2"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0.31, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00628
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "O"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1892,11 +1912,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter4" type="Label3D" parent="Bits/FarSide/Blade2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.31, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00628
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "O"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1904,11 +1924,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter5" type="Label3D" parent="Bits/FarSide/Blade2"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, -0.31, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00678
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "U"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1916,11 +1936,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter6" type="Label3D" parent="Bits/FarSide/Blade2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.31, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00678
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "U"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1928,11 +1948,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter7" type="Label3D" parent="Bits/FarSide/Blade2"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, -0.93, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00780
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "L"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1940,11 +1960,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter8" type="Label3D" parent="Bits/FarSide/Blade2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.93, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00780
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "L"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -1990,11 +2010,11 @@ mesh = SubResource("Art42")
 
 [node name="Letter" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 1.55, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00721
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "C"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2002,11 +2022,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter2" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.55, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00721
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "C"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2014,11 +2034,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter3" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0.93, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00686
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "A"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2026,11 +2046,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter4" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.93, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00686
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "A"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2038,11 +2058,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter5" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0.31, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00808
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "S"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2050,11 +2070,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter6" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.31, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00808
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "S"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2062,11 +2082,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter7" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, -0.31, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00808
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "I"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2074,11 +2094,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter8" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.31, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00808
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "I"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2086,11 +2106,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter9" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, -0.93, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00679
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "N"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2098,11 +2118,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter10" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.93, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00679
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "N"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2110,11 +2130,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter11" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, -1.55, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00628
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "O"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2122,11 +2142,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter12" type="Label3D" parent="Bits/FarSide/Blade3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -1.55, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00628
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "O"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2152,11 +2172,11 @@ mesh = SubResource("Art46")
 
 [node name="Words" type="Label3D" parent="Bits/FarSide/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00467
+pixel_size = 0.00512
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "FINANCIAL WELLNESS SPA"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2171,11 +2191,11 @@ mesh = SubResource("Art47")
 
 [node name="Words" type="Label3D" parent="Bits/FarSide/Sign2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00500
+pixel_size = 0.00520
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "LOANS FOR YOUR LOANS"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2190,11 +2210,11 @@ mesh = SubResource("Art48")
 
 [node name="Words" type="Label3D" parent="Bits/FarSide/Sign3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00556
+pixel_size = 0.00602
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "THE GOLDEN TICKET"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2498,11 +2518,11 @@ mesh = SubResource("Art42")
 
 [node name="Letter" type="Label3D" parent="Bits/NearSide/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0.93, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00782
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "P"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2510,11 +2530,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter2" type="Label3D" parent="Bits/NearSide/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.93, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00782
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "P"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2522,11 +2542,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter3" type="Label3D" parent="Bits/NearSide/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0.31, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00686
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "A"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2534,11 +2554,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter4" type="Label3D" parent="Bits/NearSide/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.31, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00686
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "A"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2546,11 +2566,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter5" type="Label3D" parent="Bits/NearSide/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, -0.31, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00660
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "W"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2558,11 +2578,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter6" type="Label3D" parent="Bits/NearSide/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.31, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00660
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "W"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2570,11 +2590,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter7" type="Label3D" parent="Bits/NearSide/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, -0.93, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00679
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "N"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2582,11 +2602,11 @@ outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Letter8" type="Label3D" parent="Bits/NearSide/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.93, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00679
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "N"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2632,11 +2652,11 @@ mesh = SubResource("Art42")
 
 [node name="Letter" type="Label3D" parent="Bits/NearSide/Blade2"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0.62, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00808
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "B"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2644,11 +2664,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter2" type="Label3D" parent="Bits/NearSide/Blade2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.62, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00808
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "B"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2656,11 +2676,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter3" type="Label3D" parent="Bits/NearSide/Blade2"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00686
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "A"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2668,11 +2688,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter4" type="Label3D" parent="Bits/NearSide/Blade2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00686
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "A"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2680,11 +2700,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter5" type="Label3D" parent="Bits/NearSide/Blade2"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, -0.62, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00749
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "R"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2692,11 +2712,11 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="Letter6" type="Label3D" parent="Bits/NearSide/Blade2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.62, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00749
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "R"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2722,11 +2742,11 @@ mesh = SubResource("Art54")
 
 [node name="Words" type="Label3D" parent="Bits/NearSide/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00533
+pixel_size = 0.00594
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "REPOSSESSED PETS"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -2741,11 +2761,11 @@ mesh = SubResource("Art48")
 
 [node name="Words" type="Label3D" parent="Bits/NearSide/Sign2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00556
+pixel_size = 0.00615
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "NIGHT SHIFT DINER"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -3098,11 +3118,11 @@ mesh = SubResource("Art85")
 
 [node name="Words" type="Label3D" parent="Bits/BackLane/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00500
+pixel_size = 0.00525
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "WE SHRED ANYTHING"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -3137,11 +3157,11 @@ mesh = SubResource("Art42")
 
 [node name="Letter" type="Label3D" parent="Bits/BackLane/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0.62, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00678
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "G"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -3149,11 +3169,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter2" type="Label3D" parent="Bits/BackLane/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.62, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00678
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "G"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -3161,11 +3181,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter3" type="Label3D" parent="Bits/BackLane/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, 0, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00750
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "Y"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -3173,11 +3193,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter4" type="Label3D" parent="Bits/BackLane/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00750
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "Y"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -3185,11 +3205,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter5" type="Label3D" parent="Bits/BackLane/Blade"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.75, -0.62, -0.13)
-pixel_size = 0.00703
+pixel_size = 0.00669
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "M"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -3197,11 +3217,11 @@ outline_modulate = Color(0.32, 1.2, 0.08, 1)
 
 [node name="Letter6" type="Label3D" parent="Bits/BackLane/Blade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.62, 0.13)
-pixel_size = 0.00703
+pixel_size = 0.00669
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "M"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_neon")
 font_size = 128
 outline_size = 26
 line_spacing = -20.0
@@ -3467,3 +3487,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 [node name="Shape" type="CollisionShape3D" parent="Bits/FarLights/Lamp2/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("Art39")
+
+[node name="ClosedBoard" type="MeshInstance3D" parent="Bits/Limits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.7, 2.2, 16.625)
+mesh = SubResource("Sgn0")
+
+[node name="ClosedTrim" type="MeshInstance3D" parent="Bits/Limits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.65, 2.49, 16.625)
+mesh = SubResource("Sgn1")
+
+[node name="ClosedBoard2" type="MeshInstance3D" parent="Bits/Limits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.7, 2.2, 16.625)
+mesh = SubResource("Sgn0")
+
+[node name="ClosedTrim2" type="MeshInstance3D" parent="Bits/Limits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.65, 2.49, 16.625)
+mesh = SubResource("Sgn1")
+
+[node name="ClosedBoard3" type="MeshInstance3D" parent="Bits/Limits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.7, 2.2, -24)
+mesh = SubResource("Sgn0")
+
+[node name="ClosedTrim3" type="MeshInstance3D" parent="Bits/Limits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.65, 2.49, -24)
+mesh = SubResource("Sgn1")
+
+[node name="ClosedBoard4" type="MeshInstance3D" parent="Bits/Limits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.7, 2.2, -24)
+mesh = SubResource("Sgn0")
+
+[node name="ClosedTrim4" type="MeshInstance3D" parent="Bits/Limits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.65, 2.49, -24)
+mesh = SubResource("Sgn1")

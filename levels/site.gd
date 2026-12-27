@@ -26,3 +26,12 @@ extends Node3D
 @export_group("Some have these")
 @export var gun_cabinet: Node3D
 @export var roof_hatch: Node3D
+
+
+## Whether anyone may be here, as far as the guards are concerned.
+func is_public(point: Vector3) -> bool:
+	var zones := get_node_or_null("Zones")
+	if zones == null:
+		return false
+	var inside := zones.get_children().filter(func(zone: Zone) -> bool: return zone.contains(point))
+	return inside.is_empty() or inside.any(func(zone: Zone) -> bool: return zone.kind == Zone.Kind.PUBLIC)

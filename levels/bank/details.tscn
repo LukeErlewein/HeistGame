@@ -43,6 +43,10 @@
 [ext_resource type="PackedScene" path="res://story/clue/clue.tscn" id="art_clue_clue"]
 [ext_resource type="PackedScene" path="res://story/lead_prop/lead_prop.tscn" id="art_lead_prop_lead_prop"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/handwriting.ttf" id="sign_handwriting"]
+[ext_resource type="FontVariation" path="res://assets/fonts/stencil.tres" id="sign_stencil"]
+[ext_resource type="FontFile" path="res://assets/fonts/typewriter.ttf" id="sign_typewriter"]
+
 [sub_resource type="StandardMaterial3D" id="Art0"]
 albedo_color = Color(0.8, 0.76, 0.64, 1)
 roughness = 0.9
@@ -2152,15 +2156,15 @@ mesh = SubResource("Art29")
 
 [node name="PosterText" type="Label3D" parent="LobbyBits/OnWall6/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00083
+pixel_size = 0.00085
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "YOUR HOME IS OUR HOME"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="LobbyBits/OnWall6/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.57, 0.14, 0.006)
@@ -2185,15 +2189,15 @@ mesh = SubResource("Art31")
 
 [node name="PosterText" type="Label3D" parent="LobbyBits/OnWall7/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00078
+pixel_size = 0.00080
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "NOW FORECLOSING\nIN YOUR AREA"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="LobbyBits/OnWall7/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.445, 0.2, 0.006)
@@ -2217,15 +2221,15 @@ mesh = SubResource("Art32")
 
 [node name="PosterText" type="Label3D" parent="LobbyBits/OnWall8/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00078
+pixel_size = 0.00074
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "SMILE. IT IS A FEE."
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="LobbyBits/OnWall8/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.47, 0.13, 0.006)
@@ -2447,15 +2451,15 @@ mesh = SubResource("Art41")
 
 [node name="PosterText" type="Label3D" parent="CashBits/OnWall/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00078
+pixel_size = 0.00112
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "SORRY"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_handwriting")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="CashBits/OnWall/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.17, 0.07, 0.006)
@@ -2650,12 +2654,12 @@ mesh = SubResource("Art46")
 
 [node name="PosterText" type="Label3D" parent="CashBits/OnWall4/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00050
+pixel_size = 0.00068
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "STAND BEHIND THE LINE.\nTHERE IS NO LINE."
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_stencil")
 font_size = 128
 outline_size = 0
 line_spacing = -20.0
@@ -3012,15 +3016,15 @@ mesh = SubResource("Art54")
 
 [node name="PosterText" type="Label3D" parent="ManagerBits/OnWall3/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00056
+pixel_size = 0.00057
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "PLAN A: BE ROBBED\nPLAN B: BE SAD ABOUT IT"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="ManagerBits/OnWall3/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.445, 0.14, 0.006)
@@ -3055,15 +3059,15 @@ mesh = SubResource("Art56")
 
 [node name="PosterText" type="Label3D" parent="GuardBits/OnWall/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00089
+pixel_size = 0.00114
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "GOODBYE KEVIN\nWE WILL MISS YOUR FACE"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_handwriting")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="GuardBits/OnWall/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.72, 0.2, 0.006)
@@ -4364,10 +4368,10 @@ alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "THIS DOOR IS NOT AN EXIT.\nPLEASE EXIT."
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="BackBits/OnWall/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.42, 0.12, 0.006)
@@ -5225,10 +5229,10 @@ alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "SHRED AFTER CRYING"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="ArchiveBits/OnWall2/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.32, 0.09, 0.006)
@@ -6125,15 +6129,15 @@ mesh = SubResource("Art198")
 
 [node name="PosterText" type="Label3D" parent="OutsideBits/OnWall/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00078
+pixel_size = 0.00114
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "HAVE YOU SEEN\nMY HOUSE?"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_handwriting")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="OutsideBits/OnWall/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.32, 0.19, 0.006)
@@ -6163,10 +6167,10 @@ alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "OZMO'S PAWN\nWE BUY WHAT\nTHEY LEFT YOU"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="OutsideBits/OnWall2/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.28, 0.24, 0.006)

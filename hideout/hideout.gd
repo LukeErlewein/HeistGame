@@ -2,6 +2,9 @@ extends "res://levels/merge_meshes.gd"
 ## Where the crew hangs out between jobs. The job table, lockers and weapon
 ## wall open the crew screen on your own machine; the van starts the job.
 
+const REST := preload("res://assets/surfaces/holo_green.tres")
+const TARGET := preload("res://assets/surfaces/holo_amber.tres")
+
 @export var heist: Node
 @export var crew_screen: Control
 
@@ -17,6 +20,9 @@ func _ready() -> void:
 	$JobTable/Interactable.used_here.connect(func(_o: StringName) -> void: crew_screen.open_at(crew_screen.Tab.JOB))
 	$Lockers/Interactable.used_here.connect(func(_o: StringName) -> void: crew_screen.open_at(crew_screen.Tab.ROLE))
 	$WeaponWall/Interactable.used_here.connect(func(_o: StringName) -> void: crew_screen.open_at(crew_screen.Tab.ARSENAL))
+	$Decor/Bench/Interactable.used_here.connect(func(_o: StringName) -> void: crew_screen.open_at(crew_screen.Tab.UPGRADES))
+	$Decor/Moth/Interactable.used_here.connect(func(_o: StringName) -> void:
+		get_tree().get_first_node_in_group("radio").say($Decor/Moth/Person.next_line(heist)))
 	var van: Interactable = $VanDoor/Interactable
 	van.condition = func(_player: Node3D, _option: StringName) -> bool: return multiplayer.is_server()
 	van.used_here.connect(func(_o: StringName) -> void: heist.start())
@@ -30,6 +36,10 @@ func _process(_delta: float) -> void:
 	if not visible:
 		return
 	fund_sign.text = "CREW FUND\n" + Jobs.money(heist.fund - Jobs.price(heist.prep))
+	$Decor/Money/Cash.show_money(heist.fund - Jobs.price(heist.prep))
+	# The place on the board lights up in the little city.
+	for id in ["PawnShop", "Bank"]:
+		$Decor/City.get_node(id).material_override = TARGET if heist.contract().site == StringName(id) else REST
 	job_sign.text = heist.contract().display_name
 	job_text.text = "%d bags\npays x%s\n%d prepared" % [heist.bags_needed(), heist.contract().pay, heist.prep.size()]
 	van_sign.text = "START THE JOB" if not Network.in_session or multiplayer.is_server() else "HOST DRIVES"

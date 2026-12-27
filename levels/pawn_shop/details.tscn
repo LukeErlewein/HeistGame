@@ -58,6 +58,11 @@
 [ext_resource type="PackedScene" path="res://story/clue/clue.tscn" id="art_clue_clue"]
 [ext_resource type="PackedScene" path="res://story/lead_prop/lead_prop.tscn" id="art_lead_prop_lead_prop"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/bank.ttf" id="sign_bank"]
+[ext_resource type="FontFile" path="res://assets/fonts/handwriting.ttf" id="sign_handwriting"]
+[ext_resource type="FontVariation" path="res://assets/fonts/stencil.tres" id="sign_stencil"]
+[ext_resource type="FontFile" path="res://assets/fonts/typewriter.ttf" id="sign_typewriter"]
+
 [sub_resource type="StandardMaterial3D" id="Art0"]
 albedo_color = Color(0.8, 0.76, 0.64, 1)
 roughness = 0.9
@@ -2180,12 +2185,6 @@ transform = Transform3D(0, 0, 0.022, 0, 0.022, 0, -0.022, 0, 0, 5.35, 1.27, 6.2)
 [node name="Ukulele_01" parent="ShopBits" instance=ExtResource("art_Ukulele_01_Ukulele_01")]
 transform = Transform3D(0, -0, 1.1, 0.1531, 1.0893, 0, -1.0893, 0.1531, 0, -5.76, 1.5, 4.4)
 
-[node name="Megaphone_01" parent="ShopBits" instance=ExtResource("art_Megaphone_01_Megaphone_01")]
-transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -5.3, 1.42, 5)
-
-[node name="vintage_video_camera" parent="ShopBits" instance=ExtResource("art_vintage_video_camera_vintage_video_camera")]
-transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, -5.25, 1.235, 3.7)
-
 [node name="Mug" type="MeshInstance3D" parent="ShopBits"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 1.145, 2.2)
 cast_shadow = 0
@@ -2661,15 +2660,15 @@ mesh = SubResource("Art41")
 
 [node name="PosterText" type="Label3D" parent="ShopBits/OnWall6/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00078
+pixel_size = 0.00082
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "ANDROID WANTED\nGOOD HANDS\nNO MEMORIES"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="ShopBits/OnWall6/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.28, 0.24, 0.006)
@@ -2693,15 +2692,15 @@ mesh = SubResource("Art43")
 
 [node name="PosterText" type="Label3D" parent="ShopBits/OnWall7/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00078
+pixel_size = 0.00077
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "ALL SALES FINAL.\nALL TEARS FINAL."
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="ShopBits/OnWall7/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.345, 0.16, 0.006)
@@ -2710,39 +2709,6 @@ mesh = SubResource("Art42")
 
 [node name="Tapes2" type="MeshInstance3D" parent="ShopBits/OnWall7/Sheet"]
 transform = Transform3D(0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0, 1, 0.345, 0.16, 0.006)
-cast_shadow = 0
-mesh = SubResource("Art42")
-
-[node name="OnWall8" type="Node3D" parent="ShopBits"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.79, 1.35, 4.6)
-
-[node name="Sheet" type="Node3D" parent="ShopBits/OnWall8"]
-transform = Transform3D(0.9976, 0.0698, 0, -0.0698, 0.9976, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="PosterPaper" type="MeshInstance3D" parent="ShopBits/OnWall8/Sheet"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.003)
-cast_shadow = 0
-mesh = SubResource("Art44")
-
-[node name="PosterText" type="Label3D" parent="ShopBits/OnWall8/Sheet"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00050
-alpha_cut = 1
-shaded = true
-modulate = Color(0.05, 0.05, 0.06, 1)
-text = "LOST: ONE CONSCIENCE\nREWARD: NONE"
-font = ExtResource("art_fonts_ozmo_text")
-font_size = 128
-outline_size = 0
-line_spacing = -20.0
-
-[node name="Tapes" type="MeshInstance3D" parent="ShopBits/OnWall8/Sheet"]
-transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.28, 0.12, 0.006)
-cast_shadow = 0
-mesh = SubResource("Art42")
-
-[node name="Tapes2" type="MeshInstance3D" parent="ShopBits/OnWall8/Sheet"]
-transform = Transform3D(0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0, 1, 0.28, 0.12, 0.006)
 cast_shadow = 0
 mesh = SubResource("Art42")
 
@@ -3387,12 +3353,12 @@ mesh = SubResource("Art79")
 
 [node name="PosterText" type="Label3D" parent="HallBits/OnWall4/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00061
+pixel_size = 0.00082
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "EMPLOYEES MUST WASH\nTHE MONEY"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_stencil")
 font_size = 128
 outline_size = 0
 line_spacing = -20.0
@@ -3468,9 +3434,6 @@ transform = Transform3D(0.5168, 0, 0.1881, 0, 0.55, 0, -0.1881, 0, 0.5168, 1.55,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 3.208, 4.75)
 cast_shadow = 0
 mesh = SubResource("Art85")
-
-[node name="standing_picture_frame_01" parent="BedroomBits" instance=ExtResource("art_standing_picture_frame_01_standing_picture_frame_01")]
-transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, 4.6, 3.62, 0.95)
 
 [node name="potted_plant_02" parent="BedroomBits" instance=ExtResource("art_potted_plant_02_potted_plant_02")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 5.35, 3.2, 6.4)
@@ -3772,9 +3735,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, 0)
 cast_shadow = 0
 mesh = SubResource("Art64")
 
-[node name="throw_pillows_01" parent="BedroomBits" instance=ExtResource("art_throw_pillows_01_throw_pillows_01")]
-transform = Transform3D(0.4229, 0, 0.1539, 0, 0.45, 0, -0.1539, 0, 0.4229, 1.6, 3.82, 5.75)
-
 [node name="ceiling_fan" parent="BedroomBits" instance=ExtResource("art_ceiling_fan_ceiling_fan")]
 transform = Transform3D(0.8457, 0, 0.3078, 0, 0.9, 0, -0.3078, 0, 0.8457, 1, 6.2, 3.6)
 
@@ -3851,39 +3811,6 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.8, 4.9, 5.3)
 
 [node name="rubber_boots" parent="BedroomBits" instance=ExtResource("art_rubber_boots_rubber_boots")]
 transform = Transform3D(0.5909, 0, 0.1042, 0, 0.6, 0, -0.1042, 0, 0.5909, 0.1, 3.2, 0.5)
-
-[node name="OnWall3" type="Node3D" parent="BedroomBits"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.79, 4.95, 2.6)
-
-[node name="Sheet" type="Node3D" parent="BedroomBits/OnWall3"]
-transform = Transform3D(0.9986, 0.0523, 0, -0.0523, 0.9986, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="PosterPaper" type="MeshInstance3D" parent="BedroomBits/OnWall3/Sheet"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.003)
-cast_shadow = 0
-mesh = SubResource("Art135")
-
-[node name="PosterText" type="Label3D" parent="BedroomBits/OnWall3/Sheet"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00067
-alpha_cut = 1
-shaded = true
-modulate = Color(0.05, 0.05, 0.06, 1)
-text = "VISIT THE SEA\nIT IS FAR FROM HER"
-font = ExtResource("art_fonts_ozmo_text")
-font_size = 128
-outline_size = 0
-line_spacing = -20.0
-
-[node name="Tapes" type="MeshInstance3D" parent="BedroomBits/OnWall3/Sheet"]
-transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.27, 0.2, 0.006)
-cast_shadow = 0
-mesh = SubResource("Art42")
-
-[node name="Tapes2" type="MeshInstance3D" parent="BedroomBits/OnWall3/Sheet"]
-transform = Transform3D(0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0, 1, 0.27, 0.2, 0.006)
-cast_shadow = 0
-mesh = SubResource("Art42")
 
 [node name="StoreBits" type="Node3D" parent="."]
 
@@ -4571,15 +4498,15 @@ mesh = SubResource("Art166")
 
 [node name="PosterText" type="Label3D" parent="WorkshopBits/OnWall2/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00061
+pixel_size = 0.00063
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "DAYS SINCE A HAND\nLEFT BY ITSELF: 2"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="WorkshopBits/OnWall2/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.42, 0.12, 0.006)
@@ -4901,10 +4828,10 @@ alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "IF THE INTERCOM TALKS\nDO WHAT IT SAYS"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="StairBits/OnWall4/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.31, 0.12, 0.006)
@@ -5073,9 +5000,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 1.55, -6.68)
 [node name="Shelf" type="MeshInstance3D" parent="BreakBits"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1.53, -6.66)
 mesh = SubResource("Art186")
-
-[node name="croissant" parent="BreakBits" instance=ExtResource("art_croissant_croissant")]
-transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, -12.75, 0.93, -6.25)
 
 [node name="mousetrap" parent="BreakBits" instance=ExtResource("art_mousetrap_mousetrap")]
 transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, -11.3, 0.06, -1.7)
@@ -5393,15 +5317,15 @@ mesh = SubResource("Art202")
 
 [node name="PosterText" type="Label3D" parent="BreakBits/OnWall5/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00056
+pixel_size = 0.00057
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "GUARD OF THE MONTH:\nVACANT"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="BreakBits/OnWall5/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.28, 0.14, 0.006)
@@ -5704,20 +5628,8 @@ transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -9.6, -2.99, -8.35)
 [node name="wine_bottles_01" parent="StorageBits" instance=ExtResource("art_wine_bottles_01_wine_bottles_01")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -10.2, -2.99, -8.3)
 
-[node name="dutch_ship_medium" parent="StorageBits" instance=ExtResource("art_dutch_ship_medium_dutch_ship_medium")]
-transform = Transform3D(0.0138, 0, 0.0116, 0, 0.018, 0, -0.0116, 0, 0.0138, -7, -2.32, -8.35)
-
 [node name="hanging_picture_frame_01" parent="StorageBits" instance=ExtResource("art_hanging_picture_frame_01_hanging_picture_frame_01")]
 transform = Transform3D(1, -0, 0.0002, 0, 0.9781, 0.2079, -0.0002, -0.2079, 0.9781, -8.6, -2.88, -8.75)
-
-[node name="hanging_picture_frame_012" parent="StorageBits" instance=ExtResource("art_hanging_picture_frame_01_hanging_picture_frame_01")]
-transform = Transform3D(0.9994, 0.007, -0.0327, 0, 0.9781, 0.2079, 0.0335, -0.2078, 0.9776, -8.51, -2.88, -8.72)
-
-[node name="hanging_picture_frame_013" parent="StorageBits" instance=ExtResource("art_hanging_picture_frame_01_hanging_picture_frame_01")]
-transform = Transform3D(0.9999, 0.0034, -0.016, 0, 0.9781, 0.2079, 0.0164, -0.2079, 0.978, -8.42, -2.88, -8.69)
-
-[node name="hanging_picture_frame_014" parent="StorageBits" instance=ExtResource("art_hanging_picture_frame_01_hanging_picture_frame_01")]
-transform = Transform3D(1, 0.0019, -0.0087, 0, 0.9781, 0.2079, 0.0089, -0.2079, 0.9781, -8.33, -2.88, -8.66)
 
 [node name="Conduit" type="MeshInstance3D" parent="StorageBits"]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -10.86, -0.95, -4.9)
@@ -6362,15 +6274,15 @@ mesh = SubResource("Art293")
 
 [node name="PosterText" type="Label3D" parent="VaultRoomBits/OnWall2/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00100
+pixel_size = 0.00101
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "GERALD SEES YOU"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="VaultRoomBits/OnWall2/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.445, 0.14, 0.006)
@@ -6642,12 +6554,12 @@ mesh = SubResource("Art294")
 
 [node name="PosterText" type="Label3D" parent="StreetBits/OnWall/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00067
+pixel_size = 0.00064
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "MISSED A PAYMENT?\nWE NOTICED.\nLAST NATIONAL BANK"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_bank")
 font_size = 128
 outline_size = 0
 line_spacing = -20.0
@@ -6675,15 +6587,15 @@ mesh = SubResource("Art295")
 
 [node name="PosterText" type="Label3D" parent="StreetBits/OnWall2/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00056
+pixel_size = 0.00079
 alpha_cut = 1
 shaded = true
 modulate = Color(0.05, 0.05, 0.06, 1)
 text = "HAVE YOU SEEN\nMY TROMBONE?"
-font = ExtResource("art_fonts_ozmo_text")
+font = ExtResource("sign_handwriting")
 font_size = 128
 outline_size = 0
-line_spacing = -20.0
+line_spacing = 0.0
 
 [node name="Tapes" type="MeshInstance3D" parent="StreetBits/OnWall2/Sheet"]
 transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.22, 0.14, 0.006)
@@ -6694,9 +6606,6 @@ mesh = SubResource("Art42")
 transform = Transform3D(0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0, 1, 0.22, 0.14, 0.006)
 cast_shadow = 0
 mesh = SubResource("Art42")
-
-[node name="potted_plant_02" parent="StreetBits" instance=ExtResource("art_potted_plant_02_potted_plant_02")]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.7, 0.04, 7.4)
 
 [node name="Story" type="Node3D" parent="."]
 
