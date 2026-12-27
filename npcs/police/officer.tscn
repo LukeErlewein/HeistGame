@@ -171,17 +171,17 @@ shell = ExtResource("shell")
 metadata/bone = "Head"
 
 [node name="Bar" type="MeshInstance3D" parent="Body/Rig/Siren"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.868, -0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.822, 0.02)
 cast_shadow = 0
 mesh = SubResource("Art0")
 
 [node name="Red" type="MeshInstance3D" parent="Body/Rig/Siren"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 1.893, -0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 1.847, 0.02)
 cast_shadow = 0
 mesh = SubResource("Art1")
 
 [node name="White" type="MeshInstance3D" parent="Body/Rig/Siren"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.893, -0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.847, 0.02)
 cast_shadow = 0
 mesh = SubResource("Art2")
 

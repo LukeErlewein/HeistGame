@@ -706,7 +706,7 @@ cast_shadow = 0
 mesh = SubResource("Art22")
 
 [node name="OnWall2" type="Node3D" parent="Walls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 1.5, -5.885)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15, 1.7, -5.885)
 
 [node name="Sheet" type="Node3D" parent="Walls/OnWall2"]
 transform = Transform3D(0.9994, 0.0349, 0, -0.0349, 0.9994, 0, 0, 0, 1, 0, 0, 0)
@@ -718,12 +718,12 @@ mesh = SubResource("Art23")
 
 [node name="PosterText" type="Label3D" parent="Walls/OnWall2/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00057
+pixel_size = 0.00046
 alpha_cut = 1
 shaded = true
 double_sided = false
 modulate = Color(0.05, 0.05, 0.06, 1)
-text = "JOB ORDER\nPAWN SHOP FIRST.\nTHEN THE BANK.\nASK NO QUESTIONS.\n\nYOUR CLIENT"
+text = "JOB ORDER\nPAWN SHOP FIRST.\nTHEN THE BANK.\nTHEN WE DANCE.\nASK NO QUESTIONS.\n\nYOUR CLIENT"
 font = ExtResource("sign_typewriter")
 font_size = 128
 outline_size = 0
@@ -740,7 +740,7 @@ cast_shadow = 0
 mesh = SubResource("Art24")
 
 [node name="OnWall3" type="Node3D" parent="Walls"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 2.05, -5.885)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 1.18, -5.885)
 
 [node name="Sticky" type="MeshInstance3D" parent="Walls/OnWall3"]
 transform = Transform3D(0.9875, -0.1577, 0, 0.1577, 0.9875, 0, 0, 0, 1, 0.231, 0.0308, 0.003)

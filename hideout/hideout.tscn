@@ -2198,8 +2198,8 @@ cast_shadow = 0
 mesh = SubResource("Art140")
 
 [node name="PlanSign" type="Label3D" parent="Workbench"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 2.95, -5.84)
-pixel_size = 0.00302
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 2.95, -5.84)
+pixel_size = 0.0026
 alpha_cut = 1
 modulate = Color(0.82, 0.72, 0.5, 1)
 shaded = true
