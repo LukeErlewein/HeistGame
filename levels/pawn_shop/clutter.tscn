@@ -33,6 +33,12 @@
 [ext_resource type="PackedScene" path="res://assets/props/WetFloorSign_01/WetFloorSign_01.gltf" id="art_WetFloorSign_01_WetFloorSign_01"]
 [ext_resource type="PackedScene" path="res://assets/props/power_box_01/power_box_01.gltf" id="art_power_box_01_power_box_01"]
 [ext_resource type="PackedScene" path="res://assets/props/plastic_crate_02/plastic_crate_02.gltf" id="art_plastic_crate_02_plastic_crate_02"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_red.tres" id="art_surfaces_parts_red"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/rubber.tres" id="art_surfaces_rubber"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_acid.tres" id="art_surfaces_glow_acid"]
+[ext_resource type="FontFile" path="res://assets/fonts/ozmo_text.ttf" id="art_fonts_ozmo_text"]
 [ext_resource type="PackedScene" path="res://assets/props/wooden_crate_02/wooden_crate_02.gltf" id="art_wooden_crate_02_wooden_crate_02"]
 [ext_resource type="PackedScene" path="res://assets/props/alarm_clock_01/alarm_clock_01.gltf" id="art_alarm_clock_01_alarm_clock_01"]
 [ext_resource type="PackedScene" path="res://assets/props/rubber_duck_toy/rubber_duck_toy.gltf" id="art_rubber_duck_toy_rubber_duck_toy"]
@@ -78,19 +84,47 @@ size = Vector3(1.1, 1.85, 0.45)
 size = Vector3(0.75, 0.9, 0.75)
 
 
-[sub_resource type="BoxShape3D" id="Art6"]
+[sub_resource type="PrimitiveMesh" id="Art6"]
+material = ExtResource("art_surfaces_parts_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.22, 0.34, 0.09)
+bevel = 0.02
+
+
+[sub_resource type="PrimitiveMesh" id="Art7"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.1, 0.13, 0.01)
+bevel = 0.003
+
+
+[sub_resource type="PrimitiveMesh" id="Art8"]
+material = ExtResource("art_surfaces_rubber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.05, 0.26, 0.06)
+bevel = 0.02
+
+
+[sub_resource type="PrimitiveMesh" id="Art9"]
+material = ExtResource("art_surfaces_glow_acid")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.1, 0.04, 0.01)
+bevel = 0.002
+
+
+[sub_resource type="BoxShape3D" id="Art10"]
 size = Vector3(0.5, 0.46, 1.1)
 
 
-[sub_resource type="BoxShape3D" id="Art7"]
+[sub_resource type="BoxShape3D" id="Art11"]
 size = Vector3(0.9, 1.8, 0.55)
 
 
-[sub_resource type="BoxShape3D" id="Art8"]
+[sub_resource type="BoxShape3D" id="Art12"]
 size = Vector3(0.56, 0.9, 0.56)
 
 
-[sub_resource type="BoxShape3D" id="Art9"]
+[sub_resource type="BoxShape3D" id="Art13"]
 size = Vector3(0.62, 0.93, 0.62)
 
 
@@ -300,6 +334,38 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 1, 2.2, -0.11)
 
 [node name="Bedroom" type="Node3D" parent="."]
 
+[node name="PhoneCase" type="MeshInstance3D" parent="Bedroom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 4.6, 0.14)
+cast_shadow = 0
+mesh = SubResource("Art6")
+
+[node name="PhoneKeys" type="MeshInstance3D" parent="Bedroom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 4.56, 0.19)
+cast_shadow = 0
+mesh = SubResource("Art7")
+
+[node name="Receiver" type="MeshInstance3D" parent="Bedroom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 4.62, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art8")
+
+[node name="PhoneGlow" type="MeshInstance3D" parent="Bedroom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 4.68, 0.19)
+cast_shadow = 0
+mesh = SubResource("Art9")
+
+[node name="PhoneSign" type="Label3D" parent="Bedroom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 4.95, 0.11)
+pixel_size = 0.00100
+alpha_cut = 1
+modulate = Color(2.6, 2.2, 1.5, 1)
+text = "IN CASE OF YOU"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 26
+line_spacing = -20.0
+outline_modulate = Color(1.35, 0.55, 0.06, 1)
+
 [node name="modern_arm_chair_01" parent="Bedroom" instance=ExtResource("art_modern_arm_chair_01_modern_arm_chair_01")]
 transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 1.6, 3.2, 5.7)
 
@@ -327,7 +393,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="Bedroom/Block2/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("Art6")
+shape = SubResource("Art10")
 
 [node name="alarm_clock_01" parent="Bedroom" instance=ExtResource("art_alarm_clock_01_alarm_clock_01")]
 transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, -3.05, 3.8, 6.4)
@@ -366,7 +432,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="Store/Block/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("Art7")
+shape = SubResource("Art11")
 
 [node name="industrial_microscope" parent="Store" instance=ExtResource("art_industrial_microscope_industrial_microscope")]
 transform = Transform3D(0.4, 0, 0.6928, 0, 0.8, 0, -0.6928, 0, 0.4, -5.4, 3.75, -2.7)
@@ -400,7 +466,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="Store/Block2/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("Art8")
+shape = SubResource("Art12")
 
 [node name="hand_truck" parent="Store" instance=ExtResource("art_hand_truck_hand_truck")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -4.4, 3.2, -0.4)
@@ -449,7 +515,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.465, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="Lot/Block2/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("Art9")
+shape = SubResource("Art13")
 
 [node name="Barrel_01" parent="Lot" instance=ExtResource("art_Barrel_01_Barrel_01")]
 transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 15.05, 0, -8.4)
@@ -462,7 +528,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="Lot/Block3/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("Art8")
+shape = SubResource("Art12")
 
 [node name="plastic_crate_02" parent="Lot" instance=ExtResource("art_plastic_crate_02_plastic_crate_02")]
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 8.2, 0, -12.5)

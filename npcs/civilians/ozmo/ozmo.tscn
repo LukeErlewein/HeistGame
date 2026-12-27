@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://npcs/civilians/ozmo/ozmo.gd" id="root_script"]
+[ext_resource type="Script" path="res://characters/character_rig.gd" id="art_characters_character_rig"]
+[ext_resource type="Material" path="res://assets/surfaces/concrete.tres" id="art_surfaces_concrete"]
+[ext_resource type="Material" path="res://assets/surfaces/canvas.tres" id="art_surfaces_canvas"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Script" path="res://interactables/use_option.gd" id="art_interactables_use_option"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="art_interactables_interactable"]
+
+[sub_resource type="CapsuleShape3D" id="Art0"]
+radius = 0.32
+height = 1.75
+
+
+[sub_resource type="CylinderMesh" id="Art1"]
+material = ExtResource("art_surfaces_concrete")
+top_radius = 0.112
+bottom_radius = 0.112
+height = 0.05
+radial_segments = 24
+
+
+[sub_resource type="CylinderMesh" id="Art2"]
+material = ExtResource("art_surfaces_canvas")
+top_radius = 0.03
+bottom_radius = 0.105
+height = 0.22
+radial_segments = 24
+
+
+[sub_resource type="CylinderMesh" id="Art3"]
+material = ExtResource("art_surfaces_canvas")
+top_radius = 0.02
+bottom_radius = 0.032
+height = 0.12
+radial_segments = 16
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_surfaces_concrete")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.06, 0.06, 0.06)
+bevel = 0.028
+
+
+[sub_resource type="Resource" id="Art5"]
+script = ExtResource("art_interactables_use_option")
+id = &"threaten"
+key = &"interact"
+prompt = "Threaten Ozmo"
+hold_time = 0
+
+
+[sub_resource type="Resource" id="Art6"]
+script = ExtResource("art_interactables_use_option")
+id = &"tie"
+key = &"gear"
+prompt = "Tie Ozmo up"
+hold_time = 1.2
+roles = Array[StringName]([&"ghost", &"muscle"])
+
+
+[sub_resource type="Resource" id="Art7"]
+script = ExtResource("art_interactables_use_option")
+id = &"tie"
+key = &"gear"
+prompt = "Tie Ozmo up"
+hold_time = 2.5
+
+
+[sub_resource type="SceneReplicationConfig" id="Art8"]
+properties/0/path = NodePath(".:state")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:way")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:restless")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+
+[node name="Ozmo" type="CharacterBody3D" groups=["heist_extras", "ears", "civilians"]]
+script = ExtResource("root_script")
+collision_layer = 8
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Art0")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Rig" type="Node3D" parent="Body"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 0, 0)
+script = ExtResource("art_characters_character_rig")
+
+[node name="Nightcap" type="Node3D" parent="Body/Rig"]
+transform = Transform3D(0.9903, -0.1392, 0, 0.135, 0.9609, 0.2419, -0.0337, -0.2396, 0.9703, 0, 1.79, -0.01)
+metadata/bone = "Head"
+
+[node name="Band" type="MeshInstance3D" parent="Body/Rig/Nightcap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Cone" type="MeshInstance3D" parent="Body/Rig/Nightcap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Tip" type="MeshInstance3D" parent="Body/Rig/Nightcap"]
+transform = Transform3D(0.342, 0.9397, 0, -0.9397, 0.342, 0, 0, 0, 1, 0.05, 0.235, 0)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bobble" type="MeshInstance3D" parent="Body/Rig/Nightcap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 0.22, 0)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Mark" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+pixel_size = 0.0032
+billboard = 1
+outline_modulate = Color(0.02, 0.024, 0.028, 1)
+font_size = 64
+outline_size = 18
+
+[node name="Interactable" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("art_interactables_interactable")
+options = Array[ExtResource("art_interactables_use_option")]([SubResource("Art5"), SubResource("Art6"), SubResource("Art7")])
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+replication_config = SubResource("Art8")

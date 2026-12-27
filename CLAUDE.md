@@ -87,6 +87,12 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 
 - `interactables/vault_door/`, `laser_gate/` and `locked_door/` are in the group `heist_extras`: `Heist` gives them `heist`, calls `reset()`, and listens to `trouble(heat)` and `charge_planted` if they have them. New gadgets in a level only need that group.
 
+## Ozmo, power and noise
+
+- Anything that can hear is in the group `ears` and has `hear(where, radius)`. Make noise with `call_group("ears", "hear", ...)`.
+- `npcs/civilians/ozmo/` runs from the bed to `OzmoPhone` in a straight line, so keep that line free of furniture. `Heist.fines` comes off the take.
+- `interactables/fuse_box/` turns off every light and `glow_white` tube inside its `inside` box, found when it goes off. Lights under a node with a script look after themselves.
+
 ## Heat, police and arrests
 
 - `heist/heat.gd` (`Heist/Heat`): host calls `add()` or `raise_alarm()`. `value`, `level` and `alarm_raised` are synced. After an alarm, heat never drops below Suspicious.

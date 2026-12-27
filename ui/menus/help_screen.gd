@@ -21,14 +21,18 @@ const PAGES := {
 
 [b]Ways into the safe:[/b] crack it, blow it open, tear it out, force it, find the code upstairs, or take the key from the guard's belt. Some of these need a certain role.
 
-[b]The vault:[/b] get past the lasers (step over, duck under, or time it), then crack it, hack it, blow it, pry it, or set up the drill. The drill jams: kick it. The Hacker's camera switch turns the lasers off too.""",
+[b]The vault:[/b] get past the lasers (step over, duck under, or time it), then crack it, hack it, blow it, pry it, or set up the drill. The drill jams: kick it. The Hacker's camera switch turns the lasers off too.
+
+[b]Ozmo[/b] sleeps upstairs. Noise wakes him, and then he calls the police. Threaten him, then tie him up. Shooting him costs you his doctor's bill.
+[b]The fuse box[/b] in the back hall cuts the power for a while, once: no cameras, no lasers, and guards see badly. One of them comes to look.""",
 	"Controls": """[b]{move_forward}, {move_left}, {move_back}, {move_right}[/b] and [b]mouse[/b]: move and look
 [b]{sprint}[/b]: sprint (loud)
 [b]{crouch}[/b]: crouch (quiet, and harder to spot)
 [b]{jump}[/b]: jump
 [b]{interact}[/b]: use what you are looking at. Hold it if the prompt says Hold.
 [b]{gear}[/b]: your role's special move or gear, when a prompt shows it
-[b]{drop}[/b]: drop what you carry
+[b]{drop}[/b]: drop what you carry. Hold it to throw a bag.
+[b]{flashlight}[/b]: flashlight on or off. Guards notice it.
 [b]{weapon_main}[/b] and [b]{weapon_sidearm}[/b]: take out your main weapon or sidearm. [b]{holster}[/b]: put it away
 [b]{fire}[/b], [b]{aim}[/b], [b]{reload}[/b]: shoot, aim, reload
 [b]{gadget}[/b]: use your gadget

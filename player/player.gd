@@ -34,6 +34,12 @@ const LANDING_NOISE := 6.0
 @export var net_crouching := false
 ## 0: not busy, 1: a quiet job such as a lock, 2: a loud one.
 @export var net_working := 0
+@export var net_torch := false:
+	set(value):
+		if value != net_torch and is_node_ready():
+			Sound.play_at(&"torch", head.global_position)
+			$Head/Torch.visible = value
+		net_torch = value
 
 var slot := 0
 var crouching := false
@@ -77,6 +83,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	$Head/Torch.visible = net_torch
 	# Shapes are shared between copies of a scene, so crouching needs its own.
 	_capsule = collider.shape.duplicate()
 	collider.shape = _capsule
@@ -142,9 +149,11 @@ func is_carrying() -> bool:
 
 
 ## Host only.
-func drop_loot() -> void:
+func drop_loot(thrown := false) -> void:
 	var loot := carried_loot()
-	if loot:
+	if loot and thrown and not loot.is_safe:
+		loot.throw(-head.global_basis.z, role().throw_speed)
+	elif loot:
 		loot.drop()
 
 
@@ -202,6 +211,8 @@ func _physics_process(delta: float) -> void:
 
 func _move(delta: float) -> void:
 	var has_control := has_control() and can_act()
+	if has_control and Input.is_action_just_pressed("flashlight"):
+		net_torch = not net_torch
 	var wants_crouch := has_control and Input.is_action_pressed("crouch")
 	if Settings.get_value("toggle_crouch"):
 		if has_control and Input.is_action_just_pressed("crouch"):
@@ -312,14 +323,14 @@ func _make_noise(delta: float) -> void:
 		_falling = true
 	elif _falling and moved.y > -0.5:
 		_falling = false
-		get_tree().call_group("guards", "hear", position, LANDING_NOISE)
+		get_tree().call_group("ears", "hear", position, LANDING_NOISE)
 
 	_step_time += delta
 	if _step_time < 0.4 or crouching or _ground_speed < 1.2:
 		return
 	_step_time = 0.0
 	var radius := SPRINT_NOISE if _ground_speed > (walk_speed + sprint_speed) / 2.0 else WALK_NOISE
-	get_tree().call_group("guards", "hear", position, radius)
+	get_tree().call_group("ears", "hear", position, radius)
 
 
 func _update_height(delta: float) -> void:

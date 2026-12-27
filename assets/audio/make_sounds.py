@@ -540,6 +540,64 @@ def hurt():
 
 # --- The vault ---
 
+def _voice(notes, seconds, seed, breath=0.12):
+    """A grumpy human-ish voice: a buzzing throat through two mouth shapes.
+    notes: (at, length, pitch from, pitch to, mouth 1, mouth 2)."""
+    rng, track = random.Random(seed), silence(seconds)
+    for at, length, start, end, low, high in notes:
+        throat = tone(start, end, length, 1.2, "saw", 0.03)
+        hiss = noise(length, 1.5, 3000, 300, 0.03, rng)
+        throat = [v + h * breath * 4 for v, h in zip(throat, hiss)]
+        for mouth, gain in ((low, 1.0), (high, 0.55)):
+            # A resonance: rings at one pitch when pushed.
+            r = math.exp(-math.pi * 110 / RATE)
+            a, b = 2 * r * math.cos(TAU * mouth / RATE), -r * r
+            y1 = y2 = 0.0
+            out = []
+            for v in throat:
+                y = v * (1 - r) + a * y1 + b * y2
+                y1, y2 = y, y1
+                out.append(y)
+            add(track, out, at, gain)
+    return track
+
+
+def ozmo_snore():
+    rng, track = random.Random(91), silence(2.6)
+    rasp = smooth(noise(1.2, 0.6, 900, 120, 0.5, rng), 700)
+    add(track, [v * (0.55 + 0.45 * math.sin(TAU * 27 * i / RATE)) for i, v in enumerate(rasp)], 0.0, 1.0)
+    return add(track, smooth(noise(1.0, 2.2, 1400, 300, 0.25, rng), 1200), 1.45, 0.35)
+
+
+def ozmo_huh():
+    return _voice([(0.0, 0.16, 105, 120, 500, 1100), (0.22, 0.4, 115, 175, 650, 1250)], 0.7, 92)
+
+
+def ozmo_yell():
+    return _voice([(0.0, 0.28, 210, 260, 720, 1300), (0.34, 0.2, 240, 220, 480, 1750), (0.6, 0.75, 270, 180, 760, 1250)], 1.45, 93, 0.2)
+
+
+def ozmo_whimper():
+    return _voice([(i * 0.24, 0.2, 230 - i * 12, 200 - i * 12, 420, 1900) for i in range(4)], 1.05, 94, 0.25)
+
+
+def power_off():
+    track = silence(1.6)
+    add(track, metal(210, 0.3, 14), gain=0.9)
+    add(track, tone(120, 118, 0.12, 8, "saw"), 0.02, 0.5)
+    return add(track, smooth(tone(190, 28, 1.4, 2.2, "saw"), 700), 0.08, 0.7)
+
+
+def power_on():
+    track = silence(1.1)
+    add(track, metal(240, 0.25, 16), gain=0.9)
+    return add(track, smooth(tone(40, 120, 0.9, 1.8, "saw"), 800), 0.05, 0.6)
+
+
+def torch():
+    return add(metal(1900, 0.05, 90), tone(700, 500, 0.03, 90), 0.012, 0.6)
+
+
 def door_open():
     rng, track = random.Random(81), silence(0.8)
     add(track, metal(420, 0.12, 30), gain=0.8)
@@ -668,6 +726,7 @@ EFFECTS = (
     work_loop, force_loop, fuse_beep, blast, notice, guard_hm, guard_alert, caught, arrested, freed, cash,
     win, lose, alarm_loop, siren_loop, wind_loop, hum_loop, rain_loop,
     shot_pistol, shot_heavy, shot_smg, shot_rifle, shot_mg, shot_shotgun, shot_hush, shot_dart, shot_bolt, swing,
+    ozmo_snore, ozmo_huh, ozmo_yell, ozmo_whimper, power_off, power_on, torch,
     door_open, vault_open, drill_loop, drill_jam, laser_trip,
     shield_hit, android_break, zap, smoke, drone_loop, radio_beep, draw, reload, empty, hit, hit_break, hurt,
 )

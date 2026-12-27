@@ -79,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		elif _falling and linear_velocity.y > -0.5:
 			_falling = false
 			if carrier_id == 0:
-				get_tree().call_group("guards", "hear", position, LANDING_NOISE)
+				get_tree().call_group("ears", "hear", position, LANDING_NOISE)
 
 
 func label() -> String:
@@ -88,6 +88,15 @@ func label() -> String:
 
 ## Host only. Puts the bag down in front of whoever carries it.
 func drop() -> void:
+	_let_go(Vector3.ZERO)
+
+
+## Host only.
+func throw(direction: Vector3, speed: float) -> void:
+	_let_go(direction * speed + Vector3.UP * speed * 0.3)
+
+
+func _let_go(push: Vector3) -> void:
 	var carrier := _find_carrier()
 	if carrier == null:
 		return
@@ -100,7 +109,11 @@ func drop() -> void:
 	var distance := drop_reach
 	if hit:
 		distance = maxf(from.distance_to(hit.position) - drop_margin, 0.0)
-	_release(from + forward * distance, forward * 1.5 if not hit else Vector3.ZERO)
+	if hit:
+		push = Vector3.ZERO
+	elif push == Vector3.ZERO:
+		push = forward * 1.5
+	_release(from + forward * distance, push)
 
 
 func _release(spot: Vector3, push: Vector3) -> void:

@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/fuse_box/fuse_box.gd" id="root_script"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_plates.tres" id="art_surfaces_parts_plates"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+[ext_resource type="FontFile" path="res://assets/fonts/ozmo_text.ttf" id="art_fonts_ozmo_text"]
+[ext_resource type="Script" path="res://interactables/use_option.gd" id="art_interactables_use_option"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="art_interactables_interactable"]
+
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_plates")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.44, 0.62, 0.12)
+bevel = 0.012
+
+
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.36, 0.54, 0.012)
+bevel = 0.006
+
+
+[sub_resource type="CylinderMesh" id="Art2"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.03
+radial_segments = 16
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_glow_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.26, 0.035, 0.008)
+bevel = 0.002
+
+
+[sub_resource type="CylinderMesh" id="Art4"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.9
+radial_segments = 12
+
+
+[sub_resource type="BoxShape3D" id="Art5"]
+size = Vector3(0.46, 0.64, 0.16)
+
+
+[sub_resource type="Resource" id="Art6"]
+script = ExtResource("art_interactables_use_option")
+id = &"cut"
+key = &"gear"
+prompt = "Cut the power"
+hold_time = 1
+roles = Array[StringName]([&"hacker"])
+
+
+[sub_resource type="Resource" id="Art7"]
+script = ExtResource("art_interactables_use_option")
+id = &"cut"
+key = &"gear"
+prompt = "Cut the power"
+hold_time = 3
+
+
+[sub_resource type="SceneReplicationConfig" id="Art8"]
+properties/0/path = NodePath(".:used")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:out")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+
+[node name="FuseBox" type="StaticBody3D" groups=["heist_extras", "fuse_boxes"]]
+script = ExtResource("root_script")
+
+[node name="Case" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06)
+mesh = SubResource("Art0")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0, 0.126)
+mesh = SubResource("Art1")
+
+[node name="Knob" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.13, 0, 0.14)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Lamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.135)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Conduit" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.75, 0.05)
+mesh = SubResource("Art4")
+
+[node name="Conduit2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.05)
+mesh = SubResource("Art4")
+
+[node name="Conduit3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.75, 0.05)
+mesh = SubResource("Art4")
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.136)
+pixel_size = 0.00100
+alpha_cut = 1
+modulate = Color(2.6, 2.2, 1.5, 1)
+text = "FUSES\nDO NOT"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 26
+line_spacing = -20.0
+outline_modulate = Color(1.35, 0.55, 0.06, 1)
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
+shape = SubResource("Art5")
+
+[node name="Interactable" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+script = ExtResource("art_interactables_interactable")
+options = Array[ExtResource("art_interactables_use_option")]([SubResource("Art6"), SubResource("Art7")])
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+replication_config = SubResource("Art8")

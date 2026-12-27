@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 			if fuse <= 0.0:
 				exploded = true
 				target.blast()
-				get_tree().call_group("guards", "hear", global_position, NOISE)
+				get_tree().call_group("ears", "hear", global_position, NOISE)
 		elif _flash > FLASH_TIME + 0.3:
 			queue_free()
 	if exploded:

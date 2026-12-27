@@ -8,3 +8,4 @@ display_name = "Muscle"
 description = "Tears the whole safe out and carries it. Fast with a bag, lifts the shutter, shoves guards."
 tips = "Hold {gear} on the safe to tear it out and carry it, or on cases to smash them. You carry bags faster than anyone. {gear} also shoves a guard who gets close, lifts the shutter and smashes cameras. All of it is loud."
 bag_speed = 3.5
+throw_speed = 9.0

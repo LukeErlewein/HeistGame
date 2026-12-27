@@ -71,6 +71,8 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 @export var jobs_done := {}
 ## What the bags in the van are worth. Set just before `result` too.
 @export var take := 0
+## Taken off that: doctor's bills.
+@export var fines := 0
 ## Network id -> role id. Assign a new dictionary to change it.
 @export var roles := {}
 ## Network id -> the weapon and gadget ids they asked for. See loadout_of().
@@ -164,11 +166,13 @@ func _physics_process(delta: float) -> void:
 		running = not complete
 	for camera in get_tree().get_nodes_in_group("cameras"):
 		camera.active = running
+	var power_out := get_tree().get_nodes_in_group("fuse_boxes").any(func(b: Node) -> bool: return b.out)
 	var chase_on := false
 	for guard in get_tree().get_nodes_in_group("guards"):
 		guard.active = running
 		guard.on_edge = heat.level >= heat.Level.SUSPICIOUS
 		guard.may_shoot = gunfire
+		guard.in_dark = power_out
 		if running and guard.state == guard.State.CHASE:
 			chase_on = true
 			_last_seen = guard.goal()
@@ -248,7 +252,7 @@ func _worth_in_van() -> int:
 	var total := 0
 	for bag in _loot_in_zone():
 		total += Jobs.worth(bag.contents)
-	return int(total * contract().pay)
+	return maxi(int(total * contract().pay) - fines, 0)
 
 
 # --- Roles ---
@@ -321,7 +325,7 @@ func _request_weapon(weapon: StringName) -> void:
 
 ## Host only. A player fired or swung something.
 func on_shot(player: Node3D, weapon: Weapon) -> void:
-	get_tree().call_group("guards", "hear", player.global_position, weapon.noise)
+	get_tree().call_group("ears", "hear", player.global_position, weapon.noise)
 	if weapon.is_loud():
 		_last_seen = player.global_position
 		_go_loud()
@@ -468,6 +472,7 @@ func _reset() -> void:
 	charge_used = false
 	_charges_used = 0
 	take = 0
+	fines = 0
 	if multiplayer.is_server():
 		prep = []
 	if multiplayer.is_server():

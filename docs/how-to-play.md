@@ -48,12 +48,13 @@ Every key except Esc can be changed under **Settings**.
 | Space | Jump |
 | E | Use what you are looking at |
 | F | Your role's special move, when a prompt shows it |
-| G | Drop what you carry |
+| G | Drop your loot. Hold to throw a bag; the Muscle throws furthest. |
 | 1, 2 | Main weapon, sidearm |
 | 3 | Put your weapon away |
 | Mouse buttons | Left shoots, right aims |
 | R | Reload |
 | Q | Use your gadget |
+| T | Flashlight. Guards notice it. |
 | F1 | Help |
 | Esc | Free the mouse, change settings, leave the game |
 
@@ -91,6 +92,12 @@ Take the stairs down from the hall behind the workshop. A corridor of lasers com
 | The code, from a note upstairs | Anyone | 3 s | Silent |
 | The key, from the guard's belt | Anyone who has it | 3 s | Silent |
 | Force it | Anyone | 20 s | Noisy |
+
+## Ozmo and the fuse box
+
+**Ozmo** sleeps upstairs, above the shop. Noise near him makes him restless; enough of it, or the alarm, wakes him. He runs to the red phone by the bedroom door and calls the police. Press E to threaten him, which stops him for 9 seconds, then hold F to tie him up. You can also tie him up in his sleep. Shooting him costs the crew $5,000 for his doctor.
+
+**The fuse box** in the back hall cuts the power for 45 seconds, once per job. No lights, cameras or lasers, and guards see less than half as far, unless your flashlight is on. A guard nearby comes to look.
 
 ## Roles
 

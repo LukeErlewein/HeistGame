@@ -67,6 +67,8 @@ const RADIO_TIME := 18.0
 @export var stun_recovery := 5.0
 ## How long a silent takedown from behind keeps them down.
 @export var takedown_time := 45.0
+## Part of their sight that is left when the power is out.
+@export var sight_in_dark := 0.45
 @export_group("Fighting")
 @export var max_health := 100.0
 @export var shot_damage := 9.0
@@ -108,6 +110,8 @@ const RADIO_TIME := 18.0
 var active := false
 ## Host only. Heat has reached Suspicious or more.
 var on_edge := false
+## Host only. The power is out.
+var in_dark := false
 ## Host only. Shots have been fired, so this is no longer about throwing people out.
 var may_shoot := false
 ## Host only.
@@ -404,6 +408,8 @@ func _look(delta: float) -> void:
 			var rate := 1.0 / lerpf(notice_time_near, notice_time_far, minf(distance / sight_range, 1.0))
 			if player.crouching:
 				rate *= crouch_multiplier
+			if player.net_torch:
+				rate *= 1.4
 			if on_edge:
 				rate /= edgy_notice_time
 			level += rate * delta
@@ -452,7 +458,8 @@ func _can_see(player: Node3D) -> bool:
 		return false
 	var offset := player.global_position - global_position
 	var flat := Vector3(offset.x, 0, offset.z)
-	if offset.length() > sight_range:
+	var dark: bool = in_dark and not player.net_torch
+	if offset.length() > sight_range * (sight_in_dark if dark else 1.0):
 		return false
 	var in_cone := (-global_basis.z).angle_to(flat) <= deg_to_rad(sight_angle / 2.0)
 	# Once chasing, the guard keeps track of someone right next to them.

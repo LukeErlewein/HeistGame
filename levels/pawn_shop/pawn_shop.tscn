@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://npcs/civilians/ozmo/ozmo.tscn" id="ozmo"]
+[ext_resource type="PackedScene" path="res://interactables/fuse_box/fuse_box.tscn" id="fuses"]
 [ext_resource type="PackedScene" path="res://interactables/safe/safe.tscn" id="1_safe"]
 [ext_resource type="PackedScene" path="res://heist/escape_zone.tscn" id="2_zone"]
 [ext_resource type="PackedScene" path="res://npcs/guards/guard.tscn" id="3_guard"]
@@ -666,6 +668,19 @@ title = "Strongbox"
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.5, 3.38, 6.3)
 contents = "the heirlooms"
 title = "Heirloom Box"
+
+[node name="OzmoBed" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 3.98, 4.6)
+
+[node name="OzmoPhone" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 3.2, 0.62)
+
+[node name="Ozmo" parent="." node_paths=PackedStringArray("phone") instance=ExtResource("ozmo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 3.2, 4.7)
+phone = NodePath("../OzmoPhone")
+
+[node name="FuseBox" parent="Props" instance=ExtResource("fuses")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.11, 1.6, -1.1)
 
 [node name="WestWing" parent="." instance=ExtResource("wing")]
 

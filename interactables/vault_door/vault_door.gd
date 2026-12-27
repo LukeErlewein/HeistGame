@@ -84,7 +84,7 @@ func _work(delta: float) -> void:
 	_noise_in -= delta
 	if _noise_in <= 0.0:
 		_noise_in = 1.5
-		get_tree().call_group("guards", "hear", global_position, drill_noise)
+		get_tree().call_group("ears", "hear", global_position, drill_noise)
 	if _drilled >= drill_time:
 		drill = Drill.NONE
 		open = true

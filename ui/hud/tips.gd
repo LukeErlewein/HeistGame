@@ -23,7 +23,13 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 	_offer("gunfire", heist.gunfire,
 			"Shots fired! Guards and police shoot back now. Stay behind cover, and hold {interact} on teammates who go down.")
 	_offer("carrying", player.is_carrying(),
-			"Loot slows you down. Take it to the green loading pad by the van in the back lot, then press {drop} to drop it there.")
+			"Loot slows you down. Take it to the green loading pad by the van in the back lot. {drop} drops it. Hold {drop} to throw it.")
+	_offer("ozmo", _awake("civilians"),
+			"Ozmo woke up! He is running to the phone upstairs. Use {interact} on him to threaten him, then hold {gear} to tie him up.")
+	_offer("dark", get_tree().get_nodes_in_group("fuse_boxes").any(func(b: Node) -> bool: return b.out),
+			"The power is out. Cameras and lasers are dead and guards see badly. {flashlight} turns on your light, but it gives you away.")
+	_offer("lasers", player.global_position.y < -2.0,
+			"Lasers ahead. Step over the low ones, crouch under the high ones with {crouch}, and time the ones that blink.")
 	_offer("noticed", _is_noticed(),
 			"Someone is noticing you. Get out of their sight before the bar fills. Crouching helps against guards.")
 	_offer("suspicious", heist.heat.level == heist.heat.Level.SUSPICIOUS,
@@ -45,6 +51,10 @@ func welcome(delta: float) -> void:
 	_offer("hideout", true,
 			"This is your hideout. Pick a job at the table, a role at the lockers and weapons at the wall. The host starts the job at the van. {fire} shoots at the range.")
 	_show_next(delta)
+
+
+func _awake(group: String) -> bool:
+	return get_tree().get_nodes_in_group(group).any(func(c: Node) -> bool: return c.state in [c.State.WAKING, c.State.RUNNING])
 
 
 func _show_next(delta: float) -> void:

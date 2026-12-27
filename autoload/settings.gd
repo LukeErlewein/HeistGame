@@ -25,8 +25,9 @@ const QUALITY := {
 const KEYS := {
 	"move_forward": "Move forward", "move_back": "Move back", "move_left": "Move left", "move_right": "Move right",
 	"jump": "Jump", "sprint": "Sprint", "crouch": "Crouch", "interact": "Use", "gear": "Gear or special move",
-	"drop": "Drop loot", "fire": "Shoot", "aim": "Aim", "reload": "Reload", "weapon_main": "Main weapon",
-	"weapon_sidearm": "Sidearm", "holster": "Put weapon away", "gadget": "Use gadget", "help": "Help",
+	"drop": "Drop or throw loot", "fire": "Shoot", "aim": "Aim", "reload": "Reload", "weapon_main": "Main weapon",
+	"weapon_sidearm": "Sidearm", "holster": "Put weapon away", "gadget": "Use gadget",
+	"flashlight": "Flashlight", "help": "Help",
 }
 
 ## Choices are saved by their number, starting at 0. Sliders are whole numbers.

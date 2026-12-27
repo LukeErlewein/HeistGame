@@ -36,6 +36,7 @@ In Godot, choose **Project > Export**, pick **Windows**, click **Export Project*
 | E | Use what you are looking at |
 | F | Your gear or special move, such as a breaching charge or a shove |
 | G | Drop the loot |
+| T | Flashlight |
 | 1, 2, 3 | Main weapon, sidearm, put away |
 | Mouse, R | Shoot, aim, reload |
 | Q | Gadget |

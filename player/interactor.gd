@@ -6,6 +6,8 @@ const REACH := 2.5
 ## Extra distance the host allows, for lag and for the size of objects.
 const HOST_SLACK := 1.5
 const TIME_SLACK := 0.1
+## Hold the drop key this long to throw instead.
+const THROW_AFTER := 0.3
 const USABLE_LAYERS := 1 | 2 | 4 | 8 | 16
 
 # This player's own machine only. The HUD reads these.
@@ -13,6 +15,7 @@ var target: Interactable
 ## The option being held, or null.
 var holding: UseOption
 var held_for := 0.0
+var _drop_held := -1.0
 
 # Host only.
 var _host_target: Interactable
@@ -70,8 +73,21 @@ func _update_local(delta: float) -> void:
 				_request_start.rpc_id(1, target.get_path(), key)
 				break
 
-	if can_act and Input.is_action_just_pressed("drop") and player.is_carrying():
-		_request_drop.rpc_id(1)
+	_update_drop(can_act and player.is_carrying(), delta)
+
+
+## A tap drops the bag at your feet, holding the key throws it.
+func _update_drop(carrying: bool, delta: float) -> void:
+	if not carrying:
+		_drop_held = -1.0
+	elif Input.is_action_just_pressed("drop"):
+		_drop_held = 0.0
+	elif _drop_held >= 0.0:
+		_drop_held += delta
+		var thrown := _drop_held >= THROW_AFTER
+		if thrown or not Input.is_action_pressed("drop"):
+			_drop_held = -1.0
+			_request_drop.rpc_id(1, thrown)
 
 
 ## Holding the key, or not having pressed it again if the player chose that.
@@ -118,10 +134,10 @@ func _request_cancel() -> void:
 
 
 @rpc("authority", "call_local", "reliable")
-func _request_drop() -> void:
+func _request_drop(thrown := false) -> void:
 	if not multiplayer.is_server():
 		return
-	player.drop_loot()
+	player.drop_loot(thrown)
 
 
 func _update_host(delta: float) -> void:
@@ -136,7 +152,7 @@ func _update_host(delta: float) -> void:
 	_host_noise_time -= delta
 	if _host_option.noise > 0.0 and _host_noise_time <= 0.0:
 		_host_noise_time = 1.0
-		get_tree().call_group("guards", "hear", player.global_position, _host_option.noise)
+		get_tree().call_group("ears", "hear", player.global_position, _host_option.noise)
 	if _host_held_for >= _host_option.hold_time - TIME_SLACK:
 		var used := _host_option
 		_host_option = null
