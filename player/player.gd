@@ -100,6 +100,8 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	$Head/Torch.visible = net_torch
+	if not is_multiplayer_authority():
+		vitals.hurt.connect(func(_amount: float) -> void: rig.gesture(&"Hit_Chest", 0.4, 0.0, 0.0, true))
 	# Shapes are shared between copies of a scene, so crouching needs its own.
 	_capsule = collider.shape.duplicate()
 	collider.shape = _capsule
@@ -452,7 +454,7 @@ func _dress() -> void:
 
 
 ## Small things others should see this player do.
-enum Act { RELOAD, THROW, SHOUT, SWING, MASK, GRAB, FLINCH }
+enum Act { RELOAD, THROW, SHOUT, SWING, MASK, GRAB, POWER }
 
 
 @rpc("authority", "call_remote", "unreliable")
@@ -470,6 +472,8 @@ func act_out(what: Act, seconds := 0.0) -> void:
 			rig.gesture(&"Idle_TalkingPhone", 0.7, 0.4, 0.9)
 		Act.GRAB:
 			rig.gesture(&"PickUp_Table", 0.7, 0.0, 0.0, true)
+		Act.POWER:
+			rig.gesture(&"Interact", 1.1)
 
 
 ## What others see of this player. Works from how far they really moved.

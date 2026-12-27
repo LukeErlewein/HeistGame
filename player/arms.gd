@@ -1,3 +1,4 @@
+class_name FirstPersonArms
 extends Node3D
 ## What a player holds and shoots. It sits under the camera.
 ##
@@ -16,6 +17,8 @@ const DRAW_TIME := 0.35
 ## Part of a kick the weapon comes back from by itself.
 const RECOVERY := 0.65
 const MASK_TIME := 0.95
+## Uses that take a push instead of a reach.
+const ROUGH: Array[StringName] = [&"shove", &"kick", &"smash", &"unjam"]
 
 # Sent to everyone by the player's MultiplayerSynchronizer.
 @export var net_hands := Hands.EMPTY
@@ -58,6 +61,9 @@ var _visor: Node3D
 var _throwing := -1.0
 var _thrown: Node3D
 var _pointing := -1.0
+var _gestures := HandGestures.new()
+var _power_was := false
+var _torch_was := false
 var _grabbing := -1.0
 var _busy := 0.0
 var _busy_kind := 0
@@ -85,6 +91,7 @@ func _ready() -> void:
 		_visor = _hands.make_visor()
 		add_child(_visor)
 		_visor.hide()
+		owner.get_node("Vitals").hurt.connect(_flinch)
 
 
 ## [main, sidearm, gadget] ids.
@@ -150,8 +157,11 @@ func show_mask(on: bool) -> void:
 
 
 ## A quick use of something: the left hand goes out and closes.
-func show_grab() -> void:
-	_grabbing = 0.0
+func show_grab(what := &"") -> void:
+	if what in ROUGH:
+		_gestures.play(&"shove")
+	else:
+		_grabbing = 0.0
 	player.act_out.rpc(player.Act.GRAB)
 
 
@@ -485,6 +495,7 @@ func _process(delta: float) -> void:
 	for spring: Array in [_back, _up, _turn, _roll]:
 		_spring(spring, 190.0, 17.0, delta)
 	_spring(_dip, 120.0, 15.0, delta)
+	_gesture(delta)
 	_show_all(held, eased, delta)
 
 
@@ -546,17 +557,18 @@ func _show_all(held: Weapon, eased: float, delta: float) -> void:
 		for i in 2:
 			var way := 1.0 if i == 0 else -1.0
 			var pump := sin(_bob + (PI if i else 0.0))
-			wrists[i] = Transform3D(_fist(way) * Basis(Vector3.RIGHT, pump * 0.35),
+			wrists[i] = Transform3D(fist(way) * Basis(Vector3.RIGHT, pump * 0.35),
 					Vector3(0.21 * way, -0.27 - (1.0 - _sprint) * 0.35 + pump * 0.06, -0.37 - pump * 0.08))
 			curls[i] = 0.95
 		shows = [true, true]
 	_carry(wrists, curls, shows, delta)
 	_work(wrists, curls, shows, delta)
 	_act(wrists, curls, shows, delta)
+	_gestures.apply(wrists, curls, shows)
 	if arrested:
 		for i in 2:
 			var way := 1.0 if i == 0 else -1.0
-			wrists[i] = Transform3D(_palm_out(way), Vector3(0.06 * way, -0.24 + sin(_clock * 1.4) * 0.004, -0.4))
+			wrists[i] = Transform3D(palm_out(way), Vector3(0.06 * way, -0.24 + sin(_clock * 1.4) * 0.004, -0.4))
 			curls[i] = 0.35
 		shows = [true, true]
 	elif down:
@@ -569,15 +581,49 @@ func _show_all(held: Weapon, eased: float, delta: float) -> void:
 		_hands.reach(FirstPersonHands.Which.LEFT, wrists[1] if shows[1] else Transform3D(Basis.IDENTITY, Vector3(-0.3, -1.4, 0.4)), curls[1])
 
 
-static func _fist(way: float) -> Basis:
+static func fist(way: float) -> Basis:
 	# Knuckles ahead, thumb up.
 	return Basis(Vector3(way, 0, 0), Vector3(0, 0.35, -0.94).normalized(), Vector3(way, 0, 0).cross(Vector3(0, 0.35, -0.94).normalized()))
 
 
-static func _palm_out(way: float) -> Basis:
+static func palm_out(way: float) -> Basis:
 	var fingers := Vector3(-0.25 * way, 0.95, -0.15).normalized()
 	var back := Vector3(0, 0.15, 1).slide(fingers).normalized()
 	return Basis(back * way, fingers, (back * way).cross(fingers))
+
+
+## Beside the face, palm towards it, fingers up.
+static func palm_in(way: float) -> Basis:
+	var fingers := Vector3(-0.35 * way, 0.9, -0.25).normalized()
+	var back := Vector3(0.55 * way, 0.1, -0.85).slide(fingers).normalized()
+	return Basis(back * way, fingers, (back * way).cross(fingers))
+
+
+## The small gestures nothing depends on.
+func _gesture(delta: float) -> void:
+	var on: bool = player.vitals.power_left > 0 or player.vitals.power_wait > 0
+	if on and not _power_was and player.can_act():
+		_gestures.play(player.role_id())
+		player.act_out.rpc(player.Act.POWER)
+	_power_was = on
+	if player.net_torch != _torch_was and _gestures.playing == &"":
+		_gestures.play(&"tap")
+	_torch_was = player.net_torch
+	var busy: bool = player.velocity.length() > 0.3 or aiming or reloading > 0.0 or _next_shot > 0.0 or _lag.length() > 0.02 \
+			or player.interactor.holding != null or player.is_carrying() or not player.can_act() or player.vitals.health < 40.0 \
+			or _grabbing >= 0.0 or _pointing >= 0.0 or _throwing >= 0.0 or _masking >= 0.0 or _drawn_for < 1.0
+	_gestures.update(delta, busy, _view != null)
+	if (aiming or _next_shot > 0.0 or reloading > 0.0) and _gestures.playing:
+		_gestures.stop()
+
+
+## Being hit knocks the weapon aside.
+func _flinch(amount: float) -> void:
+	var hard := clampf(amount / 20.0, 0.35, 1.4)
+	_roll[1] += (3.2 if randf() < 0.5 else -3.2) * hard
+	_turn[1] += randf_range(-2.0, 2.0) * hard
+	_back[1] += 1.1 * hard
+	_dip[1] -= 0.35 * hard
 
 
 ## Where the weapon is this moment.
@@ -609,7 +655,7 @@ func _weapon_pose(held: Weapon, eased: float, delta: float) -> Transform3D:
 	at += Vector3(cos(_bob) * 0.03, absf(sin(_bob)) * -0.02, 0) * run * motion
 	turn += (Vector3(-0.35, 0.75, 0.3) if _view.two_handed else Vector3(-0.75, 0.1, 0.0)) * run
 	# Out of the way for whatever else the hands do.
-	var aside: bool = (player.interactor.holding != null and player.interactor.holding.hold_time > 0.0) or _masking >= 0.0 or _throwing >= 0.0
+	var aside: bool = (player.interactor.holding != null and player.interactor.holding.hold_time > 0.0) or _masking >= 0.0 or _throwing >= 0.0 or _gestures.takes_both_hands()
 	_low = move_toward(_low, 1.0 if aside else 0.0, delta * 5.5)
 	var rising := 1.0 - smoothstep(0.0, DRAW_TIME, _drawn_for)
 	var hidden := maxf(smoothstep(0.0, 1.0, _low), rising)
@@ -638,7 +684,7 @@ func _weapon_pose(held: Weapon, eased: float, delta: float) -> Transform3D:
 		else:
 			at += Vector3(0.1 * _swing_way, 0.14, 0.05) * wind + Vector3(-0.3 * _swing_way, 0.02, -0.26) * hit
 			turn += Vector3(0.6, -0.5 * _swing_way, 0.3) * wind + Vector3(-1.5, 0.75 * _swing_way, 0.5) * hit
-	return Transform3D(Basis.from_euler(turn), at)
+	return Transform3D(Basis.from_euler(turn), at) * _gestures.weapon_turn()
 
 
 ## One hand on the strap of a bag, or both under the safe.
@@ -660,7 +706,7 @@ func _carry(wrists: Array, curls: Array, shows: Array, delta: float) -> void:
 		shows[1] = true
 	else:
 		# The left hand holds the strap at the shoulder.
-		wrists[1] = Transform3D(_fist(-1.0) * Basis(Vector3.RIGHT, 0.7), Vector3(-0.17, -0.25 - 0.3 * (1.0 - in_), -0.27) + step)
+		wrists[1] = Transform3D(fist(-1.0) * Basis(Vector3.RIGHT, 0.7), Vector3(-0.17, -0.25 - 0.3 * (1.0 - in_), -0.27) + step)
 		curls[1] = 0.95
 		shows[1] = true
 
@@ -684,8 +730,8 @@ func _work(wrists: Array, curls: Array, shows: Array, delta: float) -> void:
 		UseOption.Hands.FORCE:
 			# Leaning on a bar: a slow push, then a jerk.
 			var push := pow(absf(sin(t * 3.1)), 3.0)
-			wrists[0] = Transform3D(_fist(1.0) * Basis(Vector3.RIGHT, -0.3 - push * 0.35), Vector3(0.09, -0.17 - push * 0.05, -0.36 - push * 0.09) + rise)
-			wrists[1] = Transform3D(_fist(-1.0) * Basis(Vector3.RIGHT, -0.2 - push * 0.3), Vector3(-0.05, -0.23 - push * 0.03, -0.42 - push * 0.09) + rise)
+			wrists[0] = Transform3D(fist(1.0) * Basis(Vector3.RIGHT, -0.3 - push * 0.35), Vector3(0.09, -0.17 - push * 0.05, -0.36 - push * 0.09) + rise)
+			wrists[1] = Transform3D(fist(-1.0) * Basis(Vector3.RIGHT, -0.2 - push * 0.3), Vector3(-0.05, -0.23 - push * 0.03, -0.42 - push * 0.09) + rise)
 			curls[0] = 0.95
 			curls[1] = 0.95
 			_tool.transform = Transform3D(Basis.from_euler(Vector3(-1.05 - push * 0.4, 0.12, 0.45)), Vector3(0.05, -0.18 - push * 0.04, -0.5 - push * 0.08) + rise)
@@ -699,7 +745,7 @@ func _work(wrists: Array, curls: Array, shows: Array, delta: float) -> void:
 			for i in 2:
 				var way := 1.0 if i == 0 else -1.0
 				var pull := absf(sin(t * 4.0))
-				wrists[i] = Transform3D(_fist(way) * Basis(Vector3.UP, 0.4 * way), Vector3((0.05 + 0.07 * pull) * way, -0.24, -0.4) + rise)
+				wrists[i] = Transform3D(fist(way) * Basis(Vector3.UP, 0.4 * way), Vector3((0.05 + 0.07 * pull) * way, -0.24, -0.4) + rise)
 				curls[i] = 0.8
 		UseOption.Hands.HELP:
 			for i in 2:
@@ -777,7 +823,7 @@ func _act(wrists: Array, curls: Array, shows: Array, delta: float) -> void:
 		_throwing += delta / 0.6
 		var wind := smoothstep(0.0, 0.35, _throwing) - smoothstep(0.35, 0.55, _throwing)
 		var out := smoothstep(0.35, 0.58, _throwing) - smoothstep(0.75, 1.0, _throwing)
-		var pose := Transform3D(_palm_out(-1.0) * Basis(Vector3.BACK, 0.2), Vector3(-0.2, -0.45, -0.15))
+		var pose := Transform3D(palm_out(-1.0) * Basis(Vector3.BACK, 0.2), Vector3(-0.2, -0.45, -0.15))
 		pose.origin += Vector3(-0.06, 0.36, 0.06) * wind + Vector3(0.14, 0.32, -0.42) * out
 		pose.basis = Basis(Vector3.RIGHT, 0.5 * wind - 0.9 * out) * pose.basis
 		wrists[1] = pose

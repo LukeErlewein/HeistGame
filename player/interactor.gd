@@ -76,7 +76,7 @@ func _update_local(delta: float) -> void:
 				holding = target.option_for(player, key)
 				held_for = 0.0
 				if holding.hold_time <= 0.0:
-					player.arms.show_grab()
+					player.arms.show_grab(holding.id)
 				_request_start.rpc_id(1, target.get_path(), key)
 				break
 
