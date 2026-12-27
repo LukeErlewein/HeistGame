@@ -78,6 +78,8 @@ func _status(player: Node3D, at: Vector2) -> void:
 	elif not player.looks_innocent():
 		say = "ACTING STRANGE"
 		color = AMBER
+	elif player.is_dancing():
+		say = "DANCING, HEAT FALLS" if heist.heat.value > 0.5 else "DANCING"
 	else:
 		say = "JUST A CUSTOMER"
 	var width := MENU.get_string_size(say, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x

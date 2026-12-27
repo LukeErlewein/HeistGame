@@ -58,6 +58,7 @@ var _capsule: CapsuleShape3D
 var _last_position := Vector3.ZERO
 var _shown_speed := 0.0
 var _real_speed := 0.0
+var _stood_for := 0.0
 var _ground_speed := 0.0
 var _falling := false
 var _step_time := 0.0
@@ -337,6 +338,13 @@ func looks_innocent() -> bool:
 	return not looks_like_a_robber() and net_working == 0 and not crouching
 
 
+## Standing around on a dance floor is dancing.
+func is_dancing() -> bool:
+	var party: Party = heist.site.party if heist.started else null
+	return party != null and party.is_on() and _stood_for > 1.2 and looks_innocent() \
+			and party.is_dance_floor(global_position)
+
+
 @rpc("authority", "call_local", "reliable")
 func _request_shout(direction: Vector3) -> void:
 	if multiplayer.is_server() and can_act() and heist.started and direction.is_finite():
@@ -400,6 +408,7 @@ func _make_sounds(delta: float) -> void:
 	var moved := position - _walked_from
 	_walked_from = position
 	_real_speed = minf(Vector2(moved.x, moved.z).length() / delta, 9.0)
+	_stood_for = _stood_for + delta if _real_speed < 0.3 else 0.0
 	if moved.length() > 0.5:
 		return  # Teleported, for example back to spawn.
 	if moved.y / delta < -2.5:
@@ -530,6 +539,8 @@ func _animate(delta: float) -> void:
 		idle = &"Crouch_Idle"
 	elif net_working > 0:
 		idle = &"Push" if net_working == 2 else &"Fixing_Kneeling"
+	elif is_dancing():
+		idle = &"Dance"
 	rig.move(_shown_speed, crouching and net_working == 0, false, idle)
 
 

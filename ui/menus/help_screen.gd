@@ -40,6 +40,7 @@ const PAGES := {
 	"The club": """[b]The Flatline[/b] is a nightclub in an old morgue. The van waits behind it.
 
 [b]Loud music:[/b] while it plays, noise in the dance hall carries less than a third as far. It stops with the alarm or the power.
+[b]Dancing:[/b] stand still on the dance floor without a mask. Heat falls faster for everyone who dances.
 [b]Ways in:[/b] the front doors, the loading door at the back, or the locked staff door on the west side.
 [b]Dance hall:[/b] bar cash and good bottles behind the bar, and the voice on the stage. This guard has the safe key.
 [b]Cloakroom:[/b] the door money and the lost property.

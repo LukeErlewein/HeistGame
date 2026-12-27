@@ -23,6 +23,8 @@ const NAMES := ["Clean", "Suspicious", "ALARM"]
 ## Quiet seconds before heat starts to fall.
 @export var cool_delay := 10.0
 @export var cool_rate := 1.0
+## By each player who dances.
+@export var dancing := 1.2
 
 # Sent to everyone by the MultiplayerSynchronizer.
 @export_group("Network")
@@ -70,6 +72,12 @@ func update(delta: float, busy: bool) -> void:
 		var lowest := suspicious_at if alarm_raised else 0.0
 		value = maxf(value - cool_rate * delta, lowest)
 		_update_level()
+
+
+## Host only. The crew acts normal, so people forget. Works right away.
+func ease(amount: float) -> void:
+	value = maxf(value - amount, minf(value, suspicious_at if alarm_raised else 0.0))
+	_update_level()
 
 
 func _update_level() -> void:

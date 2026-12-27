@@ -21,6 +21,8 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 			"%s: %s" % [player.role().display_name, player.role().tips])
 	_offer("casing", true,
 			"Nobody knows you are robbers yet. In the shop and the lobby you are just a customer. Staff areas, running, crouching and weapons draw attention. {mask} puts your mask on.")
+	_offer("club", heist.site.party != null and heist.site.party.is_loud(player.global_position),
+			"The music drowns out your noise in this hall, until the alarm or a power cut ends it. Stand still on the dance floor without a mask and you dance: heat falls faster.")
 	_offer("customers", _is_near(heist.here(&"customers"), player, 5.0) and player.net_masked,
 			"Customers run and call the police when they see a mask or a gun. {shout} makes them get down. Then hold {interact} to tie them up.")
 	_offer("hostage", heist.hostages() > 0,

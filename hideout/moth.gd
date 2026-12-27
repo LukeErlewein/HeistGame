@@ -39,6 +39,13 @@ func _advice(heist: Node) -> Array:
 	var lines := []
 	var job: Job = heist.contract()
 	lines.append("%s, then. %d bags and you can go home. More bags, more money." % [job.display_name, heist.bags_needed()])
+	if heist.jobs_done.get("scoop_club", 0) > 0:
+		lines.append("You read the contract. So now you know who wrote them. It's nice when somebody knows.")
+		lines.append("Norbert taught me to solder. I hope they let him rest now.")
+	if heist.jobs_done.get("scoop_bank", 0) > 0:
+		lines.append("Crake is on the front page. She called here, you know. I told her we only sell noodles.")
+	if heist.jobs_done.get("scoop_pawnshop", 0) > 0:
+		lines.append("Ozmo sent a postcard. Two people on a beach. One of them is a gnome.")
 	var taken: Array = heist.roles.values()
 	if job.site == &"Bank":
 		lines.append("The bank keeps hostages polite and cameras everywhere. Find the panel before you find the vault.")

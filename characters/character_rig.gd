@@ -161,7 +161,7 @@ func move(speed: float, crouching := false, carrying := false, idle := &"Idle") 
 		id = &"Jog_Fwd"
 	elif speed > 0.2:
 		id = &"Walk_Formal" if relaxed else &"Walk"
-	_posture.calm = move_toward(_posture.calm, 1.0 if id == idle and id != &"Dance" and not String(id).begins_with("Crouch") and not String(id).begins_with("Fix") else 0.0, 0.06)
+	_posture.calm = move_toward(_posture.calm, 1.0 if id == idle and id not in [&"Dance", &"Zombie_Idle"] and not String(id).begins_with("Crouch") and not String(id).begins_with("Fix") else 0.0, 0.06)
 	if player.current_animation != id:
 		player.play(id, 0.25)
 	player.speed_scale = speed / PACE[id] if id in PACE else 1.0

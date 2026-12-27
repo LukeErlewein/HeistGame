@@ -606,7 +606,7 @@ omni_range = 10
 light_size = 0.25
 light_specular = 0.0
 
-[node name="Party" type="Node3D" parent="." node_paths=PackedStringArray("floor_mesh", "ball", "beams", "house_lights", "floor_glow", "fuse_box")]
+[node name="Party" type="Node3D" parent="." node_paths=PackedStringArray("floor_mesh", "ball", "beams", "house_lights", "floor_glow", "fuse_box", "voice")]
 script = ExtResource("art_club_party")
 floor_mesh = NodePath("../PartyFloor")
 ball = NodePath("../MirrorBall")
@@ -614,6 +614,7 @@ beams = NodePath("../Beams")
 house_lights = NodePath("../HouseLights")
 floor_glow = NodePath("../FloorGlow")
 fuse_box = NodePath("../FuseBox")
+voice = NodePath("../LootCases/Voice")
 
 [node name="Podium" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.65, 0.66, 5)

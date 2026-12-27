@@ -53,6 +53,8 @@ var _climb := Vector2.ZERO
 var _lag := Vector2.ZERO
 var _last_look := Vector2.ZERO
 var _sprint := 0.0
+## 1 while they dance.
+var _dance := 0.0
 var _low := 0.0
 var _was_falling := 0.0
 var _masking := -1.0
@@ -524,9 +526,13 @@ func _move_view(delta: float) -> void:
 	_was_falling = 0.0 if player.is_on_floor() else player.velocity.y
 	var running: float = 1.0 if speed > 4.6 and not aiming else 0.0
 	_sprint = move_toward(_sprint, running, delta * 5.0)
+	_dance = move_toward(_dance, 1.0 if player.is_dancing() else 0.0, delta * 2.5)
 	var side: float = player.velocity.dot(player.global_basis.x)
 	var amount := minf(speed / 3.5, 1.7) * motion * (1.0 - _aim * 0.8)
 	camera.position = Vector3(cos(_bob) * 0.012 * amount, (-absf(sin(_bob)) * 0.022) * amount + _dip[0] * motion, 0)
+	if _dance > 0.0:
+		var beat: float = player.heist.site.party.beat() if player.heist.site.party else 0.0
+		camera.position += Vector3(sin(beat * PI / 2.0) * 0.022, -absf(sin(beat * PI)) * 0.03, 0) * _dance * motion
 	camera.rotation.x = deg_to_rad(_up[0] * 9.0 * motion) + _dip[0] * 0.35 * motion
 	player.sway = -side * 0.0045 * motion + _roll[0] * 0.05 * motion + sin(_bob) * 0.004 * _sprint * motion
 	var look := Vector2(player.rotation.y, player.head.rotation.x)
@@ -552,6 +558,16 @@ func _show_all(held: Weapon, eased: float, delta: float) -> void:
 		curls = [0.85, left[1]]
 		trigger = 1.0 if _next_shot > 0.0 and held.reach <= 0.0 else 0.0
 		shows = [true, true]
+	elif _dance > 0.02 and player.heist.site.party:
+		# Fists that go up and down on the beat, one after the other.
+		var beat: float = player.heist.site.party.beat()
+		for i in 2:
+			var way := 1.0 if i == 0 else -1.0
+			var pump := absf(sin((beat + i) * PI / 2.0))
+			var up := Vector3(way * 0.21, lerpf(-0.62, -0.3 + pump * 0.13, smoothstep(0.0, 1.0, _dance)), -0.42 - pump * 0.05)
+			wrists[i] = Transform3D(fist(way) * Basis(Vector3.RIGHT, 0.5 - pump * 0.45), up)
+			curls[i] = 1.0
+			shows[i] = true
 	elif _sprint > 0.02:
 		# Arms that pump while running.
 		for i in 2:

@@ -184,9 +184,10 @@ There is no gun cabinet and nobody sleeps upstairs.
 A nightclub in the city's old morgue. The van waits behind it. Ways in: the front doors, the loading door at the back, and the staff door on the west side (locked).
 
 - **The music covers you.** While it plays, noise in the dance hall carries less than a third as far, even drills and landings. It stops when the alarm goes off or the power is cut, and then the white lights come on.
+- **Dance:** stand still on the dance floor without a mask or a weapon. Everyone who dances makes the crew's heat fall faster, even right after trouble.
 - **Dance hall, toilets and coat desk:** open to guests. Behind the bar, on the stage and through the staff doors you don't belong.
 - **Bar:** the bar cash and the good bottles, in front of everybody. The door behind it leads to the office.
-- **Stage:** the voice, next to the DJ. Taking it without a mask gets you recognized, so think about who is looking.
+- **Stage:** the voice, next to the DJ. Without it he plays on, badly, and a guard comes to see what is wrong with him. Taking it without a mask gets you recognized, so think about who is looking.
 - **Cloakroom:** the door money and the lost property, behind the coats.
 - **Office and security room:** the safe, and next door the fuse box, the cameras and the uniform.
 - **Backstage:** the stage masks in the dressing room, and the security panel in the loading bay.

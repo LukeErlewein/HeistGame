@@ -248,6 +248,9 @@ func _physics_process(delta: float) -> void:
 			_last_seen = guard.goal()
 	if running:
 		heat.update(delta, chase_on)
+		for player in players.get_children():
+			if player.is_dancing() and not chase_on:
+				heat.ease(heat.dancing * delta)
 		police.hostages = hostages()
 		police.update(delta, heat.level == heat.Level.ALARM, _last_seen, gunfire)
 
@@ -756,8 +759,7 @@ func objective() -> String:
 		if wanted and not _has_escaped(wanted):
 			var out := loot.get_children().any(func(l: Node) -> bool: return l.contents == wanted)
 			if out or "" not in contract().must_have or _has_escaped(""):
-				return "Take %s to the van" % wanted if out else "Find %s" % wanted if "files" in wanted \
-						else "Get %s out of the vault" % wanted
+				return "Take %s to the van" % wanted if out else Jobs.find_it(wanted)
 	if "" in contract().must_have and not safe.open and not safe.taken:
 		return "Get into the safe" if not code_known else "Get into the safe (you have the code)"
 	if "" in contract().must_have and not _has_escaped(""):

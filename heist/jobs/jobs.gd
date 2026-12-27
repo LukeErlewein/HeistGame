@@ -57,6 +57,13 @@ const PREP: Dictionary[StringName, Array] = {
 
 
 ## What to call a site when there is little room.
+## What to do for loot that isn't in a vault. The rest is.
+const FIND_IT: Dictionary[String, String] = {
+	"the blackmail files": "Find the blackmail files",
+	"the voice": "Take the DJ's voice from the stage",
+	"the stage masks": "Get the stage masks from the dressing room",
+	"the master tapes": "Get the master tapes out of the cold store",
+}
 const PLACES: Dictionary[StringName, String] = {&"PawnShop": "Ozmo's", &"Bank": "Bank", &"Club": "Flatline"}
 
 
@@ -77,3 +84,7 @@ static func money(amount: int) -> String:
 	for i in range(digits.length() - 3, 0, -3):
 		digits = digits.insert(i, ",")
 	return ("-$" if amount < 0 else "$") + digits
+
+
+static func find_it(contents: String) -> String:
+	return FIND_IT.get(contents, "Get %s out of the vault" % contents)

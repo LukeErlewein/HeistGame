@@ -13,6 +13,10 @@ const COLORS: Array[Color] = [Color(1.0, 0.45, 0.12), Color(0.5, 1.0, 0.18), Col
 ## Light from the floor on the people who stand on it.
 @export var floor_glow: OmniLight3D
 @export var fuse_box: Node3D
+## The loot case with the DJ's voice. Without it the music drags, and after a
+## while someone comes to see why.
+@export var voice: Node3D
+@export var check_after := 14.0
 ## Plain white lights. On once the party is over.
 @export var house_lights: Node3D
 ## Where sound does not get far while the music plays, seen from this node.
@@ -24,10 +28,12 @@ const COLORS: Array[Color] = [Color(1.0, 0.45, 0.12), Color(0.5, 1.0, 0.18), Col
 var _music: AudioStreamPlayer3D
 var _beat := 0.0
 var _was_on := true
+var _hoarse_for := 0.0
 
 
 func _ready() -> void:
 	_music = Sound.loop(&"club_loop", self)
+	_music.position = Vector3(12.5, 2.0, 5.0)
 	floor_mesh.mesh = floor_mesh.mesh.duplicate()
 	floor_mesh.mesh.material = floor_mesh.mesh.material.duplicate()
 	for beam in beams.get_children():
@@ -41,8 +47,24 @@ func is_on() -> bool:
 	return heist != null and not heist.complete and heist.heat.level != heist.heat.Level.ALARM and not fuse_box.out
 
 
+## Whether the DJ has lost his voice.
+func is_hoarse() -> bool:
+	return voice.open
+
+
 func is_loud(point: Vector3) -> bool:
 	return loud_room.has_point(to_local(point))
+
+
+func is_dance_floor(point: Vector3) -> bool:
+	var at := floor_mesh.to_local(point)
+	var half: Vector2 = floor_mesh.mesh.size / 2.0
+	return absf(at.x) < half.x and absf(at.z) < half.y and absf(at.y) < 1.0
+
+
+## The beat, for anything that moves along. Whole numbers are beats.
+func beat() -> float:
+	return _beat
 
 
 func _process(delta: float) -> void:
@@ -57,8 +79,9 @@ func _process(delta: float) -> void:
 		Sound.play_at(&"power_down", _music.global_position, 4.0)
 	_was_on = on
 	house_lights.visible = not on
+	_notice_voice(delta)
 	var calm: bool = Settings.get_value("reduce_flashing")
-	_beat += delta / BEAT * (0.25 if calm else 1.0)
+	_beat += delta / BEAT * (0.25 if calm else 1.0) * _music.pitch_scale
 	var floor_material: ShaderMaterial = floor_mesh.mesh.material
 	floor_material.set_shader_parameter("beat", _beat)
 	floor_material.set_shader_parameter("power", 1.0 if on else 0.0)
@@ -76,3 +99,17 @@ func _process(delta: float) -> void:
 		beam.get_child(0).material_override.set_shader_parameter("power", 0.34 * pulse)
 	floor_glow.visible = on
 	floor_glow.light_color = floor_glow.light_color.lerp(COLORS[int(_beat / 2.0) % COLORS.size()], 1.0 - exp(-6.0 * delta))
+
+
+func _notice_voice(delta: float) -> void:
+	_music.pitch_scale = move_toward(_music.pitch_scale, 0.72 if is_hoarse() else 1.0, delta * 0.12)
+	if not is_hoarse():
+		_hoarse_for = 0.0
+		return
+	var before := _hoarse_for
+	_hoarse_for += delta
+	if before < 2.0 and _hoarse_for >= 2.0 and is_on():
+		get_tree().get_first_node_in_group("radio").say("He sounds terrible. Somebody will come and look at him. Move!")
+	if before < check_after and _hoarse_for >= check_after and is_on() and multiplayer.is_server():
+		for guard: Node3D in get_tree().get_first_node_in_group("heist").here(&"guards"):
+			guard.hear(_music.global_position, 14.0 / cover)

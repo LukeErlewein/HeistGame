@@ -15,4 +15,4 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if is_visible_in_tree():
-		_rig.move(0.0, false, false, &"Dance" if party.is_on() else &"Crouch_Idle")
+		_rig.move(0.0, false, false, &"Crouch_Idle" if not party.is_on() else &"Zombie_Idle" if party.is_hoarse() else &"Dance")
