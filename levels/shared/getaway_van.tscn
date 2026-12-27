@@ -201,8 +201,8 @@ spot_range = 9
 spot_angle = 32
 
 [node name="VanName" type="Label3D" parent="Fittings"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -0.45, 1.66, -1.012)
-pixel_size = 0.00278
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -0.4, 1.66, -1.012)
+pixel_size = 0.0020572
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "TOTALLY NOODLES"
@@ -213,8 +213,8 @@ line_spacing = -20.0
 outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="VanName2" type="Label3D" parent="Fittings"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.66, 1.012)
-pixel_size = 0.00278
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.66, 1.012)
+pixel_size = 0.0020572
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "TOTALLY NOODLES"

@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/MetalPlates013/Color.jpg" id="0"]
+[ext_resource type="Texture2D" path="res://assets/textures/MetalPlates013/NormalGL.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/MetalPlates013/Roughness.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/MetalPlates013/Metalness.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/MetalPlates013/AmbientOcclusion.jpg" id="4"]
+
+[resource]
+resource_name = "car_rust"
+albedo_texture = ExtResource("0")
+normal_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 1.0
+roughness_texture = ExtResource("2")
+metallic_texture = ExtResource("3")
+ao_texture = ExtResource("4")
+ao_enabled = true
+albedo_color = Color(0.7, 0.7, 0.72, 1)
+roughness = 0.9
+metallic = 0.8
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true

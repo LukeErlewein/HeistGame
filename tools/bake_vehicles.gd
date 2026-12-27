@@ -58,15 +58,15 @@ func hull(d: Dictionary) -> void:
 			if kk == 0: m = S + "gunmetal.tres"
 			for px: float in d.get("seams", []): if kk in range(1, 7) and absf(x - px) < .02: m = S + "rubber.tres"
 			if kk == 1 and absf(x) < .95: m = d.get("glow", m)
-			quad(m, a[k], b[k], b[k + 1], a[k + 1], 0 if m != S + "dark_glass.tres" else 0)
+			quad(m, a[k + 1], b[k + 1], b[k], a[k])
 	for e: Array in [[rows[0], -1.0], [rows[-1], 1.0]]: # close the ends
 		if e[1] < 0 and d.get("open", false): continue
 		var r: PackedVector3Array = e[0]; var c := Vector3(r[0].x + e[1] * .05, (r[0].y + r[6].y) / 2, 0)
 		for k in r.size() - 1:
-			if e[1] > 0: tri(d.paint, c, r[k + 1], r[k], 0)
+			if e[1] < 0: tri(d.paint, c, r[k + 1], r[k], 0)
 			else: tri(d.paint, c, r[k], r[k + 1], 0)
-		tri(d.paint, c, r[0] if e[1] > 0 else r[-1], r[-1] if e[1] > 0 else r[0], 0)
-	for i in n: quad(S + "gunmetal.tres", rows[i][-1], rows[i + 1][-1], rows[i + 1][0], rows[i][0], 9)
+		tri(d.paint, c, r[0] if e[1] < 0 else r[-1], r[-1] if e[1] < 0 else r[0], 0)
+	for i in n: quad(S + "gunmetal.tres", rows[i][0], rows[i + 1][0], rows[i + 1][-1], rows[i][-1], 9)
 func strip(m: String, x: float, y: float, z0: float, z1: float, h: float, out: float, bow := .05) -> void:
 	# a light that follows the curve of the nose or tail
 	var n := 12; var f := signf(out)
@@ -93,9 +93,9 @@ func tube(m: String, pts: Array, radii: Array, seg := 14, g := 1) -> void:
 	for i in rings.size() - 1: for k in seg: quad(m, rings[i][k], rings[i][k + 1], rings[i + 1][k + 1], rings[i + 1][k], g)
 func bx(m: String, lo: Vector3, hi: Vector3) -> void:
 	var v := func(i: int) -> Vector3: return Vector3(hi.x if i & 1 else lo.x, hi.y if i & 2 else lo.y, hi.z if i & 4 else lo.z)
-	for f: Array in [[4,5,7,6],[1,0,2,3],[5,1,3,7],[0,4,6,2],[6,7,3,2],[0,1,5,4]]: quad(m, v.call(f[0]), v.call(f[1]), v.call(f[2]), v.call(f[3]), 20)
+	for f: Array in [[4,5,7,6],[1,0,2,3],[5,1,3,7],[0,4,6,2],[6,7,3,2],[0,1,5,4]]: quad(m, v.call(f[3]), v.call(f[2]), v.call(f[1]), v.call(f[0]), 20)
 func _initialize() -> void:
-	for v: Array in [["sedan", "armor"], ["sedan_rust", "worn_plates"], ["sedan_dark", "police_shell"]]:
+	for v: Array in [["sedan", "armor"], ["sedan_rust", "car_rust"], ["sedan_dark", "police_shell"]]:
 		hull({n = 180, seams = [-.98, -.1, .86], glow = S + {"sedan": "glow_amber.tres", "sedan_rust": "gunmetal.tres", "sedan_dark": "glow_red.tres"}[v[0]], x0 = -2.25, x1 = 2.25, paint = S + v[1] + ".tres", pillars = [-.18, -1.02, .82],
 			half = [[-2.25, .66], [-2.05, .82], [-1.5, .91], [0, .92], [1.4, .9], [2.0, .8], [2.25, .6]], low = [[-2.25, .38], [-1.9, .27], [0, .22], [1.9, .24], [2.25, .34]],
 			belt = [[-2.25, .84], [-1.9, .94], [-1.2, .95], [0, .9], [1.0, .86], [1.8, .72], [2.25, .56]], top = [[-2.25, .84], [-1.78, .96], [-1.3, 1.2], [-.6, 1.36], [.1, 1.36], [.6, 1.16], [1.12, .86], [2.25, .56]],
@@ -113,34 +113,35 @@ func _initialize() -> void:
 				var c := Vector3(x, .42, z)
 				for k in 20:
 					var t0 := k * TAU / 20; var t1 := (k + 1) * TAU / 20; var e := func(t: float, r: float, y: float) -> Vector3: return c + Vector3(cos(t) * r, y, sin(t) * r)
-					quad(S + "gunmetal.tres", e.call(t1, .42, -.1), e.call(t0, .42, -.1), e.call(t0, .42, .1), e.call(t1, .42, .1), 12); quad(S + "steel.tres", e.call(t1, .42, .1), e.call(t0, .42, .1), e.call(t0, .3, .06), e.call(t1, .3, .06), 13); quad(S + v[2] + ".tres", e.call(t0, .42, -.1), e.call(t1, .42, -.1), e.call(t1, .1, -.04), e.call(t0, .1, -.04), 14)
+					quad(S + "gunmetal.tres", e.call(t1, .42, -.1), e.call(t0, .42, -.1), e.call(t0, .42, .1), e.call(t1, .42, .1), 12); quad(S + "steel.tres", e.call(t1, .42, .1), e.call(t0, .42, .1), e.call(t0, .3, .06), e.call(t1, .3, .06), 13); quad(S + v[2] + ".tres", e.call(t0, .1, -.04), e.call(t1, .1, -.04), e.call(t1, .42, -.1), e.call(t0, .42, -.1), 14)
 		strip(S + "glow_white.tres", 2.4, .52, -.34, .34, .03, .08, .1); strip(S + "glow_red.tres", -2.5, .7, -.5, .5, .035, -.07, .08); save(v[0])
 	# one elevated train car, 17 m
 	hull({n = 170, x0 = -8.5, x1 = 8.5, paint = S + "steel.tres", pillars = [-7.4, -5.2, -4.2, -2.1, 0, 2.1, 4.2, 5.2, 7.4], seams = [-4.7, 4.7], glow = S + "glow_red.tres", half = [[-8.5, 1.36], [-8.2, 1.42], [8.2, 1.42], [8.5, 1.36]], low = [[-8.5, .7], [8.5, .7]], belt = [[-8.5, 1.75], [8.5, 1.75]], top = [[-8.5, 3.3], [8.5, 3.3]], inset = [[-8.5, 1.05], [8.5, 1.05]]})
 	for z: float in [-1, 1]:
 		for i in 8:
 			var a := -7.3 + i * 1.86; var q := [Vector3(a, 1.98, z * 1.42), Vector3(a + 1.6, 1.98, z * 1.42), Vector3(a + 1.6, 2.75, z * 1.3), Vector3(a, 2.75, z * 1.3)]
-			if z < 0: q = [q[1], q[0], q[3], q[2]]
+			if z > 0: q = [q[1], q[0], q[3], q[2]]
 			quad(S + "glow_amber.tres" if i != 3 else S + "dark_glass.tres", q[0], q[1], q[2], q[3], 15)
 	for x: float in [-6, 6]: bx(S + "gunmetal.tres", Vector3(x - 1.2, .2, -.9), Vector3(x + 1.2, .75, .9))
 	save("train")
 	# parked delivery van
-	hull({n = 150, x0 = -2.7, x1 = 2.7, paint = S + "worn_plates.tres", pillars = [1.25], seams = [-1.6, .2, 1.3], half = [[-2.7, .94], [-2.6, 1.0], [1.8, 1.0], [2.4, .92], [2.7, .7]], low = [[-2.7, .3], [2.2, .24], [2.7, .36]], belt = [[-2.7, 2.1], [.95, 2.1], [1.1, 1.2], [1.8, 1.05], [2.5, .92], [2.7, .74]], top = [[-2.7, 2.18], [-2.5, 2.25], [.6, 2.25], [1.0, 2.2], [1.6, 1.6], [2.2, 1.06], [2.7, .74]], inset = [[-2.7, .8], [1.0, .82], [2.7, .6]]})
+	hull({n = 150, x0 = -2.7, x1 = 2.7, paint = S + "car_rust.tres", pillars = [1.25], seams = [-1.6, .2, 1.3], half = [[-2.7, .94], [-2.6, 1.0], [1.8, 1.0], [2.4, .92], [2.7, .7]], low = [[-2.7, .3], [2.2, .24], [2.7, .36]], belt = [[-2.7, 2.1], [.95, 2.1], [1.1, 1.2], [1.8, 1.05], [2.5, .92], [2.7, .74]], top = [[-2.7, 2.18], [-2.5, 2.25], [.6, 2.25], [1.0, 2.2], [1.6, 1.6], [2.2, 1.06], [2.7, .74]], inset = [[-2.7, .8], [1.0, .82], [2.7, .6]]})
 	for x: float in [-1.75, 1.75]: arches(x, .985, .38); wheel(x, .985, .38)
-	strip(S + "glow_white.tres", 2.7, .62, .36, .66, .035, .06, .08); strip(S + "glow_white.tres", 2.7, .62, -.66, -.36, .035, .06, .08); strip(S + "glow_red.tres", -2.7, 1.0, .7, .86, .16, -.05, 0); strip(S + "glow_red.tres", -2.7, 1.0, -.86, -.7, .16, -.05, 0); save("van")
+	strip(S + "glow_white.tres", 2.7, .62, .36, .66, .035, .15, .08); strip(S + "glow_white.tres", 2.7, .62, -.66, -.36, .035, .15, .08); strip(S + "glow_red.tres", -2.7, 1.0, .7, .86, .16, -.05, 0); strip(S + "glow_red.tres", -2.7, 1.0, -.86, -.7, .16, -.05, 0); save("van")
 	# the getaway van: open at the back, so it needs an inside too
-	hull({n = 160, open = true, x0 = -1.75, x1 = 2.95, paint = S + "panels.tres", pillars = [1.12], seams = [-1.7, .15, 1.2], glow = S + "glow_amber.tres", half = [[-1.75, 1.0], [2.0, 1.0], [2.6, .92], [2.95, .7]], low = [[-1.75, .42], [2.4, .36], [2.95, .46]],
+	hull({n = 160, open = true, x0 = -1.75, x1 = 2.95, paint = S + "panels.tres", pillars = [1.12], seams = [-1.7, .15, 1.2], half = [[-1.75, 1.0], [2.0, 1.0], [2.6, .92], [2.95, .7]], low = [[-1.75, .42], [2.4, .36], [2.95, .46]],
 		belt = [[-1.75, 2.2], [.9, 2.2], [1.05, 1.36], [1.9, 1.2], [2.7, 1.04], [2.95, .82]], top = [[-1.75, 2.42], [.75, 2.42], [1.05, 2.34], [1.7, 1.72], [2.2, 1.2], [2.7, 1.05], [2.95, .82]], inset = [[-1.75, .84], [1.0, .84], [2.95, .6]]})
-	for q: Array in [[Vector3(-1.75, .45, .93), Vector3(1.0, .45, .93), Vector3(1.0, 2.3, .8), Vector3(-1.75, 2.3, .8)], [Vector3(1.0, .45, -.93), Vector3(-1.75, .45, -.93), Vector3(-1.75, 2.3, -.8), Vector3(1.0, 2.3, -.8)], [Vector3(-1.75, 2.3, .8), Vector3(1.0, 2.3, .8), Vector3(1.0, 2.3, -.8), Vector3(-1.75, 2.3, -.8)]]: quad(S + "gunmetal.tres", q[1], q[0], q[3], q[2], 16)
+	for q: Array in [[Vector3(-1.75, .45, .93), Vector3(1.0, .45, .93), Vector3(1.0, 2.3, .8), Vector3(-1.75, 2.3, .8)], [Vector3(1.0, .45, -.93), Vector3(-1.75, .45, -.93), Vector3(-1.75, 2.3, -.8), Vector3(1.0, 2.3, -.8)], [Vector3(-1.75, 2.3, .8), Vector3(1.0, 2.3, .8), Vector3(1.0, 2.3, -.8), Vector3(-1.75, 2.3, -.8)], [Vector3(1.0, .45, .93), Vector3(1.0, .45, -.93), Vector3(1.0, 2.3, -.8), Vector3(1.0, 2.3, .8)]]: quad(S + "panels.tres", q[0], q[1], q[2], q[3], 16)
 	for z: float in [-1, 1]: bx(S + "gunmetal.tres", Vector3(-1.79, .42, minf(z * .8, z * .99)), Vector3(-1.72, 2.2, maxf(z * .8, z * .99))) # the door frame
-	bx(S + "gunmetal.tres", Vector3(-1.79, 2.2, -.93), Vector3(-1.72, 2.4, .93)); bx(S + "worn_plates.tres", Vector3(2.62, .36, -.86), Vector3(2.98, .56, .86))
+	bx(S + "gunmetal.tres", Vector3(-1.79, 2.2, -.93), Vector3(-1.72, 2.4, .93)); bx(S + "car_rust.tres", Vector3(2.62, .36, -.86), Vector3(2.98, .56, .86))
+	for z: float in [-1, 1]: bx(S + "glow_amber.tres", Vector3(-.4, .6, minf(z * .96, z * 1.004)), Vector3(1.35, .625, maxf(z * .96, z * 1.004))) # a light along the sill
 	for x: float in [-1.0, 1.95]: arches(x, .985, .42); wheel(x, 1.0, .42)
-	strip(S + "glow_white.tres", 2.95, .74, .36, .68, .045, .05, .06); strip(S + "glow_white.tres", 2.95, .74, -.68, -.36, .045, .05, .06); strip(S + "rubber.tres", 2.95, .66, -.32, .32, .1, .04, .04); save("getaway_van")
+	strip(S + "glow_white.tres", 2.95, .74, .36, .68, .045, .12, .06); strip(S + "glow_white.tres", 2.95, .74, -.68, -.36, .045, .12, .06); strip(S + "rubber.tres", 2.95, .66, -.32, .32, .1, .04, .04); save("getaway_van")
 	# street lamp: a tapered pole that bends over the road, light bar along the arm. arm toward +X
 	var pts := []; var rad := []
 	for i in 8: pts.append(Vector3(0, i * .68, 0)); rad.append(lerpf(.1, .065, i / 7.0))
 	for i in range(1, 11): var t := i / 10.0; pts.append(Vector3(1.9 * (1 - cos(t * PI / 2)), 4.76 + .75 * sin(t * PI / 2), 0)); rad.append(lerpf(.065, .035, t))
 	tube(S + "gunmetal.tres", pts, rad); tube(S + "steel.tres", [Vector3(0, 0, 0), Vector3(0, .5, 0), Vector3(0, .62, 0)], [.17, .15, .1], 14, 2); tube(S + "glow_amber.tres", [Vector3(0, 2.6, 0), Vector3(0, 2.68, 0)], [.092, .092], 14, 3)
 	hull({n = 24, x0 = 1.5, x1 = 2.75, paint = S + "steel.tres", half = [[1.5, .05], [1.8, .15], [2.5, .15], [2.75, .06]], low = [[1.5, 5.44], [2.75, 5.44]], belt = [[1.5, 5.5], [2.1, 5.56], [2.75, 5.49]], top = [[1.5, 5.5], [2.75, 5.5]], inset = [[1.5, .03], [2.75, .03]]})
-	quad(S + "glow_amber.tres", Vector3(1.85, 5.43, -.1), Vector3(2.6, 5.43, -.1), Vector3(2.6, 5.43, .1), Vector3(1.85, 5.43, .1), 5); save("lamp")
+	quad(S + "glow_amber.tres", Vector3(1.85, 5.43, .1), Vector3(2.6, 5.43, .1), Vector3(2.6, 5.43, -.1), Vector3(1.85, 5.43, -.1), 5); save("lamp")
 	quit()
