@@ -137,3 +137,14 @@ def boxes_wall(m, r, x, z, face, y, w, rows=6, skip=()):
             if any(abs(rx - sx) < .5 and abs(up - sy) < .39 for sx, sy in skip): continue
             m.part(r, t, (rx, up, .012), (.4, .34, .024), "parts_steel" if (i * 7 + j * 3) % 5 else "parts_plates")
             m.part(r, t, (rx + .12, up, .028), (.035, .035, .012), "parts_dark")
+
+
+def stocked(m, r, x, z, face, goods, y=0.0):
+    """The worn metal rack against a wall, with things on its three open shelves: a list of (prop, scale) each."""
+    t = m.back(r, "worn_metal_rack", x, z, face, y); t.open = True
+    a = math.radians(yaw(face)); px, pz = x + .3 * math.sin(a), z + .3 * math.cos(a)
+    for high, row in zip((.44, .92, 1.42), goods):
+        for i, (name, size) in enumerate(row):
+            k = (i - (len(row) - 1) / 2) * .8 / max(len(row), 1)
+            m.prop(r, name, px + k * math.cos(a), pz - k * math.sin(a), face, y + high, size, solid=False)
+    return t

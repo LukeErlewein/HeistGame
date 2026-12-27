@@ -109,27 +109,28 @@
 [ext_resource type="Material" path="res://assets/surfaces/dark_glass.tres" id="r107"]
 [ext_resource type="Material" path="res://assets/surfaces/mirror.tres" id="r108"]
 [ext_resource type="PackedScene" path="res://assets/props/vintage_oil_lamp/vintage_oil_lamp.gltf" id="r109"]
-[ext_resource type="PackedScene" path="res://assets/props/horse_head/horse_head.gltf" id="r110"]
-[ext_resource type="PackedScene" path="res://assets/props/bench_vice_01/bench_vice_01.gltf" id="r111"]
-[ext_resource type="PackedScene" path="res://assets/props/adjustable_wrench/adjustable_wrench.gltf" id="r112"]
-[ext_resource type="PackedScene" path="res://assets/props/pipe_wrench/pipe_wrench.gltf" id="r113"]
-[ext_resource type="PackedScene" path="res://assets/props/pliers/pliers.gltf" id="r114"]
-[ext_resource type="PackedScene" path="res://assets/props/sledgehammer_01/sledgehammer_01.gltf" id="r115"]
-[ext_resource type="PackedScene" path="res://assets/props/metal_tool_chest/metal_tool_chest.gltf" id="r116"]
-[ext_resource type="PackedScene" path="res://assets/props/portable_welding_cart/portable_welding_cart.gltf" id="r117"]
-[ext_resource type="Material" path="res://assets/surfaces/android_shell.tres" id="r118"]
-[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="r119"]
-[ext_resource type="Material" path="res://assets/surfaces/android_joints.tres" id="r120"]
-[ext_resource type="PackedScene" path="res://assets/props/old_tyre/old_tyre.gltf" id="r121"]
-[ext_resource type="PackedScene" path="res://assets/props/Barrel_01/Barrel_01.gltf" id="r122"]
-[ext_resource type="PackedScene" path="res://assets/props/barrel_03/barrel_03.gltf" id="r123"]
-[ext_resource type="PackedScene" path="res://assets/props/propane_tank/propane_tank.gltf" id="r124"]
-[ext_resource type="PackedScene" path="res://assets/props/plastic_monobloc_chair_01/plastic_monobloc_chair_01.gltf" id="r125"]
-[ext_resource type="Material" path="res://assets/surfaces/cash.tres" id="r126"]
-[ext_resource type="PackedScene" path="res://assets/props/dutch_ship_medium/dutch_ship_medium.gltf" id="r127"]
-[ext_resource type="Material" path="res://assets/surfaces/wet_road.tres" id="r128"]
-[ext_resource type="PackedScene" path="res://assets/props/trashbag/trashbag.gltf" id="r129"]
-[ext_resource type="PackedScene" path="res://assets/props/street_rat/street_rat.gltf" id="r130"]
+[ext_resource type="PackedScene" path="res://assets/props/brass_goblets/brass_goblets.gltf" id="r110"]
+[ext_resource type="PackedScene" path="res://assets/props/horse_head/horse_head.gltf" id="r111"]
+[ext_resource type="PackedScene" path="res://assets/props/bench_vice_01/bench_vice_01.gltf" id="r112"]
+[ext_resource type="PackedScene" path="res://assets/props/adjustable_wrench/adjustable_wrench.gltf" id="r113"]
+[ext_resource type="PackedScene" path="res://assets/props/pipe_wrench/pipe_wrench.gltf" id="r114"]
+[ext_resource type="PackedScene" path="res://assets/props/pliers/pliers.gltf" id="r115"]
+[ext_resource type="PackedScene" path="res://assets/props/sledgehammer_01/sledgehammer_01.gltf" id="r116"]
+[ext_resource type="PackedScene" path="res://assets/props/metal_tool_chest/metal_tool_chest.gltf" id="r117"]
+[ext_resource type="PackedScene" path="res://assets/props/portable_welding_cart/portable_welding_cart.gltf" id="r118"]
+[ext_resource type="Material" path="res://assets/surfaces/android_shell.tres" id="r119"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="r120"]
+[ext_resource type="Material" path="res://assets/surfaces/android_joints.tres" id="r121"]
+[ext_resource type="PackedScene" path="res://assets/props/old_tyre/old_tyre.gltf" id="r122"]
+[ext_resource type="PackedScene" path="res://assets/props/Barrel_01/Barrel_01.gltf" id="r123"]
+[ext_resource type="PackedScene" path="res://assets/props/barrel_03/barrel_03.gltf" id="r124"]
+[ext_resource type="PackedScene" path="res://assets/props/propane_tank/propane_tank.gltf" id="r125"]
+[ext_resource type="PackedScene" path="res://assets/props/plastic_monobloc_chair_01/plastic_monobloc_chair_01.gltf" id="r126"]
+[ext_resource type="Material" path="res://assets/surfaces/cash.tres" id="r127"]
+[ext_resource type="PackedScene" path="res://assets/props/dutch_ship_medium/dutch_ship_medium.gltf" id="r128"]
+[ext_resource type="Material" path="res://assets/surfaces/wet_road.tres" id="r129"]
+[ext_resource type="PackedScene" path="res://assets/props/trashbag/trashbag.gltf" id="r130"]
+[ext_resource type="PackedScene" path="res://assets/props/street_rat/street_rat.gltf" id="r131"]
 
 [sub_resource type="BoxMesh" id="s1"]
 material = ExtResource("r3")
@@ -3142,29 +3143,29 @@ size = Vector3(2, 0.07, 0.8)
 bevel = 0.02
 
 [sub_resource type="PrimitiveMesh" id="s769"]
-material = ExtResource("r118")
+material = ExtResource("r119")
 script = ExtResource("r18")
 size = Vector3(0.52, 0.2, 0.36)
 bevel = 0.06
 
 [sub_resource type="PrimitiveMesh" id="s770"]
-material = ExtResource("r118")
+material = ExtResource("r119")
 script = ExtResource("r18")
 size = Vector3(0.24, 0.19, 0.18)
 bevel = 0.07
 
 [sub_resource type="BoxMesh" id="s771"]
-material = ExtResource("r119")
+material = ExtResource("r120")
 size = Vector3(0.02, 0.03, 0.12)
 
 [sub_resource type="PrimitiveMesh" id="s772"]
-material = ExtResource("r118")
+material = ExtResource("r119")
 script = ExtResource("r18")
 size = Vector3(0.62, 0.12, 0.13)
 bevel = 0.04
 
 [sub_resource type="PrimitiveMesh" id="s773"]
-material = ExtResource("r120")
+material = ExtResource("r121")
 script = ExtResource("r18")
 size = Vector3(0.6, 0.1, 0.1)
 bevel = 0.03
@@ -3384,7 +3385,7 @@ material = ExtResource("r92")
 size = Vector3(0.07, 0.12, 0.014)
 
 [sub_resource type="BoxMesh" id="s812"]
-material = ExtResource("r126")
+material = ExtResource("r127")
 size = Vector3(0.07, 0.12, 0.014)
 
 [sub_resource type="BoxMesh" id="s813"]
@@ -3453,11 +3454,11 @@ material = ExtResource("r57")
 size = Vector3(1, 0.035, 0.07)
 
 [sub_resource type="BoxMesh" id="s828"]
-material = ExtResource("r119")
+material = ExtResource("r120")
 size = Vector3(0.9, 0.035, 0.07)
 
 [sub_resource type="BoxMesh" id="s829"]
-material = ExtResource("r119")
+material = ExtResource("r120")
 size = Vector3(1.2, 0.035, 0.07)
 
 [sub_resource type="CylinderMesh" id="s830"]
@@ -3581,7 +3582,7 @@ material = ExtResource("r11")
 size = Vector3(2, 2.1, 0.012)
 
 [sub_resource type="BoxMesh" id="s853"]
-material = ExtResource("r128")
+material = ExtResource("r129")
 size = Vector3(13.4, 0.012, 0.9)
 
 [sub_resource type="BoxMesh" id="s854"]
@@ -9600,6 +9601,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0023, 0, -9.03)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.95, -9.03)
 shape = SubResource("s694")
 
+[node name="vintage_microwave" parent="Store" instance=ExtResource("r52")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.9735, 0.44, -9.0609)
+
+[node name="television_02" parent="Store" instance=ExtResource("r47")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.0015, 0.92, -9.0074)
+
+[node name="cassette_player" parent="Store" instance=ExtResource("r30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8003, 1.5308, -9.0744)
+
+[node name="vintage_radio_transceiver" parent="Store" instance=ExtResource("r42")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 1.2433, 1.4213, -9.1137)
+
 [node name="Box17" type="MeshInstance3D" parent="Store"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.945, -7.9)
 cast_shadow = 0
@@ -10898,10 +10911,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8023, 3.2, -4.88)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 4.15, -4.88)
 shape = SubResource("s694")
 
+[node name="cardboard_box_01" parent="Study" instance=ExtResource("r63")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 7.7992, 3.6454, -4.9263)
+
+[node name="vintage_video_camera" parent="Study" instance=ExtResource("r33")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 7.6014, 4.1216, -4.9152)
+
+[node name="mantel_clock_01" parent="Study" instance=ExtResource("r37")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 8, 4.1196, -4.9)
+
+[node name="ceramic_vase_01" parent="Study" instance=ExtResource("r44")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 7.6, 4.619, -4.9)
+
+[node name="brass_goblets" parent="Study" instance=ExtResource("r110")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9934, 4.6151, -4.9463)
+
 [node name="marble_bust_01" parent="Study" instance=ExtResource("r54")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 7.7896, 5.1299, -4.8842)
 
-[node name="horse_head" parent="Study" instance=ExtResource("r110")]
+[node name="horse_head" parent="Study" instance=ExtResource("r111")]
 transform = Transform3D(1.2257, 0, -1.0285, 0, 1.6, 0, 1.0285, 0, 1.2257, 8.6075, 3.2, -4.7686)
 
 [node name="Shape255" type="CollisionShape3D" parent="Solid"]
@@ -10960,7 +10988,7 @@ mesh = SubResource("s761")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.35, -0.005, 1.42)
 mesh = SubResource("s762")
 
-[node name="bench_vice_01" parent="WorkshopThings" instance=ExtResource("r111")]
+[node name="bench_vice_01" parent="WorkshopThings" instance=ExtResource("r112")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2999, 0.1056, 1.4834)
 
 [node name="metal_toolbox" parent="WorkshopThings" instance=ExtResource("r48")]
@@ -10969,19 +10997,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.02, 1.3824)
 [node name="Drill_01" parent="WorkshopThings" instance=ExtResource("r50")]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -7.817, 0.0228, 1.484)
 
-[node name="adjustable_wrench" parent="WorkshopThings" instance=ExtResource("r112")]
+[node name="adjustable_wrench" parent="WorkshopThings" instance=ExtResource("r113")]
 transform = Transform3D(-0.1736, -0.9848, 0, 0, 0, 1, -0.9848, 0.1736, 0, -7.326, 0.0353, 1.4182)
 
-[node name="pipe_wrench" parent="WorkshopThings" instance=ExtResource("r113")]
+[node name="pipe_wrench" parent="WorkshopThings" instance=ExtResource("r114")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -9.2823, 0.731, 1.1355)
 
-[node name="adjustable_wrench2" parent="WorkshopThings" instance=ExtResource("r112")]
+[node name="adjustable_wrench2" parent="WorkshopThings" instance=ExtResource("r113")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -8.7833, 0.5938, 1.1338)
 
-[node name="pliers" parent="WorkshopThings" instance=ExtResource("r114")]
+[node name="pliers" parent="WorkshopThings" instance=ExtResource("r115")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -8.3, 0.6669, 1.1281)
 
-[node name="sledgehammer_01" parent="WorkshopThings" instance=ExtResource("r115")]
+[node name="sledgehammer_01" parent="WorkshopThings" instance=ExtResource("r116")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -7.8, 1.2219, 1.1607)
 
 [node name="Box4" type="MeshInstance3D" parent="WorkshopThings"]
@@ -10989,14 +11017,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.35, 0.85, 1.108)
 cast_shadow = 0
 mesh = SubResource("s763")
 
-[node name="metal_tool_chest" parent="WorkshopThings" instance=ExtResource("r116")]
+[node name="metal_tool_chest" parent="WorkshopThings" instance=ExtResource("r117")]
 transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, -4.7429, -0.9009, 2.6308)
 
 [node name="Shape258" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.75, -0.5252, 2.6)
 shape = SubResource("s764")
 
-[node name="portable_welding_cart" parent="WorkshopThings" instance=ExtResource("r117")]
+[node name="portable_welding_cart" parent="WorkshopThings" instance=ExtResource("r118")]
 transform = Transform3D(0, 0, -0.95, 0, 0.95, 0, 0.95, 0, 0, -4.6679, -0.8982, 3.7034)
 
 [node name="Shape259" type="CollisionShape3D" parent="Solid"]
@@ -11140,30 +11168,30 @@ spot_angle = 45
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 2.72, 4.4)
 mesh = SubResource("s790")
 
-[node name="old_tyre" parent="WorkshopThings" instance=ExtResource("r121")]
+[node name="old_tyre" parent="WorkshopThings" instance=ExtResource("r122")]
 transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, -12.35, -0.8172, 6.9)
 
-[node name="old_tyre2" parent="WorkshopThings" instance=ExtResource("r121")]
+[node name="old_tyre2" parent="WorkshopThings" instance=ExtResource("r122")]
 transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, -12.3, -0.6522, 6.9)
 
-[node name="old_tyre3" parent="WorkshopThings" instance=ExtResource("r121")]
+[node name="old_tyre3" parent="WorkshopThings" instance=ExtResource("r122")]
 transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, -12.25, -0.4872, 6.9)
 
-[node name="Barrel_01" parent="WorkshopThings" instance=ExtResource("r122")]
+[node name="Barrel_01" parent="WorkshopThings" instance=ExtResource("r123")]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -11.2, -0.8934, 3)
 
 [node name="Shape261" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -11.2, -0.46, 3)
 shape = SubResource("s791")
 
-[node name="barrel_03" parent="WorkshopThings" instance=ExtResource("r123")]
+[node name="barrel_03" parent="WorkshopThings" instance=ExtResource("r124")]
 transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, -11.45, -0.9, 3.75)
 
 [node name="Shape262" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, -11.45, -0.4348, 3.75)
 shape = SubResource("s792")
 
-[node name="propane_tank" parent="WorkshopThings" instance=ExtResource("r124")]
+[node name="propane_tank" parent="WorkshopThings" instance=ExtResource("r125")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55, -0.9, 4.75)
 
 [node name="Shape263" type="CollisionShape3D" parent="Solid"]
@@ -11443,14 +11471,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0.14, -1.3)
 cast_shadow = 0
 mesh = SubResource("s803")
 
-[node name="plastic_monobloc_chair_01" parent="BreakThings" instance=ExtResource("r125")]
+[node name="plastic_monobloc_chair_01" parent="BreakThings" instance=ExtResource("r126")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.35, 0, -2.1278)
 
 [node name="Shape266" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.35, 0.4399, -2.15)
 shape = SubResource("s804")
 
-[node name="plastic_monobloc_chair_012" parent="BreakThings" instance=ExtResource("r125")]
+[node name="plastic_monobloc_chair_012" parent="BreakThings" instance=ExtResource("r126")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -7.2, 0, -0.4722)
 
 [node name="Shape267" type="CollisionShape3D" parent="Solid"]
@@ -12093,7 +12121,7 @@ transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -6.1, -2.165, -9.1939)
 [node name="mantel_clock_016" parent="BasementThings" instance=ExtResource("r37")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.58, -2.1655, -9.21)
 
-[node name="dutch_ship_medium" parent="BasementThings" instance=ExtResource("r127")]
+[node name="dutch_ship_medium" parent="BasementThings" instance=ExtResource("r128")]
 transform = Transform3D(0.0517, 0, 0.0188, 0, 0.055, 0, -0.0188, 0, 0.0517, -10.7868, -3.49, -5.9635)
 
 [node name="Shape274" type="CollisionShape3D" parent="Solid"]
@@ -12107,7 +12135,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.7249, -3.5999, -6.6)
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.75, -2.5047, -6.6)
 shape = SubResource("s843")
 
-[node name="horse_head" parent="BasementThings" instance=ExtResource("r110")]
+[node name="horse_head" parent="BasementThings" instance=ExtResource("r111")]
 transform = Transform3D(0, 0, -1.4, 0, 1.4, 0, 1.4, 0, 0, -4.6255, -3.6, -7.8001)
 
 [node name="Shape276" type="CollisionShape3D" parent="Solid"]
@@ -12490,14 +12518,14 @@ font = ExtResource("r89")
 font_size = 64
 shaded = true
 
-[node name="trashbag" parent="DrainThings" instance=ExtResource("r129")]
+[node name="trashbag" parent="DrainThings" instance=ExtResource("r130")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3036, -3.5985, -12.9416)
 
 [node name="Shape280" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, -3.3125, -12.95)
 shape = SubResource("s860")
 
-[node name="trashbag2" parent="DrainThings" instance=ExtResource("r129")]
+[node name="trashbag2" parent="DrainThings" instance=ExtResource("r130")]
 transform = Transform3D(0.1563, 0, 0.8863, 0, 0.9, 0, -0.8863, 0, 0.1563, -7.5931, -3.5987, -12.9955)
 
 [node name="Shape281" type="CollisionShape3D" parent="Solid"]
@@ -12507,5 +12535,5 @@ shape = SubResource("s861")
 [node name="plastic_crate_03" parent="DrainThings" instance=ExtResource("r77")]
 transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -8.4, -3.6, -10.6)
 
-[node name="street_rat" parent="DrainThings" instance=ExtResource("r130")]
+[node name="street_rat" parent="DrainThings" instance=ExtResource("r131")]
 transform = Transform3D(0.7, 0, 1.2124, 0, 1.4, 0, -1.2124, 0, 0.7, -1.1597, -3.6, -10.7767)

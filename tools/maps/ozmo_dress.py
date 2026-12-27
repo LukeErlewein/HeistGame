@@ -131,7 +131,7 @@ def furnish(m):
                 gx, gz = s.at(dx, 0)
                 m.prop(r, what, gx, gz, "N", s.levels[lv], sc, solid=False)
     m.back(r, "old_military_crate", -.9, -9.35, "S")
-    m.back(r, "worn_metal_rack", 1.0, -9.35, "S")
+    stocked(m, r, 1.0, -9.35, "S", [[("vintage_microwave", .8)], [("television_02", .8)], [("cassette_player", 1), ("vintage_radio_transceiver", .9)]])
     m.tube(r, 0, 2.98, -7.9, 0, 1.2, energy=.9, reach=5)
     m.text(r, "LOTS 7700 - 7799", -.85, 2.5, -6.12, "N", "stencil", .1, (.15, .14, .12))
     # ============================ The clinic ============================
@@ -208,7 +208,7 @@ def furnish(m):
     d = m.back(r, "WoodenTable_03", 7.75, -1.6, "N", U, 1.0)
     m.prop(r, "vintage_oil_lamp", 8.2, -1.95, 0, d.top, .7)
     m.books(r, 5.2, -5.2, "S", U, seed=24)
-    m.back(r, "worn_metal_rack", 7.8, -5.2, "S", U)
+    stocked(m, r, 7.8, -5.2, "S", [[("cardboard_box_01", .8)], [("vintage_video_camera", .9), ("mantel_clock_01", .8)], [("ceramic_vase_01", .8), ("brass_goblets", 1)]], U)
     m.prop(r, "marble_bust_01", 7.8, -4.88, 0, U + 1.93, .8, solid=False)
     m.prop(r, "horse_head", 8.55, -4.7, -40, U, 1.6)
     m.prop(r, "modern_arm_chair_01", 5.0, -2.5, 60, U, .9)

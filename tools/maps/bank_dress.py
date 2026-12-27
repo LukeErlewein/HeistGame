@@ -52,7 +52,7 @@ def furnish(m):
         m.text(r, "CASHIER " + n_, -7.82, 1.2, z, "E", "bank", .1, (.65, .6, .5))
     t = table(m, r, -10.6, 5.6, 1.4, .8, 90); m.tops["cash"] = t.top
     cash(m, r, -10.6, t.top, 6.0, 90, 3, 2, 4)
-    m.back(r, "worn_metal_rack", -11.48, 9.1, "E"); s = m.shelf(r, -11.48, .4, "E", 2.2, 2.1, .45)
+    stocked(m, r, -11.48, 9.1, "E", [[("cardboard_box_01", .8)], [("office_notepads", 1), ("cardboard_box_01", .55)], [("industrial_pastic_container", .6)]]); s = m.shelf(r, -11.48, .4, "E", 2.2, 2.1, .45)
     for lv in range(3):
         for i, dz in enumerate((-.75, -.25, .25, .75)):
             g, k = (("industrial_pastic_container", .7), ("cardboard_box_01", .8), ("wooden_crate_01", .55), ("cardboard_box_01", .65))[(lv + i) % 4]
