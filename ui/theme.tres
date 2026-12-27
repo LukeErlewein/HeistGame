@@ -1,6 +1,10 @@
 [gd_resource type="Theme" format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/ozmo_text.ttf" id="text"]
+[ext_resource type="FontFile" path="res://assets/fonts/menu.ttf" id="text"]
+[ext_resource type="FontFile" path="res://assets/fonts/menu_bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/readout.ttf" id="readout"]
+[ext_resource type="FontFile" path="res://assets/fonts/typewriter.ttf" id="typewriter"]
+[ext_resource type="FontFile" path="res://assets/fonts/handwriting.ttf" id="handwriting"]
 [ext_resource type="FontFile" path="res://assets/fonts/ozmo_poster.ttf" id="poster"]
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
@@ -166,10 +170,6 @@ border_color = Color(1, 0.62, 0.2, 1)
 corner_radius_bottom_right = 10
 corner_detail = 1
 
-[sub_resource type="FontVariation" id="Bold"]
-base_font = ExtResource("text")
-variation_embolden = 0.7
-
 [sub_resource type="StyleBoxFlat" id="Track"]
 content_margin_left = 5.0
 content_margin_top = 5.0
@@ -253,6 +253,7 @@ Button/colors/font_focus_color = Color(0.93, 0.91, 0.86, 1)
 Button/colors/font_hover_color = Color(0.93, 0.91, 0.86, 1)
 Button/colors/font_hover_pressed_color = Color(0.03, 0.035, 0.04, 1)
 Button/colors/font_pressed_color = Color(0.03, 0.035, 0.04, 1)
+Button/fonts/font = ExtResource("bold")
 Button/styles/disabled = SubResource("ButtonDisabled")
 Button/styles/focus = SubResource("Focus")
 Button/styles/hover = SubResource("ButtonHover")
@@ -262,6 +263,7 @@ Button/styles/pressed = SubResource("ButtonPressed")
 HudLabel/base_type = &"Label"
 HudLabel/colors/font_color = Color(0.93, 0.91, 0.86, 1)
 HudLabel/colors/font_outline_color = Color(0.02, 0.024, 0.028, 0.9)
+HudLabel/fonts/font = ExtResource("bold")
 HudLabel/constants/outline_size = 7
 Label/colors/font_color = Color(0.93, 0.91, 0.86, 1)
 HSlider/icons/grabber = SubResource("Knob")
@@ -286,12 +288,13 @@ PopupMenu/styles/panel = SubResource("List")
 ProgressBar/styles/background = SubResource("BarBack")
 ProgressBar/styles/fill = SubResource("BarFill")
 RichTextLabel/colors/default_color = Color(0.93, 0.91, 0.86, 1)
-RichTextLabel/fonts/bold_font = SubResource("Bold")
+RichTextLabel/fonts/bold_font = ExtResource("bold")
 RichTextLabel/fonts/normal_font = ExtResource("text")
 RichTextLabel/styles/normal = SubResource("None")
 TabContainer/colors/font_hovered_color = Color(0.93, 0.91, 0.86, 1)
 TabContainer/colors/font_selected_color = Color(1, 0.62, 0.2, 1)
 TabContainer/colors/font_unselected_color = Color(0.93, 0.91, 0.86, 1)
+TabContainer/fonts/font = ExtResource("bold")
 TabContainer/styles/panel = SubResource("TabPanel")
 TabContainer/styles/tab_focus = SubResource("None")
 TabContainer/styles/tab_hovered = SubResource("ButtonHover")
@@ -302,6 +305,13 @@ VScrollBar/styles/grabber = SubResource("BarGrab")
 VScrollBar/styles/grabber_highlight = SubResource("TrackFill")
 VScrollBar/styles/grabber_pressed = SubResource("TrackFill")
 VScrollBar/styles/scroll = SubResource("Bar")
+TypedLabel/base_type = &"Label"
+TypedLabel/colors/font_color = Color(0.12, 0.1, 0.08, 1)
+TypedLabel/fonts/font = ExtResource("typewriter")
+HandLabel/base_type = &"Label"
+HandLabel/colors/font_color = Color(0.1, 0.12, 0.24, 1)
+HandLabel/font_sizes/font_size = 26
+HandLabel/fonts/font = ExtResource("handwriting")
 TitleLabel/base_type = &"Label"
 TitleLabel/colors/font_color = Color(1, 0.27, 0.16, 1)
 TitleLabel/colors/font_shadow_color = Color(0.45, 0.06, 0.03, 1)

@@ -259,6 +259,27 @@ def power_down():
     return add(tone(640, 60, 0.8, 2.5, "square"), tone(960, 90, 0.8, 3, "sine"), gain=0.6)
 
 
+def power_up():
+    """A role's power starts: a chord that opens up."""
+    out = silence(1.1)
+    for i, pitch in enumerate((147, 220, 294, 440)):
+        add(out, tone(pitch * 0.94, pitch, 1.0, 3, "saw", 0.03), i * 0.04, 0.4)
+    return add(smooth(out, 2600), noise(0.5, 7, 6000, 1500, 0.1, random.Random(71)), 0, 0.5)
+
+
+def power_ready():
+    return add(tone(587, 587, 0.3, 9), tone(880, 880, 0.35, 8), 0.09, 0.8)
+
+
+def decoy_loop():
+    """The worst song in the city, out of a very small speaker."""
+    out = silence(3.2)
+    for i, step in enumerate((0, 4, 7, 4, 5, 9, 7, 7, 0, 4, 7, 4, 2, 5, 0, 0)):
+        add(out, tone(523 * 2 ** (step / 12), 523 * 2 ** (step / 12), 0.17, 6, "square"), i * 0.2, 0.7, True)
+        add(out, tone(131, 131, 0.1, 14, "square"), i * 0.2, 0.4, True)
+    return out
+
+
 def work_loop():
     """Quiet, careful clicks: a dial or a lock pick."""
     rng = random.Random(21)
@@ -759,6 +780,187 @@ def music_alarm():
 
 # --- Saving ---
 
+# --- Handling weapons, and people ---
+
+def _clicks(seconds, seed, *hits):
+    """Small metal parts. hits: (at, pitch, seconds, loudness)."""
+    rng, track = random.Random(seed), silence(seconds)
+    for at, pitch, length, gain in hits:
+        add(track, metal(pitch, length, 4.5 / length, rng=rng), at, gain)
+        add(track, noise(0.03, 90, 6000, 900, rng=rng), at, gain * 0.7)
+    return track
+
+
+def mag_out():
+    track = _clicks(0.4, 201, (0.0, 1500, 0.05, 0.7), (0.05, 520, 0.09, 0.5))
+    return add(track, noise(0.16, 14, 3200, 700, 0.03, random.Random(201)), 0.05, 0.5)
+
+
+def mag_in():
+    track = _clicks(0.4, 202, (0.1, 430, 0.12, 1.0), (0.13, 1250, 0.06, 0.7))
+    add(track, noise(0.1, 14, 3000, 700, 0.04, random.Random(202)), 0.0, 0.35)
+    return add(track, tone(130, 70, 0.08, 40), 0.1, 0.6)
+
+
+def bolt():
+    track = _clicks(0.45, 203, (0.0, 900, 0.07, 0.6), (0.17, 620, 0.11, 1.0), (0.185, 1700, 0.05, 0.5))
+    return add(track, noise(0.13, 16, 4000, 900, 0.02, random.Random(203)), 0.03, 0.4)
+
+
+def pump():
+    track = _clicks(0.5, 204, (0.02, 380, 0.12, 0.9), (0.2, 330, 0.14, 1.0), (0.215, 1100, 0.06, 0.5))
+    add(track, noise(0.12, 13, 2600, 500, 0.02, random.Random(204)), 0.0, 0.6)
+    return add(track, noise(0.12, 13, 2600, 500, 0.02, random.Random(205)), 0.17, 0.6)
+
+
+def shell_in():
+    track = _clicks(0.3, 206, (0.06, 760, 0.07, 0.8), (0.11, 1300, 0.04, 0.6))
+    return add(track, noise(0.09, 22, 2400, 500, 0.02, random.Random(206)), 0.0, 0.4)
+
+
+def string():
+    rng, track = random.Random(207), silence(0.6)
+    for i in range(6):
+        add(track, noise(0.04, 60, 2600, 500, rng=rng), i * 0.055, 0.3 + i * 0.08)
+    return add(track, _clicks(0.2, 208, (0.0, 700, 0.1, 1.0)), 0.36, 1.0)
+
+
+def casing():
+    return add(add(silence(0.35), metal(3100, 0.14, 26)), metal(3400, 0.1, 36), 0.1, 0.4)
+
+
+def casings():
+    rng, track = random.Random(209), silence(0.7)
+    for i in range(5):
+        add(track, metal(rng.uniform(2700, 3600), 0.14, 26), rng.uniform(0, 0.3), rng.uniform(0.5, 1.0))
+    return track
+
+
+def mask():
+    """A visor that seals: cloth, a clack, then electronics waking up."""
+    track = _clicks(0.9, 210, (0.3, 480, 0.1, 1.0), (0.34, 1400, 0.05, 0.5))
+    add(track, noise(0.28, 7, 1800, 250, 0.1, random.Random(210)), 0.0, 0.5)
+    return add(track, tone(420, 1500, 0.3, 7, "triangle", 0.05), 0.42, 0.3)
+
+
+def throw():
+    return smooth(noise(0.35, 9, 1900, 260, 0.08, random.Random(211)), 2400)
+
+
+def tie():
+    rng, track = random.Random(212), silence(0.6)
+    for i in range(11):
+        add(track, noise(0.016, 160, 5200, 1500, rng=rng), 0.05 + i * 0.026, 0.8)
+    return add(track, metal(1900, 0.05, 60), 0.36, 0.5)
+
+
+def shout():
+    return _voice([(0.0, 0.2, 165, 205, 700, 1250), (0.25, 0.16, 190, 175, 560, 1050), (0.44, 0.42, 225, 150, 780, 1300)], 0.95, 213, 0.28)
+
+
+def psst():
+    rng, track = random.Random(214), silence(0.6)
+    add(track, noise(0.3, 6, 9000, 3400, 0.05, rng), 0.0, 1.0)
+    return add(track, noise(0.03, 70, 7000, 1500, rng=rng), 0.31, 0.6)
+
+
+def gasp():
+    return add(_voice([(0.02, 0.3, 300, 390, 820, 1500)], 0.6, 215, 0.5), noise(0.3, 6, 5200, 900, 0.09, random.Random(215)), 0.0, 0.4)
+
+
+def scream():
+    track = _voice([(0.0, 0.16, 360, 520, 900, 1500), (0.15, 0.85, 540, 400, 1000, 1700)], 1.2, 216, 0.22)
+    return [math.tanh(v * 2.2) for v in track]
+
+
+def whimper():
+    return _voice([(i * 0.3, 0.2, 310 - i * 14, 260 - i * 12, 460, 1900) for i in range(4)], 1.35, 217, 0.3)
+
+
+def crowd_loop():
+    """A room with a few people talking low."""
+    rng, track = random.Random(218), silence(9.0)
+    at = 0.0
+    while at < 9.0:
+        who = rng.choice((104, 118, 176, 201))
+        notes = [(i * 0.17, rng.uniform(0.09, 0.2), who * rng.uniform(0.92, 1.12), who * rng.uniform(0.85, 1.05),
+                  rng.choice((420, 560, 690)), rng.choice((1050, 1500, 1850))) for i in range(rng.randint(3, 8))]
+        add(track, smooth(_voice(notes, 1.7, rng.randint(1, 9999), 0.2), 900), at, rng.uniform(0.25, 0.7), True)
+        at += rng.uniform(0.5, 1.2)
+    return track
+
+
+def phone_ring():
+    track = silence(1.6)
+    for i in range(2):
+        ring = [a * b for a, b in zip(tone(820, 820, 0.55, 0.5, "triangle"), [0.6 + 0.4 * math.sin(TAU * 22 * i / RATE) for i in range(int(0.55 * RATE))])]
+        add(track, ring, i * 0.7, 0.8)
+    return track
+
+
+def whiz():
+    return smooth(noise(0.22, 12, 7000, 1500, 0.03, random.Random(219)), 5200)
+
+
+def ricochet():
+    track = add(silence(0.6), metal(1500, 0.12, 40), gain=0.7)
+    return add(track, tone(2900, 1100, 0.45, 7, "triangle", 0.01), 0.015, 0.5)
+
+
+def armor_break():
+    rng, track = random.Random(220), silence(0.7)
+    for i in range(9):
+        add(track, metal(rng.uniform(1400, 3800), 0.16, 24), rng.uniform(0, 0.22), rng.uniform(0.3, 0.8))
+    return add(track, tone(240, 60, 0.3, 11), gain=1.0)
+
+
+def armor_back():
+    track = add(silence(0.6), tone(330, 660, 0.3, 6, "triangle", 0.03), gain=0.6)
+    return add(track, tone(660, 990, 0.25, 9, "triangle", 0.02), 0.16, 0.5)
+
+
+def heart_loop():
+    track = silence(1.0)
+    add(track, tone(72, 42, 0.18, 14), 0.02, 1.0)
+    return add(track, tone(62, 38, 0.2, 14), 0.26, 0.7)
+
+
+def wave_start():
+    """A police horn over the whole block."""
+    track = silence(2.2)
+    for pitch in (98, 147, 196):
+        add(track, smooth(tone(pitch, pitch * 0.99, 1.9, 0.9, "saw", 0.06), 1300), 0.0, 0.4)
+    return add(track, noise(0.6, 5, 700, 0, 0.01, random.Random(221)), 0.0, 0.5)
+
+
+def wave_end():
+    track = silence(1.6)
+    for i, pitch in enumerate((392, 330, 262)):
+        add(track, tone(pitch, pitch, 0.7, 4, "triangle", 0.02), i * 0.22, 0.5)
+    return track
+
+
+def zipper():
+    rng, count = random.Random(222), int(0.5 * RATE)
+    raw = noise(0.5, 1, 6000, 900, 0.05, rng)
+    return [raw[i] * (0.4 + 0.6 * abs(math.sin(TAU * (30 + 60 * i / count) * i / RATE))) for i in range(count)]
+
+
+def lever():
+    return _clicks(0.35, 223, (0.0, 260, 0.18, 1.0), (0.09, 540, 0.1, 0.6))
+
+
+def typing_loop():
+    rng, track = random.Random(224), silence(2.4)
+    at = 0.0
+    while at < 2.3:
+        add(track, noise(0.02, 130, 4600, 900, rng=rng), at, rng.uniform(0.5, 1.0), True)
+        at += rng.choice((0.07, 0.09, 0.11, 0.13, 0.28))
+    for at in (0.6, 1.7):
+        add(track, tone(1250, 1250, 0.05, 30), at, 0.2)
+    return track
+
+
 EFFECTS = (
     ui_hover, ui_click, step_1, step_2, step_3, step_4, guard_step_1, guard_step_2, land, body_fall, punch,
     bag_up, bag_drop, safe_open, safe_tear, case_open, slide, shutter, paper, key, smash, power_down,
@@ -769,6 +971,9 @@ EFFECTS = (
     ozmo_snore, ozmo_huh, ozmo_yell, ozmo_whimper, power_off, power_on, torch,
     door_open, vault_open, drill_loop, drill_jam, laser_trip,
     shield_hit, android_break, zap, smoke, drone_loop, radio_beep, draw, reload, empty, hit, hit_break, hurt,
+    mag_out, mag_in, bolt, pump, shell_in, string, casing, casings, mask, throw, tie, shout, psst, gasp, scream, whimper,
+    crowd_loop, phone_ring, whiz, ricochet, armor_break, armor_back, heart_loop, wave_start, wave_end, zipper, lever, typing_loop,
+    power_up, power_ready, decoy_loop,
 )
 MUSIC = (music_base, music_tune, music_tense, music_alarm)
 

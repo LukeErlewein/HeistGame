@@ -27,7 +27,7 @@ const KEYS := {
 	"jump": "Jump", "sprint": "Sprint", "crouch": "Crouch", "interact": "Use", "gear": "Gear or special move",
 	"drop": "Drop or throw loot", "fire": "Shoot", "aim": "Aim", "reload": "Reload", "weapon_main": "Main weapon",
 	"weapon_sidearm": "Sidearm", "holster": "Put weapon away", "gadget": "Use gadget",
-	"flashlight": "Flashlight", "help": "Help",
+	"flashlight": "Flashlight", "mask": "Mask on or off", "shout": "Shout", "power": "Role power", "help": "Help",
 }
 
 ## Choices are saved by their number, starting at 0. Sliders are whole numbers.
@@ -77,6 +77,8 @@ const PAGES := {
 				"about": "Blue and orange are easier to tell apart if you are color-blind."},
 		{"id": "clear_picture", "name": "Plain picture", "default": false,
 				"about": "Turns off rain, fog and glow, so things are easier to make out."},
+		{"id": "camera_motion", "name": "Camera movement", "from": 0, "to": 100, "step": 10, "unit": "%", "default": 100,
+				"about": "How much steps, landings and shots move the picture."},
 		{"id": "reduce_flashing", "name": "Fewer flashes", "default": false, "about": "Steady alarm lights and softer explosions."},
 		{"id": "hints", "name": "Show hints", "default": true},
 		{"id": "hint_time", "name": "Hints stay for", "from": 5, "to": 30, "step": 1, "unit": " s", "default": 9},
