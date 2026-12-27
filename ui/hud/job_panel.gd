@@ -33,6 +33,9 @@ func _draw() -> void:
 ## The side bets, crossed out once they are lost.
 func _dares(right: float) -> void:
 	var y := 102.0
+	if heist.twist:
+		words("TONIGHT  " + Twists.ALL[heist.twist][0], Vector2(right - 16, y), 13, AMBER, MENU, true)
+		y += 21
 	for id: StringName in Dares.BY_JOB[heist.job]:
 		var gone: bool = id in heist.dares_lost
 		var line := Dares.text(id, heist.job)

@@ -32,6 +32,7 @@ const WORTH: Dictionary[String, int] = {
 	"the bullion": 26000,
 	"the diamonds": 20000,
 	"the stolen painting": 16000,
+	"the parcel": 7000,
 }
 
 ## Name, what it does, and price. Used up on one job.

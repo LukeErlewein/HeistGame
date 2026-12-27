@@ -40,11 +40,16 @@ func reset() -> void:
 func _cut() -> void:
 	_pull.rpc()
 	used = true
-	out = true
-	_left = dark_time
-	get_tree().call_group("cameras", "switch_off", dark_time)
-	get_tree().call_group("lasers", "switch_off", dark_time)
+	fail(dark_time)
 	get_tree().call_group("ears", "hear", global_position, lure_radius)
+
+
+## Host only. The lights go out by themselves.
+func fail(seconds: float) -> void:
+	out = true
+	_left = seconds
+	get_tree().call_group("cameras", "switch_off", seconds)
+	get_tree().call_group("lasers", "switch_off", seconds)
 
 
 func _physics_process(delta: float) -> void:

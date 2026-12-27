@@ -59,7 +59,7 @@ func reset() -> void:
 
 ## Host only.
 func switch_off(time: float) -> void:
-	_off_for = time
+	_off_for = maxf(_off_for, time)
 
 
 func is_working() -> bool:

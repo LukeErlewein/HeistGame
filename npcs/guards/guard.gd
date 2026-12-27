@@ -152,6 +152,8 @@ var _state_time := 0.0
 var _look_time := 0.0
 ## How fast they notice, on top of everything else. Host only, set by the Heist.
 var eyes := 1.0
+## How much longer than usual they stand still. Host only.
+var patience := 1.0
 var _look_yaw := 0.0
 var _stuck_time := 0.0
 var _walked := 0.0
@@ -206,6 +208,7 @@ func reset() -> void:
 	velocity = Vector3.ZERO
 	can_be_shoved = true
 	eyes = 1.0
+	patience = 1.0
 	health = max_health
 	was_found = false
 	radio_call = -1
@@ -738,7 +741,7 @@ func _move(delta: float) -> void:
 		State.PATROL:
 			if _walk_to(_route[_point].global_position, patrol_speed * (edgy_speed if on_edge else 1.0), delta):
 				_look_around(delta)
-				if _look_time > pause_time * (edgy_pause if on_edge else 1.0):
+				if _look_time > pause_time * patience * (edgy_pause if on_edge else 1.0):
 					_next_point()
 			elif _stuck_time > 2.0:
 				_next_point()

@@ -51,6 +51,10 @@ Next to the job, the host picks the night. A worse night pays more for every bag
 | Busy night | x1.5 | Guards notice you a fifth faster. Police come 6 s sooner, with one more officer, who hits harder and takes more |
 | Bad night | x2.25 | Guards notice you almost half as fast again. Police come 10 s sooner, with two more officers, and heavies from the first wave |
 
+### Surprises
+
+Four nights out of five, something is different. Moth tells you on the radio, and it stays in the top right corner: a police strike, broken cameras, tired guards or jumpy ones (who pay more), a safe worth double, loud rain, a blackout, or a parcel by the front door.
+
 ### Dares
 
 Each job has three side bets. They are listed on the job board and in the top right corner during the job, and crossed out once they are lost. Each one you keep pays $4,000 times the job's pay, and gets a tick on the board.

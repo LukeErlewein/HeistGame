@@ -53,6 +53,9 @@ func _process(delta: float) -> void:
 		if heist.elapsed < 5:
 			_say("start")
 		return
+	if heist.twist and "twist" not in _said and heist.elapsed > 7 and is_quiet():
+		_said["twist"] = 1
+		say(Twists.ALL[heist.twist][1])
 	if now.wave > _was.wave:
 		_show_banner("POLICE ASSAULT %d" % now.wave, "Hold them off", &"wave_start")
 	elif now.police == 0 and _was.police > 0 and now.level == 2:

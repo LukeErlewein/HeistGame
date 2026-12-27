@@ -444,7 +444,7 @@ func _make_noise(delta: float) -> void:
 	if heist.tolerates(self) or (heist.in_uniform(self) and not looks_suspicious()):
 		return  # Just a customer, or a colleague, walking by.
 	var radius := SPRINT_NOISE if _ground_speed > (walk_speed + sprint_speed) / 2.0 else WALK_NOISE
-	get_tree().call_group("ears", "hear", position, radius * role().step_noise)
+	get_tree().call_group("ears", "hear", position, radius * role().step_noise * Twists.step_noise(heist))
 
 
 func _update_height(delta: float) -> void:

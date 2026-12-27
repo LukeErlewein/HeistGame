@@ -81,7 +81,7 @@ func is_working() -> bool:
 ## Host only.
 func switch_off(seconds: float) -> void:
 	off = true
-	_off_for = seconds
+	_off_for = maxf(_off_for, seconds)
 	noticed = {}
 
 

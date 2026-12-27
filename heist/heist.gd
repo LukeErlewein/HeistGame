@@ -67,6 +67,8 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 			_use_site()
 ## How hard tonight is. See Nights.
 @export var night := 0
+## What is different tonight, or "". See Twists.
+@export var twist := &""
 ## What the crew bought for the next job. Always assign a new array.
 @export var prep: Array = []
 ## The crew's money, kept on the host's computer.
@@ -272,7 +274,7 @@ func tonight() -> Dictionary:
 
 ## What everything is multiplied by: the job and the night.
 func pay_rate() -> float:
-	return contract().pay * tonight().pay
+	return contract().pay * tonight().pay * Twists.pay(self)
 
 
 ## Only the host picks the night, like the job.
@@ -408,7 +410,7 @@ func worth_so_far() -> int:
 func _worth_in_van() -> int:
 	var total := 0
 	for bag in _loot_in_zone():
-		total += Jobs.worth(bag.contents)
+		total += Twists.worth(self, bag.contents)
 	return maxi(int(total * pay_rate() * (1.0 + _crew_sum("pay_bonus"))) + pocketed - fines, 0)
 
 
@@ -569,6 +571,8 @@ func start() -> void:
 	for player in players.get_children():
 		player.vitals.reset()
 	_use_prep()
+	twist = Twists.draw()
+	Twists.apply(self)
 	_send_to_spawn.rpc(false, true, job)
 
 
@@ -721,7 +725,12 @@ func bags_needed() -> int:
 
 ## Everything worth taking: the safe, the gun cabinet and the cases.
 func bags_in_level() -> int:
-	return (2 if gun_cabinet else 1) + here(&"loot_cases").size()
+	return (2 if gun_cabinet else 1) + here(&"loot_cases").size() + (1 if twist == &"parcel" else 0)
+
+
+## Host only.
+func leave_parcel(where: Vector3) -> void:
+	_spawn_loot(false, where, "the parcel")
 
 
 func bags_in_van() -> int:
@@ -774,6 +783,7 @@ func _reset() -> void:
 	fines = 0
 	pocketed = 0
 	dares_lost = []
+	twist = &""
 	clues = []
 	known_faces = []
 	traded = 0
