@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Material" path="res://assets/surfaces/book_green.tres" id="bed_book_green"]
+[ext_resource type="Material" path="res://assets/surfaces/paper.tres" id="bed_paper"]
 [ext_resource type="PackedScene" path="res://levels/shared/getaway_van.tscn" id="getaway"]
 [ext_resource type="Script" path="res://levels/merge_meshes.gd" id="root_script"]
 [ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
@@ -5817,14 +5819,17 @@ mesh = SubResource("Art400")
 [node name="Mattress" type="MeshInstance3D" parent="Bedroom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 3.72, 5.4)
 mesh = SubResource("Art401")
+material_override = ExtResource("bed_paper")
 
 [node name="Blanket" type="MeshInstance3D" parent="Bedroom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 3.76, 5)
 mesh = SubResource("Art402")
+material_override = ExtResource("bed_book_green")
 
 [node name="Pillow" type="MeshInstance3D" parent="Bedroom"]
 transform = Transform3D(1, 0, 0, 0, 0.9903, -0.1392, 0, 0.1392, 0.9903, -4.7, 3.88, 6.25)
 mesh = SubResource("Art403")
+material_override = ExtResource("bed_paper")
 
 [node name="Headboard" type="MeshInstance3D" parent="Bedroom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 3.95, 6.7)

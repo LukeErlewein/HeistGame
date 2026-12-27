@@ -260,28 +260,10 @@ mesh = SubResource("Cls1")
 [node name="cap_a" type="Node3D" parent="Body/Rig"]
 metadata/bone = "Head"
 
-[node name="Dome" type="MeshInstance3D" parent="Body/Rig/cap_a"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.83, -0.01)
-cast_shadow = 0
-mesh = SubResource("Cls2")
-
 [node name="Peak" type="MeshInstance3D" parent="Body/Rig/cap_a"]
-transform = Transform3D(1, 0, 0, 0, 0.9903, -0.1392, 0, 0.1392, 0.9903, 0, 1.795, 0.13)
+transform = Transform3D(1, 0, 0, 0, 0.9903, -0.1392, 0, 0.1392, 0.9903, 0, 1.765, 0.125)
 cast_shadow = 0
 mesh = SubResource("Cls3")
-
-[node name="beanie_b" type="Node3D" parent="Body/Rig"]
-metadata/bone = "Head"
-
-[node name="Knit" type="MeshInstance3D" parent="Body/Rig/beanie_b"]
-transform = Transform3D(1, 0, 0, 0, 0.9945, 0.1045, 0, -0.1045, 0.9945, 0, 1.83, -0.015)
-cast_shadow = 0
-mesh = SubResource("Cls4")
-
-[node name="Roll" type="MeshInstance3D" parent="Body/Rig/beanie_b"]
-transform = Transform3D(1, 0, 0, 0, 0.9945, 0.1045, 0, -0.1045, 0.9945, 0, 1.785, -0.01)
-cast_shadow = 0
-mesh = SubResource("Cls5")
 
 [node name="glasses_c" type="Node3D" parent="Body/Rig"]
 metadata/bone = "Head"
@@ -361,16 +343,6 @@ mesh = SubResource("Cls15")
 
 [node name="tie_teller" type="Node3D" parent="Body/Rig"]
 metadata/bone = "spine_03"
-
-[node name="Knot" type="MeshInstance3D" parent="Body/Rig/tie_teller"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.47, 0.128)
-cast_shadow = 0
-mesh = SubResource("Cls16")
-
-[node name="Tie" type="MeshInstance3D" parent="Body/Rig/tie_teller"]
-transform = Transform3D(1, 0, 0, 0, 0.9976, 0.0698, 0, -0.0698, 0.9976, 0, 1.33, 0.15)
-cast_shadow = 0
-mesh = SubResource("Cls17")
 
 [node name="Badge" type="MeshInstance3D" parent="Body/Rig/tie_teller"]
 transform = Transform3D(0.9848, -0.0121, 0.1732, 0, 0.9976, 0.0698, -0.1736, -0.0687, 0.9824, 0.09, 1.36, 0.147)

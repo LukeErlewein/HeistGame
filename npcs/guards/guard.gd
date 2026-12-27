@@ -173,6 +173,16 @@ func _ready() -> void:
 	for thing in rig.extras:
 		if String(thing).get_slice("_", 0) in ["shield", "spark", "heavy"]:
 			rig.extras[thing].visible = String(thing).begins_with(["patrol", "heavy", "shield", "spark"][unit] + "_")
+	if arrests:
+		rig.wear(preload("res://assets/characters/kit_police.res"))
+	else:
+		rig.body_mesh().mesh = preload("res://assets/characters/android_dressed.res")
+		rig.wear(preload("res://assets/characters/kit_guard.res"), CharacterRig.Kind.MALE)
+	if unit == Unit.HEAVY:
+		rig.wear(preload("res://assets/characters/kit_heavy.res"))
+		# The lettering goes on top of the thicker plates.
+		rig.extras[&"Vest"].get_node("Word").position.z += 0.033
+		rig.extras[&"Vest"].get_node("Word2").position.z -= 0.041
 	_home = global_position
 	health = max_health
 	interactable.condition = _can_use

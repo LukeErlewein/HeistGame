@@ -89,6 +89,8 @@
 [ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="sgn_surfaces_parts_steel"]
 [ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="sgn_surfaces_parts_dark"]
 [ext_resource type="Material" path="res://assets/surfaces/gunmetal.tres" id="sgn_surfaces_gunmetal"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="sgn_surfaces_parts_dark"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="sgn_characters_bevel_box"]
 
 [sub_resource type="StandardMaterial3D" id="Art0"]
 albedo_color = Color(0.95, 0.62, 0.2, 1)
@@ -2259,6 +2261,20 @@ material = ExtResource("sgn_surfaces_glow_amber")
 script = ExtResource("sgn_characters_bevel_box")
 size = Vector3(9.4, 0.03, 0.02)
 bevel = 0.003
+
+
+[sub_resource type="PrimitiveMesh" id="Stm0"]
+material = ExtResource("sgn_surfaces_parts_dark")
+script = ExtResource("sgn_characters_bevel_box")
+size = Vector3(0.05, 0.16, 0.03)
+bevel = 0.005
+
+
+[sub_resource type="PrimitiveMesh" id="Stm1"]
+material = ExtResource("sgn_surfaces_parts_dark")
+script = ExtResource("sgn_characters_bevel_box")
+size = Vector3(0.24, 0.016, 0.16)
+bevel = 0.005
 
 
 [node name="BankRooms" type="Node3D"]
@@ -12440,3 +12456,53 @@ mesh = SubResource("Sgn4")
 [node name="NameTrim" type="MeshInstance3D" parent="Facade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.48, 10.58)
 mesh = SubResource("Sgn5")
+
+[node name="ScreenStem" type="MeshInstance3D" parent="Lobby/Screen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -0.07)
+cast_shadow = 0
+mesh = SubResource("Stm0")
+
+[node name="ScreenFoot" type="MeshInstance3D" parent="Lobby/Screen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.222, -0.06)
+cast_shadow = 0
+mesh = SubResource("Stm1")
+
+[node name="ScreenStem" type="MeshInstance3D" parent="Lobby/Screen2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -0.07)
+cast_shadow = 0
+mesh = SubResource("Stm0")
+
+[node name="ScreenFoot" type="MeshInstance3D" parent="Lobby/Screen2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.222, -0.06)
+cast_shadow = 0
+mesh = SubResource("Stm1")
+
+[node name="ScreenStem" type="MeshInstance3D" parent="Lobby/Screen3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -0.07)
+cast_shadow = 0
+mesh = SubResource("Stm0")
+
+[node name="ScreenFoot" type="MeshInstance3D" parent="Lobby/Screen3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.222, -0.06)
+cast_shadow = 0
+mesh = SubResource("Stm1")
+
+[node name="ScreenStem" type="MeshInstance3D" parent="Lobby/Screen4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -0.07)
+cast_shadow = 0
+mesh = SubResource("Stm0")
+
+[node name="ScreenFoot" type="MeshInstance3D" parent="Lobby/Screen4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.222, -0.06)
+cast_shadow = 0
+mesh = SubResource("Stm1")
+
+[node name="ScreenStem" type="MeshInstance3D" parent="Lobby/Screen5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -0.07)
+cast_shadow = 0
+mesh = SubResource("Stm0")
+
+[node name="ScreenFoot" type="MeshInstance3D" parent="Lobby/Screen5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.222, -0.06)
+cast_shadow = 0
+mesh = SubResource("Stm1")

@@ -43,6 +43,7 @@ var extras: Dictionary[StringName, Node3D] = {}
 
 var _speed := 0.0
 var _hand: BoneAttachment3D
+var _body: MeshInstance3D
 var _aim: AimPose
 var _posture: Posture
 
@@ -58,6 +59,7 @@ func _ready() -> void:
 		if mesh.mesh.get_aabb().size.y > 1.0:
 			mesh.mesh = load("res://assets/characters/%s.res" % ("android" if kind == Kind.ANDROID else "outfit_" + NAMES[kind]))
 			mesh.skin = load("res://assets/characters/skin_%s.res" % NAMES[kind])
+			_body = mesh
 		elif mesh.name == &"Eyebrows":
 			mesh.hide()
 	if kind != Kind.ANDROID:
@@ -91,10 +93,7 @@ func _ready() -> void:
 
 ## The skinned mesh of the body and its clothes.
 func body_mesh() -> MeshInstance3D:
-	for mesh: MeshInstance3D in skeleton.find_children("*", "MeshInstance3D", false, false):
-		if mesh.mesh.get_surface_count() > 4:
-			return mesh
-	return null
+	return _body
 
 
 ## Dresses every piece whose name is in `pieces` in another material.
@@ -183,6 +182,22 @@ func _on_finished(id: StringName) -> void:
 		action_finished.emit(id)
 		if action == id and id != &"Death01":
 			action = &""
+
+
+## Clothes cut by `tailor.gd`, such as `kit_police.res`. Name the body they were
+## cut for if it is another one.
+func wear(clothes: Mesh, cut_for := kind) -> MeshInstance3D:
+	var worn := MeshInstance3D.new()
+	worn.mesh = clothes
+	worn.skin = load("res://assets/characters/skin_%s.res" % NAMES[cut_for])
+	skeleton.add_child(worn)
+	worn.skeleton = NodePath("..")
+	return worn
+
+
+func hide_hair() -> void:
+	for mesh: MeshInstance3D in skeleton.find_children("Hair*", "MeshInstance3D", false, false):
+		mesh.hide()
 
 
 ## Something to hang on a bone, placed as if the body stood in its T-pose.

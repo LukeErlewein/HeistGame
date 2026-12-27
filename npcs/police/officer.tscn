@@ -171,36 +171,25 @@ shell = ExtResource("shell")
 metadata/bone = "Head"
 
 [node name="Bar" type="MeshInstance3D" parent="Body/Rig/Siren"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, -0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.868, -0.01)
 cast_shadow = 0
 mesh = SubResource("Art0")
 
 [node name="Red" type="MeshInstance3D" parent="Body/Rig/Siren"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 1.885, -0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 1.893, -0.01)
 cast_shadow = 0
 mesh = SubResource("Art1")
 
 [node name="White" type="MeshInstance3D" parent="Body/Rig/Siren"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.885, -0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.893, -0.01)
 cast_shadow = 0
 mesh = SubResource("Art2")
 
 [node name="Vest" type="Node3D" parent="Body/Rig"]
 metadata/bone = "spine_03"
 
-[node name="Front" type="MeshInstance3D" parent="Body/Rig/Vest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 0.15)
-cast_shadow = 0
-mesh = SubResource("Art3")
-
-[node name="Back" type="MeshInstance3D" parent="Body/Rig/Vest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, -0.15)
-cast_shadow = 0
-mesh = SubResource("Art4")
-
 [node name="Word" type="Label3D" parent="Body/Rig/Vest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.183)
-pixel_size = 0.00061
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.335, 0.156)
 alpha_cut = 1
 modulate = Color(2.4, 2.4, 2.4, 1)
 text = "POLICE"
@@ -208,10 +197,10 @@ font = ExtResource("art_fonts_ozmo_text")
 font_size = 128
 outline_size = 0
 line_spacing = -20.0
+pixel_size = 0.00042
 
 [node name="Word2" type="Label3D" parent="Body/Rig/Vest"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 1.38, -0.183)
-pixel_size = 0.00072
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 1.335, -0.183)
 alpha_cut = 1
 modulate = Color(2.4, 2.4, 2.4, 1)
 text = "POLICE"
@@ -219,6 +208,7 @@ font = ExtResource("art_fonts_ozmo_text")
 font_size = 128
 outline_size = 0
 line_spacing = -20.0
+pixel_size = 0.00046
 
 [node name="shield_plate" type="Node3D" parent="Body/Rig"]
 metadata/bone = "hand_l"
@@ -300,42 +290,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 cast_shadow = 0
 mesh = SubResource("Cls7")
 
-[node name="heavy_collar" type="Node3D" parent="Body/Rig"]
-metadata/bone = "spine_03"
-
-[node name="Front" type="MeshInstance3D" parent="Body/Rig/heavy_collar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, 0.16)
-cast_shadow = 0
-mesh = SubResource("Cls8")
-
-[node name="Back" type="MeshInstance3D" parent="Body/Rig/heavy_collar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.17)
-mesh = SubResource("Cls9")
-
-[node name="Shoulder" type="MeshInstance3D" parent="Body/Rig/heavy_collar"]
-transform = Transform3D(0.9823, -0.1874, 0, 0.1874, 0.9823, 0, 0, 0, 1, -0.27, 1.53, 0)
-cast_shadow = 0
-mesh = SubResource("Cls10")
-
-[node name="Shoulder2" type="MeshInstance3D" parent="Body/Rig/heavy_collar"]
-transform = Transform3D(0.9823, 0.1874, 0, -0.1874, 0.9823, 0, 0, 0, 1, 0.27, 1.53, 0)
-cast_shadow = 0
-mesh = SubResource("Cls10")
-
-[node name="Stripe" type="MeshInstance3D" parent="Body/Rig/heavy_collar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.47, 0.212)
-cast_shadow = 0
-mesh = SubResource("Cls11")
-
-[node name="heavy_brow" type="Node3D" parent="Body/Rig"]
-metadata/bone = "Head"
-
-[node name="Brow" type="MeshInstance3D" parent="Body/Rig/heavy_brow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0.08)
-cast_shadow = 0
-mesh = SubResource("Cls12")
-
-[node name="Jaw" type="MeshInstance3D" parent="Body/Rig/heavy_brow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.1)
-cast_shadow = 0
-mesh = SubResource("Cls13")

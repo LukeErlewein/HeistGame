@@ -105,6 +105,14 @@ func _dress() -> void:
 		var pieces: Array[String] = []
 		pieces.assign(part[0])
 		rig.recolor(pieces, cloth)
+	var garment: String = {"a": "puffer", "b": "apron", "c": "suit", "d": "suit", "teller": "suit"}.get(wears, "")
+	if garment:
+		rig.wear(load("res://assets/characters/kit_%s_%s.res" % [garment, CharacterRig.NAMES[kind]]))
+	if garment == "suit":
+		rig.recolor(["collar"], bare)
+	if wears == "a":
+		rig.wear(load("res://assets/characters/kit_cap_%s.res" % CharacterRig.NAMES[kind]))
+		rig.hide_hair()
 
 
 func reset() -> void:
