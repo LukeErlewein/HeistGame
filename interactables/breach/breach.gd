@@ -57,7 +57,8 @@ func _ready() -> void:
 	var ways: Array[UseOption] = []
 	if kind == Kind.DUCT:
 		ways.append(_way(&"unscrew", &"interact", "Slip the duct cover off", 1.0, [&"ghost"]))
-		ways.append(_way(&"pry", &"interact", "Pry the duct cover off", 7.0, [], 7.0))
+		if by_hand:
+			ways.append(_way(&"pry", &"interact", "Pry the duct cover off", 7.0, [], 7.0))
 	if by_winch:
 		ways.append(_way(&"hook", &"interact", "Hook the winch cable on", 1.2, [&"driver"]))
 	if by_hand and kind != Kind.DUCT:

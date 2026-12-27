@@ -12,9 +12,13 @@
 [ext_resource type="PackedScene" path="res://ui/menus/settings_screen.tscn" id="8_settings"]
 [ext_resource type="Script" path="res://ui/menus/fit_center.gd" id="fit"]
 [ext_resource type="PackedScene" path="res://hideout/hideout.tscn" id="9_hideout"]
+[ext_resource type="Environment" path="res://main/night.tres" id="night"]
 
 [node name="Main" type="Node3D" unique_id=1849330572]
 script = ExtResource("1_0wfyh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("night")
 
 [node name="PawnShop" type="Node3D" parent="." unique_id=1032148169 instance=ExtResource("2_sugp2")]
 
