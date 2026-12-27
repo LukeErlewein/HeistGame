@@ -86,7 +86,7 @@ func _draw() -> void:
 		return
 	_ring(player)
 	_frame(player)
-	if not is_instance_valid(_thing) or _for < DWELL or player.arms.aiming or not _thing.is_inside_tree():
+	if not is_instance_valid(_thing) or _for < DWELL or player.arms.aiming or not _thing.is_inside_tree() or not _knows(_thing):
 		return
 	var about := _about(_thing)
 	if about.is_empty():
