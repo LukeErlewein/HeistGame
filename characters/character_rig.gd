@@ -25,6 +25,8 @@ const PACE := {
 }
 
 @export var kind := Kind.MALE
+## Another skin for an android, such as the police's black one.
+@export var shell: Material
 
 var skeleton: Skeleton3D
 var player: AnimationPlayer
@@ -33,10 +35,15 @@ var action := &""
 
 static var _library: AnimationLibrary
 
+## Gear by name. Any child with a `bone` in its metadata is hung on that bone.
+## Place it as if the body stood in a T-pose with its feet at 0, facing +Z.
+var extras: Dictionary[StringName, Node3D] = {}
+
 var _speed := 0.0
 
 
 func _ready() -> void:
+	var gear := get_children().filter(func(child: Node) -> bool: return child.has_meta("bone"))
 	var model: Node3D = load(MODELS[kind]).instantiate()
 	add_child(model)
 	for old in model.find_children("*", "AnimationPlayer"):
@@ -58,6 +65,14 @@ func _ready() -> void:
 			mesh.skeleton = NodePath("..")
 			mesh.material_override = _hair_material(mesh)
 		hair.free()
+	if shell:
+		body_mesh().set_surface_override_material(0, shell)
+	for thing: Node3D in gear:
+		var at := thing.transform
+		var id := thing.name
+		remove_child(thing)
+		attach(thing, thing.get_meta("bone"), at)
+		extras[id] = thing
 	player = AnimationPlayer.new()
 	model.add_child(player)
 	player.add_animation_library(&"", _moves())
@@ -65,6 +80,22 @@ func _ready() -> void:
 	player.animation_finished.connect(_on_finished)
 	player.play(&"Idle")
 	player.seek(randf() * 2.0)
+
+
+## The skinned mesh of the body and its clothes.
+func body_mesh() -> MeshInstance3D:
+	for mesh: MeshInstance3D in skeleton.find_children("*", "MeshInstance3D", false, false):
+		if mesh.mesh.get_surface_count() > 4:
+			return mesh
+	return null
+
+
+## Dresses every piece whose name is in `pieces` in another material.
+func recolor(pieces: Array[String], material: Material) -> void:
+	var mesh := body_mesh()
+	for i in mesh.mesh.get_surface_count():
+		if mesh.mesh.surface_get_name(i) in pieces:
+			mesh.set_surface_override_material(i, material)
 
 
 func _adopt(mesh: Node) -> void:

@@ -1,14 +1,14 @@
 # How to play
 
-You and up to three friends rob Ozmo's Moon Pawn. Get enough bags of loot into the ship, then get everyone out. The game explains itself as you go, and **F1** opens a help screen at any time.
+You and up to three friends rob Ozmo's Pawn. Get enough bags of loot into the van, then get everyone out. The game explains itself as you go, and **F1** opens a help screen at any time.
 
 ## The job
 
 1. **Pick roles.** There can be one of each, and any number of plain Crew.
-2. **Get in.** You start in the back lot by the ship. There is a back door, a front door, and an outside ramp up to a locked roof hatch.
+2. **Get in.** You start in the back lot by the van. There is a back door, a front door, and outside stairs up to a locked roof hatch.
 3. **Open the safe** in the office. Its loot is always needed.
-4. **Fill the ship.** Drop bags on the mint landing pad with G.
-5. **Leave.** Once enough bags are in, everyone stands on the landing pad.
+4. **Fill the van.** Drop bags on the green loading pad with G.
+5. **Leave.** Once enough bags are in, everyone stands on the loading pad.
 
 | Players | Bags needed, out of 7 |
 |---|---|
@@ -40,8 +40,8 @@ Every key except Esc can be changed under **Settings**.
 | Loot | Where | Ways in |
 |---|---|---|
 | Safe | Office, ground floor | See below |
-| Guns | Ray gun cabinet behind the counter | Hacker 5 s, Muscle 3 s (loud), charge, anyone 20 s (noisy) |
-| Moon clocks, star gems | On the two display cases in the shop | Safecracker or Ghost 3 s, Muscle 1 s (loud), anyone 8 s (noisy) |
+| Guns | Gun cabinet behind the counter | Hacker 5 s, Muscle 3 s (loud), charge, anyone 20 s (noisy) |
+| Chrome hands, memory chips | On the two display cases in the shop | Safecracker or Ghost 3 s, Muscle 1 s (loud), anyone 8 s (noisy) |
 | Till money | Till on the counter | Same |
 | Savings, heirlooms | Two boxes upstairs | Same |
 
@@ -58,9 +58,9 @@ Every key except Esc can be changed under **Settings**.
 
 ## Roles
 
-- **Safecracker:** cracks the safe, picks cases fast, and has one breaching charge for the safe, the ray gun cabinet or the back shutter.
+- **Safecracker:** cracks the safe, picks cases fast, and has one breaching charge for the safe, the gun cabinet or the back shutter.
 - **Muscle:** tears out the safe, smashes cases and cameras, carries bags fastest, shoves guards, and lifts the shutter.
-- **Hacker:** switches the cameras off for 45 seconds, opens the ray gun cabinet silently, and can delay the police once.
+- **Hacker:** switches the cameras off for 45 seconds, opens the gun cabinet silently, and can delay the police once.
 - **Ghost:** knocks the guard out from behind for 45 seconds, steals the safe key, picks cases and the roof hatch fast, and frees teammates fast.
 - **Crew:** no specialty. Slower and noisier at most things.
 
@@ -76,7 +76,7 @@ Every key except Esc can be changed under **Settings**.
 | Alarm | The back shutter drops and police come to the front |
 
 - **Shutter down?** Raise it at the security panel by the back door, or leave through the front.
-- **Caught by the guard:** you drop your loot and go back to the ship.
+- **Caught by the guard:** you drop your loot and go back to the van.
 - **Arrested by police:** you wait out front until a teammate holds E on you. If everyone is arrested, the heist fails.
 
 ## What you hear

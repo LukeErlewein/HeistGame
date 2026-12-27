@@ -43,8 +43,8 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	if contents:
 		interactable.options[0].prompt = "Pick up " + contents
-		var material := StandardMaterial3D.new()
-		material.albedo_color = Color("d08a1d")
+		var material: StandardMaterial3D = load("res://assets/surfaces/canvas.tres").duplicate()
+		material.albedo_color = Color(0.85, 0.5, 0.2)
 		$Mesh.material_override = material
 	interactable.enabled = carrier_id == 0
 	interactable.condition = func(player: Node3D, _option: StringName) -> bool: return not player.is_carrying()

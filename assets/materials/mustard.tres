@@ -1,7 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3]
-
-[resource]
-resource_name = "mustard"
-albedo_color = Color(0.8157, 0.5412, 0.1137, 1)
-roughness = 1.0
-metallic_specular = 0.0

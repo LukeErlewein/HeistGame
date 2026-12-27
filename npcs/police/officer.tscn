@@ -1,21 +1,47 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://npcs/guards/guard.tscn" id="1"]
-[ext_resource type="Material" path="res://assets/materials/chalk.tres" id="art_chalk"]
-[ext_resource type="Material" path="res://assets/materials/vermilion_lamp.tres" id="art_vermilion_lamp"]
-[ext_resource type="Script" path="res://art/lathe_mesh.gd" id="art_lathe_mesh"]
-[ext_resource type="Material" path="res://assets/materials/vermilion.tres" id="art_vermilion"]
+[ext_resource type="Material" path="res://assets/surfaces/police_shell.tres" id="shell"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_white.tres" id="art_surfaces_glow_white"]
+[ext_resource type="Material" path="res://assets/surfaces/boots.tres" id="art_surfaces_boots"]
+[ext_resource type="FontFile" path="res://assets/fonts/ozmo_text.ttf" id="art_fonts_ozmo_text"]
 
 [sub_resource type="PrimitiveMesh" id="Art0"]
-material = ExtResource("art_vermilion_lamp")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.05, 0, 0.07, 0.04, 0.05, 0.15, 0.02, 0.17)
-sides = 8
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.22, 0.03, 0.07)
+bevel = 0.01
 
 
-[sub_resource type="BoxMesh" id="Art1"]
-material = ExtResource("art_vermilion")
-size = Vector3(0.15, 0.15, 0.03)
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_surfaces_glow_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.09, 0.04, 0.06)
+bevel = 0.012
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_glow_white")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.09, 0.04, 0.06)
+bevel = 0.012
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.3, 0.26, 0.06)
+bevel = 0.025
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.32, 0.34, 0.06)
+bevel = 0.025
 
 
 [node name="Officer" instance=ExtResource("1")]
@@ -25,20 +51,58 @@ suspicious_speed = 3.4
 chase_speed = 5.2
 pause_time = 1.5
 
-[node name="Body" parent="."]
-material_override = ExtResource("art_chalk")
+[node name="Rig" parent="Body"]
+shell = ExtResource("shell")
 
-[node name="HeadShell" parent="Body"]
-material_override = ExtResource("art_chalk")
+[node name="Siren" type="Node3D" parent="Body/Rig"]
+metadata/bone = "Head"
 
-[node name="Siren" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.86, 0.02)
+[node name="Bar" type="MeshInstance3D" parent="Body/Rig/Siren"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, -0.01)
+cast_shadow = 0
 mesh = SubResource("Art0")
 
-[node name="Siren2" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.86, 0.02)
-mesh = SubResource("Art0")
-
-[node name="Badge" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(0.7071, -0.7071, 0, 0.7071, 0.7071, 0, 0, 0, 1, 0, 0.12, -0.34)
+[node name="Red" type="MeshInstance3D" parent="Body/Rig/Siren"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 1.885, -0.01)
+cast_shadow = 0
 mesh = SubResource("Art1")
+
+[node name="White" type="MeshInstance3D" parent="Body/Rig/Siren"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.885, -0.01)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Vest" type="Node3D" parent="Body/Rig"]
+metadata/bone = "spine_03"
+
+[node name="Front" type="MeshInstance3D" parent="Body/Rig/Vest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 0.15)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Back" type="MeshInstance3D" parent="Body/Rig/Vest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, -0.15)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Word" type="Label3D" parent="Body/Rig/Vest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.183)
+pixel_size = 0.00061
+alpha_cut = 1
+modulate = Color(2.4, 2.4, 2.4, 1)
+text = "POLICE"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0
+
+[node name="Word2" type="Label3D" parent="Body/Rig/Vest"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 1.38, -0.183)
+pixel_size = 0.00072
+alpha_cut = 1
+modulate = Color(2.4, 2.4, 2.4, 1)
+text = "POLICE"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0

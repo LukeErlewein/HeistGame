@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/Metal050C/Color.jpg" id="0"]
+[ext_resource type="Texture2D" path="res://assets/textures/Metal050C/NormalGL.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/Metal050C/Roughness.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/Metal050C/Metalness.jpg" id="3"]
+
+[resource]
+resource_name = "parts_dark"
+albedo_texture = ExtResource("0")
+normal_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 1.0
+roughness_texture = ExtResource("2")
+metallic_texture = ExtResource("3")
+albedo_color = Color(0.2, 0.215, 0.23, 1)
+roughness = 0.9
+metallic = 0.7
+uv1_scale = Vector3(2.2, 2.2, 2.2)
+cull_mode = 2
+clearcoat_enabled = true
+clearcoat = 0.4
+clearcoat_roughness = 0.2

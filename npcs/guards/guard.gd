@@ -103,10 +103,14 @@ var _look_time := 0.0
 var _look_yaw := 0.0
 var _stuck_time := 0.0
 var _walked := 0.0
+var _real_speed := 0.0
+var _shown_speed := 0.0
 var _walked_from := Vector3.ZERO
 
 @onready var agent: NavigationAgent3D = $Agent
 @onready var mark: Label3D = $Mark
+@onready var rig: CharacterRig = $Body/Rig
+@onready var beam: SpotLight3D = $Body/Beam
 @onready var interactable: Interactable = $Interactable
 
 
@@ -238,19 +242,29 @@ func _physics_process(delta: float) -> void:
 		else:
 			position = position.lerp(net_position, weight)
 		rotation.y = lerp_angle(rotation.y, net_yaw, weight)
-	_make_step_sounds()
+	_make_step_sounds(delta)
 	mark.text = MARKS[state]
+	_animate(delta)
+	mark.modulate = Color("ff4a30") if state == State.CHASE else Color("ffb04a")
+
+
+## Runs on every machine.
+func _animate(delta: float) -> void:
+	_shown_speed = lerpf(_shown_speed, _real_speed, 1.0 - exp(-12.0 * delta))
 	var is_down := state == State.STUNNED
-	$Body.rotation.x = PI / 2.0 if is_down else 0.0
-	$Body.position.y = 0.3 if is_down else 0.9
-	$Cap.visible = not is_down
-	mark.modulate = Color("f0563c") if state == State.CHASE else Color("e8d95b")
+	beam.visible = not is_down
+	if is_down and rig.action.is_empty():
+		rig.play_once(&"Death01", 1.4, true)
+	elif not is_down:
+		rig.stop_action()
+		rig.move(_shown_speed)
 
 
 ## Runs on every machine, from how far they really moved.
-func _make_step_sounds() -> void:
+func _make_step_sounds(delta: float) -> void:
 	var moved := position - _walked_from
 	_walked_from = position
+	_real_speed = minf(Vector2(moved.x, moved.z).length() / delta, 9.0)
 	if moved.length() > 0.5 or state == State.STUNNED:
 		return
 	_walked += Vector2(moved.x, moved.z).length()

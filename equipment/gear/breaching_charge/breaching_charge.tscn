@@ -1,9 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://equipment/gear/breaching_charge/breaching_charge.gd" id="1"]
-[ext_resource type="Material" path="res://assets/materials/black.tres" id="art_black"]
-[ext_resource type="Material" path="res://assets/materials/vermilion.tres" id="art_vermilion"]
-[ext_resource type="Script" path="res://art/lathe_mesh.gd" id="art_lathe_mesh"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_red.tres" id="art_surfaces_parts_red"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="art_surfaces_glow_amber"]
 
 [sub_resource type="StandardMaterial3D" id="Fire"]
 transparency = 1
@@ -21,16 +23,32 @@ properties/1/path = NodePath(".:exploded")
 properties/1/spawn = true
 properties/1/replication_mode = 2
 
-[sub_resource type="BoxMesh" id="Art0"]
-material = ExtResource("art_black")
-size = Vector3(0.24, 0.1, 0.08)
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.26, 0.16, 0.06)
+bevel = 0.015
 
 
 [sub_resource type="PrimitiveMesh" id="Art1"]
-material = ExtResource("art_vermilion")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.034, 0, 0.034, 0.2, 0.01, 0.22)
-sides = 8
+material = ExtResource("art_surfaces_parts_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.06, 0.12, 0.05)
+bevel = 0.01
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_glow_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.1, 0.04, 0.02)
+bevel = 0.004
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.2, 0.008, 0.01)
+bevel = 0.002
 
 
 [node name="BreachingCharge" type="Node3D" groups=["charges"]]
@@ -60,14 +78,27 @@ outline_size = 16
 replication_interval = 0.1
 replication_config = SubResource("Replication")
 
-[node name="Stick" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, -0.11, 0.03)
+[node name="Block" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, -0.01, 0.03)
+cast_shadow = 0
 mesh = SubResource("Art1")
 
-[node name="Stick2" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0.03)
+[node name="Block2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.03)
+cast_shadow = 0
 mesh = SubResource("Art1")
 
-[node name="Stick3" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, -0.11, 0.03)
+[node name="Block3" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, -0.01, 0.03)
+cast_shadow = 0
 mesh = SubResource("Art1")
+
+[node name="Timer" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0.06)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Wire" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.06)
+cast_shadow = 0
+mesh = SubResource("Art3")

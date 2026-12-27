@@ -1,27 +1,36 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://heist/escape_zone.gd" id="1"]
-[ext_resource type="Material" path="res://assets/materials/mint_lamp.tres" id="art_mint_lamp"]
-[ext_resource type="Material" path="res://assets/materials/black.tres" id="art_black"]
+[ext_resource type="Material" path="res://assets/surfaces/worn_plates.tres" id="art_surfaces_worn_plates"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_acid.tres" id="art_surfaces_glow_acid"]
 
-[sub_resource type="BoxMesh" id="Art0"]
-material = ExtResource("art_mint_lamp")
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_worn_plates")
+script = ExtResource("art_characters_bevel_box")
 size = Vector3(2.8, 0.05, 2.8)
+bevel = 0.01
 
 
-[sub_resource type="BoxMesh" id="Art1"]
-material = ExtResource("art_black")
-size = Vector3(0.14, 0.05, 2.8)
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_surfaces_glow_acid")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.09, 0.05, 2.76)
+bevel = 0.01
 
 
-[sub_resource type="BoxMesh" id="Art2"]
-material = ExtResource("art_black")
-size = Vector3(2.8, 0.05, 0.14)
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_glow_acid")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(2.76, 0.05, 0.09)
+bevel = 0.01
 
 
-[sub_resource type="BoxMesh" id="Art3"]
-material = ExtResource("art_black")
-size = Vector3(0.16, 0.05, 0.62)
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_glow_acid")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.1, 0.05, 0.56)
+bevel = 0.01
 
 
 [node name="EscapeZone" type="Node3D"]
@@ -32,40 +41,59 @@ mesh = SubResource("Art0")
 
 [node name="Edge" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.33, 0.012, 0)
+cast_shadow = 0
 mesh = SubResource("Art1")
 
 [node name="Edge2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, -1.33)
+cast_shadow = 0
 mesh = SubResource("Art2")
 
 [node name="Edge3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.33, 0.012, 0)
+cast_shadow = 0
 mesh = SubResource("Art1")
 
 [node name="Edge4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 1.33)
+cast_shadow = 0
 mesh = SubResource("Art2")
 
 [node name="Arrow" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, -0.7, 0.01, -0.24)
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, -0.7, 0.01, -0.2)
+cast_shadow = 0
 mesh = SubResource("Art3")
 
 [node name="Arrow2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, -0.7, 0.01, 0.24)
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -0.7, 0.01, 0.2)
+cast_shadow = 0
 mesh = SubResource("Art3")
 
 [node name="Arrow3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 0, 0.01, -0.24)
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 0, 0.01, -0.2)
+cast_shadow = 0
 mesh = SubResource("Art3")
 
 [node name="Arrow4" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, 0, 0.01, 0.24)
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 0, 0.01, 0.2)
+cast_shadow = 0
 mesh = SubResource("Art3")
 
 [node name="Arrow5" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 0.7, 0.01, -0.24)
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 0.7, 0.01, -0.2)
+cast_shadow = 0
 mesh = SubResource("Art3")
 
 [node name="Arrow6" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, 0.7, 0.01, 0.24)
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 0.7, 0.01, 0.2)
+cast_shadow = 0
 mesh = SubResource("Art3")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+light_color = Color(0.62, 1, 0.42, 1)
+light_energy = 1.0
+light_volumetric_fog_energy = 0.6
+omni_range = 3.6
+light_size = 0.25
+light_specular = 0.0

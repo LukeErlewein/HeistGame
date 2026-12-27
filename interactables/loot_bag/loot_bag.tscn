@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" path="res://interactables/loot_bag/loot_bag.gd" id="1"]
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
-[ext_resource type="Material" path="res://assets/materials/chalk.tres" id="art_chalk"]
-[ext_resource type="Script" path="res://art/lathe_mesh.gd" id="art_lathe_mesh"]
-[ext_resource type="Material" path="res://assets/materials/black.tres" id="art_black"]
-[ext_resource type="Material" path="res://assets/materials/vermilion.tres" id="art_vermilion"]
+[ext_resource type="Material" path="res://assets/surfaces/canvas.tres" id="art_surfaces_canvas"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/boots.tres" id="art_surfaces_boots"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="art_surfaces_glow_amber"]
 
 [sub_resource type="BoxShape3D" id="Shape"]
 size = Vector3(0.6, 0.36, 0.36)
@@ -19,29 +20,52 @@ properties/1/spawn = true
 properties/1/replication_mode = 2
 
 [sub_resource type="PrimitiveMesh" id="Art0"]
-material = ExtResource("art_chalk")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.05, -0.3, 0.13, -0.27, 0.19, -0.12, 0.195, 0.08, 0.14, 0.25, 0.05, 0.3)
-sides = 12
+material = ExtResource("art_surfaces_canvas")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.6, 0.32, 0.36)
+bevel = 0.11
 
 
 [sub_resource type="PrimitiveMesh" id="Art1"]
-material = ExtResource("art_black")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.185, 0, 0.205, 0.01, 0.205, 0.05, 0.185, 0.06)
-sides = 12
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.05, 0.335, 0.375)
+bevel = 0.03
 
 
-[sub_resource type="BoxMesh" id="Art2"]
-material = ExtResource("art_black")
-size = Vector3(0.03, 0.3, 0.05)
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.06, 0.05, 0.015)
+bevel = 0.004
 
 
 [sub_resource type="PrimitiveMesh" id="Art3"]
-material = ExtResource("art_vermilion")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.075, 0, 0.075, 0.02)
-sides = 8
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.5, 0.012, 0.02)
+bevel = 0.004
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.22, 0.025, 0.04)
+bevel = 0.01
+
+
+[sub_resource type="PrimitiveMesh" id="Art5"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.025, 0.06, 0.04)
+bevel = 0.008
+
+
+[sub_resource type="PrimitiveMesh" id="Art6"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.1, 0.05, 0.012)
+bevel = 0.004
 
 
 [node name="LootBag" type="RigidBody3D" groups=["loot_bags"]]
@@ -58,7 +82,7 @@ script = ExtResource("1")
 shape = SubResource("Shape")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("Art0")
 
 [node name="Interactable" type="Node3D" parent="."]
@@ -70,17 +94,45 @@ replication_interval = 0.033333
 replication_config = SubResource("Replication")
 
 [node name="Strap" type="MeshInstance3D" parent="Mesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0, 0)
+cast_shadow = 0
 mesh = SubResource("Art1")
 
-[node name="Strap2" type="MeshInstance3D" parent="Mesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
-mesh = SubResource("Art1")
-
-[node name="Handle" type="MeshInstance3D" parent="Mesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0, 0)
+[node name="Buckle" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.05, 0.187)
+cast_shadow = 0
 mesh = SubResource("Art2")
 
-[node name="Tag" type="MeshInstance3D" parent="Mesh"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.19)
+[node name="Strap2" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Buckle2" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.05, 0.187)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Zip" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
 mesh = SubResource("Art3")
+
+[node name="Handle" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="HandleEnd" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.18, 0)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="HandleEnd2" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.18, 0)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Tag" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0.184)
+cast_shadow = 0
+mesh = SubResource("Art6")

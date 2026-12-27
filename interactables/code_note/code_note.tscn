@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" path="res://interactables/code_note/code_note.gd" id="1"]
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
-[ext_resource type="Material" path="res://assets/materials/chalk.tres" id="art_chalk"]
-[ext_resource type="Material" path="res://assets/materials/vermilion.tres" id="art_vermilion"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_acid.tres" id="art_surfaces_glow_acid"]
+[ext_resource type="Material" path="res://assets/surfaces/dark_glass.tres" id="art_surfaces_dark_glass"]
 
 [sub_resource type="BoxShape3D" id="Shape"]
 size = Vector3(0.4, 0.12, 0.4)
@@ -13,19 +15,32 @@ properties/0/path = NodePath(".:spot")
 properties/0/spawn = true
 properties/0/replication_mode = 2
 
-[sub_resource type="BoxMesh" id="Art0"]
-material = ExtResource("art_chalk")
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
 size = Vector3(0.3, 0.02, 0.22)
+bevel = 0.008
 
 
-[sub_resource type="BoxMesh" id="Art1"]
-material = ExtResource("art_vermilion")
-size = Vector3(0.2, 0.004, 0.02)
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_surfaces_glow_acid")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.26, 0.006, 0.18)
+bevel = 0.002
 
 
-[sub_resource type="BoxMesh" id="Art2"]
-material = ExtResource("art_vermilion")
-size = Vector3(0.15, 0.004, 0.02)
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_dark_glass")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.17, 0.003, 0.016)
+bevel = 0.001
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_dark_glass")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.12, 0.003, 0.016)
+bevel = 0.001
 
 
 [node name="CodeNote" type="StaticBody3D"]
@@ -55,14 +70,22 @@ hold_time = 1.0
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("Replication")
 
-[node name="Writing" type="MeshInstance3D" parent="Mesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.012, -0.06)
+[node name="Glass" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 0)
+cast_shadow = 0
 mesh = SubResource("Art1")
 
-[node name="Writing2" type="MeshInstance3D" parent="Mesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.012, -0.005)
+[node name="Writing" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.016, -0.05)
+cast_shadow = 0
 mesh = SubResource("Art2")
 
+[node name="Writing2" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.016, -0.005)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
 [node name="Writing3" type="MeshInstance3D" parent="Mesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.012, 0.05)
-mesh = SubResource("Art1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.016, 0.04)
+cast_shadow = 0
+mesh = SubResource("Art2")

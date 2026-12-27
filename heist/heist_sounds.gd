@@ -9,7 +9,8 @@ var _tick := 0.0
 var _alarm_for := 0.0
 var _alarm: AudioStreamPlayer3D
 var _siren: AudioStreamPlayer3D
-var _wind: AudioStreamPlayer
+var _rain: AudioStreamPlayer
+var _indoors := 0.0
 
 @onready var heist: Node = get_parent()
 
@@ -22,19 +23,20 @@ func _ready() -> void:
 	# Down the street, past where the police arrive.
 	_siren = Sound.loop(&"siren_loop", level)
 	_siren.position = Vector3(0, 1.5, 24)
-	_wind = Sound.loop_everywhere(&"wind_loop", self)
-	_wind.play()
+	_rain = Sound.loop_everywhere(&"rain_loop", self)
+	_rain.play()
 	heist.i_was_caught.connect(Sound.play.bind(&"caught"))
 	heist.ended.connect(func() -> void: Sound.play(&"win" if heist.result == heist.Result.ESCAPED else &"lose"))
 	heist.restarted.connect(Sound.hush)
 
 
-func _process(delta: float) -> void:
-	if _siren == null:
+func _physics_process(delta: float) -> void:
+	if _rain == null:
 		return
 	var running: bool = Network.in_session and heist.started and not heist.complete
 	var playing: bool = running and heist.is_playing(multiplayer.get_unique_id())
 	_choose_music(playing)
+	_muffle_rain(delta)
 	_ring_alarm(running, delta)
 	if playing:
 		_notice_changes()
@@ -56,6 +58,18 @@ func _choose_music(playing: bool) -> void:
 		Sound.music({"base": 0.9, "tense": 0.9})
 	else:
 		Sound.music({"base": 0.9})
+
+
+## Quieter with a roof over your head.
+func _muffle_rain(delta: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var from := camera.global_position
+	var query := PhysicsRayQueryParameters3D.create(from, from + Vector3.UP * 12.0, 1)
+	var covered := not camera.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+	_indoors = move_toward(_indoors, 1.0 if covered else 0.0, delta * 2.0)
+	_rain.volume_db = Sound.SOUNDS[&"rain_loop"].db - 11.0 * _indoors
 
 
 func _ring_alarm(running: bool, delta: float) -> void:

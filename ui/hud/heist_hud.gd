@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 	visible = not heist.complete and heist.is_playing(multiplayer.get_unique_id())
 	var player := get_tree().get_first_node_in_group("local_player")
 	objective.text = heist.objective()
-	bags.text = "Bags in the ship: %d/%d    %s" % [heist.bags_in_van(), heist.bags_needed(), clock(heist.elapsed)]
+	bags.text = "Bags in the van: %d/%d    %s" % [heist.bags_in_van(), heist.bags_needed(), clock(heist.elapsed)]
 	if visible and player:
 		tips.update(delta, heist, player)
 	else:
@@ -44,7 +44,7 @@ func _process(delta: float) -> void:
 	var is_arrested: bool = player != null and player.is_arrested()
 	caught.visible = _caught_time > 0.0 or is_arrested
 	caught.text = "Arrested! Wait for a teammate to free you." if is_arrested \
-			else "Caught! Back to the ship."
+			else "Caught! Back to the van."
 	if prompt.visible:
 		prompt.text = _prompt_text(player)
 	if player:
@@ -58,7 +58,7 @@ func _process(delta: float) -> void:
 	if carrying.visible:
 		var in_zone: bool = heist.escape_zone.contains(player.global_position)
 		carrying.text = "Carrying %s   %s: %s" % [player.carried_loot().label(), Settings.key_name("drop"),
-				"Load the ship" if in_zone else "Drop"]
+				"Load the van" if in_zone else "Drop"]
 	if progress.visible:
 		progress.value = player.interactor.progress()
 
@@ -92,7 +92,7 @@ func _update_notice() -> void:
 
 func _update_heat() -> void:
 	var heat: Node = heist.heat
-	var color: Color = [Color("dfe6d2"), Settings.warning_color(0.0), Settings.warning_color(1.0)][heat.level]
+	var color: Color = [Color("ede8db"), Settings.warning_color(0.0), Settings.warning_color(1.0)][heat.level]
 	heat_name.text = "Heat: " + heat.NAMES[heat.level]
 	if heist.police.arriving_in >= 0:
 		heat_name.text += "\nPolice in %d s" % heist.police.arriving_in

@@ -205,7 +205,7 @@ func bags_needed() -> int:
 	return clampi(crew + extra_bags, 1, bags_in_level())
 
 
-## Everything worth taking: the safe, the ray gun cabinet and the cases.
+## Everything worth taking: the safe, the gun cabinet and the cases.
 func bags_in_level() -> int:
 	return 2 + get_tree().get_nodes_in_group("loot_cases").size()
 
@@ -226,13 +226,13 @@ func objective() -> String:
 	if not arrested.is_empty():
 		return "Free your arrested teammate out front"
 	if _loot_escaped():
-		return "Everyone to the mint landing pad: %d/%d there" % [_players_escaped(), _crew().size()]
+		return "Everyone to the green loading pad: %d/%d there" % [_players_escaped(), _crew().size()]
 	if not safe.open and not safe.taken:
 		return "Get into the safe" if not code_known else "Get into the safe (you have the code)"
 	if not _safe_loot_escaped():
-		return "Take the loot from the safe to the ship"
+		return "Take the loot from the safe to the van"
 	var missing := bags_needed() - bags_in_van()
-	return "Get %d more %s to the ship" % [missing, "bag" if missing == 1 else "bags"]
+	return "Get %d more %s to the van" % [missing, "bag" if missing == 1 else "bags"]
 
 
 func _reset() -> void:
@@ -391,7 +391,7 @@ func _everyone_escaped() -> bool:
 	return _loot_escaped() and _players_escaped() == _crew().size()
 
 
-## Enough bags are in the ship, and one of them is from the safe.
+## Enough bags are in the van, and one of them is from the safe.
 func _loot_escaped() -> bool:
 	return bags_in_van() >= bags_needed() and _safe_loot_escaped()
 

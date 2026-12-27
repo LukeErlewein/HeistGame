@@ -1,31 +1,36 @@
-# Art style: cheap ink on a far-off moon
+# Art style: cyberpunk, in amber, acid green and hot red
 
-The game should look like a badly printed poster from a moon colony: eight flat inks, shade carved in black lines, wobbly outlines, and colour that sits a little off its lines. People are painted wooden pegs. Machines are brass, tin and bolts.
+A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty amber lamps, acid green screens and hot red signs. Ozmo's is a rude junk shop full of second-hand limbs.
 
-**Never:** neon glow, purple-to-blue gradients, holograms, chrome, rounded glassy panels, standard sci-fi fonts, realistic textures.
+**Never:** pink, purple or cyan, clean white sci-fi rooms, standard sci-fi fonts.
 
-## The eight inks
+| Color | Means |
+|---|---|
+| Amber | Lamps, trims, things you can open or carry |
+| Acid green | Screens, the loading pad, hacking, "open" |
+| Hot red | Danger, locks, guards' eyes, cameras |
+| Cold white | Work lights and glass cases |
 
-| Ink | Hex | Used for |
-|---|---|---|
-| Pine | 2f6b5e | Road, guards, metal, the safe |
-| Mint | 8fc0a0 | Ground floor, landing pad, player 3 |
-| Sulfur | e8d95b | Lamps, signs, the ship, player 1 |
-| Mustard | d08a1d | Upstairs floor, brass, extra loot bags |
-| Salmon | f08a78 | Walls, far rocks |
-| Vermilion | de3a22 | Danger, counters, the alarm, player 2 |
-| Chalk | dfe6d2 | Paper, trim, police, the safe's loot bag |
-| Plum | 7a3f68 | Moon dust, player 4 |
+**Crew** wear leather and metal plates. The lights on their clothes and their name are in their own color: amber, green, white or red. Each role wears its own gear, so you can tell roles apart by shape: headphones and a tool roll (Safecracker), aerial and back screen (Hacker), hood and mantle (Ghost), shoulder plates (Muscle). **Guards** are chrome androids with one red eye. **Police** are black ones with lights on their heads.
 
-Black (14211f) is for lines and shade. The inks are materials in `assets/materials/`. Those ending in `_lamp` ignore light and shade: use them for things that glow. For a new thing, drag an ink on. Don't make new colours: the print turns everything into the nearest ink anyway.
+## Making new things
 
-## How it is made
-
-- `art/print.tscn` is the print effect. It sits in `main.tscn` and covers the whole picture. Its settings are at the top of `art/print.gdshader`: `hatch_density`, `slip` (how far colour is off its lines), `wobble`, `lit` (raise it for more shade), `darkest`.
-- `art/lathe_mesh.gd` (`LatheMesh`) turns an outline into a round shape, like a chess piece. Pick it as a mesh in the Inspector and edit `profile`: each point is a width and a height, bottom first.
-- `art/sky.gdshader` draws the stars and the ringed planet.
-- `assets/fonts/make_font.py` draws both fonts from pen strokes: Ozmo Text for reading, Ozmo Poster for signs. Edit a letter, then run `python assets/fonts/make_font.py`.
+- `assets/surfaces/` holds the materials: drag one onto a mesh. `glow_` ones shine. `parts_`, `armor`, `canvas` and `police_shell` are for things that move. The rest are for things that stay put, because their texture is fixed to the world.
+- `characters/bevel_box.gd` (`BevelBox`) is a box with soft edges that catch the light. Pick it as a mesh.
+- `characters/character_rig.gd` (`CharacterRig`) is a dressed, animated body. Call `move(speed)` every frame and `play_once("Interact")` for actions. To hang something on it, add it as a child with `bone` in its metadata, placed as if the body stood in a T-pose facing +Z.
+- `characters/tailor.gd` cuts the jackets, plates and visors out of the bodies. Change its `PIECES` list, run Godot with `--headless --path . -s characters/tailor.gd`, and reopen the project.
+- `art/shaders/` holds the wet road, the far buildings and the screens.
+- `assets/fonts/make_font.py` draws both fonts. Edit a letter, then run `python assets/fonts/make_font.py`.
 - `ui/theme.tres` styles every menu. HUD text uses its `HudLabel` type, titles use `TitleLabel`.
-- `levels/pawn_shop/dressing.tscn` holds everything in the level that is only for looks. Nothing in it is needed by the rules. A few big things have a `Solid` child so players can't walk through them.
+- `levels/pawn_shop/dressing.tscn` holds everything in the level that is only for looks, and the lamps. After adding something solid, bake the navigation again (see `CLAUDE.md`).
 
-Each role wears its own thing on its helmet (`Head/Visor/RoleGear` in `player.tscn`), so teammates can tell roles apart by shape as well as by name.
+**Lights that cast shadows are the expensive part.** Give a light shadows only when they will be noticed, and turn off Cast Shadow on small things.
+
+`levels/look_test/look_test.tscn` is the small scene where this style was tried out. Open it and press F6 to walk around in third person. It is not part of the game.
+
+## Where the free art comes from
+
+All of it is CC0: free to use, change and sell, with no credit required.
+
+- Bodies, hair and animations: Quaternius, *Universal Base Characters* and *Universal Animation Library* 1 and 2 (quaternius.com).
+- Surface photos: ambientCG (ambientcg.com): Asphalt025C, Concrete042C, CorrugatedSteel007A, Leather026, Metal050C, MetalPlates003, MetalPlates013, Rubber004, Tiles133D.

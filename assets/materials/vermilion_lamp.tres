@@ -1,6 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3]
-
-[resource]
-resource_name = "vermilion_lamp"
-shading_mode = 0
-albedo_color = Color(0.8706, 0.2275, 0.1333, 1)

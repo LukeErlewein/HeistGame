@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## result to everyone else. Other people's players just glide to what arrives.
 
 const COLORS: Array[Color] = [
-	Color("e8d95b"), Color("de3a22"), Color("8fc0a0"), Color("7a3f68"),
+	Color("ff8c1f"), Color("6dff2e"), Color("e6f0ff"), Color("ff3a22"),
 ]
 const STAND_HEIGHT := 1.8
 const CROUCH_HEIGHT := 1.1
@@ -41,6 +41,8 @@ var _spawn_position := Vector3.ZERO
 var _spawn_yaw := 0.0
 var _capsule: CapsuleShape3D
 var _last_position := Vector3.ZERO
+var _shown_speed := 0.0
+var _real_speed := 0.0
 var _ground_speed := 0.0
 var _falling := false
 var _step_time := 0.0
@@ -55,6 +57,7 @@ var _sprint_on := false
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
 @onready var body: Node3D = $Body
+@onready var rig: CharacterRig = $Body/Rig
 @onready var collider: CollisionShape3D = $Collider
 @onready var interactor: Node = $Interactor
 @onready var heist: Node = get_tree().get_first_node_in_group("heist")
@@ -64,6 +67,7 @@ var _sprint_on := false
 func _enter_tree() -> void:
 	# The node is named after its owner's network id.
 	set_multiplayer_authority(name.to_int())
+	$Body/Rig.kind = CharacterRig.Kind.FEMALE if slot % 2 else CharacterRig.Kind.MALE
 	net_position = position
 	net_yaw = rotation.y
 	_spawn_position = position
@@ -76,12 +80,7 @@ func _ready() -> void:
 	_capsule = collider.shape.duplicate()
 	collider.shape = _capsule
 
-	var material := StandardMaterial3D.new()
-	material.albedo_color = COLORS[slot % COLORS.size()]
-	material.roughness = 1.0
-	material.metallic_specular = 0.0
-	$Body/Torso.material_override = material
-	$Head/Visor/Helmet.material_override = material
+	_dress()
 
 	# Teammates use this to free an arrested player.
 	interactable.condition = func(rescuer: Node3D, _option: StringName) -> bool:
@@ -97,7 +96,7 @@ func _ready() -> void:
 		add_to_group("local_player")
 		camera.make_current()
 		body.hide()
-		$Head/Visor.hide()
+		body.process_mode = Node.PROCESS_MODE_DISABLED
 		$NameTag.hide()
 
 
@@ -188,7 +187,7 @@ func _physics_process(delta: float) -> void:
 	_update_height(delta)
 	_make_sounds(delta)
 	$NameTag.text = "Player %d\n%s" % [slot + 1, role().display_name]
-	_show_role_gear()
+	_animate(delta)
 	if multiplayer.is_server():
 		_make_noise(delta)
 
@@ -268,6 +267,7 @@ func _make_sounds(delta: float) -> void:
 
 	var moved := position - _walked_from
 	_walked_from = position
+	_real_speed = minf(Vector2(moved.x, moved.z).length() / delta, 9.0)
 	if moved.length() > 0.5:
 		return  # Teleported, for example back to spawn.
 	if moved.y / delta < -2.5:
@@ -314,15 +314,38 @@ func _update_height(delta: float) -> void:
 		_capsule.height = height
 		collider.position.y = height / 2.0
 	head.position.y = move_toward(head.position.y, height - EYE_OFFSET, 5.0 * delta)
-	body.scale.y = height / STAND_HEIGHT
 
 
-## Each role wears something of its own on its helmet.
-func _show_role_gear() -> void:
+## The lights on a player's clothes and the tint of their jacket show who it is.
+func _dress() -> void:
+	var color := COLORS[slot % COLORS.size()]
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = color.darkened(0.8)
+	glow.emission_enabled = true
+	glow.emission = color
+	glow.emission_energy_multiplier = 2.2
+	rig.recolor(["visor_light", "chest_light", "back_light"], glow)
+	var jacket: StandardMaterial3D = load("res://assets/surfaces/jacket.tres").duplicate()
+	jacket.albedo_color = Color(1.5, 1.4, 1.3).lerp(color * 2.2, 0.35)
+	rig.recolor(["jacket", "collar"], jacket)
+	$NameTag.modulate = color.lightened(0.4)
+
+
+## What others see of this player. Works from how far they really moved.
+func _animate(delta: float) -> void:
+	if is_multiplayer_authority():
+		return
+	# Each role wears gear of its own, named after the role.
 	var id := String(role_id())
-	for gear in $Head/Visor/RoleGear.get_children():
-		gear.visible = gear.name == id
-	$Body/MusclePads.visible = id == "muscle"
+	for gear in rig.extras:
+		rig.extras[gear].visible = id != "" and String(gear).begins_with(id + "_")
+	_shown_speed = lerpf(_shown_speed, _real_speed, 1.0 - exp(-12.0 * delta))
+	var idle := &"Idle"
+	if is_arrested():
+		idle = &"Crouch_Idle"
+	elif net_working > 0:
+		idle = &"Push" if net_working == 2 else &"Fixing_Kneeling"
+	rig.move(_shown_speed, crouching and net_working == 0, false, idle)
 
 
 func _has_room_to_stand() -> bool:

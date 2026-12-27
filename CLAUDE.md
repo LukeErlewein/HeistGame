@@ -10,8 +10,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - One prototype step at a time (list in `docs/design.md`). Agree on a short plan before building a step.
 - Each step must work in multiplayer, including for someone who joins late.
 - Keep a scene and its script together in its feature folder.
-- Follow `docs/art-style.md`: eight inks, lathe-turned shapes, our own fonts. No generic neon sci-fi. Ask before adding plugins or outside assets.
-- The game is moving to the cyberpunk look in `levels/look_test/`: see `docs/look-test.md`. It is approved, and new work uses it. The current shop and menus keep the print style until they are rebuilt.
+- Follow `docs/art-style.md`: wet cyberpunk city, dark steel, and light in amber, acid green and hot red. No pink, purple or cyan. Our own fonts. Ask before adding plugins or outside assets.
 - Run the game and check for errors before saying something works. Say what couldn't be tested.
 - Say when to close or reload Godot before changing files it has open. The editor can overwrite outside changes to open scenes and `project.godot`.
 - Commit after each working step.
@@ -54,7 +53,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 ## Settings and sound
 
 - `autoload/settings.gd` (`Settings`): per-computer choices, saved in `user://settings.cfg`. Add a line to `PAGES` and the screen builds the control. Read with `get_value()`, react to `changed`, or handle it in `_apply()`.
-- It applies shadows, effects and brightness to lights and WorldEnvironments as they enter the tree. The print effect is in the group `print_effect`.
+- It applies shadows, effects and brightness to lights and WorldEnvironments as they enter the tree. Rain and steam are in the group `weather`, which Plain picture hides.
 - Launch with `-- --settings=user://other.cfg` to give a test window its own settings.
 - `autoload/sound.gd` (`Sound`): `play("id")`, `play_at("id", position)`, `loop("id", parent)`. Every sound is in `SOUNDS` with its volume, range, bus and caption. Give anything that matters a caption.
 - Sounds are never sent over the network. Play them where synced state changes (a setter), so every machine makes its own. `Sound.hush()` mutes the level while state is being put in place, such as for late joiners.
@@ -89,8 +88,10 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 
 - `levels/pawn_shop/pawn_shop.tscn` is built from CSG boxes. Under `Building`, nodes named `Hole...` cut the doorways.
 - `Markers` holds labels too, some with the same names as props.
-- `dressing.tscn` is only for looks. Its few `Solid` bodies are outside the guard's routes. The ship is dressing around the `VanBody` and `VanHood` colliders.
-- Code relies on these model nodes: player `Body/Torso`, `Body/MusclePads`, `Head/Visor/Helmet`, `Head/Visor/RoleGear`; guard `Body` and `Cap`.
+- `dressing.tscn` is only for looks. Its few `Solid` bodies are outside the guard's routes. The van is dressing around the `VanBody` and `VanHood` colliders.
+- Room lights hang in `dressing.tscn` next to the lamp they come from. Only some cast shadows: those are the expensive ones.
+- People are a `CharacterRig` at `Body/Rig` in the player and guard scenes. A child of the rig with `bone` in its metadata is worn on that bone. Player gear named `<role id>_...` shows only for that role.
+- Bodies are only for show: animations follow how far someone really moved, so nothing about them is synced.
 
 ## Running it
 

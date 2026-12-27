@@ -88,10 +88,10 @@ anchor_right = 0.5
 grow_horizontal = 2
 anchor_bottom = 0.3
 offset_bottom = 40.0
-theme_override_colors/font_color = Color(0.94, 0.34, 0.24, 1)
+theme_override_colors/font_color = Color(1, 0.27, 0.16, 1)
 theme_type_variation = &"HudLabel"
 theme_override_font_sizes/font_size = 28
-text = "Caught! Back to the ship."
+text = "Caught! Back to the van."
 horizontal_alignment = 1
 
 [node name="HeatBar" type="ProgressBar" parent="."]

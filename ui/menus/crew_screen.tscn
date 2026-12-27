@@ -80,7 +80,7 @@ theme_override_constants/separation = 8
 [node name="CrewInfo" type="Label" parent="Center/Panel/Margin/Row/Column"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.16, 0.08, 1)
+theme_override_colors/font_color = Color(1, 0.62, 0.2, 1)
 theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1
 autowrap_mode = 3

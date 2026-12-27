@@ -1,6 +1,6 @@
 # Heist Game prototype
 
-A pawn shop on a moon that up to four people can rob together. Open the safe, fill the ship with loot, and get everyone out past a guard, cameras and the police. A heist is meant to last about five minutes.
+A pawn shop in a rainy cyberpunk city that up to four people can rob together. Open the safe, fill the van with loot, and get everyone out past a guard, cameras and the police. A heist is meant to last about five minutes.
 
 **New here? Read [how to play](docs/how-to-play.md).** The game also has a briefing, hints, and a help screen on F1.
 
@@ -45,7 +45,7 @@ Files are grouped by feature, so a scene and its script live in the same folder.
 
 | Folder | What goes in it |
 |---|---|
-| `art/` | The print effect, sky and lathe shapes. See `docs/art-style.md` |
+| `art/` | Shaders for the wet road, far buildings and screens. See `docs/art-style.md` |
 | `main/` | The starting scene: menus and player spawning |
 | `autoload/` | Scripts that are always loaded: `network.gd` for joining, `settings.gd` for settings, `sound.gd` for audio |
 | `player/` | Movement, camera and syncing shared by every role |

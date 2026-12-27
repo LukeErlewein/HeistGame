@@ -4,13 +4,17 @@
 [ext_resource type="Script" path="res://player/interactor.gd" id="2_inter"]
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="3_use"]
 [ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
-[ext_resource type="Material" path="res://assets/materials/sulfur.tres" id="art_sulfur"]
-[ext_resource type="Script" path="res://art/lathe_mesh.gd" id="art_lathe_mesh"]
-[ext_resource type="Material" path="res://assets/materials/black.tres" id="art_black"]
-[ext_resource type="Material" path="res://assets/materials/chalk.tres" id="art_chalk"]
-[ext_resource type="Material" path="res://assets/materials/plum.tres" id="art_plum"]
-[ext_resource type="Material" path="res://assets/materials/mustard.tres" id="art_mustard"]
-[ext_resource type="Material" path="res://assets/materials/vermilion.tres" id="art_vermilion"]
+[ext_resource type="Script" path="res://characters/character_rig.gd" id="art_characters_character_rig"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="art_surfaces_glow_amber"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/boots.tres" id="art_surfaces_boots"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_acid.tres" id="art_surfaces_glow_acid"]
+[ext_resource type="Shader" path="res://art/shaders/screen.gdshader" id="art_shaders_screen"]
+[ext_resource type="Material" path="res://assets/surfaces/suit.tres" id="art_surfaces_suit"]
+[ext_resource type="Material" path="res://assets/surfaces/canvas.tres" id="art_surfaces_canvas"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
 
 [sub_resource type="Resource" id="Option0"]
 script = ExtResource("opt")
@@ -48,149 +52,170 @@ properties/4/path = NodePath(".:net_working")
 properties/4/spawn = true
 properties/4/replication_mode = 2
 
-[sub_resource type="PrimitiveMesh" id="Art0"]
-material = ExtResource("art_sulfur")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.2, 0.14, 0.29, 0.2, 0.3, 0.27, 0.23, 0.62, 0.21, 0.72, 0.25, 0.98, 0.23, 1.14, 0.12, 1.27)
-sides = 18
-stretch = Vector2(1, 0.82)
+[sub_resource type="CylinderMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_dark")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.045
+radial_segments = 32
 
 
-[sub_resource type="PrimitiveMesh" id="Art1"]
-material = ExtResource("art_black")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.05, -0.11, 0.15, -0.09, 0.18, 0, 0.14, 0.08, 0.05, 0.1)
-sides = 14
-stretch = Vector2(1, 0.55)
+[sub_resource type="CylinderMesh" id="Art1"]
+material = ExtResource("art_surfaces_glow_amber")
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.006
+radial_segments = 32
 
 
 [sub_resource type="PrimitiveMesh" id="Art2"]
-material = ExtResource("art_black")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.09, 0, 0.12, 0.03, 0.1, 0.12, 0.07, 0.18, 0.07, 0.24)
-sides = 12
-stretch = Vector2(1, 1.25)
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.09, 0.018, 0.04)
+bevel = 0.006
 
 
 [sub_resource type="PrimitiveMesh" id="Art3"]
-material = ExtResource("art_black")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.225, 0, 0.24, 0.02, 0.24, 0.07, 0.225, 0.09)
-sides = 18
-stretch = Vector2(1, 0.84)
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.1, 0.018, 0.04)
+bevel = 0.006
 
 
-[sub_resource type="BoxMesh" id="Art4"]
-material = ExtResource("art_sulfur")
-size = Vector3(0.09, 0.08, 0.03)
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.34, 0.16, 0.1)
+bevel = 0.035
 
 
-[sub_resource type="PrimitiveMesh" id="Art5"]
-material = ExtResource("art_chalk")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.028, 0, 0.02, 0.02)
-sides = 8
+[sub_resource type="CylinderMesh" id="Art5"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.12
+radial_segments = 10
 
 
 [sub_resource type="PrimitiveMesh" id="Art6"]
-material = ExtResource("art_chalk")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.16, 0, 0.21, 0.05, 0.2, 0.11, 0.13, 0.15)
-sides = 18
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.03, 0.08, 0.09)
+bevel = 0.01
 
 
-[sub_resource type="PrimitiveMesh" id="Art7"]
-material = ExtResource("art_chalk")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.05, -0.5, 0.075, -0.46, 0.085, -0.2, 0.075, 0, 0.03, 0.05)
-sides = 10
+[sub_resource type="CylinderMesh" id="Art7"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.005
+bottom_radius = 0.005
+height = 0.26
+radial_segments = 8
 
 
 [sub_resource type="PrimitiveMesh" id="Art8"]
-material = ExtResource("art_black")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.03, -0.09, 0.075, -0.05, 0.075, 0.03, 0.05, 0.06)
-sides = 10
+material = ExtResource("art_surfaces_glow_acid")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.02, 0.02, 0.02)
+bevel = 0.005
 
 
-[sub_resource type="BoxMesh" id="Art9"]
-material = ExtResource("art_plum")
-size = Vector3(0.3, 0.4, 0.16)
+[sub_resource type="PrimitiveMesh" id="Art9"]
+material = ExtResource("art_surfaces_glow_acid")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.075, 0.05, 0.012)
+bevel = 0.004
 
 
 [sub_resource type="PrimitiveMesh" id="Art10"]
-material = ExtResource("art_mustard")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.05, 0, 0.075, 0.05, 0.075, 0.3, 0.03, 0.37)
-sides = 10
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.32, 0.36, 0.1)
+bevel = 0.025
 
 
-[sub_resource type="PrimitiveMesh" id="Art11"]
-material = ExtResource("art_sulfur")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.13, -0.25, 0.2, -0.2, 0.245, -0.07, 0.24, 0.04, 0.18, 0.14, 0.09, 0.19, 0.05, 0.2)
-sides = 18
+[sub_resource type="ShaderMaterial" id="Art11"]
+render_priority = 0
+shader = ExtResource("art_shaders_screen")
+shader_parameter/seed = 6
+shader_parameter/grid = Vector2(14, 9)
 
 
-[sub_resource type="PrimitiveMesh" id="Art12"]
-material = ExtResource("art_black")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.05, 0.19, 0.04, 0.24, 0.06, 0.27, 0.03, 0.31)
-sides = 10
+[sub_resource type="QuadMesh" id="Art12"]
+material = SubResource("Art11")
+size = Vector2(0.22, 0.17)
 
 
-[sub_resource type="BoxMesh" id="Art13"]
-material = ExtResource("art_chalk")
-size = Vector3(0.05, 0.018, 0.01)
+[sub_resource type="SphereMesh" id="Art13"]
+material = ExtResource("art_surfaces_suit")
+radius = 0.14
+height = 0.28
+radial_segments = 24
+rings = 12
 
 
-[sub_resource type="PrimitiveMesh" id="Art14"]
-material = ExtResource("art_vermilion")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.09, 0, 0.1, 0.03, 0.06, 0.09)
-sides = 12
+[sub_resource type="CylinderMesh" id="Art14"]
+material = ExtResource("art_surfaces_canvas")
+top_radius = 0.1
+bottom_radius = 0.265
+height = 0.2
+radial_segments = 28
 
 
 [sub_resource type="PrimitiveMesh" id="Art15"]
-material = ExtResource("art_mustard")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.015, 0, 0.02, 0.16, 0.09, 0.27, 0.07, 0.275)
-sides = 12
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.06, 0.05, 0.02)
+bevel = 0.008
 
 
 [sub_resource type="PrimitiveMesh" id="Art16"]
-material = ExtResource("art_black")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.014, 0, 0.014, 0.3)
-sides = 6
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.06, 0.34, 0.03)
+bevel = 0.012
 
 
 [sub_resource type="PrimitiveMesh" id="Art17"]
-material = ExtResource("art_mustard")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.02, 0, 0.1, 0.03, 0.15, 0.09, 0.13, 0.09)
-sides = 14
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.03, 0.12, 0.025)
+bevel = 0.008
 
 
 [sub_resource type="PrimitiveMesh" id="Art18"]
-material = ExtResource("art_black")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.255, -0.16, 0.27, -0.04, 0.24, 0.1, 0.12, 0.27, 0.02, 0.5)
-sides = 14
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.2, 0.13, 0.24)
+bevel = 0.04
 
 
 [sub_resource type="PrimitiveMesh" id="Art19"]
-material = ExtResource("art_vermilion")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.18, 0, 0.21, 0.03, 0.12, 0.09, 0.12, 0.13)
-sides = 8
+material = ExtResource("art_surfaces_glow_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.205, 0.025, 0.245)
+bevel = 0.008
 
 
 [sub_resource type="PrimitiveMesh" id="Art20"]
-material = ExtResource("art_vermilion")
-script = ExtResource("art_lathe_mesh")
-profile = PackedVector2Array(0.17, -0.06, 0.18, 0, 0.12, 0.09, 0.04, 0.12)
-sides = 8
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.12, 0.42, 0.08)
+bevel = 0.02
+
+
+[sub_resource type="CylinderMesh" id="Art21"]
+material = ExtResource("art_surfaces_parts_dark")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.36
+radial_segments = 12
+
+
+[sub_resource type="PrimitiveMesh" id="Art22"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.3, 0.07, 0.12)
+bevel = 0.025
 
 
 [node name="Player" type="CharacterBody3D" unique_id=1760422640 groups=["players"]]
@@ -206,18 +231,11 @@ shape = SubResource("CapsuleShape3D_g2els")
 
 [node name="Body" type="Node3D" parent="." unique_id=1972843050]
 
-[node name="Torso" type="MeshInstance3D" parent="Body" unique_id=2069680819]
-mesh = SubResource("Art0")
-
 [node name="Head" type="Node3D" parent="." unique_id=402901041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
 [node name="Camera" type="Camera3D" parent="Head" unique_id=1404107964]
 fov = 80.0
-
-[node name="Visor" type="MeshInstance3D" parent="Head" unique_id=1875734274]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.2)
-mesh = SubResource("Art1")
 
 [node name="Interactor" type="Node" parent="."]
 script = ExtResource("2_inter")
@@ -240,119 +258,195 @@ outline_size = 14
 replication_interval = 0.033333
 replication_config = SubResource("SceneReplicationConfig_tuyoq")
 
-[node name="Boot" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0, -0.03)
+[node name="Rig" type="Node3D" parent="Body"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 0, 0)
+script = ExtResource("art_characters_character_rig")
+kind = 0
+
+[node name="safecracker_ears" type="Node3D" parent="Body/Rig"]
+metadata/bone = "Head"
+
+[node name="Cup" type="MeshInstance3D" parent="Body/Rig/safecracker_ears"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.105, 1.69, 0)
+cast_shadow = 0
+mesh = SubResource("Art0")
+
+[node name="CupRing" type="MeshInstance3D" parent="Body/Rig/safecracker_ears"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.13, 1.69, 0)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Band" type="MeshInstance3D" parent="Body/Rig/safecracker_ears"]
+transform = Transform3D(0.7431, -0.6691, 0, 0.6691, 0.7431, 0, 0, 0, 1, -0.075, 1.82, 0)
+cast_shadow = 0
 mesh = SubResource("Art2")
 
-[node name="Boot2" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0, -0.03)
+[node name="Cup2" type="MeshInstance3D" parent="Body/Rig/safecracker_ears"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.105, 1.69, 0)
+cast_shadow = 0
+mesh = SubResource("Art0")
+
+[node name="CupRing2" type="MeshInstance3D" parent="Body/Rig/safecracker_ears"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.13, 1.69, 0)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Band2" type="MeshInstance3D" parent="Body/Rig/safecracker_ears"]
+transform = Transform3D(0.7431, 0.6691, 0, -0.6691, 0.7431, 0, 0, 0, 1, 0.075, 1.82, 0)
+cast_shadow = 0
 mesh = SubResource("Art2")
 
-[node name="Belt" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+[node name="Band3" type="MeshInstance3D" parent="Body/Rig/safecracker_ears"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+cast_shadow = 0
 mesh = SubResource("Art3")
 
-[node name="Buckle" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.715, -0.2)
+[node name="safecracker_tools" type="Node3D" parent="Body/Rig"]
+metadata/bone = "spine_03"
+
+[node name="Roll" type="MeshInstance3D" parent="Body/Rig/safecracker_tools"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, -0.2)
+cast_shadow = 0
 mesh = SubResource("Art4")
 
-[node name="Button" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.82, -0.2)
+[node name="Tool" type="MeshInstance3D" parent="Body/Rig/safecracker_tools"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 1.39, -0.2)
+cast_shadow = 0
 mesh = SubResource("Art5")
 
-[node name="Button2" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.94, -0.206)
+[node name="Tool2" type="MeshInstance3D" parent="Body/Rig/safecracker_tools"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 1.39, -0.2)
+cast_shadow = 0
 mesh = SubResource("Art5")
 
-[node name="Button3" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 1.06, -0.212)
+[node name="Tool3" type="MeshInstance3D" parent="Body/Rig/safecracker_tools"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.39, -0.2)
+cast_shadow = 0
 mesh = SubResource("Art5")
 
-[node name="Collar" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+[node name="Tool4" type="MeshInstance3D" parent="Body/Rig/safecracker_tools"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.39, -0.2)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Tool5" type="MeshInstance3D" parent="Body/Rig/safecracker_tools"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.39, -0.2)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="hacker_aerial" type="Node3D" parent="Body/Rig"]
+metadata/bone = "Head"
+
+[node name="Box" type="MeshInstance3D" parent="Body/Rig/hacker_aerial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105, 1.71, -0.01)
+cast_shadow = 0
 mesh = SubResource("Art6")
 
-[node name="Arm" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(0.9877, 0.1564, 0, -0.153, 0.9661, -0.2079, -0.0325, 0.2054, 0.9781, -0.27, 1.12, -0.02)
+[node name="Aerial" type="MeshInstance3D" parent="Body/Rig/hacker_aerial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.112, 1.86, -0.03)
+cast_shadow = 0
 mesh = SubResource("Art7")
 
-[node name="Glove" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.6, -0.12)
+[node name="Tip" type="MeshInstance3D" parent="Body/Rig/hacker_aerial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.112, 1.99, -0.03)
+cast_shadow = 0
 mesh = SubResource("Art8")
 
-[node name="Arm2" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(0.9877, -0.1564, 0, 0.153, 0.9661, -0.2079, 0.0325, 0.2054, 0.9781, 0.27, 1.12, -0.02)
-mesh = SubResource("Art7")
-
-[node name="Glove2" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.6, -0.12)
-mesh = SubResource("Art8")
-
-[node name="Pack" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0.24)
+[node name="Lens" type="MeshInstance3D" parent="Body/Rig/hacker_aerial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045, 1.703, 0.15)
+cast_shadow = 0
 mesh = SubResource("Art9")
 
-[node name="PackTank" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.37)
+[node name="hacker_deck" type="Node3D" parent="Body/Rig"]
+metadata/bone = "spine_03"
+
+[node name="Deck" type="MeshInstance3D" parent="Body/Rig/hacker_deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, -0.2)
+cast_shadow = 0
 mesh = SubResource("Art10")
 
-[node name="Helmet" type="MeshInstance3D" parent="Head/Visor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.2)
-mesh = SubResource("Art11")
+[node name="Turn" type="Node3D" parent="Body/Rig/hacker_deck"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 1.3, -0.257)
 
-[node name="Knob" type="MeshInstance3D" parent="Head/Visor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.2)
+[node name="Screen" type="MeshInstance3D" parent="Body/Rig/hacker_deck/Turn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
 mesh = SubResource("Art12")
 
-[node name="Glint" type="MeshInstance3D" parent="Head/Visor"]
-transform = Transform3D(0.7849, -0.4532, -0.4226, 0.5, 0.866, 0, 0.366, -0.2113, 0.9063, 0.075, 0.035, -0.1)
+[node name="ghost_hood" type="Node3D" parent="Body/Rig"]
+metadata/bone = "Head"
+
+[node name="Hood" type="MeshInstance3D" parent="Body/Rig/ghost_hood"]
+transform = Transform3D(0.92, 0, 0, 0, 1.1151, -0.2121, 0, 0.237, 0.9977, 0, 1.705, -0.045)
 mesh = SubResource("Art13")
 
-[node name="RoleGear" type="Node3D" parent="Head/Visor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.2)
+[node name="ghost_mantle" type="Node3D" parent="Body/Rig"]
+metadata/bone = "spine_03"
 
-[node name="safecracker" type="Node3D" parent="Head/Visor/RoleGear"]
-
-[node name="Ear" type="MeshInstance3D" parent="Head/Visor/RoleGear/safecracker"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.23, -0.03, 0)
+[node name="Mantle" type="MeshInstance3D" parent="Body/Rig/ghost_mantle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.78, 0, 1.47, -0.025)
 mesh = SubResource("Art14")
 
-[node name="Ear2" type="MeshInstance3D" parent="Head/Visor/RoleGear/safecracker"]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.23, -0.03, 0)
-mesh = SubResource("Art14")
-
-[node name="Horn" type="MeshInstance3D" parent="Head/Visor/RoleGear/safecracker"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 0)
+[node name="Clasp" type="MeshInstance3D" parent="Body/Rig/ghost_mantle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, 0.165)
+cast_shadow = 0
 mesh = SubResource("Art15")
 
-[node name="hacker" type="Node3D" parent="Head/Visor/RoleGear"]
-
-[node name="Mast" type="MeshInstance3D" parent="Head/Visor/RoleGear/hacker"]
-transform = Transform3D(0.9781, 0.2079, 0, -0.2079, 0.9781, 0, 0, 0, 1, 0.1, 0.13, 0.03)
+[node name="Sheath" type="MeshInstance3D" parent="Body/Rig/ghost_mantle"]
+transform = Transform3D(0.8829, -0.4695, 0, 0.4695, 0.8829, 0, 0, 0, 1, 0, 1.2, -0.17)
+cast_shadow = 0
 mesh = SubResource("Art16")
 
-[node name="Dish" type="MeshInstance3D" parent="Head/Visor/RoleGear/hacker"]
-transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0.16, 0.42, 0)
+[node name="Knife" type="MeshInstance3D" parent="Body/Rig/ghost_mantle"]
+transform = Transform3D(0.8829, -0.4695, 0, 0.4695, 0.8829, 0, 0, 0, 1, 0.1, 1.39, -0.17)
+cast_shadow = 0
 mesh = SubResource("Art17")
 
-[node name="ghost" type="Node3D" parent="Head/Visor/RoleGear"]
+[node name="muscle_pad_l" type="Node3D" parent="Body/Rig"]
+metadata/bone = "upperarm_l"
 
-[node name="Hood" type="MeshInstance3D" parent="Head/Visor/RoleGear/ghost"]
-transform = Transform3D(1, 0, 0, 0, 0.9703, -0.2419, 0, 0.2419, 0.9703, 0, 0, 0.065)
+[node name="Pad" type="MeshInstance3D" parent="Body/Rig/muscle_pad_l"]
+transform = Transform3D(0.9903, 0.1392, 0, -0.1392, 0.9903, 0, 0, 0, 1, 0.25, 1.5, 0)
+cast_shadow = 0
 mesh = SubResource("Art18")
 
-[node name="muscle" type="Node3D" parent="Head/Visor/RoleGear"]
-
-[node name="Crest" type="MeshInstance3D" parent="Head/Visor/RoleGear/muscle"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+[node name="PadEdge" type="MeshInstance3D" parent="Body/Rig/muscle_pad_l"]
+transform = Transform3D(0.9903, 0.1392, 0, -0.1392, 0.9903, 0, 0, 0, 1, 0.25, 1.5, 0)
+cast_shadow = 0
 mesh = SubResource("Art19")
 
-[node name="MusclePads" type="Node3D" parent="Body"]
+[node name="muscle_pad_r" type="Node3D" parent="Body/Rig"]
+metadata/bone = "upperarm_r"
 
-[node name="Pad" type="MeshInstance3D" parent="Body/MusclePads"]
-transform = Transform3D(0.9511, -0.309, 0, 0.309, 0.9511, 0, 0, 0, 1, -0.27, 1.1, 0)
+[node name="Pad" type="MeshInstance3D" parent="Body/Rig/muscle_pad_r"]
+transform = Transform3D(0.9903, -0.1392, 0, 0.1392, 0.9903, 0, 0, 0, 1, -0.25, 1.5, 0)
+cast_shadow = 0
+mesh = SubResource("Art18")
+
+[node name="PadEdge" type="MeshInstance3D" parent="Body/Rig/muscle_pad_r"]
+transform = Transform3D(0.9903, -0.1392, 0, 0.1392, 0.9903, 0, 0, 0, 1, -0.25, 1.5, 0)
+cast_shadow = 0
+mesh = SubResource("Art19")
+
+[node name="muscle_frame" type="Node3D" parent="Body/Rig"]
+metadata/bone = "spine_03"
+
+[node name="Spine" type="MeshInstance3D" parent="Body/Rig/muscle_frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.19)
+cast_shadow = 0
 mesh = SubResource("Art20")
 
-[node name="Pad2" type="MeshInstance3D" parent="Body/MusclePads"]
-transform = Transform3D(0.9511, 0.309, 0, -0.309, 0.9511, 0, 0, 0, 1, 0.27, 1.1, 0)
-mesh = SubResource("Art20")
+[node name="Piston" type="MeshInstance3D" parent="Body/Rig/muscle_frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 1.3, -0.19)
+cast_shadow = 0
+mesh = SubResource("Art21")
+
+[node name="Piston2" type="MeshInstance3D" parent="Body/Rig/muscle_frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.3, -0.19)
+cast_shadow = 0
+mesh = SubResource("Art21")
+
+[node name="Collar" type="MeshInstance3D" parent="Body/Rig/muscle_frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, -0.1)
+cast_shadow = 0
+mesh = SubResource("Art22")

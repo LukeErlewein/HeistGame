@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://interactables/shutter/shutter.gd" id="1"]
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
 [ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
-[ext_resource type="Material" path="res://assets/materials/vermilion.tres" id="art_vermilion"]
-[ext_resource type="Material" path="res://assets/materials/sulfur.tres" id="art_sulfur"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+[ext_resource type="FontFile" path="res://assets/fonts/ozmo_text.ttf" id="art_fonts_ozmo_text"]
 
 [sub_resource type="Resource" id="Option0"]
 script = ExtResource("opt")
@@ -34,19 +37,25 @@ properties/1/path = NodePath(".:broken")
 properties/1/spawn = true
 properties/1/replication_mode = 2
 
-[sub_resource type="BoxMesh" id="Art0"]
-material = ExtResource("art_vermilion")
-size = Vector3(1.2, 2.24, 0.06)
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(1.2, 2.24, 0.04)
+bevel = 0.01
 
 
-[sub_resource type="BoxMesh" id="Art1"]
-material = ExtResource("art_sulfur")
-size = Vector3(1.2, 0.14, 0.05)
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(1.19, 0.18, 0.085)
+bevel = 0.03
 
 
-[sub_resource type="BoxMesh" id="Art2"]
-material = ExtResource("art_vermilion")
-size = Vector3(1.2, 0.14, 0.05)
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_glow_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(1.16, 0.05, 0.012)
+bevel = 0.004
 
 
 [node name="Shutter" type="StaticBody3D"]
@@ -70,65 +79,77 @@ end_position = Vector3(0, -1.05, -0.7)
 replication_config = SubResource("Replication")
 
 [node name="Slat" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.98, -0.035)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.02, 0)
 mesh = SubResource("Art1")
 
 [node name="Slat2" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.98, 0.035)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.816, 0)
 mesh = SubResource("Art1")
 
 [node name="Slat3" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, -0.035)
-mesh = SubResource("Art2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.612, 0)
+mesh = SubResource("Art1")
 
 [node name="Slat4" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0.035)
-mesh = SubResource("Art2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.408, 0)
+mesh = SubResource("Art1")
 
 [node name="Slat5" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, -0.035)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.204, 0)
 mesh = SubResource("Art1")
 
 [node name="Slat6" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0.035)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("Art1")
 
 [node name="Slat7" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, -0.035)
-mesh = SubResource("Art2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.204, 0)
+mesh = SubResource("Art1")
 
 [node name="Slat8" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 0.035)
-mesh = SubResource("Art2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.408, 0)
+mesh = SubResource("Art1")
 
 [node name="Slat9" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.035)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.612, 0)
 mesh = SubResource("Art1")
 
 [node name="Slat10" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0.035)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.816, 0)
 mesh = SubResource("Art1")
 
 [node name="Slat11" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -0.035)
-mesh = SubResource("Art2")
-
-[node name="Slat12" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.035)
-mesh = SubResource("Art2")
-
-[node name="Slat13" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.035)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
 mesh = SubResource("Art1")
 
-[node name="Slat14" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.035)
-mesh = SubResource("Art1")
-
-[node name="Slat15" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, -0.035)
+[node name="Hazard" type="MeshInstance3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.05, -0.05)
+cast_shadow = 0
 mesh = SubResource("Art2")
 
-[node name="Slat16" type="MeshInstance3D" parent="Panel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0.035)
+[node name="Words" type="Label3D" parent="Panel"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 0.2, -0.052)
+pixel_size = 0.00144
+alpha_cut = 1
+modulate = Color(0.5, 0.05, 0.03, 1)
+text = "LOCKDOWN"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0
+
+[node name="Hazard2" type="MeshInstance3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.05, 0.05)
+cast_shadow = 0
 mesh = SubResource("Art2")
+
+[node name="Words2" type="Label3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.052)
+pixel_size = 0.00144
+alpha_cut = 1
+modulate = Color(0.5, 0.05, 0.03, 1)
+text = "LOCKDOWN"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0

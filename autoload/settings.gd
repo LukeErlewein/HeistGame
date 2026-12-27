@@ -41,7 +41,7 @@ const PAGES := {
 		{"id": "shadows", "name": "Shadows", "choices": ["Off", "Low", "Medium", "High", "Very high"], "default": 3},
 		{"id": "anti_aliasing", "name": "Smooth edges", "choices": ["Off", "Fast (FXAA)", "2x MSAA", "4x MSAA"], "default": 0},
 		{"id": "effects", "name": "Glow, reflections and fog", "choices": ["Off", "Some", "All"], "default": 2,
-				"about": "Only the cyberpunk test scene has these so far."},
+				"about": "Turn this down first if the game is slow."},
 		{"id": "vsync", "name": "V-Sync", "default": true, "about": "Stops the picture tearing. Adds a little delay."},
 		{"id": "frame_cap", "name": "Frame rate limit", "choices": ["30", "60", "90", "120", "144", "240", "None"], "default": 6},
 		{"id": "field_of_view", "name": "Field of view", "from": 60, "to": 110, "step": 1, "unit": "°", "default": 80},
@@ -74,7 +74,7 @@ const PAGES := {
 		{"id": "meter_colors", "name": "Warning colors", "choices": ["Yellow and red", "Blue and orange"], "default": 0,
 				"about": "Blue and orange are easier to tell apart if you are color-blind."},
 		{"id": "clear_picture", "name": "Plain picture", "default": false,
-				"about": "Turns off the hatching, wobble and specks of the print look."},
+				"about": "Turns off rain, fog and glow, so things are easier to make out."},
 		{"id": "reduce_flashing", "name": "Fewer flashes", "default": false, "about": "Steady alarm lights and softer explosions."},
 		{"id": "hints", "name": "Show hints", "default": true},
 		{"id": "hint_time", "name": "Hints stay for", "from": 5, "to": 30, "step": 1, "unit": " s", "default": 9},
@@ -166,7 +166,7 @@ func reset_page(page: String) -> void:
 
 ## Yellow then red, or blue then orange. `level` goes from 0 to 1.
 func warning_color(level: float) -> Color:
-	var colors: Array = [Color("e8d95b"), Color("f0563c")] if _values.meter_colors == 0 \
+	var colors: Array = [Color("ffb04a"), Color("ff4a30")] if _values.meter_colors == 0 \
 			else [Color("6cc5ff"), Color("ff8a1f")]
 	return colors[0].lerp(colors[1], level)
 
@@ -323,7 +323,9 @@ func _apply(id: String) -> void:
 			for node in root.find_children("*", "WorldEnvironment", true, false):
 				_set_up_environment(node)
 		"clear_picture":
-			get_tree().set_group("print_effect", "visible", not value)
+			get_tree().set_group("weather", "visible", not value)
+			for node in root.find_children("*", "WorldEnvironment", true, false):
+				_set_up_environment(node)
 		"show_fps":
 			_show_fps(value)
 		"volume_master", "mute_in_background":
@@ -383,7 +385,7 @@ func _on_node_added(node: Node) -> void:
 		_set_up_light(node)
 	elif node is WorldEnvironment:
 		_set_up_environment(node)
-	elif node.is_in_group("print_effect"):
+	elif node.is_in_group("weather"):
 		node.visible = not _values.clear_picture
 
 
@@ -407,7 +409,8 @@ func _set_up_environment(world: WorldEnvironment) -> void:
 	for effect: String in original:
 		if effect != "adjustment_brightness":
 			var needed := 2 if effect in ["ssr_enabled", "ssil_enabled", "volumetric_fog_enabled"] else 1
-			air.set(effect, original[effect] and _values.effects >= needed)
+			var blurs := effect in ["glow_enabled", "volumetric_fog_enabled"]
+			air.set(effect, original[effect] and _values.effects >= needed and not (blurs and _values.clear_picture))
 	air.adjustment_brightness = original.adjustment_brightness * _values.brightness / 100.0
 	if _values.brightness != 100:
 		air.adjustment_enabled = true

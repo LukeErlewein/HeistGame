@@ -16,12 +16,13 @@ func _ready() -> void:
 	light.material_override = StandardMaterial3D.new()
 	light.material_override.albedo_color = Color.BLACK
 	light.material_override.emission_enabled = true
+	light.material_override.emission_energy_multiplier = 2.2
 	interactable.condition = _can_use
 	interactable.interacted.connect(_on_interacted)
 
 
 func _process(_delta: float) -> void:
-	light.material_override.emission = Color(1, 0.02, 0.01) if shutter.closed else Color(0.27, 0.53, 0.35)
+	light.material_override.emission = Color(1, 0.12, 0.05) if shutter.closed else Color(0.42, 1, 0.12)
 
 
 func _can_use(_player: Node3D, option: StringName) -> bool:
