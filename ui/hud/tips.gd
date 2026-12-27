@@ -28,8 +28,10 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 			"Ozmo woke up! He is running to the phone upstairs. Use {interact} on him to threaten him, then hold {gear} to tie him up.")
 	_offer("dark", get_tree().get_nodes_in_group("fuse_boxes").any(func(b: Node) -> bool: return b.out),
 			"The power is out. Cameras and lasers are dead and guards see badly. {flashlight} turns on your light, but it gives you away.")
-	_offer("lasers", player.global_position.y < -2.0,
+	_offer("lasers", _is_near(heist.here(&"lasers"), player, 6.0),
 			"Lasers ahead. Step over the low ones, crouch under the high ones with {crouch}, and time the ones that blink.")
+	_offer("boxes", _is_near(heist.here(&"deposit_boxes"), player, 3.0),
+			"Loose cash is in these deposit boxes. It needs no bag, but forcing one is loud.")
 	_offer("noticed", _is_noticed(),
 			"Someone is noticing you. Get out of their sight before the bar fills. Crouching helps against guards.")
 	_offer("suspicious", heist.heat.level == heist.heat.Level.SUSPICIOUS,
@@ -51,6 +53,10 @@ func welcome(delta: float) -> void:
 	_offer("hideout", true,
 			"This is your hideout. Pick a job at the table, a role at the lockers and weapons at the wall. The host starts the job at the van. {fire} shoots at the range.")
 	_show_next(delta)
+
+
+func _is_near(things: Array[Node], player: Node3D, distance: float) -> bool:
+	return things.any(func(t: Node3D) -> bool: return t.global_position.distance_to(player.global_position) < distance)
 
 
 func _awake(group: String) -> bool:

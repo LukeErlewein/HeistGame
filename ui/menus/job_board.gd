@@ -6,7 +6,7 @@ extends VBoxContainer
 var _jobs: Dictionary[StringName, Button] = {}
 var _prep: Dictionary[StringName, Button] = {}
 
-@onready var job_row: HBoxContainer = $Jobs
+@onready var job_row: GridContainer = $Jobs
 @onready var about: Label = $About
 @onready var fund: Label = $Fund
 @onready var prep_grid: GridContainer = $Prep
@@ -14,12 +14,13 @@ var _prep: Dictionary[StringName, Button] = {}
 
 func _ready() -> void:
 	for id in Jobs.ALL:
-		var button := _button(Jobs.find(id).display_name, 48)
+		var button := _button("%s\n%s" % [Jobs.find(id).display_name, "Bank" if Jobs.find(id).site == &"Bank" else "Ozmo's"], 42)
+		button.add_theme_font_size_override("font_size", 12)
 		button.pressed.connect(func() -> void: heist.choose_job(id))
 		job_row.add_child(button)
 		_jobs[id] = button
 	for id in Jobs.PREP:
-		var button := _button("%s   %s\n%s" % [Jobs.PREP[id][0], Jobs.money(Jobs.PREP[id][2]), Jobs.PREP[id][1]], 58)
+		var button := _button("%s   %s\n%s" % [Jobs.PREP[id][0], Jobs.money(Jobs.PREP[id][2]), Jobs.PREP[id][1]], 52)
 		button.add_theme_font_size_override("font_size", 12)
 		button.pressed.connect(func() -> void: heist.toggle_prep(id))
 		prep_grid.add_child(button)

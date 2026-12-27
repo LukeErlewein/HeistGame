@@ -24,8 +24,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	visible = not heist.started or not Network.in_session
-	# Nobody can see the shop from here, so don't draw it. The menu shows it.
-	heist.alarm_lights.get_parent().visible = not heist.in_hideout()
+	# Only draw the place that is being robbed. The menu shows one too.
+	for site: Site in heist.sites:
+		site.visible = site == heist.site and not heist.in_hideout()
 	if not visible:
 		return
 	fund_sign.text = "CREW FUND\n" + Jobs.money(heist.fund - Jobs.price(heist.prep))

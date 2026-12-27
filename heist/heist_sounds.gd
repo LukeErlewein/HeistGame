@@ -7,6 +7,8 @@ var _was_arrested := false
 var _arrests := 0
 var _tick := 0.0
 var _alarm_for := 0.0
+## Moves to wherever the heist is.
+var _place: Node3D
 var _alarm: AudioStreamPlayer3D
 var _siren: AudioStreamPlayer3D
 var _rain: AudioStreamPlayer
@@ -17,11 +19,12 @@ var _indoors := 0.0
 
 func _ready() -> void:
 	await heist.ready
-	var level: Node3D = heist.alarm_lights.get_parent()
-	_alarm = Sound.loop(&"alarm_loop", level)
+	_place = Node3D.new()
+	add_child(_place)
+	_alarm = Sound.loop(&"alarm_loop", _place)
 	_alarm.position = Vector3(0, 2.8, 1)
 	# Down the street, past where the police arrive.
-	_siren = Sound.loop(&"siren_loop", level)
+	_siren = Sound.loop(&"siren_loop", _place)
 	_siren.position = Vector3(0, 1.5, 24)
 	_rain = Sound.loop_everywhere(&"rain_loop", self)
 	_rain.play()
@@ -33,6 +36,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _rain == null:
 		return
+	_place.global_position = heist.site.global_position
 	var running: bool = Network.in_session and heist.started and not heist.complete
 	var playing: bool = running and heist.is_playing(multiplayer.get_unique_id())
 	_choose_music(playing)

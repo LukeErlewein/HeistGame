@@ -32,7 +32,7 @@ func _can_use(_player: Node3D, option: StringName) -> bool:
 		&"delay":
 			return heist.police.can_be_delayed()
 		&"cameras":
-			return (get_tree().get_nodes_in_group("cameras") + get_tree().get_nodes_in_group("lasers")).any(
+			return (heist.here(&"cameras") + heist.here(&"lasers")).any(
 					func(camera: Node) -> bool: return camera.is_working())
 	return false
 

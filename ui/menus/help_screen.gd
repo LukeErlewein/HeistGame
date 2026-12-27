@@ -11,7 +11,7 @@ const PAGES := {
 [b]Van:[/b] the host starts the job here.
 
 [b]Money:[/b] every bag in the van when you leave pays. The gold, the relic and the safe's bag are worth the most. Harder jobs pay more. A failed job pays nothing. The money is saved on the host's computer.""",
-	"The job": """[b]Rob Ozmo's Pawn and get everyone out.[/b]
+	"The job": """[b]Take what the job asks for and get everyone out.[/b] This page is about Ozmo's Pawn. The bank has its own.
 
 1. Get in. The van and the back door are in the back lot. There is also a front door, a locked staff door down the west lane, and outside stairs to a locked roof hatch.
 2. Get what the job asks for: the bag from the office [b]safe[/b], the [b]gold[/b] in the vault, or both.
@@ -25,6 +25,14 @@ const PAGES := {
 
 [b]Ozmo[/b] sleeps upstairs. Noise wakes him, and then he calls the police. Threaten him, then tie him up. Shooting him costs you his doctor's bill.
 [b]The fuse box[/b] in the back hall cuts the power for a while, once: no cameras, no lasers, and guards see badly. One of them comes to look.""",
+	"The bank": """[b]The Last National Bank[/b] is the harder place. The van waits behind it.
+
+[b]Ways in:[/b] the back door, the locked employee door on the west side, the front doors, or the cash machine room beside them.
+[b]Lobby:[/b] teller cash and payroll behind the counter. This guard has the safe key.
+[b]Manager's office:[/b] the safe and some bonds.
+[b]Guard room:[/b] the fuse box. It joins the employee door to the office.
+[b]Back rooms:[/b] the security panel and the archive, with the files.
+[b]Vault:[/b] behind four sets of lasers. Bullion, diamonds and a stolen painting. Six deposit boxes on the walls hold loose cash that needs no bag.""",
 	"Controls": """[b]{move_forward}, {move_left}, {move_back}, {move_right}[/b] and [b]mouse[/b]: move and look
 [b]{sprint}[/b]: sprint (loud)
 [b]{crouch}[/b]: crouch (quiet, and harder to spot)

@@ -72,6 +72,8 @@
 [ext_resource type="PackedScene" path="res://assets/props/horse_statue_01/horse_statue_01.gltf" id="art_horse_statue_01_horse_statue_01"]
 [ext_resource type="PackedScene" path="res://assets/props/marble_bust_01/marble_bust_01.gltf" id="art_marble_bust_01_marble_bust_01"]
 [ext_resource type="PackedScene" path="res://assets/props/bronze_shark_statue/bronze_shark_statue.gltf" id="art_bronze_shark_statue_bronze_shark_statue"]
+[ext_resource type="PackedScene" path="res://assets/props/cassette_player/cassette_player.gltf" id="art_cassette_player_cassette_player"]
+[ext_resource type="PackedScene" path="res://assets/props/concrete_cat_statue/concrete_cat_statue.gltf" id="art_concrete_cat_statue_concrete_cat_statue"]
 
 [sub_resource type="PrimitiveMesh" id="Art0"]
 material = ExtResource("art_surfaces_concrete")
@@ -2956,6 +2958,12 @@ transform = Transform3D(-0.9, 0, 0, 0, 0.9, 0, -0, 0, -0.9, 0.6, 0.03, 0)
 
 [node name="Everything" parent="Trophies" instance=ExtResource("art_bronze_shark_statue_bronze_shark_statue")]
 transform = Transform3D(0, 0, 0.9, 0, 0.9, 0, -0.9, 0, 0, 1.4, 0, 0)
+
+[node name="Files" parent="Trophies" instance=ExtResource("art_cassette_player_cassette_player")]
+transform = Transform3D(1.0337, 0, 0.3762, 0, 1.1, 0, -0.3762, 0, 1.0337, 0.2, 0, 0.02)
+
+[node name="Deposit" parent="Trophies" instance=ExtResource("art_concrete_cat_statue_concrete_cat_statue")]
+transform = Transform3D(-0.6, 0, 0, 0, 0.6, 0, -0, 0, -0.6, 1, 0, 0)
 
 [node name="Lights" type="Node3D" parent="."]
 

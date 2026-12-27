@@ -5,8 +5,6 @@ extends StaticBody3D
 @export var dark_time := 45.0
 ## The nearest guard within this distance goes to check on it.
 @export var lure_radius := 16.0
-## The inside of the building: only lights in here go out.
-@export var inside := AABB(Vector3(-15.95, -3.3, -8.95), Vector3(21.9, 9.7, 15.85))
 
 ## Sent to everyone.
 @export var out := false:
@@ -67,7 +65,7 @@ func _show_lights() -> void:
 
 ## Ceiling lights, and the glowing tubes that merge_meshes.gd joined per room.
 func _find_lights() -> Array:
-	var level: Node3D = heist.alarm_lights.get_parent()
+	var level: Site = heist.site
 	var found := []
 	for part in level.get_children():
 		if part.get_script() == null or part.scene_file_path.is_empty():
@@ -79,7 +77,7 @@ func _find_lights() -> Array:
 					or not thing.material_override.resource_path.ends_with("glow_white.tres")):
 				continue
 			var where: Vector3 = thing.global_position if thing is Light3D else (thing.global_transform * thing.get_aabb()).get_center()
-			if inside.has_point(where) and not _is_working_part(thing, part):
+			if level.inside.has_point(level.to_local(where)) and not _is_working_part(thing, part):
 				found.append(thing)
 	return found
 

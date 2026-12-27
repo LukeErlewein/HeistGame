@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/deposit_box/deposit_box.gd" id="root_script"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/rubber.tres" id="art_surfaces_rubber"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="art_surfaces_glow_amber"]
+[ext_resource type="Script" path="res://interactables/use_option.gd" id="art_interactables_use_option"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="art_interactables_interactable"]
+
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.6, 0.44, 0.1)
+bevel = 0.012
+
+
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_surfaces_rubber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.52, 0.36, 0.02)
+bevel = 0.004
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.54, 0.38, 0.03)
+bevel = 0.01
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.2, 0.07, 0.008)
+bevel = 0.002
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.06, 0.09, 0.015)
+bevel = 0.004
+
+
+[sub_resource type="PrimitiveMesh" id="Art5"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.05, 0.015, 0.01)
+bevel = 0.002
+
+
+[sub_resource type="PrimitiveMesh" id="Art6"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.18, 0.025, 0.03)
+bevel = 0.006
+
+
+[sub_resource type="BoxShape3D" id="Art7"]
+size = Vector3(0.6, 0.44, 0.16)
+
+
+[sub_resource type="Resource" id="Art8"]
+script = ExtResource("art_interactables_use_option")
+id = &"pick"
+key = &"interact"
+prompt = "Pick the box"
+hold_time = 4
+roles = Array[StringName]([&"safecracker", &"ghost"])
+
+
+[sub_resource type="Resource" id="Art9"]
+script = ExtResource("art_interactables_use_option")
+id = &"force"
+key = &"interact"
+prompt = "Pry the box open"
+hold_time = 6
+noise = 5
+
+
+[sub_resource type="Resource" id="Art10"]
+script = ExtResource("art_interactables_use_option")
+id = &"rip"
+key = &"gear"
+prompt = "Rip the box open"
+hold_time = 1.5
+roles = Array[StringName]([&"muscle"])
+noise = 12
+
+
+[sub_resource type="SceneReplicationConfig" id="Art11"]
+properties/0/path = NodePath(".:open")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+
+[node name="DepositBox" type="StaticBody3D" groups=["heist_extras", "deposit_boxes"]]
+script = ExtResource("root_script")
+
+[node name="Case" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+mesh = SubResource("Art0")
+
+[node name="Inside" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.095)
+mesh = SubResource("Art1")
+
+[node name="Hinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 0, 0.115)
+
+[node name="Panel" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0, 0)
+mesh = SubResource("Art2")
+
+[node name="Plate" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0.1, 0.018)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Lock" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -0.05, 0.02)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Glow" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.03, 0.02)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Handle" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, -0.08, 0.035)
+cast_shadow = 0
+mesh = SubResource("Art6")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
+shape = SubResource("Art7")
+
+[node name="Interactable" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.12)
+script = ExtResource("art_interactables_interactable")
+options = Array[ExtResource("art_interactables_use_option")]([SubResource("Art8"), SubResource("Art9"), SubResource("Art10")])
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+replication_config = SubResource("Art11")

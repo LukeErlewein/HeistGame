@@ -27,21 +27,8 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 @export var extra_bags := 0
 ## One spot per player slot, in the hideout and by the van.
 @export var hideout_spawns: Node3D
-@export var spawn_points: Node3D
-@export_group("In the level")
-@export var safe: Node3D
-@export var escape_zone: Node3D
-@export var shutter: Node3D
-@export var code_note: Node3D
-@export var safe_key: Node3D
-@export var gun_cabinet: Node3D
-@export var roof_hatch: Node3D
-@export var security_panel: Node3D
-@export var alarm_lights: Node3D
-@export var patrol_routes: Node3D
-@export var police_spawns: Node3D
-## One spot per player slot.
-@export var arrest_spots: Node3D
+## Every place the crew can rob. Jobs name one by its node name.
+@export var sites: Array[Site] = []
 
 @export_group("Network")
 ## Bags that got out. Set just before `result`, for the end screen.
@@ -62,7 +49,11 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 ## False while the crew is in the hideout.
 @export var started := false
 ## The contract on the board. See Jobs.
-@export var job: StringName = Jobs.FIRST
+@export var job: StringName = Jobs.FIRST:
+	set(value):
+		job = value
+		if is_node_ready():
+			_use_site()
 ## What the crew bought for the next job. Always assign a new array.
 @export var prep: Array = []
 ## The crew's money, kept on the host's computer.
@@ -73,6 +64,12 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 @export var take := 0
 ## Taken off that: doctor's bills.
 @export var fines := 0
+## Added to it: loose cash that needs no bag.
+@export var pocketed := 0:
+	set(value):
+		if value > pocketed and is_node_ready():
+			Sound.play(&"cash")
+		pocketed = value
 ## Network id -> role id. Assign a new dictionary to change it.
 @export var roles := {}
 ## Network id -> the weapon and gadget ids they asked for. See loadout_of().
@@ -90,6 +87,20 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 var complete: bool:
 	get:
 		return result != Result.NONE
+
+## The place in play, and what is in it. See levels/site.gd.
+var site: Site
+var spawn_points: Node3D
+var escape_zone: Node3D
+var safe: Node3D
+var code_note: Node3D
+var safe_key: Node3D
+var shutter: Node3D
+var security_panel: Node3D
+var alarm_lights: Node3D
+var arrest_spots: Node3D
+## Null where there is none.
+var gun_cabinet: Node3D
 
 var _last_seen := Vector3.ZERO
 var _clock := 0.0
@@ -109,15 +120,8 @@ var _charges_used := 0
 func _ready() -> void:
 	loot_spawner.spawn_function = _create_loot
 	gear_spawner.spawn_function = _create_gear
-	for thing in [safe, shutter, code_note, gun_cabinet, security_panel]:
-		thing.heist = self
-	safe.opened.connect(_on_safe_opened)
-	safe.torn_out.connect(_on_safe_torn_out)
-	safe.charge_planted.connect(_on_charge_planted)
-	shutter.charge_planted.connect(_on_charge_planted)
-	gun_cabinet.charge_planted.connect(_on_charge_planted)
-	gun_cabinet.opened.connect(func() -> void:
-		_spawn_loot(false, gun_cabinet.bag_spawn.global_position, "the guns"))
+	for place in sites:
+		_connect_site(place)
 	for case in get_tree().get_nodes_in_group("loot_cases"):
 		case.opened.connect(func() -> void:
 			_spawn_loot(false, case.bag_spawn.global_position, case.contents))
@@ -132,8 +136,7 @@ func _ready() -> void:
 		camera.spotted.connect(_on_camera_spotted)
 	for guard in get_tree().get_nodes_in_group("guards"):
 		_watch(guard)
-	police.spawn_points = police_spawns
-	police.routes = patrol_routes
+	_use_site()
 	police.officer_arrived.connect(_watch)
 	heat.level_changed.connect(_on_heat_level_changed)
 	Network.session_started.connect(func() -> void:
@@ -146,6 +149,40 @@ func _ready() -> void:
 		roles = {}
 		loadouts = {}
 		_reset())
+
+
+func _connect_site(place: Site) -> void:
+	for thing in [place.safe, place.shutter, place.code_note, place.gun_cabinet, place.security_panel]:
+		if thing:
+			thing.heist = self
+	place.safe.opened.connect(_on_safe_opened)
+	place.safe.torn_out.connect(_on_safe_torn_out)
+	place.safe.charge_planted.connect(_on_charge_planted)
+	place.shutter.charge_planted.connect(_on_charge_planted)
+	if place.gun_cabinet:
+		var cabinet := place.gun_cabinet
+		cabinet.charge_planted.connect(_on_charge_planted)
+		cabinet.opened.connect(func() -> void:
+			_spawn_loot(false, cabinet.bag_spawn.global_position, "the guns"))
+
+
+## Points everything at the place this job is in. Runs on every machine.
+func _use_site() -> void:
+	site = sites[0]
+	for place in sites:
+		if place.name == contract().site:
+			site = place
+	for part in ["spawn_points", "escape_zone", "safe", "code_note", "safe_key", "shutter", "security_panel",
+			"alarm_lights", "arrest_spots", "gun_cabinet"]:
+		set(part, site.get(part))
+	police.spawn_points = site.police_spawns
+	police.routes = site.patrol_routes
+
+
+## Everything in this group, except what is at another site.
+func here(group: StringName) -> Array[Node]:
+	return get_tree().get_nodes_in_group(group).filter(func(n: Node) -> bool:
+		return not sites.any(func(place: Site) -> bool: return place != site and place.is_ancestor_of(n)))
 
 
 func _physics_process(delta: float) -> void:
@@ -165,11 +202,12 @@ func _physics_process(delta: float) -> void:
 			result = Result.FAILED
 		running = not complete
 	for camera in get_tree().get_nodes_in_group("cameras"):
-		camera.active = running
-	var power_out := get_tree().get_nodes_in_group("fuse_boxes").any(func(b: Node) -> bool: return b.out)
+		camera.active = running and (site.is_ancestor_of(camera))
+	var power_out := here(&"fuse_boxes").any(func(b: Node) -> bool: return b.out)
 	var chase_on := false
+	var on_site := here(&"guards")
 	for guard in get_tree().get_nodes_in_group("guards"):
-		guard.active = running
+		guard.active = running and guard in on_site
 		guard.on_edge = heat.level >= heat.Level.SUSPICIOUS
 		guard.may_shoot = gunfire
 		guard.in_dark = power_out
@@ -232,10 +270,10 @@ func _use_prep() -> void:
 	if has_prep(&"code"):
 		code_known = true
 	if has_prep(&"side_door"):
-		for door in get_tree().get_nodes_in_group("staff_doors"):
-			door.open = true
+		for door in here(&"staff_doors"):
+			door.open = door.name == &"SideDoor"
 	if has_prep(&"cameras"):
-		for thing in get_tree().get_nodes_in_group("cameras") + get_tree().get_nodes_in_group("lasers"):
+		for thing in here(&"cameras") + here(&"lasers"):
 			thing.switch_off(75.0)
 
 
@@ -252,7 +290,7 @@ func _worth_in_van() -> int:
 	var total := 0
 	for bag in _loot_in_zone():
 		total += Jobs.worth(bag.contents)
-	return maxi(int(total * contract().pay) - fines, 0)
+	return maxi(int(total * contract().pay) + pocketed - fines, 0)
 
 
 # --- Roles ---
@@ -273,7 +311,7 @@ func start() -> void:
 	roles = filled
 	started = true
 	_use_prep()
-	_send_to_spawn.rpc(false, true)
+	_send_to_spawn.rpc(false, true, job)
 
 
 ## Late joiners are not playing until they have picked a role.
@@ -410,7 +448,7 @@ func restart() -> void:
 	if not multiplayer.is_server():
 		return
 	_reset()
-	_send_to_spawn.rpc(false, false)
+	_send_to_spawn.rpc(false, false, job)
 
 
 ## How many bags the crew has to get out. Bigger crews need more.
@@ -421,7 +459,7 @@ func bags_needed() -> int:
 
 ## Everything worth taking: the safe, the gun cabinet and the cases.
 func bags_in_level() -> int:
-	return 2 + get_tree().get_nodes_in_group("loot_cases").size()
+	return (2 if gun_cabinet else 1) + here(&"loot_cases").size()
 
 
 func bags_in_van() -> int:
@@ -447,7 +485,8 @@ func objective() -> String:
 		if wanted and not _has_escaped(wanted):
 			var out := loot.get_children().any(func(l: Node) -> bool: return l.contents == wanted)
 			if out or "" not in contract().must_have or _has_escaped(""):
-				return "Take %s to the van" % wanted if out else "Get %s out of the vault in the basement" % wanted
+				return "Take %s to the van" % wanted if out else "Find %s" % wanted if "files" in wanted \
+						else "Get %s out of the vault" % wanted
 	if "" in contract().must_have and not safe.open and not safe.taken:
 		return "Get into the safe" if not code_known else "Get into the safe (you have the code)"
 	if "" in contract().must_have and not _has_escaped(""):
@@ -466,25 +505,29 @@ func _reset() -> void:
 	if multiplayer.is_server():
 		for player in players.get_children():
 			player.vitals.reset()
-	safe.open = false
-	safe.taken = false
 	code_known = false
 	charge_used = false
 	_charges_used = 0
 	take = 0
 	fines = 0
+	pocketed = 0
 	if multiplayer.is_server():
 		prep = []
-	if multiplayer.is_server():
-		code_note.shuffle()
-	shutter.broken = false
-	gun_cabinet.open = false
+	for place in sites:
+		place.safe.open = false
+		place.safe.taken = false
+		if multiplayer.is_server():
+			place.code_note.shuffle()
+		place.shutter.broken = false
+		if place.gun_cabinet:
+			place.gun_cabinet.open = false
+		if place.roof_hatch:
+			place.roof_hatch.open = false
+		place.safe_key.reset()
 	for case in get_tree().get_nodes_in_group("loot_cases"):
 		case.open = false
-	roof_hatch.open = false
 	for thing in get_tree().get_nodes_in_group("heist_extras"):
 		thing.reset()
-	safe_key.reset()
 	for camera in get_tree().get_nodes_in_group("cameras"):
 		camera.reset()
 	for guard in get_tree().get_nodes_in_group("guards"):
@@ -492,7 +535,8 @@ func _reset() -> void:
 			guard.reset()
 	police.reset()
 	heat.reset()
-	shutter.closed = false
+	for place in sites:
+		place.shutter.closed = false
 	arrested = []
 	result = Result.NONE
 	bags_out = 0
@@ -502,10 +546,12 @@ func _reset() -> void:
 
 # Everyone moves their own player, so the host has to ask them to go back.
 @rpc("authority", "call_local", "reliable")
-func _send_to_spawn(was_caught: bool, on_the_job := true) -> void:
+func _send_to_spawn(was_caught: bool, on_the_job: bool, for_job: StringName) -> void:
+	# The job and `started` may arrive a moment after this, so they come along.
+	if job != for_job:
+		job = for_job
 	var player := players.get_node_or_null(str(multiplayer.get_unique_id()))
 	if player:
-		# `started` may arrive a moment after this.
 		var home: Node3D = (spawn_points if on_the_job else hideout_spawns).get_child(player.slot)
 		player.place(home.global_position, home.global_rotation.y)
 		if was_caught:
@@ -561,7 +607,7 @@ func _on_player_caught(player: Node3D, guard: Node3D) -> void:
 	if guard.arrests:
 		arrest(player)
 	else:
-		_send_to_spawn.rpc_id(id, true)
+		_send_to_spawn.rpc_id(id, true, true, job)
 
 
 ## Runs on every machine. The shutter is synced, so only the host moves it.

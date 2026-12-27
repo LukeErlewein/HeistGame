@@ -7,12 +7,10 @@ signal settings_requested
 
 enum Tab { JOB, ROLE, ARSENAL }
 
-const BRIEFING := """Rob Ozmo's Pawn tonight. Get %d of its %d bags of loot to the van, then get everyone out.
+const BRIEFING := """Rob %s tonight. Get %d of its %d bags of loot to the van, then get everyone out.
 
 - %s must be among them.
-- The rest: the gun cabinet, two display cases and the till, two boxes upstairs, parts in the workshop, and three cases in the basement vault.
-- One guard walks the shop, another the workshop and basement. Cameras watch both.
-- The safe code is written down somewhere upstairs. The guard carries the key.
+%s
 
 Bigger crews need more bags. Agree on a plan: who opens the safe, who deals with the guard, and who carries?"""
 
@@ -110,7 +108,7 @@ func _process(_delta: float) -> void:
 		_buttons[id].disabled = not heist.is_role_free(id, me)
 		_buttons[id].set_pressed_no_signal(heist.roles.get(me, &"") == id)
 	%HelpButton.text = Settings.with_keys("How to play ({help})")
-	%BriefingText.text = BRIEFING % [heist.bags_needed(), heist.bags_in_level(), _must_have()]
+	%BriefingText.text = BRIEFING % [heist.site.title, heist.bags_needed(), heist.bags_in_level(), _must_have(), heist.site.briefing]
 	start_button.visible = multiplayer.is_server()
 	wait_label.visible = not multiplayer.is_server()
 	wait_label.text = "The heist is running. Pick a role to join in." if heist.started \

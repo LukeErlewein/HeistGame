@@ -4,6 +4,8 @@ extends Resource
 ## Listed in heist/jobs/jobs.gd.
 
 @export var display_name := ""
+## The node name of the site in main.tscn.
+@export var site: StringName = &"PawnShop"
 @export_multiline var description := ""
 ## What must be among the bags, by their `contents`. "" is the safe's bag.
 @export var must_have: Array[String] = [""]

@@ -36,6 +36,12 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - `safe.gd` and `loot_bag.gd` are the pattern for synced shared state.
 - Physics layers: 1 World, 2 Players, 3 Loot, 4 Guards, 5 Glass (solid, but guards see through it). Players walk through each other, so nobody blocks a doorway.
 
+## Sites
+
+- Each place to rob has `levels/site.gd` (`Site`) on its root, which points at its safe, van, guards and so on. All sites are always loaded, 150 m apart, and listed in `Heist.sites`. A job's `site` is the node name.
+- `Heist.safe`, `.shutter`, `.escape_zone` and the rest always mean the site in play. Use `heist.here(group)` instead of `get_nodes_in_group` when the other site must not count.
+- Set up a new site like `levels/bank/bank.tscn`: rooms in one scene with `merge_meshes.gd`, what does something in another, the root in the group `navigation_source`, and its own baked navmesh.
+
 ## Hideout, jobs and money
 
 - `hideout/hideout.tscn` sits 150 m from the shop in `main.tscn`. `Heist.home_of(slot)` says where a player belongs: hideout, or by the van. Only the place in use is drawn.

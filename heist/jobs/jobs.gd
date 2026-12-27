@@ -7,6 +7,8 @@ const ALL: Dictionary[StringName, Job] = {
 	&"safe": preload("res://heist/jobs/safe.tres"),
 	&"vault": preload("res://heist/jobs/vault.tres"),
 	&"everything": preload("res://heist/jobs/everything.tres"),
+	&"files": preload("res://heist/jobs/files.tres"),
+	&"deposit": preload("res://heist/jobs/deposit.tres"),
 }
 
 ## By a bag's `contents`. "" is the safe's bag.
@@ -22,12 +24,20 @@ const WORTH: Dictionary[String, int] = {
 	"the gold": 22000,
 	"the bearer chips": 14000,
 	"the relic": 18000,
+	"the teller cash": 4000,
+	"the payroll": 7000,
+	"the ATM cash": 6000,
+	"the blackmail files": 9000,
+	"the bearer bonds": 8000,
+	"the bullion": 26000,
+	"the diamonds": 20000,
+	"the stolen painting": 16000,
 }
 
 ## Name, what it does, and price. Used up on one job.
 const PREP: Dictionary[StringName, Array] = {
-	&"side_door": ["Bribe the night cook", "The staff door in the west lane is unlocked.", 3000],
-	&"code": ["Buy Ozmo's diary", "You know the safe code from the start.", 5000],
+	&"side_door": ["Bribe the night staff", "The staff door on the west side is unlocked.", 3000],
+	&"code": ["Buy an old diary", "You know the safe code from the start.", 5000],
 	&"jammer": ["Phone jammer", "The first police take 25 seconds longer.", 4000],
 	&"cameras": ["Pay the camera man", "Cameras and lasers are off for the first 75 seconds.", 5000],
 	&"drill": ["Diamond drill bit", "The vault drill is twice as fast and never jams.", 6000],

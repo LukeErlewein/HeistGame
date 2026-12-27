@@ -1,6 +1,6 @@
 # How to play
 
-You and up to three friends rob Ozmo's Pawn. Get enough bags of loot into the van, then get everyone out. The game explains itself as you go, and **F1** opens a help screen at any time.
+You and up to three friends rob Ozmo's Pawn and the Last National Bank. Get enough bags of loot into the van, then get everyone out. The game explains itself as you go, and **F1** opens a help screen at any time.
 
 ## The job
 
@@ -19,20 +19,24 @@ Every extra bag in the van is extra money, so decide together when to stop.
 
 Only the host picks the job. Anyone can buy or cancel a preparation until you leave.
 
-| Job | Must have | Bags needed, out of 11 | Pays |
+| Job | Must have | Bags needed | Pays |
 |---|---|---|---|
 | Smash and Grab | The safe's bag | 2, plus 1 per player | x1 |
 | The Gold | The gold in the vault | 3, plus 1 per player | x1.5 |
 | Everything Must Go | Both | 6, plus 1 per player | x2, but the guards are on edge and more police come sooner |
+| The Files (bank) | The safe's bag and the blackmail files | 2, plus 1 per player | x1.6, but police come sooner |
+| Night Deposit (bank) | The bullion in the vault | 3, plus 1 per player | x1.2, with more police |
 
-The gold, the relic and the safe's bag are worth the most, and the till the least. The money goes into the crew fund, which is saved on the host's computer. A failed job pays nothing. Finished jobs leave a trophy on the shelf.
+Ozmo's has 11 bags to take, the bank has 9.
+
+The gold, the bullion, the diamonds and the relic are worth the most, and the till the least. The money goes into the crew fund, which is saved on the host's computer. A failed job pays nothing. Finished jobs leave a trophy on the shelf.
 
 | Preparation | Price | For one job |
 |---|---|---|
-| Bribe the night cook | $3,000 | The staff door in the west lane is unlocked |
+| Bribe the night staff | $3,000 | The staff door on the west side is unlocked |
 | Phone jammer | $4,000 | The first police take 25 seconds longer |
 | Second charge | $4,500 | The Safecracker brings two breaching charges |
-| Buy Ozmo's diary | $5,000 | You know the safe code from the start |
+| Buy an old diary | $5,000 | You know the safe code from the start |
 | Pay the camera man | $5,000 | Cameras and lasers are off for the first 75 seconds |
 | Diamond drill bit | $6,000 | The vault drill is twice as fast and never jams |
 
@@ -93,11 +97,24 @@ Take the stairs down from the hall behind the workshop. A corridor of lasers com
 | The key, from the guard's belt | Anyone who has it | 3 s | Silent |
 | Force it | Anyone | 20 s | Noisy |
 
+## The bank
+
+The van waits in the lot behind the **Last National Bank**. Ways in: the back door, the employee door on the west side (locked), the front doors, and the cash machine room next to them, which has a locked door to the lobby.
+
+- **Lobby and tellers:** the teller cash and the payroll are behind the counter. One guard walks here and carries the safe key.
+- **Manager's office:** the safe and the bearer bonds.
+- **Guard room:** the fuse box, and sometimes the safe code. It joins the employee door to the office.
+- **Back rooms:** the security panel, the archive with the blackmail files, and a second guard.
+- **Laser hall and vault:** four sets of lasers, then the vault door. It opens the same ways as Ozmo's. Bullion, diamonds and a stolen painting inside.
+- **Deposit boxes:** six boxes in the vault can be opened for loose cash. It needs no bag and counts at once, if you get away. The Safecracker and Ghost pick them quietly, the Muscle rips them open fast and loud, anyone else pries them open.
+
+There is no gun cabinet and nobody sleeps upstairs.
+
 ## Ozmo and the fuse box
 
 **Ozmo** sleeps upstairs, above the shop. Noise near him makes him restless; enough of it, or the alarm, wakes him. He runs to the red phone by the bedroom door and calls the police. Press E to threaten him, which stops him for 9 seconds, then hold F to tie him up. You can also tie him up in his sleep. Shooting him costs the crew $5,000 for his doctor.
 
-**The fuse box** in the back hall cuts the power for 45 seconds, once per job. No lights, cameras or lasers, and guards see less than half as far, unless your flashlight is on. A guard nearby comes to look.
+**The fuse box** in Ozmo's back hall, and in the bank's guard room, cuts the power for 45 seconds, once per job. No lights, cameras or lasers, and guards see less than half as far, unless your flashlight is on. A guard nearby comes to look.
 
 ## Roles
 

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://levels/site.gd" id="site"]
 [ext_resource type="PackedScene" path="res://npcs/civilians/ozmo/ozmo.tscn" id="ozmo"]
 [ext_resource type="PackedScene" path="res://interactables/fuse_box/fuse_box.tscn" id="fuses"]
 [ext_resource type="PackedScene" path="res://interactables/safe/safe.tscn" id="1_safe"]
@@ -71,7 +72,25 @@ size = Vector3(3.4000006, 2.0500002, 2)
 [sub_resource type="BoxShape3D" id="VanHoodShape"]
 size = Vector3(1.0999994, 0.9499999, 2)
 
-[node name="PawnShop" type="Node3D" unique_id=1032148169 groups=["navigation_source"]]
+[node name="PawnShop" type="Node3D" unique_id=1032148169 node_paths=PackedStringArray("spawn_points", "escape_zone", "safe", "code_note", "safe_key", "shutter", "security_panel", "alarm_lights", "patrol_routes", "police_spawns", "arrest_spots", "gun_cabinet", "roof_hatch") groups=["navigation_source"]]
+script = ExtResource("site")
+title = "Ozmo's Pawn"
+briefing = "- The rest: the gun cabinet, two display cases and the till, two boxes upstairs, parts in the workshop, and three cases in the basement vault.
+- One guard walks the shop, another the workshop and basement. Cameras watch both.
+- The safe code is written down somewhere upstairs. The guard carries the key."
+spawn_points = NodePath("SpawnPoints")
+escape_zone = NodePath("Markers/EscapeZone")
+safe = NodePath("Props/Safe")
+code_note = NodePath("CodeNote")
+safe_key = NodePath("SafeKey")
+shutter = NodePath("BackShutter")
+security_panel = NodePath("Props/SecurityPanel")
+alarm_lights = NodePath("AlarmLights")
+patrol_routes = NodePath("PatrolRoutes")
+police_spawns = NodePath("PoliceSpawns")
+arrest_spots = NodePath("ArrestSpots")
+gun_cabinet = NodePath("Props/GunCabinet")
+roof_hatch = NodePath("RoofHatch")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1065481917]
 environment = SubResource("Air")
