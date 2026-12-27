@@ -57,6 +57,8 @@ const PAGES := {
 		{"id": "toggle_sprint", "name": "Sprint", "choices": ["Hold", "Press once"], "default": 0},
 		{"id": "toggle_use", "name": "Longer jobs", "choices": ["Hold", "Press once"], "default": 0,
 				"about": "Such as opening the safe. Press again to stop."},
+		{"id": "easy_locks", "name": "Dials turn themselves", "default": false,
+				"about": "Cracking a safe only takes time, not a steady hand."},
 	],
 	"Sound": [
 		{"id": "volume_master", "name": "Everything", "from": 0, "to": 100, "step": 5, "unit": "%", "default": 80},

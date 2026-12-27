@@ -16,6 +16,7 @@ var target: Interactable
 var holding: UseOption
 var held_for := 0.0
 var _drop_held := -1.0
+var _dial: CanvasLayer
 
 # Host only.
 var _host_target: Interactable
@@ -40,22 +41,29 @@ func time_of(option: UseOption) -> float:
 
 
 func progress() -> float:
-	if holding == null or holding.hold_time <= 0.0:
+	if holding == null or holding.hold_time <= 0.0 or holding.dial > 0:
 		return 0.0
 	return minf(held_for / time_of(holding), 1.0)
 
 
 ## 0: not busy, 1: a quiet job, 2: a loud one. Everyone hears which.
 func working() -> int:
-	if holding == null or holding.hold_time <= 0.0:
+	if player.netrunner.is_in():
+		return 1
+	if holding == null or holding.hold_time <= 0.0 or holding.innocent:
 		return 0
 	return 2 if holding.noise > 0.0 else 1
+
+
+## The lock being cracked by feel, or null.
+func dial() -> CanvasLayer:
+	return _dial
 
 
 # --- On the player's own machine ---
 
 func _update_local(delta: float) -> void:
-	var can_act: bool = player.has_control() and player.can_act()
+	var can_act: bool = player.has_control() and player.can_act() and not player.netrunner.is_in()
 	var looked_at := _find_target() if can_act else null
 	var stopped := false
 	if holding and (looked_at != target or not _keeps_going() \
@@ -79,8 +87,21 @@ func _update_local(delta: float) -> void:
 					player.arms.show_grab(holding.id)
 				_request_start.rpc_id(1, target.get_path(), key)
 				break
+	_update_dial()
 
 	_update_drop(can_act and player.is_carrying(), delta)
+
+
+func _update_dial() -> void:
+	var wanted := holding != null and holding.dial > 0
+	if wanted and _dial == null:
+		_dial = preload("res://player/dial.gd").new()
+		add_child(_dial)
+		_dial.start(holding.dial)
+		_dial.solved.connect(func() -> void: _request_finish.rpc_id(1))
+	elif not wanted and _dial != null:
+		_dial.queue_free()
+		_dial = null
 
 
 ## A tap drops the bag at your feet, holding the key throws it.
@@ -135,6 +156,15 @@ func _request_start(path: NodePath, key: StringName) -> void:
 	_host_noise_time = 0.0
 
 
+## A dial was solved. Nobody finds a number quicker than this.
+@rpc("authority", "call_local", "reliable")
+func _request_finish() -> void:
+	if multiplayer.is_server() and _host_option and _host_option.dial > 0 and _host_held_for > _host_option.dial * 0.4:
+		var used := _host_option
+		_host_option = null
+		_host_target.interacted.emit(player, used.id)
+
+
 @rpc("authority", "call_local", "reliable")
 func _request_cancel() -> void:
 	_host_option = null
@@ -160,7 +190,7 @@ func _update_host(delta: float) -> void:
 	if _host_option.noise > 0.0 and _host_noise_time <= 0.0:
 		_host_noise_time = 1.0
 		get_tree().call_group("ears", "hear", player.global_position, _host_option.noise * player.role().force_noise)
-	if _host_held_for >= time_of(_host_option) - TIME_SLACK:
+	if _host_option.dial == 0 and _host_held_for >= time_of(_host_option) - TIME_SLACK:
 		var used := _host_option
 		_host_option = null
 		_host_target.interacted.emit(player, used.id)

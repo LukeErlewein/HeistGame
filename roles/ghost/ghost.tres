@@ -27,3 +27,4 @@ swap_time = 0.7
 sees_guards = 9.0
 armor = 45.0
 bag_speed = 2.3
+climb = 2.7

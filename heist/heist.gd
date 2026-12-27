@@ -106,6 +106,12 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 		if value and not code_known:
 			Sound.play(&"paper")
 		code_known = value
+## The Grifter has a recording of whoever the locks here listen to.
+@export var voice := false:
+	set(value):
+		if value and not voice and is_node_ready():
+			Sound.play(&"radio_beep")
+		voice = value
 ## The Safecracker's breaching charges are gone. One per heist, or two.
 @export var charge_used := false
 
@@ -780,6 +786,7 @@ func _reset() -> void:
 			player.vitals.reset()
 	code_known = false
 	charge_used = false
+	voice = false
 	_charges_used = 0
 	take = 0
 	fines = 0

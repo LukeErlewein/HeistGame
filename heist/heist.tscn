@@ -78,9 +78,12 @@ properties/22/replication_mode = 2
 properties/23/path = NodePath(".:twist")
 properties/23/spawn = true
 properties/23/replication_mode = 2
-properties/24/path = NodePath(".:result")
+properties/24/path = NodePath(".:voice")
 properties/24/spawn = true
 properties/24/replication_mode = 2
+properties/25/path = NodePath(".:result")
+properties/25/spawn = true
+properties/25/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="HeatReplication"]
 properties/0/path = NodePath(".:value")

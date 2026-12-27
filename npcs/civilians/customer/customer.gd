@@ -33,6 +33,8 @@ const EYE_HEIGHT := 1.6
 @export var dances := false
 ## Where they run to.
 @export var exit: Node3D
+## Whose voice the locks here obey. The Grifter gets them talking to copy it.
+@export var boss := false
 @export_group("Nerves")
 @export var sight_range := 11.0
 @export var shock_time := 1.6
@@ -81,6 +83,15 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	_pitch = (1.28 if kind == CharacterRig.Kind.FEMALE else 0.95) + randf_range(-0.08, 0.08)
 	_dress()
+	if boss:
+		var chat := UseOption.new()
+		chat.id = &"chat"
+		chat.key = &"gear"
+		chat.prompt = "Get them talking, and record it"
+		chat.hold_time = 6.0
+		chat.roles.assign([&"grifter"])
+		chat.innocent = true
+		interactable.options = interactable.options + ([chat] as Array[UseOption])
 	interactable.condition = _can_use
 	interactable.interacted.connect(_on_interacted)
 	reset()
@@ -162,6 +173,8 @@ func _run() -> void:
 
 func _can_use(player: Node3D, option: StringName) -> bool:
 	match option:
+		&"chat":
+			return state == State.CALM and not heist.voice and not player.looks_like_a_robber()
 		&"tie":
 			return state in [State.DOWN, State.SHOCKED] or (state == State.CALM and player.net_masked)
 		&"release":
@@ -172,7 +185,9 @@ func _can_use(player: Node3D, option: StringName) -> bool:
 func _on_interacted(player: Node3D, option: StringName) -> void:
 	if not _can_use(player, option):
 		return
-	if option == &"tie":
+	if option == &"chat":
+		heist.voice = true
+	elif option == &"tie":
 		velocity = Vector3.ZERO
 		state = State.TIED
 		heist.tally(player, "tied")

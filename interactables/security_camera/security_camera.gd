@@ -85,6 +85,15 @@ func switch_off(seconds: float) -> void:
 	noticed = {}
 
 
+## For the Hacker in another camera.
+func net_info() -> Dictionary:
+	return {"name": "CAMERA", "does": "freeze its picture for 40 seconds", "time": 1.6, "at": head.global_position} if is_working() else {}
+
+
+func net_use(_player: Node3D, _camera: Node3D) -> void:
+	switch_off(40.0)
+
+
 func _physics_process(delta: float) -> void:
 	if multiplayer.is_server():
 		if active:

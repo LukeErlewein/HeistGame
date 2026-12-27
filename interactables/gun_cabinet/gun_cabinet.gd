@@ -21,6 +21,15 @@ var heist: Node
 @onready var bag_spawn: Marker3D = $BagSpawn
 
 
+## For the Hacker in the cameras.
+func net_info() -> Dictionary:
+	return {} if open else {"name": "CABINET LOCK", "does": "unlock the cabinet", "time": 4.0, "at": global_position + Vector3.UP * 0.4}
+
+
+func net_use(player: Node3D, _camera: Node3D) -> void:
+	interactable.interacted.emit(player, &"hack")
+
+
 func _ready() -> void:
 	interactable.enabled = not open
 	interactable.condition = func(_player: Node3D, option: StringName) -> bool:

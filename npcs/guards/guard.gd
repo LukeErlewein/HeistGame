@@ -426,6 +426,16 @@ func come_and_look(where: Vector3) -> void:
 	_enter(State.ERRAND)
 
 
+## For the Hacker in the cameras: an android's radio is on the same network.
+func net_info() -> Dictionary:
+	return {"name": "ANDROID", "does": "call it over to this camera", "time": 1.4, "at": global_position + Vector3.UP * 1.3} \
+			if active and not arrests and state in [State.PATROL, State.SUSPICIOUS, State.SEARCH, State.ERRAND] else {}
+
+
+func net_use(_player: Node3D, camera: Node3D) -> void:
+	come_and_look(camera.global_position - camera.global_basis.z * 1.5)
+
+
 ## Host only. Something made a noise that carries `radius` meters.
 func hear(where: Vector3, radius: float) -> void:
 	if not active or state in [State.CHASE, State.LEAVE, State.STUNNED, State.BROKEN]:

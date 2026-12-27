@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/net_socket/net_socket.gd" id="1"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="3"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_plates.tres" id="plates"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_acid.tres" id="acid"]
+[ext_resource type="FontFile" path="res://assets/fonts/readout.ttf" id="font"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(0.44, 0.6, 0.18)
+
+[sub_resource type="PrimitiveMesh" id="Case"]
+material = ExtResource("plates")
+script = ExtResource("3")
+size = Vector3(0.42, 0.58, 0.12)
+bevel = 0.02
+
+[sub_resource type="PrimitiveMesh" id="Inset"]
+material = ExtResource("dark")
+script = ExtResource("3")
+size = Vector3(0.32, 0.2, 0.03)
+bevel = 0.008
+
+[sub_resource type="PrimitiveMesh" id="Lamp"]
+material = ExtResource("acid")
+script = ExtResource("3")
+size = Vector3(0.05, 0.05, 0.012)
+bevel = 0.004
+
+[sub_resource type="PrimitiveMesh" id="Strip"]
+material = ExtResource("acid")
+script = ExtResource("3")
+size = Vector3(0.3, 0.012, 0.012)
+bevel = 0.003
+
+[sub_resource type="CylinderMesh" id="Pipe"]
+material = ExtResource("dark")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.5
+radial_segments = 12
+
+[node name="NetSocket" type="StaticBody3D" groups=["heist_extras", "net_sockets"]]
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape")
+
+[node name="Case" type="MeshInstance3D" parent="."]
+mesh = SubResource("Case")
+
+[node name="Inset" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.06)
+mesh = SubResource("Inset")
+
+[node name="PortA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, -0.1, 0.076)
+mesh = SubResource("Lamp")
+
+[node name="PortB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.076)
+mesh = SubResource("Lamp")
+
+[node name="PortC" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, -0.1, 0.076)
+mesh = SubResource("Lamp")
+
+[node name="Strip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.062)
+mesh = SubResource("Strip")
+
+[node name="PipeUp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.53, -0.02)
+mesh = SubResource("Pipe")
+
+[node name="PipeUp2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.53, -0.02)
+mesh = SubResource("Pipe")
+
+[node name="Name" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.063)
+pixel_size = 0.0012
+shaded = true
+double_sided = false
+outline_size = 0
+modulate = Color(0.72, 0.72, 0.66, 1)
+text = "BMS SERVICE PORT
+AUTHORIZED TECHNICIANS"
+font = ExtResource("font")
+font_size = 32
+
+[node name="Interactable" type="Node3D" parent="."]
+script = ExtResource("2")

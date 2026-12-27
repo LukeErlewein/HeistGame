@@ -2,13 +2,14 @@ class_name Score
 extends Object
 ## Counts what each player did, and picks the title they get at the end.
 
-const COUNTS := ["bags", "guards", "shots", "hits", "tied", "saves", "downs", "spotted"]
+const COUNTS := ["bags", "guards", "shots", "hits", "tied", "saves", "downs", "spotted", "hacks"]
 ## [what, at least, title, what for]. The first one that fits and is still free.
 const TITLES := [
 	["guards", 6, "One-Person Riot", "most guards broken"],
 	["bags", 2, "Pack Mule", "most bags moved"],
 	["saves", 1, "Everyone's Best Friend", "most teammates rescued"],
 	["tied", 2, "People Person", "most hostages tied"],
+	["hacks", 3, "Remote Access", "most things opened from the cameras"],
 	["guards", 1, "Bad News", "most guards broken"],
 	["bags", 1, "Heavy Lifter", "most bags moved"],
 	["downs", 2, "Bullet Collector", "most times on the floor"],

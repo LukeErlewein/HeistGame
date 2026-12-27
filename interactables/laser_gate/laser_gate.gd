@@ -66,6 +66,15 @@ func is_working() -> bool:
 	return _off_for <= 0.0
 
 
+## For the Hacker in the cameras.
+func net_info() -> Dictionary:
+	return {"name": "LASER GRID", "does": "cut the lasers for 25 seconds", "time": 2.0, "at": global_position + Vector3.UP * 1.9} if is_working() else {}
+
+
+func net_use(_player: Node3D, _camera: Node3D) -> void:
+	switch_off(25.0)
+
+
 func _physics_process(delta: float) -> void:
 	if not multiplayer.is_server():
 		return

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://player/netrunner.gd" id="netrunner"]
 [ext_resource type="Script" path="res://player/player.gd" id="1_3vyb7"]
 [ext_resource type="Script" path="res://player/interactor.gd" id="2_inter"]
 [ext_resource type="Script" path="res://player/arms.gd" id="arms"]
@@ -418,6 +419,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 script = ExtResource("3_use")
 prompt = "Free teammate"
 options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option1"), SubResource("Option2")])
+
+[node name="Netrunner" type="Node" parent="."]
+script = ExtResource("netrunner")
 
 [node name="NameTag" type="Label3D" parent="." unique_id=1987700369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.12, 0)

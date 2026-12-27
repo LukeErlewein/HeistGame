@@ -74,6 +74,10 @@ var _work_sounds: Array[AudioStreamPlayer3D] = []
 var _crouch_on := false
 var _sprint_on := false
 var _tilt := 0.0
+## Pulling up onto something, 0 to 1. Below 0 is not at all.
+var _climb_time := -1.0
+var _climb_from := Vector3.ZERO
+var _climb_to := Vector3.ZERO
 ## Extra roll of the view, from the arms.
 var sway := 0.0
 
@@ -83,6 +87,7 @@ var sway := 0.0
 @onready var rig: CharacterRig = $Body/Rig
 @onready var collider: CollisionShape3D = $Collider
 @onready var interactor: Node = $Interactor
+@onready var netrunner: Node = $Netrunner
 @onready var arms: Node3D = $Head/Camera/Arms
 @onready var vitals: Node = $Vitals
 @onready var heist: Node = get_tree().get_first_node_in_group("heist")
@@ -198,12 +203,18 @@ func place(where: Vector3, yaw: float) -> void:
 	rotation.y = yaw
 	head.rotation.x = 0.0
 	velocity = Vector3.ZERO
+	_climb_time = -1.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority() or not has_control():
 		return
 	if event is InputEventMouseMotion:
+		if interactor.dial():
+			interactor.dial().turn(event.screen_relative.x * 0.05)
+			return
+		if netrunner.is_in():
+			return
 		var speed: float = mouse_sensitivity * Settings.get_value("mouse_sensitivity") / 100.0
 		var flip := -1.0 if Settings.get_value("invert_y") else 1.0
 		rotate_y(-event.screen_relative.x * speed)
@@ -231,7 +242,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _move(delta: float) -> void:
-	var has_control := has_control() and can_act()
+	if _climb(delta):
+		return
+	var has_control: bool = has_control() and can_act() and not netrunner.is_in() and interactor.dial() == null
 	if has_control and Input.is_action_just_pressed("flashlight"):
 		net_torch = not net_torch
 	if has_control and Input.is_action_just_pressed("mask"):
@@ -247,7 +260,7 @@ func _move(delta: float) -> void:
 		_next_shout = 0.9
 		arms.show_shout()
 		_request_shout.rpc_id(1, -camera.global_basis.z)
-	var wants_crouch := has_control and Input.is_action_pressed("crouch")
+	var wants_crouch: bool = has_control and Input.is_action_pressed("crouch")
 	if Settings.get_value("toggle_crouch"):
 		if has_control and Input.is_action_just_pressed("crouch"):
 			_crouch_on = not _crouch_on
@@ -259,7 +272,9 @@ func _move(delta: float) -> void:
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	elif has_control and Input.is_action_just_pressed("jump"):
+		if has_control and Input.is_action_pressed("jump") and velocity.y < 1.5:
+			_grab_ledge()
+	elif has_control and Input.is_action_just_pressed("jump") and not _grab_ledge():
 		velocity.y = jump_velocity * sqrt(role().jump)
 
 	var input := Vector2.ZERO
@@ -293,6 +308,59 @@ func _move(delta: float) -> void:
 	if position.y < FALL_LIMIT:
 		position = heist.home_of(slot).origin
 		velocity = Vector3.ZERO
+
+
+## How high above their feet they can still get hold of an edge.
+func climb_reach() -> float:
+	return minf(role().climb, 0.9) if is_carrying() else role().climb
+
+
+## Looks for an edge right in front to pull up onto. Returns whether there is one.
+func _grab_ledge() -> bool:
+	var space := get_world_3d().direct_space_state
+	var ahead := -global_basis.z
+	var reach := climb_reach()
+	for far: float in [0.55, 0.8]:
+		var over := position + ahead * far + Vector3.UP * (reach + 0.05)
+		var up := PhysicsRayQueryParameters3D.create(position + Vector3.UP * 0.6, position + Vector3.UP * (reach + 0.3), 1 | 16)
+		if not space.intersect_ray(up).is_empty():
+			return false
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(over, over + Vector3.DOWN * (reach - 0.45), 1 | 16))
+		if hit.is_empty() or hit.normal.y < 0.8 or not hit.collider.is_class("PhysicsBody3D") and not hit.collider is CSGShape3D:
+			continue
+		var room := PhysicsShapeQueryParameters3D.new()
+		var small := CapsuleShape3D.new()
+		small.radius = 0.26
+		small.height = CROUCH_HEIGHT - 0.06
+		room.shape = small
+		room.collision_mask = 1 | 16
+		var top: Vector3 = hit.position + ahead * 0.12
+		room.transform.origin = top + Vector3.UP * (CROUCH_HEIGHT * 0.5 + 0.04)
+		if not space.intersect_shape(room, 1).is_empty():
+			continue
+		_climb_from = position
+		_climb_to = top + Vector3.UP * 0.03
+		_climb_time = 0.0
+		velocity = Vector3.ZERO
+		arms.show_grab(&"use")
+		Sound.play_at(&"bag_up", position, -6.0)
+		return true
+	return false
+
+
+## Pulls up: first the height, then over the edge. Returns whether it is busy.
+func _climb(delta: float) -> bool:
+	if _climb_time < 0.0:
+		return false
+	_climb_time += delta / (0.3 + 0.16 * (_climb_to.y - _climb_from.y))
+	var up := smoothstep(0.0, 0.72, _climb_time)
+	var over := smoothstep(0.55, 1.0, _climb_time)
+	position = Vector3(lerpf(_climb_from.x, _climb_to.x, over), lerpf(_climb_from.y, _climb_to.y, up), lerpf(_climb_from.z, _climb_to.z, over))
+	crouching = crouching or not _has_room_to_stand()
+	if _climb_time >= 1.0:
+		_climb_time = -1.0
+		position = _climb_to
+	return true
 
 
 ## Most people can only trudge along with a bag.

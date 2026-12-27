@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/winch/winch.gd" id="1"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="3"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="dark"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="steel"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="amber"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(0.7, 0.45, 0.4)
+
+[sub_resource type="PrimitiveMesh" id="Case"]
+material = ExtResource("dark")
+script = ExtResource("3")
+size = Vector3(0.66, 0.3, 0.3)
+bevel = 0.03
+
+[sub_resource type="CylinderMesh" id="Drum"]
+material = ExtResource("steel")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.44
+
+[sub_resource type="PrimitiveMesh" id="Light"]
+material = ExtResource("amber")
+script = ExtResource("3")
+size = Vector3(0.5, 0.03, 0.02)
+bevel = 0.005
+
+[sub_resource type="SceneReplicationConfig" id="Sync"]
+properties/0/path = NodePath(".:holder_id")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:hooked")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:pulling")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[node name="Winch" type="StaticBody3D" groups=["heist_extras", "winches"]]
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape")
+
+[node name="Case" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, -0.05)
+mesh = SubResource("Case")
+
+[node name="Drum" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.1)
+
+[node name="Roll" type="MeshInstance3D" parent="Drum"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Drum")
+
+[node name="Light" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0.105)
+mesh = SubResource("Light")
+
+[node name="Interactable" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("Sync")

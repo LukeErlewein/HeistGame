@@ -19,6 +19,7 @@ const NUMBERS := [
 	["walk_speed", 1.0, "%s walking speed"],
 	["sprint_speed", 1.0, "%s sprinting speed"],
 	["jump", 1.0, "%s jump height"],
+	["climb", 1.35, "Climbs %s higher"],
 	["crouch_speed", 1.8, "%s sneaking speed"],
 	["bag_speed", 2.5, "%s speed with a bag"],
 	["safe_speed", 1.5, "%s speed with the whole safe"],
@@ -72,6 +73,8 @@ const SLOWER := ["guard_visibility", "camera_visibility", "lost_visibility"]
 @export var walk_speed := 1.0
 @export var sprint_speed := 1.0
 @export var jump := 1.0
+## How high an edge they can pull themselves up to, in meters.
+@export var climb := 1.35
 @export_group("Sneaking")
 @export var crouch_speed := 1.8
 ## How fast cameras notice them. Lower is slower.

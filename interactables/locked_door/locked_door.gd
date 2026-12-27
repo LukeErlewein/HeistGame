@@ -22,6 +22,8 @@ var heist: Node
 
 func _ready() -> void:
 	_apply()
+	interactable.options = interactable.options + ([VaultDoor.voice_option()] as Array[UseOption])
+	interactable.condition = func(_player: Node3D, option: StringName) -> bool: return option != &"voice" or heist.voice
 	interactable.interacted.connect(func(_player: Node3D, _option: StringName) -> void: open = true)
 
 
@@ -31,6 +33,15 @@ func _process(delta: float) -> void:
 
 func reset() -> void:
 	open = false
+
+
+## For the Hacker in the cameras. See player/netrunner.gd.
+func net_info() -> Dictionary:
+	return {} if open else {"name": "DOOR LOCK", "does": "unlock the door", "time": 3.0, "at": global_position + Vector3.UP * 1.1}
+
+
+func net_use(_player: Node3D, _camera: Node3D) -> void:
+	open = true
 
 
 func _apply() -> void:

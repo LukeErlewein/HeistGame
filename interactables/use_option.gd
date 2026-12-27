@@ -22,6 +22,10 @@ const USUAL := {
 ## How far guards hear it, in meters, about once a second while it is held.
 @export var noise := 0.0
 @export var hands := Hands.AUTO
+## A lock with this many numbers, cracked by feel. See player/dial.gd.
+@export var dial := 0
+## Nobody thinks anything of it, such as having a chat.
+@export var innocent := false
 
 
 func hands_used() -> Hands:

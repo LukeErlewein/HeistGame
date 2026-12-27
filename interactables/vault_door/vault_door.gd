@@ -1,6 +1,9 @@
+class_name VaultDoor
 extends StaticBody3D
-## The vault. Specialists get through it quietly. Anyone can set up the drill,
-## which is slow and loud, and jams until someone gives it a kick.
+## The vault. The Safecracker cracks it by feel, the Grifter talks it open, the
+## Hacker opens it from the cameras, and whoever gets in another way pulls the
+## release on the inside. Anyone can set up the drill, which is slow and loud,
+## and jams until someone gives it a kick.
 ## The host owns everything here; the synchronizer sends it to everyone.
 
 # Host only.
@@ -53,8 +56,18 @@ func _ready() -> void:
 	combination.id = &"combination"
 	combination.prompt = "Enter the combination"
 	combination.hold_time = 2.5
-	var options := interactable.options.duplicate()
+	var release := UseOption.new()
+	release.id = &"release"
+	release.prompt = "Pull the emergency release"
+	release.hold_time = 1.0
+	var options := interactable.options.filter(func(o: UseOption) -> bool: return o.id not in [&"hack", &"pry"])
+	for i in options.size():
+		if options[i].id == &"crack":
+			options[i] = options[i].duplicate()
+			options[i].dial = 4
 	options.push_front(combination)
+	options.push_front(release)
+	options.append(voice_option())
 	interactable.options = options
 	interactable.condition = _can_use
 	interactable.interacted.connect(_on_interacted)
@@ -70,6 +83,28 @@ func _process(delta: float) -> void:
 	rig.rotation.z = randf_range(-0.012, 0.012) if drill == Drill.RUNNING else 0.0
 	if multiplayer.is_server() and drill == Drill.RUNNING:
 		_work(delta)
+
+
+## What the Grifter says to a lock that knows its master's voice.
+static func voice_option() -> UseOption:
+	var option := UseOption.new()
+	option.id = &"voice"
+	option.key = &"gear"
+	option.prompt = "Speak in the boss's voice"
+	option.hold_time = 2.5
+	option.roles.assign([&"grifter"])
+	option.hands = UseOption.Hands.TYPE
+	return option
+
+
+## For the Hacker in the cameras.
+func net_info() -> Dictionary:
+	return {} if open else {"name": "VAULT DOOR", "does": "run the bolts back", "time": 16.0, "at": to_global(Vector3(0, 1.2, 0.3))}
+
+
+func net_use(_player: Node3D, _camera: Node3D) -> void:
+	drill = Drill.NONE
+	open = true
 
 
 func reset() -> void:
@@ -112,10 +147,15 @@ func _apply() -> void:
 		_loop.playing = drill == Drill.RUNNING
 
 
-func _can_use(_player: Node3D, option: StringName) -> bool:
+func _can_use(player: Node3D, option: StringName) -> bool:
 	if heist.has_charge_on(self):
 		return false
+	var inside := to_local(player.global_position).z < 0.0
+	if option == &"release" or inside:
+		return option == &"release" and inside
 	match option:
+		&"voice":
+			return heist.voice
 		&"combination":
 			return heist.vault_story() != &""
 		&"unjam":

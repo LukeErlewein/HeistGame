@@ -35,6 +35,10 @@ var heist: Node
 
 func _ready() -> void:
 	_apply()
+	for i in interactable.options.size():
+		if interactable.options[i].id == &"crack":
+			interactable.options[i] = interactable.options[i].duplicate()
+			interactable.options[i].dial = 3
 	interactable.condition = _can_use
 	interactable.interacted.connect(_on_interacted)
 

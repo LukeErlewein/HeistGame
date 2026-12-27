@@ -48,6 +48,15 @@ func blast() -> void:
 	closed = false
 
 
+## For the Hacker in the cameras.
+func net_info() -> Dictionary:
+	return {"name": "SHUTTER", "does": "raise the shutter", "time": 4.0, "at": global_position + Vector3.UP * 0.6} if closed else {}
+
+
+func net_use(_player: Node3D, _camera: Node3D) -> void:
+	closed = false
+
+
 func _apply() -> void:
 	if is_node_ready():
 		collider.set_deferred("disabled", not closed)
