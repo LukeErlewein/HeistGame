@@ -11,6 +11,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - Each step must work in multiplayer, including for someone who joins late.
 - Keep a scene and its script together in its feature folder.
 - Follow `docs/art-style.md`: eight inks, lathe-turned shapes, our own fonts. No generic neon sci-fi. Ask before adding plugins or outside assets.
+- A cyberpunk look is on trial in `levels/look_test/`: see `docs/look-test.md`. Until it is approved, the real game keeps the print style.
 - Run the game and check for errors before saying something works. Say what couldn't be tested.
 - Say when to close or reload Godot before changing files it has open. The editor can overwrite outside changes to open scenes and `project.godot`.
 - Commit after each working step.

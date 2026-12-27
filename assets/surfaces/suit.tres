@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/Rubber004/Color.jpg" id="0"]
+[ext_resource type="Texture2D" path="res://assets/textures/Rubber004/NormalGL.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/Rubber004/Roughness.jpg" id="2"]
+
+[resource]
+resource_name = "suit"
+albedo_texture = ExtResource("0")
+normal_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 1.0
+roughness_texture = ExtResource("2")
+albedo_color = Color(0.42, 0.43, 0.46, 1)
+roughness = 0.95
+uv1_scale = Vector3(5, 5, 5)

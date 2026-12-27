@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/CorrugatedSteel007A/Color.jpg" id="0"]
+[ext_resource type="Texture2D" path="res://assets/textures/CorrugatedSteel007A/NormalGL.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/CorrugatedSteel007A/Roughness.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/CorrugatedSteel007A/Metalness.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/CorrugatedSteel007A/AmbientOcclusion.jpg" id="4"]
+
+[resource]
+resource_name = "siding"
+albedo_texture = ExtResource("0")
+normal_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 1.0
+roughness_texture = ExtResource("2")
+metallic_texture = ExtResource("3")
+ao_texture = ExtResource("4")
+ao_enabled = true
+albedo_color = Color(0.24, 0.34, 0.33, 1)
+roughness = 0.9
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true

@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/Metal050C/Color.jpg" id="0"]
+[ext_resource type="Texture2D" path="res://assets/textures/Metal050C/NormalGL.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/Metal050C/Roughness.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/Metal050C/Metalness.jpg" id="3"]
+
+[resource]
+resource_name = "gunmetal"
+albedo_texture = ExtResource("0")
+normal_texture = ExtResource("1")
+normal_enabled = true
+normal_scale = 1.0
+roughness_texture = ExtResource("2")
+metallic_texture = ExtResource("3")
+albedo_color = Color(0.26, 0.28, 0.3, 1)
+roughness = 0.8
+metallic = 0.8
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar = true
+uv1_world_triplanar = true

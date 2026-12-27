@@ -1,0 +1,145 @@
+class_name CharacterRig
+extends Node3D
+## A dressed, animated body. Tell it how it moves with `move()` and what it
+## does with `play_once()`; it picks and blends the animations.
+
+signal action_finished(action: StringName)
+
+enum Kind { MALE, FEMALE, ANDROID }
+
+const MODELS: Array[String] = [
+	"res://assets/characters/Superhero_Male_FullBody.gltf",
+	"res://assets/characters/Superhero_Female_FullBody.gltf",
+	"res://assets/characters/moves_1.glb",
+]
+const NAMES: Array[String] = ["male", "female", "android"]
+const HAIR: Array[String] = [
+	"res://assets/characters/hair/Hair_SimpleParted.gltf",
+	"res://assets/characters/hair/Hair_Buns.gltf",
+]
+const MOVES: Array[String] = ["res://assets/characters/moves_1.glb", "res://assets/characters/moves_2.glb"]
+## How fast each walk covers ground, in meters per second, so feet don't slide.
+const PACE := {
+	&"Walk": 0.97, &"Jog_Fwd": 5.36, &"Sprint": 8.25,
+	&"Crouch_Fwd": 0.75, &"Walk_Carry": 0.65,
+}
+
+@export var kind := Kind.MALE
+
+var skeleton: Skeleton3D
+var player: AnimationPlayer
+## The one-off action being played, or empty.
+var action := &""
+
+static var _library: AnimationLibrary
+
+var _speed := 0.0
+
+
+func _ready() -> void:
+	var model: Node3D = load(MODELS[kind]).instantiate()
+	add_child(model)
+	for old in model.find_children("*", "AnimationPlayer"):
+		old.free()
+	skeleton = model.find_child("Skeleton3D")
+	for mesh: MeshInstance3D in skeleton.find_children("*", "MeshInstance3D", false):
+		if mesh.mesh.get_aabb().size.y > 1.0:
+			mesh.mesh = load("res://assets/characters/%s.res" % ("android" if kind == Kind.ANDROID else "outfit_" + NAMES[kind]))
+			mesh.skin = load("res://assets/characters/skin_%s.res" % NAMES[kind])
+		elif mesh.name == &"Eyebrows":
+			mesh.hide()
+	if kind != Kind.ANDROID:
+		var hair: Node3D = load(HAIR[kind]).instantiate()
+		for mesh: MeshInstance3D in hair.find_children("*", "MeshInstance3D"):
+			var skin := mesh.skin
+			mesh.owner = null
+			mesh.reparent(skeleton, false) if mesh.is_inside_tree() else _adopt(mesh)
+			mesh.skin = skin
+			mesh.skeleton = NodePath("..")
+			mesh.material_override = _hair_material(mesh)
+		hair.free()
+	player = AnimationPlayer.new()
+	model.add_child(player)
+	player.add_animation_library(&"", _moves())
+	player.playback_default_blend_time = 0.22
+	player.animation_finished.connect(_on_finished)
+	player.play(&"Idle")
+	player.seek(randf() * 2.0)
+
+
+func _adopt(mesh: Node) -> void:
+	mesh.get_parent().remove_child(mesh)
+	skeleton.add_child(mesh)
+
+
+func _hair_material(mesh: MeshInstance3D) -> Material:
+	var material: StandardMaterial3D = mesh.mesh.surface_get_material(0).duplicate()
+	material.albedo_color = Color(0.16, 0.12, 0.1)
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	material.roughness = 0.55
+	return material
+
+
+static func _moves() -> AnimationLibrary:
+	if _library:
+		return _library
+	_library = AnimationLibrary.new()
+	for path in MOVES:
+		var scene: Node = load(path).instantiate()
+		var source: AnimationPlayer = scene.find_children("*", "AnimationPlayer")[0]
+		for id in source.get_animation_list():
+			if not _library.has_animation(id):
+				var animation: Animation = source.get_animation(id).duplicate()
+				_library.add_animation(id, animation)
+		scene.free()
+	return _library
+
+
+## Call every frame with the speed over the ground.
+func move(speed: float, crouching := false, carrying := false, idle := &"Idle") -> void:
+	if action:
+		return
+	_speed = speed
+	var id := idle
+	if carrying:
+		id = &"Walk_Carry"
+	elif crouching:
+		id = &"Crouch_Fwd" if speed > 0.2 else &"Crouch_Idle"
+	elif speed > 6.2:
+		id = &"Sprint"
+	elif speed > 2.6:
+		id = &"Jog_Fwd"
+	elif speed > 0.2:
+		id = &"Walk"
+	if player.current_animation != id:
+		player.play(id, 0.25)
+	player.speed_scale = speed / PACE[id] if id in PACE else 1.0
+
+
+## Plays one animation, then goes back to moving. `hold` stays on the last frame.
+func play_once(id: StringName, speed := 1.0, hold := false) -> void:
+	action = id
+	player.speed_scale = speed
+	player.play(id, 0.15)
+	if not hold and player.get_animation(id).loop_mode != Animation.LOOP_NONE:
+		push_warning("%s loops: call stop_action() to end it" % id)
+
+
+func stop_action() -> void:
+	action = &""
+
+
+func _on_finished(id: StringName) -> void:
+	if id == action:
+		action_finished.emit(id)
+		if action == id and id != &"Death01":
+			action = &""
+
+
+## Something to hang on a bone, placed as if the body stood in its T-pose.
+func attach(thing: Node3D, bone: String, at: Transform3D) -> void:
+	var holder := BoneAttachment3D.new()
+	holder.bone_name = bone
+	skeleton.add_child(holder)
+	holder.add_child(thing)
+	thing.transform = skeleton.get_bone_global_rest(skeleton.find_bone(bone)).affine_inverse() * at
