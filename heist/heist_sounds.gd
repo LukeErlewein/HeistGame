@@ -12,6 +12,7 @@ var _place: Node3D
 var _alarm: AudioStreamPlayer3D
 var _siren: AudioStreamPlayer3D
 var _rain: AudioStreamPlayer
+var _city: AudioStreamPlayer
 var _indoors := 0.0
 
 @onready var heist: Node = get_parent()
@@ -28,6 +29,8 @@ func _ready() -> void:
 	_siren.position = Vector3(0, 1.5, 24)
 	_rain = Sound.loop_everywhere(&"rain_loop", self)
 	_rain.play()
+	_city = Sound.loop_everywhere(&"city_loop", self)
+	_city.play()
 	heist.i_was_caught.connect(Sound.play.bind(&"caught"))
 	heist.ended.connect(func() -> void: Sound.play(&"win" if heist.result == heist.Result.ESCAPED else &"lose"))
 	heist.restarted.connect(Sound.hush)
@@ -74,6 +77,7 @@ func _muffle_rain(delta: float) -> void:
 	var covered := not camera.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 	_indoors = move_toward(_indoors, 1.0 if covered else 0.0, delta * 2.0)
 	_rain.volume_db = Sound.SOUNDS[&"rain_loop"].db - 11.0 * _indoors
+	_city.volume_db = Sound.SOUNDS[&"city_loop"].db - 9.0 * _indoors
 
 
 func _ring_alarm(running: bool, delta: float) -> void:

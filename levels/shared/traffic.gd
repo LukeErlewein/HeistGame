@@ -30,6 +30,10 @@ extends Node3D
 ## Up and down drift in meters, for things that fly.
 @export var hover := 0.0
 
+## A loop from Sound.SOUNDS. It moves along with whichever vehicle is nearest.
+@export var sound := &"car_loop"
+
+var _noise: AudioStreamPlayer3D
 var _riders: Array[MeshInstance3D] = []
 var _offsets: Array[float] = []
 var _way := 0.0
@@ -45,11 +49,15 @@ func _ready() -> void:
 		_riders.append(rider)
 		_offsets.append(i * coupled if coupled > 0.0
 				else i * gap + fmod(i * 7.3, 1.0) * unevenness)
+	if sound:
+		_noise = Sound.loop(sound, self)
 	_way = fmod(position.x * 3.7 + position.z, length)
 
 
 func _process(delta: float) -> void:
 	if not is_visible_in_tree():
+		if _noise:
+			_noise.playing = false
 		return
 	_way += speed * delta
 	var lap := length + pause * speed
@@ -57,3 +65,24 @@ func _process(delta: float) -> void:
 		var at := fmod(_way + _offsets[i], lap)
 		_riders[i].visible = at < length
 		_riders[i].position = Vector3(at, sin(_way * 0.08 + i * 2.1) * hover, 0.0)
+	if _noise:
+		_follow_nearest()
+
+
+## One sound per street is enough, and far cheaper than one per car.
+func _follow_nearest() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var from := camera.global_position
+	var nearest: MeshInstance3D = null
+	for rider in _riders:
+		if rider.visible and (nearest == null or rider.global_position.distance_squared_to(from)
+				< nearest.global_position.distance_squared_to(from)):
+			nearest = rider
+	var heard := nearest != null \
+			and nearest.global_position.distance_to(from) < _noise.max_distance
+	if heard:
+		_noise.position = nearest.position
+	if _noise.playing != heard:
+		_noise.playing = heard

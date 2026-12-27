@@ -3257,6 +3257,7 @@ speed = 8.5
 unevenness = 8
 pause = 0
 hover = 0
+sound = &"car_loop"
 
 [node name="Traffic2" type="Node3D" parent="Traffics"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -50, 0, 64)
@@ -3268,6 +3269,7 @@ speed = 9.5
 unevenness = 8
 pause = 0
 hover = 0
+sound = &"car_loop"
 
 [node name="Traffic3" type="Node3D" parent="Traffics"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 46, 0, 64)
@@ -3279,6 +3281,7 @@ speed = 9
 unevenness = 8
 pause = 0
 hover = 0
+sound = &"car_loop"
 
 [node name="Traffic4" type="Node3D" parent="Traffics"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 50, 0, -44)
@@ -3290,6 +3293,7 @@ speed = 8
 unevenness = 8
 pause = 0
 hover = 0
+sound = &"car_loop"
 
 [node name="Traffic5" type="Node3D" parent="Traffics"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 26, 34)
@@ -3301,6 +3305,7 @@ speed = 17
 unevenness = 14
 pause = 0
 hover = 0.8
+sound = &"flyer_loop"
 
 [node name="Traffic6" type="Node3D" parent="Traffics"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 95, 34, -42)
@@ -3312,6 +3317,7 @@ speed = 20
 unevenness = 16
 pause = 0
 hover = 0.8
+sound = &"flyer_loop"
 
 [node name="Traffic7" type="Node3D" parent="Traffics"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -40, 42, 95)
@@ -3323,6 +3329,7 @@ speed = 22
 unevenness = 18
 pause = 0
 hover = 1
+sound = &"flyer_loop"
 
 [node name="Weather" type="Node3D" parent="."]
 

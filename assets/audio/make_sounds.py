@@ -419,6 +419,45 @@ def rain_loop():
     return out
 
 
+def city_loop():
+    """A big city a few streets away."""
+    rng = random.Random(42)
+    out = seamless(noise(13.0, 0, 240, 35, rng=rng), 1.0)
+    add(out, seamless(noise(13.0, 0, 900, 300, rng=rng), 1.0), gain=0.14)
+    # Horns, far off and dull.
+    for at, pitch, length in ((2.1, 311, 0.5), (2.8, 311, 0.9), (7.6, 247, 1.1), (10.2, 370, 0.4)):
+        horn = [a + b for a, b in zip(tone(pitch, pitch, length, 0.8, "saw", 0.05),
+                                      tone(pitch * 1.26, pitch * 1.26, length, 0.8, "saw", 0.05))]
+        add(out, smooth(smooth(horn, 420), 420), at, 0.09, True)
+    return out
+
+
+def car_loop():
+    """Tyres on a wet road, with an electric whine under it."""
+    rng = random.Random(43)
+    out = seamless(noise(4.0, 0, 2600, 350, rng=rng), 1.0)
+    return [v + 0.05 * math.sin(TAU * 220 * i / RATE) for i, v in enumerate(out)]
+
+
+def flyer_loop():
+    """Lift rings: a deep throb and a thin whistle."""
+    rng = random.Random(44)
+    air = seamless(noise(3.0, 0, 700, 90, rng=rng), 1.0)
+    return [0.7 * v + 0.3 * math.sin(TAU * 74 * i / RATE) * (0.75 + 0.25 * math.sin(TAU * 7 * i / RATE))
+            + 0.05 * math.sin(TAU * 592 * i / RATE) for i, v in enumerate(air)]
+
+
+def train_loop():
+    """Wheels over the joints in the rails, and a lot of steel."""
+    rng = random.Random(45)
+    out = seamless(noise(3.4, 0, 320, 30, rng=rng), 1.0)
+    out = [v * 1.2 for v in out]
+    for at in (0.0, 0.17, 1.2, 1.37):
+        add(out, metal(150, 0.3, 16, rng=rng), at, 0.3, True)
+        add(out, noise(0.09, 45, 900, 60, rng=rng), at, 0.7, True)
+    return out
+
+
 # --- Weapons ---
 
 def _shot(seed, body, tail, crack, seconds=0.6, low=60):
@@ -725,6 +764,7 @@ EFFECTS = (
     bag_up, bag_drop, safe_open, safe_tear, case_open, slide, shutter, paper, key, smash, power_down,
     work_loop, force_loop, fuse_beep, blast, notice, guard_hm, guard_alert, caught, arrested, freed, cash,
     win, lose, alarm_loop, siren_loop, wind_loop, hum_loop, rain_loop,
+    city_loop, car_loop, flyer_loop, train_loop,
     shot_pistol, shot_heavy, shot_smg, shot_rifle, shot_mg, shot_shotgun, shot_hush, shot_dart, shot_bolt, swing,
     ozmo_snore, ozmo_huh, ozmo_yell, ozmo_whimper, power_off, power_on, torch,
     door_open, vault_open, drill_loop, drill_jam, laser_trip,
