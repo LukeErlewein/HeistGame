@@ -26,7 +26,7 @@
 [ext_resource type="PackedScene" path="res://assets/props/modern_arm_chair_01/modern_arm_chair_01.gltf" id="art_modern_arm_chair_01_modern_arm_chair_01"]
 [ext_resource type="PackedScene" path="res://assets/props/cardboard_box_01/cardboard_box_01.gltf" id="art_cardboard_box_01_cardboard_box_01"]
 [ext_resource type="PackedScene" path="res://assets/props/classic_laptop/classic_laptop.gltf" id="art_classic_laptop_classic_laptop"]
-[ext_resource type="PackedScene" path="res://assets/props/office_notepads/office_notepads.gltf" id="art_office_notepads_office_notepads"]
+[ext_resource type="PackedScene" path="res://levels/shared/papers.tscn" id="art_office_notepads_office_notepads"]
 [ext_resource type="PackedScene" path="res://assets/props/desk_lamp_arm_01/desk_lamp_arm_01.gltf" id="art_desk_lamp_arm_01_desk_lamp_arm_01"]
 [ext_resource type="PackedScene" path="res://assets/props/wall_clock/wall_clock.gltf" id="art_wall_clock_wall_clock"]
 [ext_resource type="PackedScene" path="res://assets/props/metal_toolbox/metal_toolbox.gltf" id="art_metal_toolbox_metal_toolbox"]
@@ -276,7 +276,7 @@ transform = Transform3D(0.8395, 0, -0.133, 0, 0.85, 0, 0.133, 0, 0.8395, -3.85, 
 transform = Transform3D(-0.6578, 0, -0.2394, 0, 0.7, 0, 0.2394, 0, -0.6578, -2.1, 0.86, -0.95)
 
 [node name="office_notepads" parent="Office" instance=ExtResource("art_office_notepads_office_notepads")]
-transform = Transform3D(0.4402, 0, 0.0936, 0, 0.45, 0, -0.0936, 0, 0.4402, -3.35, 0.86, -1)
+transform = Transform3D(0.8804, 0, 0.1872, 0, 0.9, 0, -0.1872, 0, 0.8804, -3.35, 0.86, -1)
 
 [node name="desk_lamp_arm_01" parent="Office" instance=ExtResource("art_desk_lamp_arm_01_desk_lamp_arm_01")]
 transform = Transform3D(-0.6062, 0, 0.35, 0, 0.7, 0, -0.35, 0, -0.6062, -3.55, 0.93, -0.65)

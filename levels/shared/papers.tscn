@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/office_notepads/office_notepads.gltf" id="1"]
+
+[node name="Papers" instance=ExtResource("1")]
+
+[node name="office_notepads_yellow_sheet" parent="." index="0"]
+visible = false
+
+[node name="office_notepads_yellow_pad" parent="." index="1"]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, -0.11, 0, -0.01)
+
+[node name="office_notepads_note_stack" parent="." index="2"]
+transform = Transform3D(0.9703, 0, -0.2419, 0, 1, 0, 0.2419, 0, 0.9703, -0.1, 0.0102, -0.05)
+
+[node name="office_notepads_sticky_stack" parent="." index="3"]
+transform = Transform3D(0.9397, 0, 0.3420, 0, 1, 0, -0.3420, 0, 0.9397, 0.0, 0.0006, 0.13)
+
+[node name="office_notepads_sticky_sheet" parent="." index="4"]
+transform = Transform3D(0.9877, 0, -0.1564, 0, 1, 0, 0.1564, 0, 0.9877, 0.13, 0.0112, -0.07)
+
+[node name="office_notepads_note_sheet" parent="." index="5"]
+visible = false
+
+[node name="office_notepads_a4_stack" parent="." index="6"]
+transform = Transform3D(0.9945, 0, -0.1045, 0, 1, 0, 0.1045, 0, 0.9945, 0.12, 0, 0)
+
+[node name="office_notepads_a4_a" parent="." index="7"]
+transform = Transform3D(0.9816, 0, 0.1908, 0, 1, 0, -0.1908, 0, 0.9816, 0.13, 0.0106, 0.008)
+
+[node name="office_notepads_a4_b" parent="." index="8"]
+transform = Transform3D(0.9135, 0, 0.4067, 0, 1, 0, -0.4067, 0, 0.9135, -0.03, 0.0004, 0.02)
+
+[node name="office_notepads_a4_c" parent="." index="9"]
+visible = false

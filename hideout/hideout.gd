@@ -2,6 +2,9 @@ extends "res://levels/merge_meshes.gd"
 ## Where the crew hangs out between jobs. The job table, lockers and weapon
 ## wall open the crew screen on your own machine; the van starts the job.
 
+## The job sign: meters of board to fill, and how big its letters may get.
+const SIGN_WIDTH := 2.7
+const SIGN_SIZE := 0.0033
 const REST := preload("res://assets/surfaces/holo_green.tres")
 const TARGET := preload("res://assets/surfaces/holo_amber.tres")
 
@@ -41,10 +44,17 @@ func _process(_delta: float) -> void:
 	for id in ["PawnShop", "Bank", "Club"]:
 		$Decor/City.get_node(id).material_override = TARGET if heist.contract().site == StringName(id) else REST
 	job_sign.text = heist.contract().display_name
+	_fit(job_sign, SIGN_WIDTH)
 	job_text.text = "%d bags, pays x%s\n%s\n%d prepared" % [heist.bags_needed(), snappedf(heist.pay_rate(), 0.01), heist.tonight().name.to_lower(), heist.prep.size()]
 	van_sign.text = "START THE JOB" if not Network.in_session or multiplayer.is_server() else "HOST DRIVES"
 	for trophy in trophies.get_children():
 		trophy.visible = _has_done(trophy.name.to_lower())
+
+
+## Shrinks a sign until its words fit on the board.
+func _fit(sign_text: Label3D, width: float) -> void:
+	var words := sign_text.font.get_string_size(sign_text.text, HORIZONTAL_ALIGNMENT_LEFT, -1, sign_text.font_size).x
+	sign_text.pixel_size = minf(SIGN_SIZE, width / (words + sign_text.outline_size))
 
 
 ## A job id, or "scoop_" + site for a story that made the front page.

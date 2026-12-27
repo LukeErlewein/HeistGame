@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://assets/props/metal_office_desk/metal_office_desk.gltf" id="art_metal_office_desk_metal_office_desk"]
 [ext_resource type="PackedScene" path="res://assets/props/classic_laptop/classic_laptop.gltf" id="art_classic_laptop_classic_laptop"]
 [ext_resource type="PackedScene" path="res://assets/props/desk_lamp_arm_01/desk_lamp_arm_01.gltf" id="art_desk_lamp_arm_01_desk_lamp_arm_01"]
-[ext_resource type="PackedScene" path="res://assets/props/office_notepads/office_notepads.gltf" id="art_office_notepads_office_notepads"]
+[ext_resource type="PackedScene" path="res://levels/shared/papers.tscn" id="art_office_notepads_office_notepads"]
 [ext_resource type="PackedScene" path="res://assets/props/vintage_stapler/vintage_stapler.gltf" id="art_vintage_stapler_vintage_stapler"]
 [ext_resource type="PackedScene" path="res://assets/props/stationery_supplies/stationery_supplies.gltf" id="art_stationery_supplies_stationery_supplies"]
 [ext_resource type="PackedScene" path="res://assets/props/plastic_monobloc_chair_01/plastic_monobloc_chair_01.gltf" id="art_plastic_monobloc_chair_01_plastic_monobloc_chair_01"]
@@ -317,7 +317,7 @@ transform = Transform3D(0.1113, 0, 0.7922, 0, 0.8, 0, -0.7922, 0, 0.1113, 3.6191
 transform = Transform3D(0.35, 0, 0.6062, 0, 0.7, 0, -0.6062, 0, 0.35, 3.4999, 0.8721, -3.6643)
 
 [node name="office_notepads" parent="Intake" instance=ExtResource("art_office_notepads_office_notepads")]
-transform = Transform3D(0, 0, 0.4, 0, 0.4, 0, -0.4, 0, 0, 3.8505, 0.8105, -3.4514)
+transform = Transform3D(0, 0, 0.9, 0, 0.9, 0, -0.9, 0, 0, 3.8505, 0.8105, -3.4514)
 
 [node name="vintage_stapler" parent="Intake" instance=ExtResource("art_vintage_stapler_vintage_stapler")]
 transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 3.9479, 0.8233, -2.3943)

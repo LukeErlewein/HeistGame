@@ -67,7 +67,7 @@
 [ext_resource type="PackedScene" path="res://assets/props/sofa_03/sofa_03.gltf" id="art_sofa_03_sofa_03"]
 [ext_resource type="PackedScene" path="res://assets/props/coffee_table_round_01/coffee_table_round_01.gltf" id="art_coffee_table_round_01_coffee_table_round_01"]
 [ext_resource type="PackedScene" path="res://assets/props/modern_arm_chair_01/modern_arm_chair_01.gltf" id="art_modern_arm_chair_01_modern_arm_chair_01"]
-[ext_resource type="PackedScene" path="res://assets/props/office_notepads/office_notepads.gltf" id="art_office_notepads_office_notepads"]
+[ext_resource type="PackedScene" path="res://levels/shared/papers.tscn" id="art_office_notepads_office_notepads"]
 [ext_resource type="PackedScene" path="res://assets/props/cassette_player/cassette_player.gltf" id="art_cassette_player_cassette_player"]
 [ext_resource type="PackedScene" path="res://assets/props/rubber_duck_toy/rubber_duck_toy.gltf" id="art_rubber_duck_toy_rubber_duck_toy"]
 [ext_resource type="PackedScene" path="res://assets/props/electric_stove/electric_stove.gltf" id="art_electric_stove_electric_stove"]
@@ -3736,7 +3736,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("Art197")
 
 [node name="office_notepads" parent="BreakRoom" instance=ExtResource("art_office_notepads_office_notepads")]
-transform = Transform3D(0.433, 0, 0.25, 0, 0.5, 0, -0.25, 0, 0.433, -14.1, 0.46, -2)
+transform = Transform3D(0.7794, 0, 0.45, 0, 0.9, 0, -0.45, 0, 0.7794, -14.1, 0.46, -2)
 
 [node name="rubber_duck_toy" parent="BreakRoom" instance=ExtResource("art_rubber_duck_toy_rubber_duck_toy")]
 transform = Transform3D(-0.5638, 0, 0.2052, 0, 0.6, 0, -0.2052, 0, -0.5638, -14.35, 0.455, -2.2)

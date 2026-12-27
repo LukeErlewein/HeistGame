@@ -47,7 +47,7 @@
 [ext_resource type="PackedScene" path="res://assets/props/classic_laptop/classic_laptop.gltf" id="art_classic_laptop_classic_laptop"]
 [ext_resource type="PackedScene" path="res://assets/props/desk_lamp_arm_01/desk_lamp_arm_01.gltf" id="art_desk_lamp_arm_01_desk_lamp_arm_01"]
 [ext_resource type="PackedScene" path="res://assets/props/circuit_board/circuit_board.gltf" id="art_circuit_board_circuit_board"]
-[ext_resource type="PackedScene" path="res://assets/props/office_notepads/office_notepads.gltf" id="art_office_notepads_office_notepads"]
+[ext_resource type="PackedScene" path="res://levels/shared/papers.tscn" id="art_office_notepads_office_notepads"]
 [ext_resource type="PackedScene" path="res://assets/props/tool_cart/tool_cart.gltf" id="art_tool_cart_tool_cart"]
 [ext_resource type="PackedScene" path="res://assets/props/metal_tool_chest/metal_tool_chest.gltf" id="art_metal_tool_chest_metal_tool_chest"]
 [ext_resource type="PackedScene" path="res://assets/props/worn_metal_rack/worn_metal_rack.gltf" id="art_worn_metal_rack_worn_metal_rack"]
@@ -1316,7 +1316,7 @@ cast_shadow = 0
 mesh = SubResource("Art62")
 
 [node name="JobSign" type="Label3D" parent="Hanging"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.2, 0.06)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.06)
 pixel_size = 0.00333
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
@@ -1329,7 +1329,7 @@ unique_name_in_owner = true
 outline_modulate = Color(1.35, 0.55, 0.06, 1)
 
 [node name="JobText" type="Label3D" parent="Hanging"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.2, 0.06)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.06)
 pixel_size = 0.00133
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
@@ -2082,7 +2082,7 @@ transform = Transform3D(0.6928, 0, -0.4, 0, 0.8, 0, 0.4, 0, 0.6928, 2.95, 0.79, 
 transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 2.4, 0.8, -5.3)
 
 [node name="office_notepads" parent="Workbench" instance=ExtResource("art_office_notepads_office_notepads")]
-transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 1.35, 0.79, -5.2)
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 1.44, 0.79, -5.12)
 
 [node name="worn_metal_rack" parent="Workbench" instance=ExtResource("art_worn_metal_rack_worn_metal_rack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -5.55)
