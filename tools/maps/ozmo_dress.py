@@ -1,75 +1,11 @@
 """Everything that stands, hangs or shines inside Ozmo's."""
-from kit import *
+from pieces import *
 from ozmo_shell import U, W, B, R
-
-
-def display(m, r, x, z, face, w=2.4, d=.7, goods=()):
-    """A glass display case with things in it."""
-    t = m.made(r, "display case", x, 0, z, w, .98, d, face)
-    m.part(r, t, (0, .24, 0), (w, .48, d), "parts_plates", .012, shadow=True)
-    m.part(r, t, (0, .49, 0), (w - .04, .02, d - .04), "felt")
-    for sx in (-1, 1):
-        for sz in (-1, 1): m.part(r, t, (sx * (w / 2 - .015), .73, sz * (d / 2 - .015)), (.025, .5, .025), "parts_steel")
-    m.part(r, t, (0, .73, d / 2 - .01), (w - .05, .46, .008), "glass")
-    m.part(r, t, (0, .97, 0), (w, .02, d), "glass")
-    for sz in (-1, 1): m.part(r, t, (0, .97, sz * (d / 2 - .012)), (w, .025, .025), "parts_steel")
-    m.part(r, t, (0, .945, -d / 2 + .05), (w - .1, .02, .03), "glow_white")
-    t.open = True
-    for what, right, front, turn, scale in goods:
-        gx, gz = t.at(right, front)
-        m.prop(r, what, gx, gz, yaw(face) + turn, .5, scale)
-    return t
-
-
-def bed(m, r, x, z, face, y):
-    """1.5 x 2.05, headboard at its back."""
-    t = m.made(r, "bed", x, y, z, 1.5, .6, 2.05, face)
-    m.part(r, t, (0, .16, 0), (1.5, .22, 2.05), "gunmetal", .02, shadow=True)
-    m.part(r, t, (0, .4, .02), (1.44, .26, 1.98), "canvas", .08, shadow=True)
-    m.part(r, t, (0, .54, .3), (1.5, .07, 1.35), "book_green", .03)
-    m.part(r, t, (0, .57, -.72), (.62, .12, .4), "paper", .05)
-    m.part(r, t, (0, .55, -1.04), (1.6, 1.1, .06), "parts_dark", .02, shadow=True)
-    return t
-
-
-def table(m, r, x, z, w, d, face="S", y=0, h=.76, top="steel", leg="gunmetal"):
-    t = m.made(r, "table", x, y, z, w, h, d, face)
-    m.part(r, t, (0, h - .02, 0), (w, .04, d), top, .008, shadow=True)
-    for sx in (-1, 1):
-        for sz in (-1, 1): m.part(r, t, (sx * (w / 2 - .05), h / 2 - .02, sz * (d / 2 - .05)), (.045, h - .04, .045), leg)
-    m.part(r, t, (0, .14, 0), (w - .1, .02, d - .1), leg)
-    return t
-
-
-def lockers(m, r, x, z, face, count=4, y=0):
-    ux, uz = way(face)
-    w = .42 * count
-    t = m.made(r, "lockers", x + ux * .26, y, z + uz * .26, w, 1.9, .5, face)
-    m.part(r, t, (0, .95, 0), (w, 1.9, .48), "gunmetal", .01, shadow=True)
-    for i in range(count):
-        px = -w / 2 + .21 + i * .42
-        m.part(r, t, (px, .96, .245), (.39, 1.8, .015), "parts_plates")
-        for k in range(3): m.part(r, t, (px, 1.68 - k * .05, .255), (.24, .014, .006), "parts_dark")
-        m.part(r, t, (px + .13, 1.0, .26), (.025, .12, .02), "parts_steel")
-        tx, tz = t.at(px, .256)
-        m.text(r, "%02d" % (i + 1), tx, y + 1.45, tz, face, "stencil", .05, (.1, .1, .1))
-    return t
-
-
-def limb(m, r, p, face, mat="parts_steel", hand=True, roll=0):
-    """An artificial forearm hanging from p."""
-    x, y, z = p
-    m.cyl(r, (x, y - .05, z), .045, .1, "parts_dark", sides=12)
-    m.cyl(r, (x, y - .22, z), .04, .26, mat, r2=.052, sides=12)
-    m.cyl(r, (x, y - .37, z), .03, .05, "parts_dark", sides=10)
-    if hand:
-        ux, uz = way(yaw(face) + 90)
-        m.box(r, (x, y - .44, z), (.085, .1, .03), mat, face, bevel=.012)
-        for i in range(4): m.box(r, (x + ux * (i - 1.5) * .022, y - .53, z + uz * (i - 1.5) * .022), (.016, .09, .016), "parts_dark" if i % 2 else mat, face)
 
 
 def furnish(m):
     m.tops = {}
+    m.power = 1.5
     # ============================ The shop ============================
     r = "ShopThings"
     c = m.counter(r, .9, 1.9, 6.4, .72, "S", h=1.04)

@@ -8,15 +8,23 @@ inside a wall, inside another thing, or in the way of a door.
 Directions: x is east, z is south, y is up. A thing facing S looks toward +z.
 """
 import json, math, os
+from fonts import measure
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 SIZES = json.load(open(os.path.join(HERE, "props.json")))
 FACE = {"S": 0.0, "E": 90.0, "N": 180.0, "W": 270.0}
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 FONTS = {"ozmo": "ozmo_text.ttf", "poster": "ozmo_poster.ttf", "menu": "menu.ttf", "bold": "menu_bold.ttf", "readout": "readout.ttf",
          "type": "typewriter.ttf", "hand": "handwriting.ttf", "neon": "neon.ttf", "bank": "bank.ttf", "stencil": "stencil.tres"}
 AMBER, GREEN, RED, WHITE = (1, .62, .28), (.55, 1, .3), (1, .2, .1), (.86, .93, 1)
 WARM = (1, .78, .52)
+
+
+def fitted(words, font, high, w, h):
+    """The letter height at which the words stay on a board of w x h."""
+    a, b = measure(os.path.join(ROOT, "assets/fonts", FONTS[font].replace(".tres", ".ttf")), words, high / .72)
+    return high * min(1.0, w * .9 / a, h * .94 / b)
 
 
 def yaw(f):
@@ -151,7 +159,7 @@ class Map:
         self.s = Scene(name, "levels/merge_meshes.gd")
         self.rooms, self.solids, self.clear, self.walls = {}, [], [], []
         self.solid_node = None
-        self.problems = []
+        self.power = 1.0  # makes every lamp brighter or darker
 
     # --- basics ---
 
@@ -378,7 +386,7 @@ class Map:
         self.box(room, (x, t.y + p[1], z), size, mat, t.turn, bevel=bevel, tilt=tilt, shadow=shadow)
 
     def light(self, room, p, c=WARM, energy=1.2, reach=6.0, shadow=False, fall=1.2, name="Light", fog=.3):
-        self.s.node(name, "OmniLight3D", self.room(room), {"transform": Raw(xform(p)), "light_color": Raw(color(c)), "light_energy": float(energy), "light_volumetric_fog_energy": float(fog),
+        self.s.node(name, "OmniLight3D", self.room(room), {"transform": Raw(xform(p)), "light_color": Raw(color(c)), "light_energy": float(energy * self.power), "light_volumetric_fog_energy": float(fog / self.power),
             **({"shadow_enabled": True} if shadow else {}), "distance_fade_enabled": True, "distance_fade_begin": 34.0, "distance_fade_length": 8.0, "omni_range": float(reach), "omni_attenuation": float(fall)})
 
     def spot(self, room, p, face, tilt, c=WARM, energy=4.0, reach=9.0, angle=40.0, shadow=False, fog=1.0):
@@ -433,12 +441,12 @@ class Map:
         self.box(room, (x + ux * thick / 2, y, z + uz * thick / 2), (w, h, thick), board, face, shadow=False, name="Board")
         if border:
             for sy in (-1, 1): self.box(room, (x + ux * thick * .55, y + sy * (h / 2 - .008), z + uz * thick * .55), (w, .016, thick * 1.1), border, face, shadow=False)
-        self.text(room, words, x + ux * (thick + .004), y, z + uz * (thick + .004), face, font, high, c, glow)
+        self.text(room, words, x + ux * (thick + .004), y, z + uz * (thick + .004), face, font, fitted(words, font, high, w, h), c, glow)
 
     def paper(self, room, words, x, y, z, face="S", w=.3, h=.42, font="type", high=.018, c=(.1, .09, .08), roll=0.0, mat="paper"):
         ux, uz = way(face)
         self.box(room, (x + ux * .004, y, z + uz * .004), (w, h, .004), mat, face, roll=roll, shadow=False, name="Sheet")
-        self.text(room, words, x + ux * .009, y, z + uz * .009, face, font, high, c, roll=roll)
+        self.text(room, words, x + ux * .009, y, z + uz * .009, face, font, fitted(words, font, high, w, h), c, roll=roll)
 
     # --- things of the future ---
 
@@ -447,7 +455,7 @@ class Map:
         ux, uz = way(face)
         self.box(room, (x + ux * .02, y, z + uz * .02), (w + .05, h + .05, .04), "parts_dark", face, tilt=tilt, shadow=False)
         self.quad(room, (x + ux * .043, y, z + uz * .043), w, h, {"green": "holo_green", "amber": "holo_amber"}.get(look, look), face, tilt)
-        if words: self.text(room, words, x + ux * .05, y, z + uz * .05, face, "readout", high, GREEN if look == "green" else AMBER, True, tilt=tilt)
+        if words: self.text(room, words, x + ux * .05, y, z + uz * .05, face, "readout", fitted(words, "readout", high, w, h), GREEN if look == "green" else AMBER, True, tilt=tilt)
 
     def shopglass(self, room, p, w, h, face, high=3.0):
         """Glass with a lit shop behind it."""

@@ -1,65 +1,6 @@
 """Everything at Ozmo's that does something. Makes pawn_shop.tscn."""
-from kit import *
+from level import *
 from ozmo_shell import U, W, B
-
-DOOR, LOCKED, CASE, CAMERA, GUARD = ("interactables/locked_door/locked_door.tscn",) * 2 + ("interactables/loot_case/loot_case.tscn", "interactables/security_camera/security_camera.tscn", "npcs/guards/guard.tscn")
-
-
-class Level(Map):
-    """The scene with the Site on its root."""
-
-    def __init__(self, name, title, briefing, inside, paths, extra=None):
-        super().__init__(name)
-        props = {"title": title, "briefing": briefing, "inside": Raw("AABB(%s)" % ", ".join(n(v) for v in inside))}
-        props.update({k: Raw('NodePath("%s")' % v) for k, v in paths.items()})
-        self.s = Scene(name, "levels/site.gd", props, ("navigation_source",), tuple(paths))
-
-    def moon(self):
-        """The faint light of the whole city."""
-        self.s.node("CityGlow", "DirectionalLight3D", ".", {"transform": Raw("Transform3D(0.788, 0.4851, -0.379, 0, 0.6157, 0.788, 0.6157, -0.621, 0.4851, 0, 0, 0)"), "light_color": Raw("Color(0.5, 0.72, 0.85, 1)"), "light_energy": 1.7, "shadow_enabled": True})
-
-    def group(self, name): return self.s.node(name, "Node3D", ".", {})
-
-    def spots(self, group, points, parent="."):
-        """Markers: (x, y, z) or (x, y, z, face)."""
-        g = self.s.node(group, "Node3D", parent, {})
-        g = g if parent == "." else g
-        for p in points: self.s.node("Spot1", "Marker3D", g, {"transform": Raw(xform(p[:3], basis(yaw(p[3] if len(p) > 3 else "S"))))})
-        return g
-
-    def zone(self, kind, x0, y0, z0, x1, y1, z1, name="Zone"):
-        self.s.node(name, "Node3D", "Zones", {"transform": Raw(xform(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))), "script": self.s.res("levels/zone.gd", "Script"), "kind": kind, "size": (float(x1 - x0), float(y1 - y0), float(z1 - z0))})
-
-    def case(self, name, contents, title, p, face="S"):
-        """p is where its middle stands; y is the surface under it."""
-        self.put(name, CASE, (p[0], p[1] + .18, p[2]), face, {"contents": contents, "title": title}, parent="LootCases")
-
-    def camera(self, name, p, look, **props):
-        """A camera at p that looks toward the point `look`."""
-        self.put(name, CAMERA, p, math.degrees(math.atan2(look[0] - p[0], look[1] - p[2])) + 180, props, parent="Cameras")
-
-    def clue(self, what, look, p, face="S"):
-        self.put("Clue_" + what, "story/clue/clue.tscn", p, face, {"clue": Raw('&"%s"' % what), "look": look}, parent="Story")
-
-    def person(self, name, spots, coat, trousers, wears, kind=0, boss=False, dances=False):
-        self.put(name, "npcs/civilians/customer/customer.tscn", (0, 0, 0), "S", {"kind": kind, "coat": Raw(color(coat)), "trousers": Raw(color(trousers)), "spots": Raw('NodePath("../../%s")' % spots),
-            "exit": Raw('NodePath("../../Exit")'), "wears": wears, **({"boss": True} if boss else {}), **({"dances": True} if dances else {})}, parent="People/Customers", paths=("spots", "exit"))
-
-    def breach(self, name, kind, p, face, size, **props):
-        self.put(name, "interactables/breach/breach.tscn", p, face, {"kind": kind, "size": tuple(map(float, size)), **props}, parent="WaysIn")
-
-    def laser(self, name, p, face, beams, width, off=0.0):
-        self.put(name, "interactables/laser_gate/laser_gate.tscn", p, face, {"beams": Raw("Array[float]([%s])" % ", ".join(n(b) for b in beams)), "width": float(width), "off_time": float(off)}, parent="Lasers")
-
-    def sound(self, name, what, p, every, softer, calm=False):
-        self.s.node(name, "Node3D", "Sounds", {"transform": Raw(xform(p)), "script": self.s.res("levels/sound_spot.gd", "Script"), "sound": Raw('&"%s"' % what), "every": float(every), "softer": float(softer), "calm_only": calm})
-
-    def routes(self, name, lists):
-        g = self.group(name)
-        for i, pts in enumerate(lists): self.spots("Route%d" % (i + 1), pts, g)
-
-
-WALL, GRATING, DUCT = 0, 1, 2
 
 
 def play(tops):

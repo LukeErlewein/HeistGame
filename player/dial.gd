@@ -109,7 +109,7 @@ func _draw_dial() -> void:
 	_picture.draw_colored_polygon([middle + Vector2(0, -radius * 1.0), middle + Vector2(-9, -radius * 1.14), middle + Vector2(9, -radius * 1.14)], amber)
 	# What the hand feels: an arc along the outside that trembles on a notch.
 	var felt := warmth()
-	if _off() < ON_IT:
+	if _found < _notches.size() and _off() < ON_IT:
 		felt = 1.0 - randf() * 0.07
 	var from := deg_to_rad(150.0)
 	_picture.draw_arc(middle, radius * 1.2, from, from + deg_to_rad(240.0), 64, Color(0.2, 0.2, 0.2), 8.0, true)

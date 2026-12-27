@@ -48,7 +48,8 @@ func start(where: Node3D) -> void:
 	_eye = Camera3D.new()
 	_eye.fov = 74.0
 	_eye.near = 0.06
-	player.get_parent().add_child(_eye)
+	_eye.top_level = true
+	player.add_child(_eye)
 	_build_screen()
 	_which = 0
 	_show_camera()

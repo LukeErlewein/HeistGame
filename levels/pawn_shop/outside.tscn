@@ -3312,7 +3312,7 @@ mesh = SubResource("s99")
 
 [node name="Text6" type="Label3D" parent="OzmoFront"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.5, 8.164)
-pixel_size = 0.0008
+pixel_size = 0.0006
 double_sided = false
 outline_size = 0
 modulate = Color(0.1, 0.09, 0.08, 1)
@@ -3328,7 +3328,7 @@ mesh = SubResource("s100")
 
 [node name="Text7" type="Label3D" parent="OzmoFront"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.6, 8.164)
-pixel_size = 0.0005
+pixel_size = 0.0004
 double_sided = false
 outline_size = 0
 modulate = Color(0.1, 0.09, 0.08, 1)
@@ -5765,7 +5765,7 @@ mesh = SubResource("s202")
 
 [node name="Text2" type="Label3D" parent="Yard"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.054, 2.42, -11.4)
-pixel_size = 0.001
+pixel_size = 0.0009
 double_sided = false
 outline_size = 0
 modulate = Color(0.6, 0.06, 0.02, 1)

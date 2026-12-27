@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/buildings/tower_block_a.res" id="1_2x46n"]
+[ext_resource type="ArrayMesh" path="res://assets/buildings/factory.res" id="2_v376y"]
+[ext_resource type="ArrayMesh" path="res://assets/buildings/tower_block_c.res" id="3_l617d"]
+[ext_resource type="ArrayMesh" path="res://assets/buildings/apt_brick.res" id="4_yxo58"]
+[ext_resource type="ArrayMesh" path="res://assets/buildings/spire_b.res" id="5_vw0jf"]
+[ext_resource type="ArrayMesh" path="res://assets/buildings/spire_c.res" id="6_2bkcl"]
+[ext_resource type="ArrayMesh" path="res://assets/buildings/spire_a.res" id="7_8g2hb"]
+[ext_resource type="Script" path="res://levels/shared/traffic.gd" id="8_ocxxc"]
+[ext_resource type="ArrayMesh" path="res://assets/vehicles/sedan.res" id="9_x3wxt"]
+[ext_resource type="ArrayMesh" path="res://assets/vehicles/sedan_dark.res" id="10_cwkqa"]
+[ext_resource type="ArrayMesh" path="res://assets/vehicles/sedan_rust.res" id="11_3acwp"]
+[ext_resource type="ArrayMesh" path="res://assets/vehicles/van.res" id="12_nccyr"]
+[ext_resource type="ArrayMesh" path="res://assets/vehicles/flyer.res" id="13_lewn4"]
+[ext_resource type="ArrayMesh" path="res://assets/vehicles/flyer_red.res" id="14_g2rqq"]
+
+[sub_resource type="ParticleProcessMaterial" id="Art91"]
+emission_shape = 3
+emission_box_extents = Vector3(10, 0.5, 4.5)
+direction = Vector3(0.03, -1, 0)
+spread = 0.6
+initial_velocity_min = 13.0
+initial_velocity_max = 16.0
+gravity = Vector3(0, -4, 0)
+
+[sub_resource type="StandardMaterial3D" id="Art89"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.7, 0.76, 0.8, 0.13)
+billboard_mode = 2
+distance_fade_mode = 1
+distance_fade_min_distance = 1.0
+distance_fade_max_distance = 5.0
+
+[sub_resource type="QuadMesh" id="Art90"]
+material = SubResource("Art89")
+size = Vector2(0.007, 0.34)
+
+[sub_resource type="ParticleProcessMaterial" id="Art92"]
+emission_shape = 3
+emission_box_extents = Vector3(28, 0.5, 3.6)
+direction = Vector3(0.03, -1, 0)
+spread = 0.6
+initial_velocity_min = 13.0
+initial_velocity_max = 16.0
+gravity = Vector3(0, -4, 0)
+
+[node name="Surroundings" type="Node3D" unique_id=1412828322]
+
+[node name="Buildings" type="Node3D" parent="." unique_id=1670743792]
+
+[node name="TowerBlockA2" type="MeshInstance3D" parent="Buildings" unique_id=787392114]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -60, 0, 16)
+cast_shadow = 0
+mesh = ExtResource("1_2x46n")
+
+[node name="Factory" type="MeshInstance3D" parent="Buildings" unique_id=413553464]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -60, 0, -5)
+cast_shadow = 0
+mesh = ExtResource("2_v376y")
+
+[node name="TowerBlockC2" type="MeshInstance3D" parent="Buildings" unique_id=1571759867]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 60, 0, 16)
+cast_shadow = 0
+mesh = ExtResource("3_l617d")
+
+[node name="AptBrick2" type="MeshInstance3D" parent="Buildings" unique_id=269885727]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 58.5, 0, -2)
+cast_shadow = 0
+mesh = ExtResource("4_yxo58")
+
+[node name="SpireB" type="MeshInstance3D" parent="Buildings" unique_id=252260756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -64)
+cast_shadow = 0
+mesh = ExtResource("5_vw0jf")
+
+[node name="SpireC" type="MeshInstance3D" parent="Buildings" unique_id=647214217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -60)
+cast_shadow = 0
+mesh = ExtResource("6_2bkcl")
+
+[node name="SpireA" type="MeshInstance3D" parent="Buildings" unique_id=1175878496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -64)
+cast_shadow = 0
+mesh = ExtResource("7_8g2hb")
+
+[node name="SpireA2" type="MeshInstance3D" parent="Buildings" unique_id=541893684]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -42, 0, 58)
+cast_shadow = 0
+mesh = ExtResource("7_8g2hb")
+
+[node name="SpireC2" type="MeshInstance3D" parent="Buildings" unique_id=1108343215]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8, 0, 52)
+cast_shadow = 0
+mesh = ExtResource("6_2bkcl")
+
+[node name="SpireB2" type="MeshInstance3D" parent="Buildings" unique_id=2098293689]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 26, 0, 54)
+cast_shadow = 0
+mesh = ExtResource("5_vw0jf")
+
+[node name="SpireC3" type="MeshInstance3D" parent="Buildings" unique_id=2083776380]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 82, 0, 4)
+cast_shadow = 0
+mesh = ExtResource("6_2bkcl")
+
+[node name="SpireA3" type="MeshInstance3D" parent="Buildings" unique_id=1254108504]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -88, 0, -10)
+cast_shadow = 0
+mesh = ExtResource("7_8g2hb")
+
+[node name="Traffics" type="Node3D" parent="." unique_id=821666567]
+
+[node name="Traffic" type="Node3D" parent="Traffics" unique_id=966017213]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -46, 0, -44)
+script = ExtResource("8_ocxxc")
+vehicles = Array[Mesh]([ExtResource("9_x3wxt"), ExtResource("10_cwkqa"), ExtResource("11_3acwp"), ExtResource("12_nccyr")])
+length = 110.0
+speed = 8.5
+
+[node name="Traffic2" type="Node3D" parent="Traffics" unique_id=1455574725]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -50, 0, 64)
+script = ExtResource("8_ocxxc")
+vehicles = Array[Mesh]([ExtResource("12_nccyr"), ExtResource("11_3acwp"), ExtResource("10_cwkqa"), ExtResource("9_x3wxt")])
+length = 110.0
+speed = 9.5
+
+[node name="Traffic3" type="Node3D" parent="Traffics" unique_id=1777989955]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 46, 0, 64)
+script = ExtResource("8_ocxxc")
+vehicles = Array[Mesh]([ExtResource("9_x3wxt"), ExtResource("10_cwkqa"), ExtResource("11_3acwp"), ExtResource("12_nccyr")])
+length = 110.0
+
+[node name="Traffic4" type="Node3D" parent="Traffics" unique_id=2032871597]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 50, 0, -44)
+script = ExtResource("8_ocxxc")
+vehicles = Array[Mesh]([ExtResource("12_nccyr"), ExtResource("11_3acwp"), ExtResource("10_cwkqa"), ExtResource("9_x3wxt")])
+length = 110.0
+speed = 8.0
+
+[node name="Traffic5" type="Node3D" parent="Traffics" unique_id=635543743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 26, 34)
+script = ExtResource("8_ocxxc")
+vehicles = Array[Mesh]([ExtResource("13_lewn4"), ExtResource("14_g2rqq")])
+count = 5
+length = 190.0
+speed = 17.0
+unevenness = 14.0
+hover = 0.8
+sound = &"flyer_loop"
+
+[node name="Traffic6" type="Node3D" parent="Traffics" unique_id=2068680076]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 95, 34, -42)
+script = ExtResource("8_ocxxc")
+vehicles = Array[Mesh]([ExtResource("14_g2rqq"), ExtResource("13_lewn4")])
+count = 5
+length = 190.0
+speed = 20.0
+unevenness = 16.0
+hover = 0.8
+sound = &"flyer_loop"
+
+[node name="Traffic7" type="Node3D" parent="Traffics" unique_id=1674723997]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -40, 42, 95)
+script = ExtResource("8_ocxxc")
+vehicles = Array[Mesh]([ExtResource("13_lewn4"), ExtResource("14_g2rqq")])
+length = 190.0
+speed = 22.0
+unevenness = 18.0
+hover = 1.0
+sound = &"flyer_loop"
+
+[node name="Weather" type="Node3D" parent="." unique_id=1733143181]
+
+[node name="Rain" type="GPUParticles3D" parent="Weather" unique_id=1062713750 groups=["weather"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 9, 16.6)
+cast_shadow = 0
+amount = 1100
+lifetime = 0.6
+preprocess = 1.0
+visibility_aabb = AABB(-11, -11, -5.5, 22, 12, 11)
+process_material = SubResource("Art91")
+draw_pass_1 = SubResource("Art90")
+
+[node name="Rain2" type="GPUParticles3D" parent="Weather" unique_id=1641899131 groups=["weather"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 9, 16.6)
+cast_shadow = 0
+amount = 1100
+lifetime = 0.6
+preprocess = 1.0
+visibility_aabb = AABB(-11, -11, -5.5, 22, 12, 11)
+process_material = SubResource("Art91")
+draw_pass_1 = SubResource("Art90")
+
+[node name="Rain3" type="GPUParticles3D" parent="Weather" unique_id=1697054434 groups=["weather"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, -24)
+cast_shadow = 0
+amount = 2200
+lifetime = 0.6
+preprocess = 1.0
+visibility_aabb = AABB(-29, -11, -4.6, 58, 12, 9.2)
+process_material = SubResource("Art92")
+draw_pass_1 = SubResource("Art90")
