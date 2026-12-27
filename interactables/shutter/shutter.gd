@@ -11,6 +11,8 @@ const OPEN_HEIGHT := 2.1
 
 @export var closed := false:
 	set(value):
+		if value != closed and is_inside_tree():
+			Sound.play_at(&"shutter", global_position)
 		closed = value
 		_apply()
 ## Blown apart, so it can't close again.

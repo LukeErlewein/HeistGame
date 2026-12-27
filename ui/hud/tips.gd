@@ -2,8 +2,6 @@ extends PanelContainer
 ## Explains things the first time they happen. Each hint shows once per run of
 ## the game, and role tips show once per role.
 
-@export var show_time := 9.0
-
 var _seen := {}
 var _queue: Array[String] = []
 var _time_left := 0.0
@@ -13,10 +11,13 @@ var _time_left := 0.0
 
 ## Call every frame while playing.
 func update(delta: float, heist: Node, player: Node3D) -> void:
+	if not Settings.get_value("hints"):
+		clear()
+		return
 	_offer("role_" + player.role_id(), true,
 			"%s: %s" % [player.role().display_name, player.role().tips])
 	_offer("carrying", player.is_carrying(),
-			"Loot slows you down. Take it to the mint landing pad by the ship in the back lot, then press G to drop it there.")
+			"Loot slows you down. Take it to the mint landing pad by the ship in the back lot, then press {drop} to drop it there.")
 	_offer("noticed", _is_noticed(),
 			"Someone is noticing you. Get out of their sight before the bar fills. Crouching helps against guards.")
 	_offer("suspicious", heist.heat.level == heist.heat.Level.SUSPICIOUS,
@@ -24,15 +25,15 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 	_offer("alarm", heist.heat.level == heist.heat.Level.ALARM,
 			"ALARM! Police are coming to the front, and the back shutter dropped. Raise it at the security panel by the back door, or leave through the front.")
 	_offer("arrested", heist.arrested.any(func(id: int) -> bool: return id != multiplayer.get_unique_id()),
-			"A teammate was arrested. They are out front: hold E on them to free them. If everyone is arrested, the heist fails.")
+			"A teammate was arrested. They are out front: use {interact} on them to free them. If everyone is arrested, the heist fails.")
 	_offer("cased", heist.bags_in_van() > 0,
 			"That bag is safe. When enough bags are in the ship, everyone has to stand on the mint landing pad to leave.")
 	_time_left -= delta
 	if _time_left <= 0.0:
 		visible = not _queue.is_empty()
 		if visible:
-			text.text = _queue.pop_front()
-			_time_left = show_time
+			text.text = Settings.with_keys(_queue.pop_front())
+			_time_left = Settings.get_value("hint_time")
 
 
 func clear() -> void:

@@ -12,11 +12,15 @@ const OPEN_ANGLE := -100.0
 
 @export var open := false:
 	set(value):
+		if value and not open:
+			Sound.play_at(&"safe_open", global_position)
 		open = value
 		_apply()
 ## The Muscle has carried the whole safe off.
 @export var taken := false:
 	set(value):
+		if value and not taken:
+			Sound.play_at(&"safe_tear", global_position)
 		taken = value
 		_apply()
 

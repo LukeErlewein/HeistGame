@@ -12,15 +12,17 @@ const PAGES := {
 5. When enough bags are in, everyone stands on the mint landing pad to leave.
 
 [b]Ways into the safe:[/b] crack it, blow it open, tear it out, force it, find the code upstairs, or take the key from the guard's belt. Some of these need a certain role.""",
-	"Controls": """[b]WASD[/b] and [b]mouse[/b]: move and look
-[b]Shift[/b]: sprint (loud)
-[b]Ctrl[/b] or [b]C[/b]: crouch (quiet, and harder to spot)
-[b]Space[/b]: jump
-[b]E[/b]: use what you are looking at. Hold it if the prompt says Hold.
-[b]F[/b]: your role's special move or gear, when a prompt shows it
-[b]G[/b]: drop what you carry
-[b]Esc[/b]: free the mouse, or leave the game
-[b]F1[/b]: this screen. The game keeps running behind it.""",
+	"Controls": """[b]{move_forward}, {move_left}, {move_back}, {move_right}[/b] and [b]mouse[/b]: move and look
+[b]{sprint}[/b]: sprint (loud)
+[b]{crouch}[/b]: crouch (quiet, and harder to spot)
+[b]{jump}[/b]: jump
+[b]{interact}[/b]: use what you are looking at. Hold it if the prompt says Hold.
+[b]{gear}[/b]: your role's special move or gear, when a prompt shows it
+[b]{drop}[/b]: drop what you carry
+[b]Esc[/b]: free the mouse, change settings, or leave the game
+[b]{help}[/b]: this screen. The game keeps running behind it.
+
+Change any of these keys under [b]Settings[/b], in the main menu or after pressing Esc. That is also where sound, graphics and accessibility are.""",
 	"Getting caught": """[b]Being noticed.[/b] The bar in the middle of the screen fills while a guard or camera can see you. Get out of sight before it is full. Guards also hear sprinting, forcing and falling loot.
 
 [b]Heat[/b] is in the top right corner.
@@ -29,7 +31,7 @@ const PAGES := {
 [b]Alarm:[/b] the back shutter drops and police come to the front. Raise the shutter at the security panel by the back door.
 
 [b]Caught by the guard:[/b] you drop your loot and go back to the ship.
-[b]Arrested by police:[/b] you wait out front until a teammate holds E on you. If everyone is arrested, the heist fails.""",
+[b]Arrested by police:[/b] you wait out front until a teammate uses {interact} on you. If everyone is arrested, the heist fails.""",
 	"Roles": "",
 	"Playing together": """[b]Host:[/b] click Host. Your address is in the top left corner.
 [b]Same network:[/b] friends type that address and click Join. If Windows Firewall asks, allow the game.
@@ -48,10 +50,23 @@ func _ready() -> void:
 		var page := RichTextLabel.new()
 		page.name = title
 		page.bbcode_enabled = true
-		page.text = PAGES[title] if PAGES[title] else _role_page()
 		page.add_theme_constant_override("line_separation", 4)
 		tabs.add_child(page)
 	%CloseButton.pressed.connect(hide)
+	visibility_changed.connect(_fill_in)
+	resized.connect(_fit)
+	_fill_in()
+	_fit()
+
+
+## Again each time it opens, because keys can change.
+func _fill_in() -> void:
+	for title: String in PAGES:
+		tabs.get_node(title).text = Settings.with_keys(PAGES[title] if PAGES[title] else _role_page())
+
+
+func _fit() -> void:
+	tabs.custom_minimum_size = Vector2(820, 490).min(size - Vector2(90, 150))
 
 
 func _role_page() -> String:

@@ -2,7 +2,9 @@
 
 A trial of the new style, not the real heist. Until it is approved, the game itself keeps the print style in `art-style.md`.
 
-**Try it:** open `levels/look_test/look_test.tscn` and press F6 (Run Current Scene). WASD move, Shift run, Ctrl crouch, E use, F punch, V first person, Esc frees the mouse. It is for one player and has no networking.
+**Try it:** open `levels/look_test/look_test.tscn` and press F6 (Run Current Scene). WASD move, Shift run, Ctrl crouch, E use, F punch, V first person, Esc frees the mouse. It is for one player and has no networking. O opens the settings.
+
+**Status:** approved as the look of the game. The hub comes next, then the rebuilt shop.
 
 **The look:** wet streets, dark steel, worn plates. Light comes from dirty amber lamps, acid green screens and hot red signs. No pink, purple or cyan. People wear leather jackets and metal plates; guards are chrome androids with one red eye. Ozmo's stays a rude junk shop.
 

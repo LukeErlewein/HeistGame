@@ -3,6 +3,7 @@ extends Control
 ## and go straight in once they pick.
 
 signal help_requested
+signal settings_requested
 
 const BRIEFING := """Rob Ozmo's Moon Pawn tonight. Get %d of its %d bags of loot to the ship, then get everyone out.
 
@@ -34,6 +35,7 @@ func _ready() -> void:
 		_buttons[id] = button
 	start_button.pressed.connect(heist.start)
 	%HelpButton.pressed.connect(help_requested.emit)
+	%CrewSettingsButton.pressed.connect(settings_requested.emit)
 	%CrewLeaveButton.pressed.connect(Network.leave)
 
 
@@ -57,6 +59,7 @@ func _process(_delta: float) -> void:
 				+ (" (%s)" % ", ".join(names) if names else "") + "\n" + role.description
 		_buttons[id].disabled = not heist.is_role_free(id, me)
 		_buttons[id].set_pressed_no_signal(heist.roles.get(me, &"") == id)
+	%HelpButton.text = Settings.with_keys("How to play ({help})")
 	%BriefingText.text = BRIEFING % [heist.bags_needed(), heist.bags_in_level()]
 	start_button.visible = multiplayer.is_server()
 	wait_label.visible = not multiplayer.is_server()

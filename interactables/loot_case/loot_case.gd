@@ -14,6 +14,8 @@ signal opened
 			label.text = title
 @export var open := false:
 	set(value):
+		if value and not open:
+			Sound.play_at(&"case_open", global_position)
 		open = value
 		if is_node_ready():
 			interactable.enabled = not open

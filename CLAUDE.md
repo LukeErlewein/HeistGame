@@ -11,7 +11,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - Each step must work in multiplayer, including for someone who joins late.
 - Keep a scene and its script together in its feature folder.
 - Follow `docs/art-style.md`: eight inks, lathe-turned shapes, our own fonts. No generic neon sci-fi. Ask before adding plugins or outside assets.
-- A cyberpunk look is on trial in `levels/look_test/`: see `docs/look-test.md`. Until it is approved, the real game keeps the print style.
+- The game is moving to the cyberpunk look in `levels/look_test/`: see `docs/look-test.md`. It is approved, and new work uses it. The current shop and menus keep the print style until they are rebuilt.
 - Run the game and check for errors before saying something works. Say what couldn't be tested.
 - Say when to close or reload Godot before changing files it has open. The editor can overwrite outside changes to open scenes and `project.godot`.
 - Commit after each working step.
@@ -48,6 +48,18 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 
 - `ui/hud/tips.gd`: hints shown the first time something happens. `ui/menus/help_screen.gd`: the F1 pages. `crew_screen.gd`: the briefing. Role tips are `tips` in each role file.
 - When rules, keys or loot change, update these and `docs/how-to-play.md`.
+
+- Never write a key name in text for players: use `{interact}`, `{gear}`, `{drop}` and so on with `Settings.with_keys()`, because keys can be changed.
+
+## Settings and sound
+
+- `autoload/settings.gd` (`Settings`): per-computer choices, saved in `user://settings.cfg`. Add a line to `PAGES` and the screen builds the control. Read with `get_value()`, react to `changed`, or handle it in `_apply()`.
+- It applies shadows, effects and brightness to lights and WorldEnvironments as they enter the tree. The print effect is in the group `print_effect`.
+- Launch with `-- --settings=user://other.cfg` to give a test window its own settings.
+- `autoload/sound.gd` (`Sound`): `play("id")`, `play_at("id", position)`, `loop("id", parent)`. Every sound is in `SOUNDS` with its volume, range, bus and caption. Give anything that matters a caption.
+- Sounds are never sent over the network. Play them where synced state changes (a setter), so every machine makes its own. `Sound.hush()` mutes the level while state is being put in place, such as for late joiners.
+- `heist/heist_sounds.gd` runs music, alarm and sirens. Buses are in `default_bus_layout.tres`.
+- All audio is made by `assets/audio/make_sounds.py`. Edit that, not the .wav files.
 
 ## Cameras, key and loot
 

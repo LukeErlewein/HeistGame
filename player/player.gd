@@ -32,6 +32,8 @@ const LANDING_NOISE := 6.0
 @export var net_yaw := 0.0
 @export var net_pitch := 0.0
 @export var net_crouching := false
+## 0: not busy, 1: a quiet job such as a lock, 2: a loud one.
+@export var net_working := 0
 
 var slot := 0
 var crouching := false
@@ -42,6 +44,13 @@ var _last_position := Vector3.ZERO
 var _ground_speed := 0.0
 var _falling := false
 var _step_time := 0.0
+var _walked := 0.0
+var _walked_from := Vector3.ZERO
+var _dropping := false
+var _work_sounds: Array[AudioStreamPlayer3D] = []
+## Only used when these are set to "Press once".
+var _crouch_on := false
+var _sprint_on := false
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
@@ -79,12 +88,25 @@ func _ready() -> void:
 		return is_arrested() and not rescuer.is_arrested()
 	interactable.interacted.connect(func(_rescuer: Node3D, _option: StringName) -> void: heist.free_player(self))
 
+	_work_sounds = [Sound.loop(&"work_loop", self), Sound.loop(&"force_loop", self)]
+	_walked_from = position
+
 	if is_multiplayer_authority():
+		camera.fov = Settings.get_value("field_of_view")
+		Settings.changed.connect(_on_setting_changed)
 		add_to_group("local_player")
 		camera.make_current()
 		body.hide()
 		$Head/Visor.hide()
 		$NameTag.hide()
+
+
+func _on_setting_changed(id: String) -> void:
+	if id == "field_of_view":
+		camera.fov = Settings.get_value(id)
+	elif id in ["toggle_crouch", "toggle_sprint"]:
+		_crouch_on = false
+		_sprint_on = false
 
 
 func role_id() -> StringName:
@@ -145,9 +167,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority() or not has_control():
 		return
 	if event is InputEventMouseMotion:
-		rotate_y(-event.screen_relative.x * mouse_sensitivity)
+		var speed: float = mouse_sensitivity * Settings.get_value("mouse_sensitivity") / 100.0
+		var flip := -1.0 if Settings.get_value("invert_y") else 1.0
+		rotate_y(-event.screen_relative.x * speed)
 		head.rotation.x = clampf(
-				head.rotation.x - event.screen_relative.y * mouse_sensitivity,
+				head.rotation.x - event.screen_relative.y * speed * flip,
 				deg_to_rad(-89), deg_to_rad(89))
 
 
@@ -158,9 +182,11 @@ func _physics_process(delta: float) -> void:
 		net_yaw = rotation.y
 		net_pitch = head.rotation.x
 		net_crouching = crouching
+		net_working = interactor.working()
 	else:
 		_follow_network(delta)
 	_update_height(delta)
+	_make_sounds(delta)
 	$NameTag.text = "Player %d\n%s" % [slot + 1, role().display_name]
 	_show_role_gear()
 	if multiplayer.is_server():
@@ -170,6 +196,10 @@ func _physics_process(delta: float) -> void:
 func _move(delta: float) -> void:
 	var has_control := has_control() and can_act()
 	var wants_crouch := has_control and Input.is_action_pressed("crouch")
+	if Settings.get_value("toggle_crouch"):
+		if has_control and Input.is_action_just_pressed("crouch"):
+			_crouch_on = not _crouch_on
+		wants_crouch = _crouch_on and can_act()
 	if wants_crouch:
 		crouching = true
 	elif crouching and _has_room_to_stand():
@@ -191,7 +221,7 @@ func _move(delta: float) -> void:
 			speed = minf(speed, role().crouch_speed)
 	elif crouching:
 		speed = role().crouch_speed
-	elif has_control and Input.is_action_pressed("sprint"):
+	elif has_control and _wants_sprint(input):
 		speed = sprint_speed
 
 	var target := basis * Vector3(input.x, 0, input.y) * speed
@@ -206,6 +236,16 @@ func _move(delta: float) -> void:
 		velocity = Vector3.ZERO
 
 
+func _wants_sprint(input: Vector2) -> bool:
+	if not Settings.get_value("toggle_sprint"):
+		return Input.is_action_pressed("sprint")
+	if Input.is_action_just_pressed("sprint"):
+		_sprint_on = not _sprint_on
+	# Standing still ends it.
+	_sprint_on = _sprint_on and not input.is_zero_approx()
+	return _sprint_on
+
+
 func _follow_network(delta: float) -> void:
 	var weight := 1.0 - exp(-20.0 * delta)
 	if position.distance_to(net_position) > TELEPORT_DISTANCE:
@@ -215,6 +255,34 @@ func _follow_network(delta: float) -> void:
 	rotation.y = lerp_angle(rotation.y, net_yaw, weight)
 	head.rotation.x = lerp_angle(head.rotation.x, net_pitch, weight)
 	crouching = net_crouching
+
+
+## What everyone hears of this player. Runs on every machine.
+func _make_sounds(delta: float) -> void:
+	for i in _work_sounds.size():
+		var busy := net_working == i + 1
+		if _work_sounds[i].playing != busy:
+			_work_sounds[i].playing = busy
+	if net_working == 2:
+		Sound.caption(&"force_loop", global_position)
+
+	var moved := position - _walked_from
+	_walked_from = position
+	if moved.length() > 0.5:
+		return  # Teleported, for example back to spawn.
+	if moved.y / delta < -2.5:
+		_dropping = true
+	elif _dropping and moved.y / delta > -0.5:
+		_dropping = false
+		Sound.play_at(&"land", position)
+	if _dropping:
+		return
+	_walked += Vector2(moved.x, moved.z).length()
+	var speed := Vector2(moved.x, moved.z).length() / delta
+	var running := speed > (walk_speed + sprint_speed) / 2.0
+	if _walked > (2.1 if running else 1.6):
+		_walked = 0.0
+		Sound.play_at(&"step", position, -14.0 if crouching else 5.0 if running else 0.0, randf_range(0.92, 1.08))
 
 
 ## Host only. Works from how the player moves, so clients can't skip it.

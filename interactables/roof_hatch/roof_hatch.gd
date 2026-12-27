@@ -3,6 +3,8 @@ extends StaticBody3D
 
 @export var open := false:
 	set(value):
+		if value and not open:
+			Sound.play_at(&"slide", global_position)
 		open = value
 		_apply()
 

@@ -20,6 +20,11 @@ const MARKS := {
 	State.LEAVE: "", State.STUNNED: "zzz",
 }
 
+const SOUNDS := {
+	State.SUSPICIOUS: &"guard_hm", State.CHASE: &"guard_alert", State.STUNNED: &"body_fall",
+}
+const STRIDE := 0.95
+
 ## Each child is one route, made of Marker3D points walked in a loop.
 @export var routes: Node3D
 ## Police arrest people. Guards only throw them out.
@@ -62,7 +67,11 @@ const MARKS := {
 @export_group("Network")
 @export var net_position := Vector3.ZERO
 @export var net_yaw := 0.0
-@export var state := State.PATROL
+@export var state := State.PATROL:
+	set(value):
+		if value != state and is_node_ready() and value in SOUNDS:
+			Sound.play_at(SOUNDS[value], global_position)
+		state = value
 ## How much each player has been noticed: network id -> 0 to 1.
 @export var noticed := {}
 @export var can_be_shoved := true
@@ -93,6 +102,8 @@ var _state_time := 0.0
 var _look_time := 0.0
 var _look_yaw := 0.0
 var _stuck_time := 0.0
+var _walked := 0.0
+var _walked_from := Vector3.ZERO
 
 @onready var agent: NavigationAgent3D = $Agent
 @onready var mark: Label3D = $Mark
@@ -227,12 +238,25 @@ func _physics_process(delta: float) -> void:
 		else:
 			position = position.lerp(net_position, weight)
 		rotation.y = lerp_angle(rotation.y, net_yaw, weight)
+	_make_step_sounds()
 	mark.text = MARKS[state]
 	var is_down := state == State.STUNNED
 	$Body.rotation.x = PI / 2.0 if is_down else 0.0
 	$Body.position.y = 0.3 if is_down else 0.9
 	$Cap.visible = not is_down
 	mark.modulate = Color("f0563c") if state == State.CHASE else Color("e8d95b")
+
+
+## Runs on every machine, from how far they really moved.
+func _make_step_sounds() -> void:
+	var moved := position - _walked_from
+	_walked_from = position
+	if moved.length() > 0.5 or state == State.STUNNED:
+		return
+	_walked += Vector2(moved.x, moved.z).length()
+	if _walked > STRIDE:
+		_walked = 0.0
+		Sound.play_at(&"guard_step", position, 3.0 if state == State.CHASE else 0.0, randf_range(0.94, 1.06))
 
 
 # --- Senses ---

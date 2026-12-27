@@ -23,8 +23,16 @@ const BLOCKS_SIGHT := 1  # World only, so cameras see through glass.
 @export var net_yaw := 0.0
 ## How much each player has been noticed: network id -> 0 to 1.
 @export var noticed := {}
-@export var off := false
-@export var broken := false
+@export var off := false:
+	set(value):
+		if value and not off:
+			Sound.play_at(&"power_down", global_position)
+		off = value
+@export var broken := false:
+	set(value):
+		if value and not broken:
+			Sound.play_at(&"smash", global_position)
+		broken = value
 
 ## Host only. The Heist turns this on while a heist is running.
 var active := false

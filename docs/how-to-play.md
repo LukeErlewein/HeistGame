@@ -21,6 +21,8 @@ Extra bags are for showing off: try to empty the place.
 
 ## Controls
 
+Every key except Esc can be changed under **Settings**.
+
 | Key | Action |
 |---|---|
 | WASD, mouse | Move, look |
@@ -31,7 +33,7 @@ Extra bags are for showing off: try to empty the place.
 | F | Your role's special move, when a prompt shows it |
 | G | Drop what you carry |
 | F1 | Help |
-| Esc | Free the mouse, leave the game |
+| Esc | Free the mouse, change settings, leave the game |
 
 ## Where the loot is
 
@@ -76,6 +78,27 @@ Extra bags are for showing off: try to empty the place.
 - **Shutter down?** Raise it at the security panel by the back door, or leave through the front.
 - **Caught by the guard:** you drop your loot and go back to the ship.
 - **Arrested by police:** you wait out front until a teammate holds E on you. If everyone is arrested, the heist fails.
+
+## What you hear
+
+- The music builds as heat rises. A guard grunts when something bothers them, and there is a sharp sting when they give chase.
+- Fast ticking means someone is about to notice you.
+- Teammates' footsteps, bags, locks and banging carry through the shop. So do the guard's boots.
+
+Playing without sound? Turn on **Captions for sounds** in the settings.
+
+## Settings
+
+Open **Settings** from the main menu, the crew screen, or by pressing Esc. Changes work at once and are saved on your computer.
+
+| Tab | What is there |
+|---|---|
+| Graphics | Window, quality, picture detail, shadows, smooth edges, V-Sync, frame rate, field of view, brightness |
+| Controls | Mouse speed, flipped view, hold or press once, every key |
+| Sound | Volume for music, effects, background and menus, output device, one-ear sound |
+| Accessibility | Text size, captions, dark text boxes, crosshair, color-blind warning colors, plain picture, fewer flashes, hints |
+
+Game slow? Lower **Quality** first, then **Picture detail**.
 
 ## Tips for a first heist
 

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://heist/heist.gd" id="1"]
 [ext_resource type="Script" path="res://heist/heat.gd" id="2"]
 [ext_resource type="Script" path="res://heist/police.gd" id="3"]
+[ext_resource type="Script" path="res://heist/heist_sounds.gd" id="4"]
 
 [sub_resource type="SceneReplicationConfig" id="Replication"]
 properties/0/path = NodePath(".:bags_out")
@@ -64,6 +65,9 @@ spawn_path = NodePath("../Gear")
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("Replication")
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("4")
 
 [node name="Heat" type="Node" parent="."]
 script = ExtResource("2")

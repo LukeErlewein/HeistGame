@@ -37,7 +37,6 @@ theme_override_constants/separation = 12
 
 [node name="Tabs" type="TabContainer" parent="Center/Panel/Margin/Column"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(820, 490)
 layout_mode = 2
 
 [node name="CloseButton" type="Button" parent="Center/Panel/Margin/Column"]

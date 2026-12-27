@@ -53,7 +53,11 @@ const CHARGE := preload("res://equipment/gear/breaching_charge/breaching_charge.
 @export var started := false
 ## Network id -> role id. Assign a new dictionary to change it.
 @export var roles := {}
-@export var code_known := false
+@export var code_known := false:
+	set(value):
+		if value and not code_known:
+			Sound.play(&"paper")
+		code_known = value
 ## The Safecracker has one breaching charge per heist.
 @export var charge_used := false
 
@@ -210,6 +214,14 @@ func bags_in_van() -> int:
 	return _loot_in_zone().size()
 
 
+## How close anyone is to noticing the player on this machine, from 0 to 1.
+func my_notice() -> float:
+	var level := 0.0
+	for watcher in get_tree().get_nodes_in_group("guards") + get_tree().get_nodes_in_group("cameras"):
+		level = maxf(level, watcher.noticed.get(multiplayer.get_unique_id(), 0.0))
+	return level
+
+
 func objective() -> String:
 	if not arrested.is_empty():
 		return "Free your arrested teammate out front"
@@ -224,6 +236,7 @@ func objective() -> String:
 
 
 func _reset() -> void:
+	Sound.hush()
 	for thing in loot.get_children() + gear.get_children():
 		thing.queue_free()
 	started = false

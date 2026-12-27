@@ -37,20 +37,29 @@ func progress() -> float:
 	return minf(held_for / holding.hold_time, 1.0)
 
 
+## 0: not busy, 1: a quiet job, 2: a loud one. Everyone hears which.
+func working() -> int:
+	if holding == null or holding.hold_time <= 0.0:
+		return 0
+	return 2 if holding.noise > 0.0 else 1
+
+
 # --- On the player's own machine ---
 
 func _update_local(delta: float) -> void:
 	var can_act: bool = player.has_control() and player.can_act()
 	var looked_at := _find_target() if can_act else null
-	if holding and (looked_at != target or not Input.is_action_pressed(holding.key) \
+	var stopped := false
+	if holding and (looked_at != target or not _keeps_going() \
 			or target.option_for(player, holding.key) != holding):
 		holding = null
+		stopped = true
 		_request_cancel.rpc_id(1)
 	target = looked_at
 
 	if holding:
 		held_for += delta
-	elif target:
+	elif target and not stopped:  # The press that stops a job must not start it again.
 		for key in Interactable.KEYS:
 			if Input.is_action_just_pressed(key) and target.option_for(player, key):
 				holding = target.option_for(player, key)
@@ -60,6 +69,13 @@ func _update_local(delta: float) -> void:
 
 	if can_act and Input.is_action_just_pressed("drop") and player.is_carrying():
 		_request_drop.rpc_id(1)
+
+
+## Holding the key, or not having pressed it again if the player chose that.
+func _keeps_going() -> bool:
+	if Settings.get_value("toggle_use") and holding.hold_time > 0.0:
+		return held_for == 0.0 or not Input.is_action_just_pressed(holding.key)
+	return Input.is_action_pressed(holding.key)
 
 
 func _find_target() -> Interactable:

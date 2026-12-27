@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/menus/crew_screen.gd" id="1"]
+[ext_resource type="Script" path="res://ui/menus/fit_center.gd" id="fit"]
 
 [node name="CrewScreen" type="Control"]
 visible = false
@@ -14,6 +15,7 @@ script = ExtResource("1")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
+script = ExtResource("fit")
 
 [node name="Panel" type="PanelContainer" parent="Center"]
 layout_mode = 2
@@ -52,6 +54,12 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "How to play (F1)"
+
+[node name="CrewSettingsButton" type="Button" parent="Center/Panel/Margin/Row/Briefing"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Settings"
 
 [node name="Column" type="VBoxContainer" parent="Center/Panel/Margin/Row"]
 custom_minimum_size = Vector2(620, 0)

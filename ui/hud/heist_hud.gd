@@ -3,6 +3,7 @@ extends Control
 ## close a guard or camera is to noticing you.
 
 @export var heist: Node
+@export var crosshair: Control
 
 @onready var objective: Label = $Objective
 @onready var prompt: Label = $Prompt
@@ -21,6 +22,8 @@ var _caught_time := 0.0
 
 func _ready() -> void:
 	heist.i_was_caught.connect(func() -> void: _caught_time = 4.0)
+	Settings.changed.connect(func(_id: String) -> void: _show_crosshair())
+	_show_crosshair()
 
 
 func _process(delta: float) -> void:
@@ -54,7 +57,7 @@ func _process(delta: float) -> void:
 			role.text += "\nBreaching charge: " + ("used" if heist.charge_used else "1")
 	if carrying.visible:
 		var in_zone: bool = heist.escape_zone.contains(player.global_position)
-		carrying.text = "Carrying %s   G: %s" % [player.carried_loot().label(),
+		carrying.text = "Carrying %s   %s: %s" % [player.carried_loot().label(), Settings.key_name("drop"),
 				"Load the ship" if in_zone else "Drop"]
 	if progress.visible:
 		progress.value = player.interactor.progress()
@@ -69,23 +72,27 @@ func _prompt_text(player: Node3D) -> String:
 	for key in Interactable.KEYS:
 		var option: UseOption = player.interactor.target.option_for(player, key)
 		if option:
-			lines.append("%s %s: %s" % ["Hold" if option.hold_time > 0.0 else "Press",
-					"E" if key == &"interact" else "F", option.prompt])
+			lines.append("%s %s: %s" % ["Hold" if option.hold_time > 0.0 and not Settings.get_value("toggle_use") else "Press",
+					Settings.key_name(key), option.prompt])
 	return "\n".join(lines)
 
 
+func _show_crosshair() -> void:
+	var size: int = Settings.get_value("crosshair")
+	crosshair.visible = size != Settings.Aim.OFF
+	crosshair.scale = Vector2.ONE * (2.5 if size == Settings.Aim.LARGE else 1.0)
+
+
 func _update_notice() -> void:
-	var level := 0.0
-	for watcher in get_tree().get_nodes_in_group("guards") + get_tree().get_nodes_in_group("cameras"):
-		level = maxf(level, watcher.noticed.get(multiplayer.get_unique_id(), 0.0))
+	var level: float = heist.my_notice()
 	notice.visible = level > 0.01
 	notice.value = level
-	notice.modulate = Color("e8d95b").lerp(Color("f0563c"), level)
+	notice.modulate = Settings.warning_color(level)
 
 
 func _update_heat() -> void:
 	var heat: Node = heist.heat
-	var color: Color = [Color("dfe6d2"), Color("e8d95b"), Color("f0563c")][heat.level]
+	var color: Color = [Color("dfe6d2"), Settings.warning_color(0.0), Settings.warning_color(1.0)][heat.level]
 	heat_name.text = "Heat: " + heat.NAMES[heat.level]
 	if heist.police.arriving_in >= 0:
 		heat_name.text += "\nPolice in %d s" % heist.police.arriving_in

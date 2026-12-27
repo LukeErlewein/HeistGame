@@ -21,6 +21,8 @@ const LANDING_NOISE := 7.0
 ## Network id of the player carrying it, or 0.
 @export var carrier_id := 0:
 	set(value):
+		if value != carrier_id and is_inside_tree():
+			Sound.play_at(&"bag_up" if value else &"bag_drop", global_position)
 		carrier_id = value
 		if is_node_ready():
 			interactable.enabled = carrier_id == 0

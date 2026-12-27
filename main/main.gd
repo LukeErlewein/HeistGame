@@ -22,6 +22,7 @@ const PLAYER_SCENE := preload("res://player/player.tscn")
 @onready var complete_screen: Control = $UI/Complete
 @onready var crew_screen: Control = $UI/CrewScreen
 @onready var help_screen: Control = $UI/HelpScreen
+@onready var settings_screen: Control = $UI/SettingsScreen
 
 
 func _ready() -> void:
@@ -37,7 +38,14 @@ func _ready() -> void:
 	heist.restarted.connect(_on_heist_restarted)
 	crew_screen.visibility_changed.connect(_update_mouse)
 	help_screen.visibility_changed.connect(_update_mouse)
+	settings_screen.visibility_changed.connect(_update_mouse)
 	crew_screen.help_requested.connect(help_screen.show)
+	crew_screen.settings_requested.connect(settings_screen.show)
+	%MenuSettingsButton.pressed.connect(settings_screen.show)
+	%PauseSettingsButton.pressed.connect(settings_screen.show)
+	%QuitButton.pressed.connect(get_tree().quit)
+	Settings.changed.connect(func(_id: String) -> void: _show_keys())
+	_show_keys()
 	%MenuHelpButton.pressed.connect(help_screen.show)
 	%PauseHelpButton.pressed.connect(help_screen.show)
 	Network.session_started.connect(_on_session_started)
@@ -51,7 +59,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("help"):
+	if settings_screen.visible:
+		if event.is_action_pressed("pause"):
+			settings_screen.hide()
+	elif event.is_action_pressed("help"):
 		help_screen.visible = not help_screen.visible
 	elif help_screen.visible:
 		if event.is_action_pressed("pause"):
@@ -145,6 +156,14 @@ func _set_menu_enabled(enabled: bool) -> void:
 	join_button.disabled = not enabled
 
 
+## Names the keys the player really uses.
+func _show_keys() -> void:
+	%PauseHelpButton.text = Settings.with_keys("How to play ({help})")
+	%Controls.text = Settings.with_keys("""{move_forward} {move_left} {move_back} {move_right} move   {sprint} sprint
+{crouch} crouch   {jump} jump   {interact} use
+{gear} gear or special move   {drop} drop loot""")
+
+
 ## Only frees the mouse. The game keeps running because others are playing.
 func _set_paused(paused: bool) -> void:
 	pause.visible = paused
@@ -155,7 +174,7 @@ func _set_paused(paused: bool) -> void:
 func _update_mouse() -> void:
 	info.visible = not crew_screen.visible
 	var in_menu := menu.visible or pause.visible or complete_screen.visible or crew_screen.visible \
-			or help_screen.visible
+			or help_screen.visible or settings_screen.visible
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if in_menu else Input.MOUSE_MODE_CAPTURED
 
 
@@ -191,7 +210,7 @@ func _update_info() -> void:
 	if multiplayer.is_server():
 		var addresses := Network.local_addresses()
 		text += "\nHosting at: " + (", ".join(addresses) if addresses else "127.0.0.1")
-	info.text = text
+	info.text = text.replace(", ", "\n")
 	crew_screen.show_info(text.replace("Hosting at", "Friends can join at"))
 
 

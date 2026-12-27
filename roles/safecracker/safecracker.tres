@@ -6,5 +6,5 @@
 script = ExtResource("1")
 display_name = "Safecracker"
 description = "Cracks the safe silently. Carries one breaching charge for the safe or the back shutter."
-tips = "Hold E on the safe to crack it silently. You also pick display cases and boxes quickly. You have one breaching charge (F) for the safe, the ray gun cabinet or the back shutter. It is very loud."
+tips = "Hold {interact} on the safe to crack it silently. You also pick display cases and boxes quickly. You have one breaching charge ({gear}) for the safe, the ray gun cabinet or the back shutter. It is very loud."
 bag_speed = 2.5

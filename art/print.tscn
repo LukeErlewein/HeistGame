@@ -11,7 +11,7 @@ shader_parameter/inks = PackedColorArray(0.1843, 0.4196, 0.3686, 1, 0.5608, 0.75
 material = SubResource("Print")
 size = Vector2(2, 2)
 
-[node name="Print" type="MeshInstance3D"]
+[node name="Print" type="MeshInstance3D" groups=["print_effect"]]
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("Quad")

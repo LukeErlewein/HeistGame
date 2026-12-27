@@ -170,6 +170,102 @@ anti_aliasing = false
 base_font = ExtResource("text")
 variation_embolden = 0.7
 
+[sub_resource type="StyleBoxFlat" id="Track"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.949, 0.961, 0.894, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.078, 0.129, 0.122, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="TrackFill"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.871, 0.227, 0.133, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.078, 0.129, 0.122, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="List"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.949, 0.961, 0.894, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.078, 0.129, 0.122, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="ListHover"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.941, 0.541, 0.471, 1)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+border_color = Color(0.078, 0.129, 0.122, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Bar"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.702, 0.729, 0.659, 1)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+border_color = Color(0.078, 0.129, 0.122, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="BarGrab"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.078, 0.129, 0.122, 1)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+border_color = Color(0.078, 0.129, 0.122, 1)
+anti_aliasing = false
+
+[sub_resource type="Gradient" id="Ink"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.078, 0.129, 0.122, 1)
+
+[sub_resource type="GradientTexture2D" id="Knob"]
+gradient = SubResource("Ink")
+width = 14
+height = 26
+
+[sub_resource type="Gradient" id="Red"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.871, 0.227, 0.133, 1)
+
+[sub_resource type="GradientTexture2D" id="KnobOn"]
+gradient = SubResource("Red")
+width = 14
+height = 26
+
 [resource]
 default_font = ExtResource("text")
 default_font_size = 16
@@ -190,12 +286,25 @@ HudLabel/colors/font_color = Color(0.875, 0.902, 0.824, 1)
 HudLabel/colors/font_outline_color = Color(0.078, 0.129, 0.122, 1)
 HudLabel/constants/outline_size = 10
 Label/colors/font_color = Color(0.078, 0.129, 0.122, 1)
+HSlider/icons/grabber = SubResource("Knob")
+HSlider/icons/grabber_disabled = SubResource("Knob")
+HSlider/icons/grabber_highlight = SubResource("KnobOn")
+HSlider/styles/grabber_area = SubResource("TrackFill")
+HSlider/styles/grabber_area_highlight = SubResource("TrackFill")
+HSlider/styles/slider = SubResource("Track")
 LineEdit/colors/caret_color = Color(0.078, 0.129, 0.122, 1)
 LineEdit/colors/font_color = Color(0.078, 0.129, 0.122, 1)
 LineEdit/colors/font_placeholder_color = Color(0.365, 0.404, 0.373, 1)
 LineEdit/styles/focus = SubResource("Focus")
 LineEdit/styles/normal = SubResource("Edit")
 PanelContainer/styles/panel = SubResource("Panel")
+OptionButton/constants/modulate_arrow = 1
+PopupMenu/colors/font_color = Color(0.078, 0.129, 0.122, 1)
+PopupMenu/colors/font_disabled_color = Color(0.5, 0.53, 0.49, 1)
+PopupMenu/colors/font_hover_color = Color(0.078, 0.129, 0.122, 1)
+PopupMenu/constants/v_separation = 8
+PopupMenu/styles/hover = SubResource("ListHover")
+PopupMenu/styles/panel = SubResource("List")
 ProgressBar/styles/background = SubResource("BarBack")
 ProgressBar/styles/fill = SubResource("BarFill")
 RichTextLabel/colors/default_color = Color(0.078, 0.129, 0.122, 1)
@@ -211,6 +320,10 @@ TabContainer/styles/tab_hovered = SubResource("ButtonHover")
 TabContainer/styles/tab_selected = SubResource("TabOn")
 TabContainer/styles/tab_unselected = SubResource("TabOff")
 TabContainer/styles/tabbar_background = SubResource("None")
+VScrollBar/styles/grabber = SubResource("BarGrab")
+VScrollBar/styles/grabber_highlight = SubResource("TrackFill")
+VScrollBar/styles/grabber_pressed = SubResource("TrackFill")
+VScrollBar/styles/scroll = SubResource("Bar")
 TitleLabel/base_type = &"Label"
 TitleLabel/colors/font_color = Color(0.871, 0.227, 0.133, 1)
 TitleLabel/colors/font_shadow_color = Color(0.91, 0.851, 0.357, 1)

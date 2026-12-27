@@ -1,7 +1,7 @@
 extends Node3D
 ## The look test: walk around in the new style. Nothing here is the real heist.
 
-const HELP := "WASD move   Shift run   Ctrl crouch   E use   F punch   V first person   Esc mouse"
+const HELP := "WASD move   Shift run   Ctrl crouch   E use   F punch   V first person   Esc mouse   O settings"
 const SPEEDS := {"walk": 1.9, "run": 6.4, "crouch": 1.2, "carry": 1.3}
 
 @export var use_range := 2.2
@@ -18,6 +18,8 @@ var _shutter_open := false
 var _lights_on := true
 var _lights_timer := 0.0
 var _busy := 0.0
+var _walked := {}
+var _door_was := 0.0
 
 @onready var walker: CharacterBody3D = $Walker
 @onready var rig: CharacterRig = $Walker/Rig
@@ -29,6 +31,14 @@ var _busy := 0.0
 
 func _ready() -> void:
 	$UI/Help.text = HELP
+	Sound.music({"base": 0.8, "tense": 0.35})
+	Sound.loop_everywhere(&"rain_loop", self).play()
+	Sound.loop(&"hum_loop", $Inside/Lights).play()
+	var settings: Control = load("res://ui/menus/settings_screen.tscn").instantiate()
+	settings.name = "Settings"
+	$UI.add_child(settings)
+	settings.visibility_changed.connect(func() -> void:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if settings.visible else Input.MOUSE_MODE_CAPTURED)
 	arm.add_excluded_object(walker.get_rid())
 	for bot: CharacterBody3D in get_tree().get_nodes_in_group("look_bots"):
 		bots.append({"body": bot, "rig": bot.get_node("Rig"), "path": bot.get_node("Path").get_children().map(
@@ -49,9 +59,15 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		_yaw -= event.screen_relative.x * 0.0025
-		_pitch = clampf(_pitch - event.screen_relative.y * 0.0025, -1.3, 1.2)
+	if $UI/Settings.visible:
+		if event.is_action_pressed("pause"):
+			$UI/Settings.hide()
+	elif event is InputEventKey and event.pressed and event.physical_keycode == KEY_O:
+		$UI/Settings.show()
+	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var speed: float = 0.0025 * Settings.get_value("mouse_sensitivity") / 100.0
+		_yaw -= event.screen_relative.x * speed
+		_pitch = clampf(_pitch - event.screen_relative.y * speed * (-1.0 if Settings.get_value("invert_y") else 1.0), -1.3, 1.2)
 	elif event.is_action_pressed("pause"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
 				else Input.MOUSE_MODE_CAPTURED
@@ -65,12 +81,22 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	_busy = maxf(_busy - delta, 0.0)
-	_walk(delta)
+	if not $UI/Settings.visible:
+		_walk(delta)
 	for bot in bots:
 		_think(bot, delta)
+		_step_sounds(bot.body, &"guard_step", 0.8, delta)
+	_step_sounds(walker, &"step", 1.5 if walker.velocity.length() > 3.0 else 0.8, delta)
 	_animate_things(delta)
 	var target := nearest()
 	prompt.text = "E: " + target.get_meta("use") if target else "E: Put it down" if carried else ""
+
+
+func _step_sounds(body: CharacterBody3D, id: StringName, stride: float, delta: float) -> void:
+	_walked[body] = _walked.get(body, 0.0) + Vector2(body.velocity.x, body.velocity.z).length() * delta
+	if _walked[body] > stride:
+		_walked[body] = 0.0
+		Sound.play_at(id, body.position)
 
 
 func _walk(delta: float) -> void:
@@ -120,6 +146,7 @@ func use() -> void:
 		return
 	if carried:
 		carried.freeze = false
+		Sound.play_at(&"bag_drop", carried.position)
 		carried.collision_layer = 1
 		carried = null
 		return
@@ -134,6 +161,7 @@ func use() -> void:
 			rig.play_once(&"PickUp_Table", 1.3)
 			await get_tree().create_timer(0.35).timeout
 			carried = thing
+			Sound.play_at(&"bag_up", thing.position)
 			carried.freeze = true
 			carried.collision_layer = 0
 		"lights":
@@ -141,6 +169,7 @@ func use() -> void:
 			rig.play_once(&"Interact", 2.0)
 			await get_tree().create_timer(0.4).timeout
 			_lights_on = not _lights_on
+			Sound.play(&"ui_click", 6.0)
 			_lights_timer = 0.6
 		"shutter":
 			_busy = 2.6
@@ -148,6 +177,7 @@ func use() -> void:
 			await get_tree().create_timer(2.5).timeout
 			rig.stop_action()
 			_shutter_open = not _shutter_open
+			Sound.play_at(&"shutter", thing.global_position)
 
 
 func punch() -> void:
@@ -159,6 +189,8 @@ func punch() -> void:
 	for bot in bots:
 		if bot.down <= 0.0 and bot.body.position.distance_to(walker.position) < 1.7:
 			bot.down = 7.0
+			Sound.play_at(&"punch", bot.body.position)
+			Sound.play_at(&"body_fall", bot.body.position)
 			bot.body.rotation.y = atan2(-(walker.position.x - bot.body.position.x), -(walker.position.z - bot.body.position.z))
 			bot.rig.play_once(&"Death01", 1.2, true)
 			bot.body.get_node("Eye").hide()
@@ -199,6 +231,9 @@ func _animate_things(delta: float) -> void:
 	for bot in bots:
 		near = near or bot.body.position.distance_to(Vector3.ZERO) < 2.2
 	_door_open = move_toward(_door_open, 1.0 if near else 0.0, delta * 2.2)
+	if _door_was == 0.0 and _door_open > 0.0:
+		Sound.play_at(&"slide", Vector3(0, 1.4, 0))
+	_door_was = _door_open
 	var slide := smoothstep(0.0, 1.0, _door_open) * 0.88
 	$Front/DoorLeft.position.x = -0.46 - slide
 	$Front/DoorRight.position.x = 0.46 + slide
@@ -211,4 +246,4 @@ func _animate_things(delta: float) -> void:
 	inside_lights.visible = _lights_on and (_lights_timer <= 0.0 or randf() > 0.45)
 	# One tired letter in the sign, and a buzzing street lamp.
 	$Front/SignBad.modulate.a = 1.0
-	$Front/SignBad.visible = fmod(Time.get_ticks_msec() / 1000.0, 5.3) > 0.5 or randf() > 0.5
+	$Front/SignBad.visible = Settings.get_value("reduce_flashing") or fmod(Time.get_ticks_msec() / 1000.0, 5.3) > 0.5 or randf() > 0.5

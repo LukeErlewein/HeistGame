@@ -9,7 +9,11 @@ extends StaticBody3D
 @export_group("Network")
 @export var on_guard := true
 ## Network id of the player who has it, or 0.
-@export var holder_id := 0
+@export var holder_id := 0:
+	set(value):
+		if value != holder_id and is_inside_tree():
+			Sound.play_at(&"key", global_position)
+		holder_id = value
 @export var net_position := Vector3.ZERO
 
 var _holder_was_at := Vector3.ZERO

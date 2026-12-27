@@ -37,7 +37,7 @@ In Godot, choose **Project > Export**, pick **Windows**, click **Export Project*
 | F | Your gear or special move, such as a breaching charge or a shove |
 | G | Drop the loot |
 | F1 | Help |
-| Esc | Free the mouse, leave the game |
+| Esc | Free the mouse, settings, leave the game |
 
 ## Where things are
 
@@ -47,7 +47,7 @@ Files are grouped by feature, so a scene and its script live in the same folder.
 |---|---|
 | `art/` | The print effect, sky and lathe shapes. See `docs/art-style.md` |
 | `main/` | The starting scene: menus and player spawning |
-| `autoload/` | Scripts that are always loaded, such as `network.gd` for hosting and joining |
+| `autoload/` | Scripts that are always loaded: `network.gd` for joining, `settings.gd` for settings, `sound.gd` for audio |
 | `player/` | Movement, camera and syncing shared by every role |
 | `roles/` | What makes each role different, one folder per role |
 | `equipment/` | Weapons and gear |
@@ -74,6 +74,9 @@ Open the file in Godot, click the node, and change the number in the Inspector.
 | How fast heat rises and cools | `heist/heist.tscn` | `Heat` |
 | When police arrive, and how many | `heist/heist.tscn` | `Police` |
 | Role speeds, descriptions, tips | `roles/<role>/<role>.tres` | The file itself |
+| How loud a sound is, how far it carries, its caption | `autoload/sound.gd` | `SOUNDS` |
+| The sounds and music themselves | `assets/audio/make_sounds.py` | Edit a sound, then run `python assets/audio/make_sounds.py` |
+| Which settings there are | `autoload/settings.gd` | `PAGES` |
 | Walking and sprinting speed | `player/player.tscn` | `Player` |
 
 If you add loot, also update the words in `ui/menus/crew_screen.gd`, `ui/menus/help_screen.gd` and `docs/how-to-play.md`.
