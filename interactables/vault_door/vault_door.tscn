@@ -1,0 +1,525 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/vault_door/vault_door.gd" id="root_script"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_plates.tres" id="art_surfaces_parts_plates"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_red.tres" id="art_surfaces_parts_red"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="art_surfaces_glow_amber"]
+[ext_resource type="Script" path="res://interactables/use_option.gd" id="art_interactables_use_option"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="art_interactables_interactable"]
+
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_plates")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(1.62, 2.32, 0.26)
+bevel = 0.05
+
+
+[sub_resource type="CylinderMesh" id="Art1"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.66
+bottom_radius = 0.66
+height = 0.08
+radial_segments = 56
+
+
+[sub_resource type="CylinderMesh" id="Art2"]
+material = ExtResource("art_surfaces_parts_dark")
+top_radius = 0.54
+bottom_radius = 0.54
+height = 0.08
+radial_segments = 56
+
+
+[sub_resource type="CylinderMesh" id="Art3"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.05
+radial_segments = 12
+
+
+[sub_resource type="TorusMesh" id="Art4"]
+material = ExtResource("art_surfaces_parts_steel")
+inner_radius = 0.2
+outer_radius = 0.24
+rings = 40
+ring_segments = 12
+
+
+[sub_resource type="PrimitiveMesh" id="Art5"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.44, 0.035, 0.035)
+bevel = 0.01
+
+
+[sub_resource type="CylinderMesh" id="Art6"]
+material = ExtResource("art_surfaces_parts_red")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.12
+radial_segments = 32
+
+
+[sub_resource type="PrimitiveMesh" id="Art7"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.16, 0.28, 0.05)
+bevel = 0.012
+
+
+[sub_resource type="PrimitiveMesh" id="Art8"]
+material = ExtResource("art_surfaces_glow_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.11, 0.07, 0.006)
+bevel = 0.002
+
+
+[sub_resource type="PrimitiveMesh" id="Art9"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.024, 0.024, 0.008)
+bevel = 0.003
+
+
+[sub_resource type="CylinderMesh" id="Art10"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.34
+radial_segments = 32
+
+
+[sub_resource type="CylinderMesh" id="Art11"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.08
+radial_segments = 32
+
+
+[sub_resource type="PrimitiveMesh" id="Art12"]
+material = ExtResource("art_surfaces_parts_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.2, 0.22, 0.36)
+bevel = 0.04
+
+
+[sub_resource type="PrimitiveMesh" id="Art13"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.15, 0.16, 0.2)
+bevel = 0.03
+
+
+[sub_resource type="CylinderMesh" id="Art14"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.12
+radial_segments = 32
+
+
+[sub_resource type="CylinderMesh" id="Art15"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.14
+radial_segments = 10
+
+
+[sub_resource type="PrimitiveMesh" id="Art16"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.045, 1.24, 0.045)
+bevel = 0.012
+
+
+[sub_resource type="PrimitiveMesh" id="Art17"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.34, 0.07, 0.12)
+bevel = 0.015
+
+
+[sub_resource type="PrimitiveMesh" id="Art18"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.18, 0.1, 0.12)
+bevel = 0.015
+
+
+[sub_resource type="PrimitiveMesh" id="Art19"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.13, 0.05, 0.006)
+bevel = 0.002
+
+
+[sub_resource type="StandardMaterial3D" id="Art20"]
+shading_mode = 0
+albedo_color = Color(4, 2, 0.6, 1)
+
+
+[sub_resource type="ParticleProcessMaterial" id="Art21"]
+direction = Vector3(0, 0.6, 1)
+spread = 38.0
+initial_velocity_min = 1.2
+initial_velocity_max = 3.2
+gravity = Vector3(0, -7, 0)
+scale_min = 0.5
+
+
+[sub_resource type="BoxMesh" id="Art22"]
+material = SubResource("Art20")
+size = Vector3(0.008, 0.008, 0.03)
+
+
+[sub_resource type="BoxShape3D" id="Art23"]
+size = Vector3(1.6, 2.3, 0.36)
+
+
+[sub_resource type="Resource" id="Art24"]
+script = ExtResource("art_interactables_use_option")
+id = &"unjam"
+key = &"interact"
+prompt = "Kick the drill"
+hold_time = 1.2
+noise = 6
+
+
+[sub_resource type="Resource" id="Art25"]
+script = ExtResource("art_interactables_use_option")
+id = &"crack"
+key = &"interact"
+prompt = "Crack the vault"
+hold_time = 14
+roles = Array[StringName]([&"safecracker"])
+
+
+[sub_resource type="Resource" id="Art26"]
+script = ExtResource("art_interactables_use_option")
+id = &"hack"
+key = &"interact"
+prompt = "Hack the vault"
+hold_time = 12
+roles = Array[StringName]([&"hacker"])
+
+
+[sub_resource type="Resource" id="Art27"]
+script = ExtResource("art_interactables_use_option")
+id = &"drill"
+key = &"interact"
+prompt = "Set up the drill"
+hold_time = 3
+
+
+[sub_resource type="Resource" id="Art28"]
+script = ExtResource("art_interactables_use_option")
+id = &"charge"
+key = &"gear"
+prompt = "Plant breaching charge"
+hold_time = 2
+roles = Array[StringName]([&"safecracker"])
+
+
+[sub_resource type="Resource" id="Art29"]
+script = ExtResource("art_interactables_use_option")
+id = &"pry"
+key = &"gear"
+prompt = "Pry the vault open"
+hold_time = 10
+roles = Array[StringName]([&"muscle"])
+noise = 12
+
+
+[sub_resource type="SceneReplicationConfig" id="Art30"]
+properties/0/path = NodePath(".:open")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:drill")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:percent")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+
+[node name="VaultDoor" type="StaticBody3D" groups=["heist_extras"]]
+script = ExtResource("root_script")
+collision_mask = 0
+
+[node name="Hinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0, 0.1)
+
+[node name="Slab" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 1.16, 0)
+mesh = SubResource("Art0")
+
+[node name="Disc" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.78, 1.2, 0.15)
+mesh = SubResource("Art1")
+
+[node name="DiscIn" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.78, 1.2, 0.18)
+mesh = SubResource("Art2")
+
+[node name="Bolt" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.38, 1.2, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bolt2" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.2996, 1.5, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bolt3" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.08, 1.7196, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bolt4" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.78, 1.8, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bolt5" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.48, 1.7196, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bolt6" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.2604, 1.5, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bolt7" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.18, 1.2, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bolt8" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.2604, 0.9, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bolt9" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.48, 0.6804, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bolt10" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.78, 0.6, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bolt11" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.08, 0.6804, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Bolt12" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.2996, 0.9, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Wheel" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.78, 1.2, 0.3)
+mesh = SubResource("Art4")
+
+[node name="Spoke" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 1.2, 0.3)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Spoke2" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(0.5, -0.866, 0, 0.866, 0.5, 0, 0, 0, 1, 0.78, 1.2, 0.3)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Spoke3" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(-0.5, -0.866, 0, 0.866, -0.5, 0, 0, 0, 1, 0.78, 1.2, 0.3)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Hub" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.78, 1.2, 0.28)
+cast_shadow = 0
+mesh = SubResource("Art6")
+
+[node name="Keypad" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 1.25, 0.15)
+cast_shadow = 0
+mesh = SubResource("Art7")
+
+[node name="KeypadGlow" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 1.31, 0.178)
+cast_shadow = 0
+mesh = SubResource("Art8")
+
+[node name="Key" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.325, 1.22, 0.178)
+cast_shadow = 0
+mesh = SubResource("Art9")
+
+[node name="Key2" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 1.22, 0.178)
+cast_shadow = 0
+mesh = SubResource("Art9")
+
+[node name="Key3" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.395, 1.22, 0.178)
+cast_shadow = 0
+mesh = SubResource("Art9")
+
+[node name="Key4" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.325, 1.185, 0.178)
+cast_shadow = 0
+mesh = SubResource("Art9")
+
+[node name="Key5" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 1.185, 0.178)
+cast_shadow = 0
+mesh = SubResource("Art9")
+
+[node name="Key6" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.395, 1.185, 0.178)
+cast_shadow = 0
+mesh = SubResource("Art9")
+
+[node name="Key7" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.325, 1.15, 0.178)
+cast_shadow = 0
+mesh = SubResource("Art9")
+
+[node name="Key8" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 1.15, 0.178)
+cast_shadow = 0
+mesh = SubResource("Art9")
+
+[node name="Key9" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.395, 1.15, 0.178)
+cast_shadow = 0
+mesh = SubResource("Art9")
+
+[node name="HingePin" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.4, 0.1)
+cast_shadow = 0
+mesh = SubResource("Art10")
+
+[node name="HingePin2" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 1.95, 0.1)
+cast_shadow = 0
+mesh = SubResource("Art10")
+
+[node name="Pin" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.6, 0.4, -0.02)
+cast_shadow = 0
+mesh = SubResource("Art11")
+
+[node name="Pin2" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.6, 0.8, -0.02)
+cast_shadow = 0
+mesh = SubResource("Art11")
+
+[node name="Pin3" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.6, 1.2, -0.02)
+cast_shadow = 0
+mesh = SubResource("Art11")
+
+[node name="Pin4" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.6, 1.6, -0.02)
+cast_shadow = 0
+mesh = SubResource("Art11")
+
+[node name="Pin5" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.6, 2, -0.02)
+cast_shadow = 0
+mesh = SubResource("Art11")
+
+[node name="Drill" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.2, 0.42)
+
+[node name="Body" type="MeshInstance3D" parent="Drill"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24)
+cast_shadow = 0
+mesh = SubResource("Art12")
+
+[node name="Motor" type="MeshInstance3D" parent="Drill"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.5)
+cast_shadow = 0
+mesh = SubResource("Art13")
+
+[node name="Chuck" type="MeshInstance3D" parent="Drill"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.02)
+cast_shadow = 0
+mesh = SubResource("Art14")
+
+[node name="Bit" type="MeshInstance3D" parent="Drill"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.06)
+cast_shadow = 0
+mesh = SubResource("Art15")
+
+[node name="Leg" type="MeshInstance3D" parent="Drill"]
+transform = Transform3D(0.8829, -0.4695, 0, 0.4695, 0.8829, 0, 0, 0, 1, -0.312, -0.6, 0.36)
+mesh = SubResource("Art16")
+
+[node name="Leg2" type="MeshInstance3D" parent="Drill"]
+transform = Transform3D(0.8829, 0.4695, 0, -0.4695, 0.8829, 0, 0, 0, 1, 0.312, -0.6, 0.36)
+mesh = SubResource("Art16")
+
+[node name="Clamp" type="MeshInstance3D" parent="Drill"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0.2)
+cast_shadow = 0
+mesh = SubResource("Art17")
+
+[node name="Gauge" type="MeshInstance3D" parent="Drill"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0.3)
+cast_shadow = 0
+mesh = SubResource("Art18")
+
+[node name="GaugeGlow" type="MeshInstance3D" parent="Drill"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0.363)
+cast_shadow = 0
+mesh = SubResource("Art19")
+
+[node name="Sparks" type="GPUParticles3D" parent="Drill"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+cast_shadow = 0
+emitting = false
+amount = 40
+lifetime = 0.5
+process_material = SubResource("Art21")
+draw_pass_1 = SubResource("Art22")
+
+[node name="Readout" type="Label3D" parent="Drill"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.3)
+pixel_size = 0.0035
+billboard = 1
+outline_modulate = Color(0.02, 0.024, 0.028, 1)
+font_size = 56
+outline_size = 16
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.05)
+shape = SubResource("Art23")
+
+[node name="Interactable" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.2, 0.2)
+script = ExtResource("art_interactables_interactable")
+options = Array[ExtResource("art_interactables_use_option")]([SubResource("Art24"), SubResource("Art25"), SubResource("Art26"), SubResource("Art27"), SubResource("Art28"), SubResource("Art29")])
+
+[node name="Link" type="NavigationLink3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+enabled = false
+start_position = Vector3(0, 0.1, -0.95)
+end_position = Vector3(0, 0.1, 0.95)
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+replication_config = SubResource("Art30")

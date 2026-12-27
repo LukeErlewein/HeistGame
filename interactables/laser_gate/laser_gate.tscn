@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/laser_gate/laser_gate.gd" id="root_script"]
+[ext_resource type="Material" path="res://assets/surfaces/gunmetal.tres" id="art_surfaces_gunmetal"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+
+[sub_resource type="StandardMaterial3D" id="Art0"]
+shading_mode = 0
+albedo_color = Color(5, 0.35, 0.2, 1)
+disable_receive_shadows = true
+
+
+[sub_resource type="CylinderMesh" id="Art1"]
+material = SubResource("Art0")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 1.0
+radial_segments = 6
+rings = 0
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_gunmetal")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.1, 2.2, 0.14)
+bevel = 0.015
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_glow_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.01, 2, 0.02)
+bevel = 0.003
+
+
+[sub_resource type="SceneReplicationConfig" id="Art4"]
+properties/0/path = NodePath(".:on")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:trips")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+
+[node name="LaserGate" type="Node3D" groups=["heist_extras", "lasers"]]
+script = ExtResource("root_script")
+
+[node name="Beams" type="Node3D" parent="."]
+
+[node name="Beam" type="MeshInstance3D" parent="Beams"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.5, 0)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="PostLeft" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+
+[node name="Post" type="MeshInstance3D" parent="PostLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("Art2")
+
+[node name="Stripe" type="MeshInstance3D" parent="PostLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052, 1.1, 0)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="PostRight" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+
+[node name="Post" type="MeshInstance3D" parent="PostRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("Art2")
+
+[node name="Stripe" type="MeshInstance3D" parent="PostRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.052, 1.1, 0)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+light_color = Color(1, 0.2, 0.13, 1)
+light_energy = 0.9
+light_volumetric_fog_energy = 0.3
+omni_range = 3.2
+light_size = 0.25
+light_specular = 0.0
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+replication_config = SubResource("Art4")

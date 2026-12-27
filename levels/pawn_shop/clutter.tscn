@@ -1,0 +1,480 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/merge_meshes.gd" id="root_script"]
+[ext_resource type="PackedScene" path="res://assets/props/Television_01/Television_01.gltf" id="art_Television_01_Television_01"]
+[ext_resource type="PackedScene" path="res://assets/props/television_02/television_02.gltf" id="art_television_02_television_02"]
+[ext_resource type="PackedScene" path="res://assets/props/boombox/boombox.gltf" id="art_boombox_boombox"]
+[ext_resource type="PackedScene" path="res://assets/props/vintage_suitcase/vintage_suitcase.gltf" id="art_vintage_suitcase_vintage_suitcase"]
+[ext_resource type="PackedScene" path="res://assets/props/concrete_cat_statue/concrete_cat_statue.gltf" id="art_concrete_cat_statue_concrete_cat_statue"]
+[ext_resource type="PackedScene" path="res://assets/props/ceramic_vase_01/ceramic_vase_01.gltf" id="art_ceramic_vase_01_ceramic_vase_01"]
+[ext_resource type="PackedScene" path="res://assets/props/gaming_console/gaming_console.gltf" id="art_gaming_console_gaming_console"]
+[ext_resource type="PackedScene" path="res://assets/props/horse_statue_01/horse_statue_01.gltf" id="art_horse_statue_01_horse_statue_01"]
+[ext_resource type="PackedScene" path="res://assets/props/fancy_picture_frame_01/fancy_picture_frame_01.gltf" id="art_fancy_picture_frame_01_fancy_picture_frame_01"]
+[ext_resource type="PackedScene" path="res://assets/props/dartboard/dartboard.gltf" id="art_dartboard_dartboard"]
+[ext_resource type="PackedScene" path="res://assets/props/marble_bust_01/marble_bust_01.gltf" id="art_marble_bust_01_marble_bust_01"]
+[ext_resource type="PackedScene" path="res://assets/props/fire_alarm/fire_alarm.gltf" id="art_fire_alarm_fire_alarm"]
+[ext_resource type="PackedScene" path="res://assets/props/korean_fire_extinguisher_01/korean_fire_extinguisher_01.gltf" id="art_korean_fire_extinguisher_01_korean_fire_extinguisher_01"]
+[ext_resource type="PackedScene" path="res://assets/props/cassette_player/cassette_player.gltf" id="art_cassette_player_cassette_player"]
+[ext_resource type="PackedScene" path="res://assets/props/vintage_electric_kettle/vintage_electric_kettle.gltf" id="art_vintage_electric_kettle_vintage_electric_kettle"]
+[ext_resource type="PackedScene" path="res://assets/props/plastic_monobloc_chair_01/plastic_monobloc_chair_01.gltf" id="art_plastic_monobloc_chair_01_plastic_monobloc_chair_01"]
+[ext_resource type="PackedScene" path="res://assets/props/garden_gnome/garden_gnome.gltf" id="art_garden_gnome_garden_gnome"]
+[ext_resource type="PackedScene" path="res://assets/props/trashbag/trashbag.gltf" id="art_trashbag_trashbag"]
+[ext_resource type="PackedScene" path="res://assets/props/metal_trash_can/metal_trash_can.gltf" id="art_metal_trash_can_metal_trash_can"]
+[ext_resource type="PackedScene" path="res://assets/props/utility_box_02/utility_box_02.gltf" id="art_utility_box_02_utility_box_02"]
+[ext_resource type="PackedScene" path="res://assets/props/concrete_road_barrier_02/concrete_road_barrier_02.gltf" id="art_concrete_road_barrier_02_concrete_road_barrier_02"]
+[ext_resource type="PackedScene" path="res://assets/props/drawer_cabinet/drawer_cabinet.gltf" id="art_drawer_cabinet_drawer_cabinet"]
+[ext_resource type="PackedScene" path="res://assets/props/modern_arm_chair_01/modern_arm_chair_01.gltf" id="art_modern_arm_chair_01_modern_arm_chair_01"]
+[ext_resource type="PackedScene" path="res://assets/props/cardboard_box_01/cardboard_box_01.gltf" id="art_cardboard_box_01_cardboard_box_01"]
+[ext_resource type="PackedScene" path="res://assets/props/classic_laptop/classic_laptop.gltf" id="art_classic_laptop_classic_laptop"]
+[ext_resource type="PackedScene" path="res://assets/props/office_notepads/office_notepads.gltf" id="art_office_notepads_office_notepads"]
+[ext_resource type="PackedScene" path="res://assets/props/desk_lamp_arm_01/desk_lamp_arm_01.gltf" id="art_desk_lamp_arm_01_desk_lamp_arm_01"]
+[ext_resource type="PackedScene" path="res://assets/props/wall_clock/wall_clock.gltf" id="art_wall_clock_wall_clock"]
+[ext_resource type="PackedScene" path="res://assets/props/metal_toolbox/metal_toolbox.gltf" id="art_metal_toolbox_metal_toolbox"]
+[ext_resource type="PackedScene" path="res://assets/props/WetFloorSign_01/WetFloorSign_01.gltf" id="art_WetFloorSign_01_WetFloorSign_01"]
+[ext_resource type="PackedScene" path="res://assets/props/power_box_01/power_box_01.gltf" id="art_power_box_01_power_box_01"]
+[ext_resource type="PackedScene" path="res://assets/props/plastic_crate_02/plastic_crate_02.gltf" id="art_plastic_crate_02_plastic_crate_02"]
+[ext_resource type="PackedScene" path="res://assets/props/wooden_crate_02/wooden_crate_02.gltf" id="art_wooden_crate_02_wooden_crate_02"]
+[ext_resource type="PackedScene" path="res://assets/props/alarm_clock_01/alarm_clock_01.gltf" id="art_alarm_clock_01_alarm_clock_01"]
+[ext_resource type="PackedScene" path="res://assets/props/rubber_duck_toy/rubber_duck_toy.gltf" id="art_rubber_duck_toy_rubber_duck_toy"]
+[ext_resource type="PackedScene" path="res://assets/props/antique_katana_01/antique_katana_01.gltf" id="art_antique_katana_01_antique_katana_01"]
+[ext_resource type="PackedScene" path="res://assets/props/old_gas_mask/old_gas_mask.gltf" id="art_old_gas_mask_old_gas_mask"]
+[ext_resource type="PackedScene" path="res://assets/props/bar_chair_round_01/bar_chair_round_01.gltf" id="art_bar_chair_round_01_bar_chair_round_01"]
+[ext_resource type="PackedScene" path="res://assets/props/spray_paint_bottles/spray_paint_bottles.gltf" id="art_spray_paint_bottles_spray_paint_bottles"]
+[ext_resource type="PackedScene" path="res://assets/props/worn_metal_rack/worn_metal_rack.gltf" id="art_worn_metal_rack_worn_metal_rack"]
+[ext_resource type="PackedScene" path="res://assets/props/industrial_microscope/industrial_microscope.gltf" id="art_industrial_microscope_industrial_microscope"]
+[ext_resource type="PackedScene" path="res://assets/props/circuit_board/circuit_board.gltf" id="art_circuit_board_circuit_board"]
+[ext_resource type="PackedScene" path="res://assets/props/metal_tool_chest/metal_tool_chest.gltf" id="art_metal_tool_chest_metal_tool_chest"]
+[ext_resource type="PackedScene" path="res://assets/props/horse_head/horse_head.gltf" id="art_horse_head_horse_head"]
+[ext_resource type="PackedScene" path="res://assets/props/Barrel_01/Barrel_01.gltf" id="art_Barrel_01_Barrel_01"]
+[ext_resource type="PackedScene" path="res://assets/props/hand_truck/hand_truck.gltf" id="art_hand_truck_hand_truck"]
+[ext_resource type="PackedScene" path="res://assets/props/old_tyre/old_tyre.gltf" id="art_old_tyre_old_tyre"]
+[ext_resource type="PackedScene" path="res://assets/props/metal_jerrycan_green/metal_jerrycan_green.gltf" id="art_metal_jerrycan_green_metal_jerrycan_green"]
+[ext_resource type="PackedScene" path="res://assets/props/barrel_03/barrel_03.gltf" id="art_barrel_03_barrel_03"]
+[ext_resource type="PackedScene" path="res://assets/props/exterior_aircon_unit/exterior_aircon_unit.gltf" id="art_exterior_aircon_unit_exterior_aircon_unit"]
+[ext_resource type="PackedScene" path="res://assets/props/rusted_wheel_rim_01/rusted_wheel_rim_01.gltf" id="art_rusted_wheel_rim_01_rusted_wheel_rim_01"]
+[ext_resource type="PackedScene" path="res://assets/props/sledgehammer_01/sledgehammer_01.gltf" id="art_sledgehammer_01_sledgehammer_01"]
+
+[sub_resource type="BoxShape3D" id="Art0"]
+size = Vector3(0.6, 0.46, 0.45)
+
+
+[sub_resource type="BoxShape3D" id="Art1"]
+size = Vector3(1.7, 0.9, 0.5)
+
+
+[sub_resource type="BoxShape3D" id="Art2"]
+size = Vector3(0.92, 1.1, 0.43)
+
+
+[sub_resource type="BoxShape3D" id="Art3"]
+size = Vector3(1.57, 1.1, 0.44)
+
+
+[sub_resource type="BoxShape3D" id="Art4"]
+size = Vector3(1.1, 1.85, 0.45)
+
+
+[sub_resource type="BoxShape3D" id="Art5"]
+size = Vector3(0.75, 0.9, 0.75)
+
+
+[sub_resource type="BoxShape3D" id="Art6"]
+size = Vector3(0.5, 0.46, 1.1)
+
+
+[sub_resource type="BoxShape3D" id="Art7"]
+size = Vector3(0.9, 1.8, 0.55)
+
+
+[sub_resource type="BoxShape3D" id="Art8"]
+size = Vector3(0.56, 0.9, 0.56)
+
+
+[sub_resource type="BoxShape3D" id="Art9"]
+size = Vector3(0.62, 0.93, 0.62)
+
+
+[node name="Clutter" type="Node3D"]
+script = ExtResource("root_script")
+
+[node name="Shop" type="Node3D" parent="."]
+
+[node name="Television_01" parent="Shop" instance=ExtResource("art_Television_01_Television_01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0.06, 0.55)
+
+[node name="Block" type="Node3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0.06, 0.55)
+
+[node name="Solid" type="StaticBody3D" parent="Shop/Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Shop/Block/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art0")
+
+[node name="television_02" parent="Shop" instance=ExtResource("art_television_02_television_02")]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 4.72, 0.52, 0.52)
+
+[node name="boombox" parent="Shop" instance=ExtResource("art_boombox_boombox")]
+transform = Transform3D(0.7981, 0, -0.0558, 0, 0.8, 0, 0.0558, 0, 0.7981, 4.75, 0.93, 0.5)
+
+[node name="vintage_suitcase" parent="Shop" instance=ExtResource("art_vintage_suitcase_vintage_suitcase")]
+transform = Transform3D(0.9994, 0, 0.0349, 0, 1, 0, -0.0349, 0, 0.9994, 3.6, 0.06, 0.4)
+
+[node name="concrete_cat_statue" parent="Shop" instance=ExtResource("art_concrete_cat_statue_concrete_cat_statue")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.3, 1.235, 4.05)
+
+[node name="ceramic_vase_01" parent="Shop" instance=ExtResource("art_ceramic_vase_01_ceramic_vase_01")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -5.3, 1.235, 5.55)
+
+[node name="gaming_console" parent="Shop" instance=ExtResource("art_gaming_console_gaming_console")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -5.3, 1.235, 4.25)
+
+[node name="horse_statue_01" parent="Shop" instance=ExtResource("art_horse_statue_01_horse_statue_01")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -5.25, 1.235, 6)
+
+[node name="fancy_picture_frame_01" parent="Shop" instance=ExtResource("art_fancy_picture_frame_01_fancy_picture_frame_01")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.79, 1.95, 3)
+
+[node name="dartboard" parent="Shop" instance=ExtResource("art_dartboard_dartboard")]
+transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -5.79, 1.9, 6.35)
+
+[node name="marble_bust_01" parent="Shop" instance=ExtResource("art_marble_bust_01_marble_bust_01")]
+transform = Transform3D(0.7518, 0, 0.2736, 0, 0.8, 0, -0.2736, 0, 0.7518, 2.7, 1.74, 5.35)
+
+[node name="fire_alarm" parent="Shop" instance=ExtResource("art_fire_alarm_fire_alarm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.5, 0.11)
+
+[node name="korean_fire_extinguisher_01" parent="Shop" instance=ExtResource("art_korean_fire_extinguisher_01_korean_fire_extinguisher_01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.06, 0.4)
+
+[node name="cassette_player" parent="Shop" instance=ExtResource("art_cassette_player_cassette_player")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -2.1, 1.22, 2.35)
+
+[node name="vintage_electric_kettle" parent="Shop" instance=ExtResource("art_vintage_electric_kettle_vintage_electric_kettle")]
+transform = Transform3D(0.45, 0, 0.5362, 0, 0.7, 0, -0.5362, 0, 0.45, -4.35, 1.1, 2.15)
+
+[node name="Front" type="Node3D" parent="."]
+
+[node name="plastic_monobloc_chair_01" parent="Front" instance=ExtResource("art_plastic_monobloc_chair_01_plastic_monobloc_chair_01")]
+transform = Transform3D(-0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, -0.9848, 1.35, 0.04, 7.5)
+
+[node name="garden_gnome" parent="Front" instance=ExtResource("art_garden_gnome_garden_gnome")]
+transform = Transform3D(0.8863, 0, 0.1563, 0, 0.9, 0, -0.1563, 0, 0.8863, -1.15, 0.04, 7.35)
+
+[node name="trashbag" parent="Front" instance=ExtResource("art_trashbag_trashbag")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 6.6, 0.04, 7.6)
+
+[node name="trashbag2" parent="Front" instance=ExtResource("art_trashbag_trashbag")]
+transform = Transform3D(-0.425, 0, 0.7361, 0, 0.85, 0, -0.7361, 0, -0.425, 7.05, 0.04, 7.75)
+
+[node name="metal_trash_can" parent="Front" instance=ExtResource("art_metal_trash_can_metal_trash_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.04, 7.6)
+
+[node name="Block" type="Node3D" parent="Front"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.04, 7.6)
+
+[node name="Solid" type="StaticBody3D" parent="Front/Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Front/Block/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art1")
+
+[node name="utility_box_02" parent="Front" instance=ExtResource("art_utility_box_02_utility_box_02")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0.04, 7.45)
+
+[node name="Block2" type="Node3D" parent="Front"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0.04, 7.45)
+
+[node name="Solid" type="StaticBody3D" parent="Front/Block2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Front/Block2/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art2")
+
+[node name="concrete_road_barrier_02" parent="Front" instance=ExtResource("art_concrete_road_barrier_02_concrete_road_barrier_02")]
+transform = Transform3D(0.4695, 0, 0.8829, 0, 1, 0, -0.8829, 0, 0.4695, 17.8, 0.02, 12.2)
+
+[node name="Block3" type="Node3D" parent="Front"]
+transform = Transform3D(0.4695, 0, 0.8829, 0, 1, 0, -0.8829, 0, 0.4695, 17.8, 0.02, 12.2)
+
+[node name="Solid" type="StaticBody3D" parent="Front/Block3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Front/Block3/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art3")
+
+[node name="concrete_road_barrier_022" parent="Front" instance=ExtResource("art_concrete_road_barrier_02_concrete_road_barrier_02")]
+transform = Transform3D(-0.0872, 0, 0.9962, 0, 1, 0, -0.9962, 0, -0.0872, 17.4, 0.02, 14.4)
+
+[node name="Block4" type="Node3D" parent="Front"]
+transform = Transform3D(-0.0872, 0, 0.9962, 0, 1, 0, -0.9962, 0, -0.0872, 17.4, 0.02, 14.4)
+
+[node name="Solid" type="StaticBody3D" parent="Front/Block4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Front/Block4/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art3")
+
+[node name="Office" type="Node3D" parent="."]
+
+[node name="drawer_cabinet" parent="Office" instance=ExtResource("art_drawer_cabinet_drawer_cabinet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.06, -6.5)
+
+[node name="Block" type="Node3D" parent="Office"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.06, -6.5)
+
+[node name="Solid" type="StaticBody3D" parent="Office/Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Office/Block/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art4")
+
+[node name="Television_01" parent="Office" instance=ExtResource("art_Television_01_Television_01")]
+transform = Transform3D(0.8951, 0, 0.0941, 0, 0.9, 0, -0.0941, 0, 0.8951, -0.95, 1.94, -6.5)
+
+[node name="modern_arm_chair_01" parent="Office" instance=ExtResource("art_modern_arm_chair_01_modern_arm_chair_01")]
+transform = Transform3D(0.165, 0, -0.9356, 0, 0.95, 0, 0.9356, 0, 0.165, -0.65, 0.06, -4.4)
+
+[node name="Block2" type="Node3D" parent="Office"]
+transform = Transform3D(0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, 0.1736, -0.65, 0.06, -4.4)
+
+[node name="Solid" type="StaticBody3D" parent="Office/Block2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Office/Block2/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art5")
+
+[node name="cardboard_box_01" parent="Office" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
+transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, -3.9, 0.06, -6.45)
+
+[node name="cardboard_box_012" parent="Office" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
+transform = Transform3D(0.8395, 0, -0.133, 0, 0.85, 0, 0.133, 0, 0.8395, -3.85, 0.39, -6.45)
+
+[node name="classic_laptop" parent="Office" instance=ExtResource("art_classic_laptop_classic_laptop")]
+transform = Transform3D(-0.6578, 0, -0.2394, 0, 0.7, 0, 0.2394, 0, -0.6578, -2.1, 0.86, -0.95)
+
+[node name="office_notepads" parent="Office" instance=ExtResource("art_office_notepads_office_notepads")]
+transform = Transform3D(0.4402, 0, 0.0936, 0, 0.45, 0, -0.0936, 0, 0.4402, -3.35, 0.86, -1)
+
+[node name="desk_lamp_arm_01" parent="Office" instance=ExtResource("art_desk_lamp_arm_01_desk_lamp_arm_01")]
+transform = Transform3D(-0.6062, 0, 0.35, 0, 0.7, 0, -0.35, 0, -0.6062, -3.55, 0.93, -0.65)
+
+[node name="wall_clock" parent="Office" instance=ExtResource("art_wall_clock_wall_clock")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -4.6, 2.25, -0.11)
+
+[node name="fancy_picture_frame_01" parent="Office" instance=ExtResource("art_fancy_picture_frame_01_fancy_picture_frame_01")]
+transform = Transform3D(-1.3, 0, 0, 0, 1.3, 0, -0, 0, -1.3, -1, 1.7, -0.11)
+
+[node name="trashbag" parent="Office" instance=ExtResource("art_trashbag_trashbag")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -1.4, 0.06, -0.5)
+
+[node name="metal_toolbox" parent="Office" instance=ExtResource("art_metal_toolbox_metal_toolbox")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.55, 0.06, -5.35)
+
+[node name="Hall" type="Node3D" parent="."]
+
+[node name="WetFloorSign_01" parent="Hall" instance=ExtResource("art_WetFloorSign_01_WetFloorSign_01")]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 3.7, 0.06, -5)
+
+[node name="korean_fire_extinguisher_01" parent="Hall" instance=ExtResource("art_korean_fire_extinguisher_01_korean_fire_extinguisher_01")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.4, 0.06, -3.7)
+
+[node name="power_box_01" parent="Hall" instance=ExtResource("art_power_box_01_power_box_01")]
+transform = Transform3D(0, 0, 0.9, 0, 0.9, 0, -0.9, 0, 0, 0.13, 1.65, -6.4)
+
+[node name="cardboard_box_01" parent="Hall" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 3.9, 0.06, -6.45)
+
+[node name="plastic_crate_02" parent="Hall" instance=ExtResource("art_plastic_crate_02_plastic_crate_02")]
+transform = Transform3D(0.9962, 0, -0.0872, 0, 1, 0, 0.0872, 0, 0.9962, 3.4, 0.06, -6.5)
+
+[node name="wall_clock" parent="Hall" instance=ExtResource("art_wall_clock_wall_clock")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 1, 2.2, -0.11)
+
+[node name="Bedroom" type="Node3D" parent="."]
+
+[node name="modern_arm_chair_01" parent="Bedroom" instance=ExtResource("art_modern_arm_chair_01_modern_arm_chair_01")]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 1.6, 3.2, 5.7)
+
+[node name="Block" type="Node3D" parent="Bedroom"]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 1.6, 3.2, 5.7)
+
+[node name="Solid" type="StaticBody3D" parent="Bedroom/Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Bedroom/Block/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art5")
+
+[node name="Television_01" parent="Bedroom" instance=ExtResource("art_Television_01_Television_01")]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 4.9, 3.62, 0.7)
+
+[node name="wooden_crate_02" parent="Bedroom" instance=ExtResource("art_wooden_crate_02_wooden_crate_02")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 4.9, 3.2, 0.7)
+
+[node name="Block2" type="Node3D" parent="Bedroom"]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 4.9, 3.2, 0.7)
+
+[node name="Solid" type="StaticBody3D" parent="Bedroom/Block2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Bedroom/Block2/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art6")
+
+[node name="alarm_clock_01" parent="Bedroom" instance=ExtResource("art_alarm_clock_01_alarm_clock_01")]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, -3.05, 3.8, 6.4)
+
+[node name="rubber_duck_toy" parent="Bedroom" instance=ExtResource("art_rubber_duck_toy_rubber_duck_toy")]
+transform = Transform3D(-0.4698, 0, 0.171, 0, 0.5, 0, -0.171, 0, -0.4698, -3.35, 3.8, 6.15)
+
+[node name="vintage_suitcase" parent="Bedroom" instance=ExtResource("art_vintage_suitcase_vintage_suitcase")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 3.2, 0.45)
+
+[node name="antique_katana_01" parent="Bedroom" instance=ExtResource("art_antique_katana_01_antique_katana_01")]
+transform = Transform3D(0, -0, 1, 1, 0, 0, -0, 1, 0, -5.78, 5, 4.6)
+
+[node name="old_gas_mask" parent="Bedroom" instance=ExtResource("art_old_gas_mask_old_gas_mask")]
+transform = Transform3D(0, 0, -0.8, 0, 0.8, 0, 0.8, 0, 0, 5.7, 5.1, 3.4)
+
+[node name="bar_chair_round_01" parent="Bedroom" instance=ExtResource("art_bar_chair_round_01_bar_chair_round_01")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -4.4, 3.2, 1.2)
+
+[node name="spray_paint_bottles" parent="Bedroom" instance=ExtResource("art_spray_paint_bottles_spray_paint_bottles")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 2.6, 3.2, 6.5)
+
+[node name="fancy_picture_frame_01" parent="Bedroom" instance=ExtResource("art_fancy_picture_frame_01_fancy_picture_frame_01")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, -3.3, 4.9, 0.11)
+
+[node name="Store" type="Node3D" parent="."]
+
+[node name="worn_metal_rack" parent="Store" instance=ExtResource("art_worn_metal_rack_worn_metal_rack")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.4, 3.2, -2.9)
+
+[node name="Block" type="Node3D" parent="Store"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.4, 3.2, -2.9)
+
+[node name="Solid" type="StaticBody3D" parent="Store/Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Store/Block/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art7")
+
+[node name="industrial_microscope" parent="Store" instance=ExtResource("art_industrial_microscope_industrial_microscope")]
+transform = Transform3D(0.4, 0, 0.6928, 0, 0.8, 0, -0.6928, 0, 0.4, -5.4, 3.75, -2.7)
+
+[node name="circuit_board" parent="Store" instance=ExtResource("art_circuit_board_circuit_board")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -5.4, 4.25, -3)
+
+[node name="cassette_player" parent="Store" instance=ExtResource("art_cassette_player_cassette_player")]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, -5.4, 4.86, -2.7)
+
+[node name="cardboard_box_01" parent="Store" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 3.2, -6.4)
+
+[node name="cardboard_box_012" parent="Store" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
+transform = Transform3D(0.8457, 0, 0.3078, 0, 0.9, 0, -0.3078, 0, 0.8457, -3.35, 3.53, -6.4)
+
+[node name="metal_tool_chest" parent="Store" instance=ExtResource("art_metal_tool_chest_metal_tool_chest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.2, -6.45)
+
+[node name="horse_head" parent="Store" instance=ExtResource("art_horse_head_horse_head")]
+transform = Transform3D(0.7518, 0, 0.2736, 0, 0.8, 0, -0.2736, 0, 0.7518, -2.6, 3.85, -6.45)
+
+[node name="Barrel_01" parent="Store" instance=ExtResource("art_Barrel_01_Barrel_01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.2, -0.6)
+
+[node name="Block2" type="Node3D" parent="Store"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.2, -0.6)
+
+[node name="Solid" type="StaticBody3D" parent="Store/Block2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Store/Block2/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art8")
+
+[node name="hand_truck" parent="Store" instance=ExtResource("art_hand_truck_hand_truck")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -4.4, 3.2, -0.4)
+
+[node name="Lot" type="Node3D" parent="."]
+
+[node name="trashbag" parent="Lot" instance=ExtResource("art_trashbag_trashbag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0, -8.2)
+
+[node name="trashbag2" parent="Lot" instance=ExtResource("art_trashbag_trashbag")]
+transform = Transform3D(0.1563, 0, 0.8863, 0, 0.9, 0, -0.8863, 0, 0.1563, -1.55, 0, -8.7)
+
+[node name="trashbag3" parent="Lot" instance=ExtResource("art_trashbag_trashbag")]
+transform = Transform3D(-1.0337, 0, -0.3762, 0, 1.1, 0, 0.3762, 0, -1.0337, -2.1, 0, -8.8)
+
+[node name="metal_trash_can" parent="Lot" instance=ExtResource("art_metal_trash_can_metal_trash_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -7.7)
+
+[node name="Block" type="Node3D" parent="Lot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -7.7)
+
+[node name="Solid" type="StaticBody3D" parent="Lot/Block"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lot/Block/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art1")
+
+[node name="old_tyre" parent="Lot" instance=ExtResource("art_old_tyre_old_tyre")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 13.6, 0.1, -8)
+
+[node name="old_tyre2" parent="Lot" instance=ExtResource("art_old_tyre_old_tyre")]
+transform = Transform3D(0.6428, 0.766, 0, 0, 0, -1, -0.766, 0.6428, 0, 13.65, 0.27, -8.05)
+
+[node name="metal_jerrycan_green" parent="Lot" instance=ExtResource("art_metal_jerrycan_green_metal_jerrycan_green")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 8.6, 0, -9.3)
+
+[node name="barrel_03" parent="Lot" instance=ExtResource("art_barrel_03_barrel_03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0, -8.2)
+
+[node name="Block2" type="Node3D" parent="Lot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 0, -8.2)
+
+[node name="Solid" type="StaticBody3D" parent="Lot/Block2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.465, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lot/Block2/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art9")
+
+[node name="Barrel_01" parent="Lot" instance=ExtResource("art_Barrel_01_Barrel_01")]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 15.05, 0, -8.4)
+
+[node name="Block3" type="Node3D" parent="Lot"]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 15.05, 0, -8.4)
+
+[node name="Solid" type="StaticBody3D" parent="Lot/Block3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lot/Block3/Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("Art8")
+
+[node name="plastic_crate_02" parent="Lot" instance=ExtResource("art_plastic_crate_02_plastic_crate_02")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 8.2, 0, -12.5)
+
+[node name="exterior_aircon_unit" parent="Lot" instance=ExtResource("art_exterior_aircon_unit_exterior_aircon_unit")]
+transform = Transform3D(-0.9, 0, 0, 0, 0.9, 0, -0, 0, -0.9, -4.6, 2.7, -7.2)
+
+[node name="rusted_wheel_rim_01" parent="Lot" instance=ExtResource("art_rusted_wheel_rim_01_rusted_wheel_rim_01")]
+transform = Transform3D(0.766, -0.1336, 0.6287, 0, 0.9781, 0.2079, -0.6428, -0.1593, 0.7493, 13, 0.2, -7.6)
+
+[node name="sledgehammer_01" parent="Lot" instance=ExtResource("art_sledgehammer_01_sledgehammer_01")]
+transform = Transform3D(-0.9848, -0.0182, 0.1727, 0, 0.9945, 0.1045, -0.1736, 0.1029, -0.9794, 5.6, 0.8, -7.15)
+
+[node name="hand_truck" parent="Lot" instance=ExtResource("art_hand_truck_hand_truck")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 4.35, 0, -7.25)

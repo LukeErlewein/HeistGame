@@ -22,6 +22,8 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 - `art/shaders/` holds the wet road, the far buildings and the screens.
 - `assets/fonts/make_font.py` draws both fonts. Edit a letter, then run `python assets/fonts/make_font.py`.
 - `ui/theme.tres` styles every menu. HUD text uses its `HudLabel` type, titles use `TitleLabel`.
+- `assets/props/` holds furniture: drag a `.gltf` file into a scene. It has no collision of its own.
+- `levels/merge_meshes.gd` on a scene full of small pieces joins them when the level loads, so they draw fast.
 - `levels/pawn_shop/dressing.tscn` holds everything in the level that is only for looks, and the lamps. After adding something solid, bake the navigation again (see `CLAUDE.md`).
 
 **Lights that cast shadows are the expensive part.** Give a light shadows only when they will be noticed, and turn off Cast Shadow on small things.
@@ -33,4 +35,5 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 All of it is CC0: free to use, change and sell, with no credit required.
 
 - Bodies, hair and animations: Quaternius, *Universal Base Characters* and *Universal Animation Library* 1 and 2 (quaternius.com).
+- Furniture and clutter in `assets/props/`: Poly Haven (polyhaven.com), 73 models with textures halved to 512 pixels. Each folder is named after its page there.
 - Surface photos: ambientCG (ambientcg.com): Asphalt025C, Concrete042C, CorrugatedSteel007A, Leather026, Metal050C, MetalPlates003, MetalPlates013, Rubber004, Tiles133D.

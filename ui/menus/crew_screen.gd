@@ -8,8 +8,8 @@ signal settings_requested
 const BRIEFING := """Rob Ozmo's Pawn tonight. Get %d of its %d bags of loot to the van, then get everyone out.
 
 - One bag must come from the safe in the office.
-- The rest: the gun cabinet, two display cases and the till downstairs, and two boxes upstairs.
-- A guard walks the ground floor, and cameras watch the shop and the back hall.
+- The rest: the gun cabinet, two display cases and the till, two boxes upstairs, parts in the workshop, and three cases in the basement vault.
+- One guard walks the shop, another the workshop and basement. Cameras watch both.
 - The safe code is written down somewhere upstairs. The guard carries the key.
 
 Bigger crews need more bags. Agree on a plan: who opens the safe, who deals with the guard, and who carries?"""

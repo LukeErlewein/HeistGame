@@ -105,6 +105,13 @@ func _ready() -> void:
 	for case in get_tree().get_nodes_in_group("loot_cases"):
 		case.opened.connect(func() -> void:
 			_spawn_loot(false, case.bag_spawn.global_position, case.contents))
+	# Doors, drills and lasers: anything with a reset() of its own.
+	for thing in get_tree().get_nodes_in_group("heist_extras"):
+		thing.heist = self
+		if thing.has_signal("charge_planted"):
+			thing.charge_planted.connect(_on_charge_planted)
+		if thing.has_signal("trouble"):
+			thing.trouble.connect(heat.add)
 	for camera in get_tree().get_nodes_in_group("cameras"):
 		camera.spotted.connect(_on_camera_spotted)
 	for guard in get_tree().get_nodes_in_group("guards"):
@@ -364,6 +371,8 @@ func _reset() -> void:
 	for case in get_tree().get_nodes_in_group("loot_cases"):
 		case.open = false
 	roof_hatch.open = false
+	for thing in get_tree().get_nodes_in_group("heist_extras"):
+		thing.reset()
 	safe_key.reset()
 	for camera in get_tree().get_nodes_in_group("cameras"):
 		camera.reset()

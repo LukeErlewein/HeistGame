@@ -32,7 +32,7 @@ func _can_use(_player: Node3D, option: StringName) -> bool:
 		&"delay":
 			return heist.police.can_be_delayed()
 		&"cameras":
-			return get_tree().get_nodes_in_group("cameras").any(
+			return (get_tree().get_nodes_in_group("cameras") + get_tree().get_nodes_in_group("lasers")).any(
 					func(camera: Node) -> bool: return camera.is_working())
 	return false
 
@@ -44,5 +44,5 @@ func _on_interacted(_player: Node3D, option: StringName) -> void:
 		&"delay":
 			heist.police.hold_off()
 		&"cameras":
-			for camera in get_tree().get_nodes_in_group("cameras"):
-				camera.switch_off(cameras_off_time)
+			for thing in get_tree().get_nodes_in_group("cameras") + get_tree().get_nodes_in_group("lasers"):
+				thing.switch_off(cameras_off_time)

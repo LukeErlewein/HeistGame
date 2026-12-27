@@ -6,12 +6,12 @@ You and up to three friends rob Ozmo's Pawn. Get enough bags of loot into the va
 
 1. **Pick roles.** There can be one of each, and any number of plain Crew.
 2. **Pick weapons.** Under **Arsenal**, on the same screen. See [Weapons](#weapons).
-3. **Get in.** You start in the back lot by the van. There is a back door, a front door, and outside stairs up to a locked roof hatch.
+3. **Get in.** You start in the back lot by the van. There is a back door, a front door, a locked staff door down the lane on the west side, and outside stairs up to a locked roof hatch.
 4. **Open the safe** in the office. Its loot is always needed.
 5. **Fill the van.** Drop bags on the green loading pad with G.
 6. **Leave.** Once enough bags are in, everyone stands on the loading pad.
 
-| Players | Bags needed, out of 7 |
+| Players | Bags needed, out of 11 |
 |---|---|
 | 1 | 3 |
 | 2 | 4 |
@@ -50,6 +50,20 @@ Every key except Esc can be changed under **Settings**.
 | Chrome hands, memory chips | On the two display cases in the shop | Safecracker or Ghost 3 s, Muscle 1 s (loud), anyone 8 s (noisy) |
 | Till money | Till on the counter | Same |
 | Savings, heirlooms | Two boxes upstairs | Same |
+| Stolen parts | Workshop, west of the shop | Same |
+| Gold, bearer chips, relic | The vault, in the basement | Get into the vault first |
+
+### The vault
+
+Take the stairs down from the hall behind the workshop. A corridor of lasers comes first: step over the low beams, crouch under the high ones, and wait for the last gate to blink off. Touching a beam adds heat. The Hacker's camera switch turns the lasers off too.
+
+| How | Who | Time | Noise |
+|---|---|---|---|
+| Crack it | Safecracker | 14 s | Silent |
+| Hack it | Hacker | 12 s | Silent |
+| Breaching charge | Safecracker, once per heist | 2 s, then a 4 s fuse | Very loud |
+| Pry it open | Muscle | 10 s | Loud |
+| Drill | Anyone | About a minute | Noisy. It jams, and needs a kick (E) to go on. |
 
 ### Ways into the safe
 
@@ -142,7 +156,8 @@ Game slow? Lower **Quality** first, then **Picture detail**.
 ## Tips for a first heist
 
 - Watch the guard for one lap before you go in.
-- Send one person upstairs early. The guard never goes there.
+- Send one person upstairs early. The guards never go there.
+- A second guard walks the workshop, the break room and the basement. Learn that lap too.
 - Decide who carries. Someone with free hands can warn, distract or rescue.
 - After a scare, wait outside until the heat drops.
 

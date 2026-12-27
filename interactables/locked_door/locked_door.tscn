@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/locked_door/locked_door.gd" id="root_script"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_plates.tres" id="art_surfaces_parts_plates"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+[ext_resource type="Script" path="res://interactables/use_option.gd" id="art_interactables_use_option"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="art_interactables_interactable"]
+
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_plates")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(1.08, 2.2, 0.07)
+bevel = 0.02
+
+
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(1.04, 0.09, 0.085)
+bevel = 0.01
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.14, 0.26, 0.02)
+bevel = 0.006
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.18, 0.03, 0.03)
+bevel = 0.01
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_surfaces_glow_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.03, 0.03, 0.01)
+bevel = 0.003
+
+
+[sub_resource type="BoxShape3D" id="Art5"]
+size = Vector3(1.1, 2.24, 0.14)
+
+
+[sub_resource type="Resource" id="Art6"]
+script = ExtResource("art_interactables_use_option")
+id = &"pick"
+key = &"interact"
+prompt = "Pick the lock"
+hold_time = 3
+roles = Array[StringName]([&"ghost", &"safecracker"])
+
+
+[sub_resource type="Resource" id="Art7"]
+script = ExtResource("art_interactables_use_option")
+id = &"hack"
+key = &"interact"
+prompt = "Hack the lock"
+hold_time = 4
+roles = Array[StringName]([&"hacker"])
+
+
+[sub_resource type="Resource" id="Art8"]
+script = ExtResource("art_interactables_use_option")
+id = &"force"
+key = &"interact"
+prompt = "Force the door"
+hold_time = 10
+noise = 6
+
+
+[sub_resource type="Resource" id="Art9"]
+script = ExtResource("art_interactables_use_option")
+id = &"kick"
+key = &"gear"
+prompt = "Kick the door in"
+hold_time = 1.2
+roles = Array[StringName]([&"muscle"])
+noise = 12
+
+
+[sub_resource type="SceneReplicationConfig" id="Art10"]
+properties/0/path = NodePath(".:open")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+
+[node name="LockedDoor" type="StaticBody3D" groups=["heist_extras"]]
+script = ExtResource("root_script")
+collision_mask = 0
+
+[node name="Hinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
+
+[node name="Panel" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.12, 0)
+mesh = SubResource("Art0")
+
+[node name="Band" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.35, 0)
+mesh = SubResource("Art1")
+
+[node name="Band2" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.1, 0)
+mesh = SubResource("Art1")
+
+[node name="Band3" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.85, 0)
+mesh = SubResource("Art1")
+
+[node name="Plate" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.05, -0.045)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Handle" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1, -0.08)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Lamp" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.13, -0.057)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Plate2" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.05, 0.045)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Handle2" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1, 0.08)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Lamp2" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.13, 0.057)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+shape = SubResource("Art5")
+
+[node name="Interactable" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 1.05, 0)
+script = ExtResource("art_interactables_interactable")
+options = Array[ExtResource("art_interactables_use_option")]([SubResource("Art6"), SubResource("Art7"), SubResource("Art8"), SubResource("Art9")])
+
+[node name="Link" type="NavigationLink3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+enabled = false
+start_position = Vector3(0, 0.1, -0.75)
+end_position = Vector3(0, 0.1, 0.75)
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+replication_config = SubResource("Art10")

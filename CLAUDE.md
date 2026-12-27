@@ -78,6 +78,8 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - `interactables/loot_case/` is a lockable box with one bag. Cases in the `loot_cases` group are found and reset by `Heist`.
 - A guard's silent takedown sets `went_down_quietly`, which adds no heat.
 
+- `interactables/vault_door/`, `laser_gate/` and `locked_door/` are in the group `heist_extras`: `Heist` gives them `heist`, calls `reset()`, and listens to `trouble(heat)` and `charge_planted` if they have them. New gadgets in a level only need that group.
+
 ## Heat, police and arrests
 
 - `heist/heat.gd` (`Heist/Heat`): host calls `add()` or `raise_alarm()`. `value`, `level` and `alarm_raised` are synced. After an alarm, heat never drops below Suspicious.
@@ -98,6 +100,8 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 
 - `levels/pawn_shop/pawn_shop.tscn` is built from CSG boxes. Under `Building`, nodes named `Hole...` cut the doorways.
 - `Markers` holds labels too, some with the same names as props.
+- `west_wing.tscn` is the workshop, break room, basement and vault. Its `Play` node holds everything that does something: doors, lasers, loot, a guard and cameras. `clutter.tscn` is furniture for the older rooms.
+- The wing and basement have OccluderInstance3D boxes, so hidden rooms are not drawn. Move them along with their wall.
 - `dressing.tscn` is only for looks. Its few `Solid` bodies are outside the guard's routes. The van is dressing around the `VanBody` and `VanHood` colliders.
 - Room lights hang in `dressing.tscn` next to the lamp they come from. Only some cast shadows: those are the expensive ones.
 - People are a `CharacterRig` at `Body/Rig` in the player and guard scenes. A child of the rig with `bone` in its metadata is worn on that bone. Player gear named `<role id>_...` shows only for that role.

@@ -24,6 +24,8 @@
 [ext_resource type="Material" path="res://assets/surfaces/wet_road.tres" id="s_wet_road"]
 [ext_resource type="Material" path="res://assets/surfaces/worn_plates.tres" id="s_worn_plates"]
 [ext_resource type="PackedScene" path="res://levels/pawn_shop/dressing.tscn" id="dressing"]
+[ext_resource type="PackedScene" path="res://levels/pawn_shop/west_wing.tscn" id="wing"]
+[ext_resource type="PackedScene" path="res://levels/pawn_shop/clutter.tscn" id="clutter"]
 [ext_resource type="FontFile" path="res://assets/fonts/ozmo_poster.ttf" id="poster"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyLook"]
@@ -82,11 +84,19 @@ shadow_enabled = true
 
 [node name="Outside" type="Node3D" parent="." unique_id=303858626]
 
-[node name="Ground" type="CSGBox3D" parent="Outside" unique_id=585243924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+[node name="Ground" type="CSGCombiner3D" parent="Outside"]
 use_collision = true
+
+[node name="Slab" type="CSGBox3D" parent="Outside/Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 size = Vector3(40, 0.5, 40)
 material = ExtResource("s_wet_road")
+
+[node name="HoleBasement" type="CSGBox3D" parent="Outside/Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1, -0.25, -4.25)
+operation = 2
+size = Vector3(1.4, 1, 4.7)
+material = ExtResource("s_gunmetal")
 
 [node name="Sidewalk" type="CSGBox3D" parent="Outside" unique_id=373150394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 8.55)
@@ -286,6 +296,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 6.3, -4)
 operation = 2
 size = Vector3(1.1999999, 0.4000001, 1.1999998)
 material = ExtResource("s_gunmetal")
+
+[node name="HoleWingShop" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 1.18, 1.2)
+operation = 2
+size = Vector3(1, 2.24, 1.2)
+material = ExtResource("s_panels")
+
+[node name="HoleWingOffice" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 1.18, -1.1)
+operation = 2
+size = Vector3(1, 2.24, 1.1)
+material = ExtResource("s_panels")
 
 [node name="Stairs" type="Node3D" parent="." unique_id=1108432802]
 
@@ -553,6 +575,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.8, -3.8)
 light_color = Color(1, 0.1, 0.05, 1)
 omni_range = 8.0
 
+[node name="Workshop" type="OmniLight3D" parent="AlarmLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2.8, 3.5)
+light_color = Color(1, 0.1, 0.05, 1)
+omni_range = 8.0
+
+[node name="Basement" type="OmniLight3D" parent="AlarmLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.8, 1)
+light_color = Color(1, 0.1, 0.05, 1)
+omni_range = 8.0
+
+[node name="Vault" type="OmniLight3D" parent="AlarmLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, -0.8, 4.5)
+light_color = Color(1, 0.1, 0.05, 1)
+omni_range = 8.0
+
 [node name="PoliceSpawns" type="Node3D" parent="."]
 
 [node name="Spawn1" type="Marker3D" parent="PoliceSpawns"]
@@ -629,3 +666,7 @@ title = "Strongbox"
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.5, 3.38, 6.3)
 contents = "the heirlooms"
 title = "Heirloom Box"
+
+[node name="WestWing" parent="." instance=ExtResource("wing")]
+
+[node name="Clutter" parent="." instance=ExtResource("clutter")]

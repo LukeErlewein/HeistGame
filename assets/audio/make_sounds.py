@@ -538,6 +538,45 @@ def hurt():
     return add(track, smooth(noise(0.18, 18, 1800, 200, rng=random.Random(79)), 1500), gain=0.8)
 
 
+# --- The vault ---
+
+def door_open():
+    rng, track = random.Random(81), silence(0.8)
+    add(track, metal(420, 0.12, 30), gain=0.8)
+    add(track, smooth(noise(0.5, 6, 900, 200, 0.1, rng), 900), 0.08, 0.7)
+    return add(track, tone(110, 70, 0.2, 14), 0.5, 0.8)
+
+
+def vault_open():
+    rng, track = random.Random(82), silence(2.2)
+    for i in range(3):
+        add(track, metal(150 + i * 20, 0.5, 9), i * 0.22, 0.9)
+    add(track, smooth(noise(1.3, 1.8, 500, 60, 0.3, rng), 450), 0.6, 1.1)
+    return add(track, tone(70, 38, 0.7, 5), 1.4, 1.0)
+
+
+def drill_loop():
+    """Half a second of motor. Every part fits the length a whole number of times, so it loops."""
+    count, rng = int(0.5 * RATE), random.Random(83)
+    grit = smooth([rng.uniform(-1, 1) for _ in range(count)], 3500)
+    return [0.35 * (2 * ((i * 118 / RATE) % 1) - 1) + 0.2 * (2 * ((i * 354 / RATE) % 1) - 1)
+            + 0.7 * grit[i] * (0.6 + 0.4 * math.sin(TAU * 24 * i / RATE)) for i in range(count)]
+
+
+def drill_jam():
+    track = silence(0.9)
+    add(track, tone(330, 50, 0.5, 5, "saw"), gain=0.7)
+    add(track, metal(260, 0.5, 12), 0.05, 1.0)
+    return add(track, metal(190, 0.3, 14), 0.4, 0.8)
+
+
+def laser_trip():
+    track = silence(0.7)
+    for i in range(4):
+        add(track, tone(1900, 1300, 0.12, 8, "square"), i * 0.15, 0.5)
+    return track
+
+
 # --- Music ---
 
 BEAT = 0.6
@@ -629,6 +668,7 @@ EFFECTS = (
     work_loop, force_loop, fuse_beep, blast, notice, guard_hm, guard_alert, caught, arrested, freed, cash,
     win, lose, alarm_loop, siren_loop, wind_loop, hum_loop, rain_loop,
     shot_pistol, shot_heavy, shot_smg, shot_rifle, shot_mg, shot_shotgun, shot_hush, shot_dart, shot_bolt, swing,
+    door_open, vault_open, drill_loop, drill_jam, laser_trip,
     shield_hit, android_break, zap, smoke, drone_loop, radio_beep, draw, reload, empty, hit, hit_break, hurt,
 )
 MUSIC = (music_base, music_tune, music_tense, music_alarm)

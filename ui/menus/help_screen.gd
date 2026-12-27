@@ -5,13 +5,15 @@ extends Control
 const PAGES := {
 	"The job": """[b]Rob Ozmo's Pawn and get everyone out.[/b]
 
-1. Get in. The van and the back door are in the back lot. There is also a front door, and outside stairs to a locked roof hatch.
+1. Get in. The van and the back door are in the back lot. There is also a front door, a locked staff door down the west lane, and outside stairs to a locked roof hatch.
 2. Open the safe in the office. Its loot is always needed.
-3. Fill the van with more loot. Look for the [b]gun cabinet[/b], the [b]display cases[/b] and the [b]till[/b] downstairs, and two [b]boxes[/b] upstairs. Bigger crews need more bags.
+3. Fill the van with more loot. Look for the [b]gun cabinet[/b], the [b]display cases[/b] and the [b]till[/b] downstairs, and two [b]boxes[/b] upstairs, a case in the [b]workshop[/b], and the [b]vault[/b] in the basement. Bigger crews need more bags.
 4. Drop each bag on the [b]green loading pad[/b] by the van.
 5. When enough bags are in, everyone stands on the green loading pad to leave.
 
-[b]Ways into the safe:[/b] crack it, blow it open, tear it out, force it, find the code upstairs, or take the key from the guard's belt. Some of these need a certain role.""",
+[b]Ways into the safe:[/b] crack it, blow it open, tear it out, force it, find the code upstairs, or take the key from the guard's belt. Some of these need a certain role.
+
+[b]The vault:[/b] get past the lasers (step over, duck under, or time it), then crack it, hack it, blow it, pry it, or set up the drill. The drill jams: kick it. The Hacker's camera switch turns the lasers off too.""",
 	"Controls": """[b]{move_forward}, {move_left}, {move_back}, {move_right}[/b] and [b]mouse[/b]: move and look
 [b]{sprint}[/b]: sprint (loud)
 [b]{crouch}[/b]: crouch (quiet, and harder to spot)
