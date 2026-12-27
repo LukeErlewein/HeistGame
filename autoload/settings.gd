@@ -73,6 +73,8 @@ const PAGES := {
 	"Accessibility": [
 		{"id": "ui_scale", "name": "Text and menu size", "from": 80, "to": 140, "step": 10, "unit": "%", "default": 100},
 		{"id": "captions", "name": "Captions for sounds", "default": false, "about": "Shows what you hear and where it is."},
+		{"id": "hud_float", "name": "Floating display", "default": true,
+				"about": "The display in your eye bends, trails behind and flickers. Off: flat and still."},
 		{"id": "hud_background", "name": "Dark boxes behind game text", "default": false},
 		{"id": "crosshair", "name": "Crosshair", "choices": ["Off", "Normal", "Large"], "default": 1},
 		{"id": "meter_colors", "name": "Warning colors", "choices": ["Yellow and red", "Blue and orange"], "default": 0,

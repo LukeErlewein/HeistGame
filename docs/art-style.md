@@ -33,6 +33,7 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 | `bank.ttf` | The Last National Bank |
 | `stencil.ttf` | Warnings painted on walls, doors and crates |
 
+- **The HUD is a display in the crew's eyes**, not a menu: thin lines, slanted panels that lean toward the middle, backs that fade out, text that writes itself. `ui/hud/lens.gd` bends it round the view. Labels on things in the world are not bent, so they stay on their spot.
 - `ui/theme.tres` styles every menu. HUD text uses its `HudLabel` type, titles use `TitleLabel`.
 - `assets/props/` holds furniture: drag a `.gltf` file into a scene. It has no collision of its own.
 - `levels/merge_meshes.gd` on a scene full of small pieces joins them when the level loads, so they draw fast.

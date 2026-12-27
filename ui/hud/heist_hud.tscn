@@ -13,6 +13,14 @@
 [ext_resource type="Script" path="res://ui/hud/tips.gd" id="2"]
 [ext_resource type="Script" path="res://ui/hud/captions.gd" id="3"]
 [ext_resource type="Script" path="res://ui/hud/combat_hud.gd" id="4"]
+[ext_resource type="Script" path="res://ui/hud/lens.gd" id="lens"]
+[ext_resource type="Script" path="res://ui/hud/scan.gd" id="scan"]
+[ext_resource type="Script" path="res://ui/hud/compass.gd" id="compass"]
+[ext_resource type="Script" path="res://ui/hud/log.gd" id="log"]
+[ext_resource type="Shader" path="res://art/shaders/lens.gdshader" id="lens_shader"]
+
+[sub_resource type="ShaderMaterial" id="LensMaterial"]
+shader = ExtResource("lens_shader")
 
 [sub_resource type="StyleBoxFlat" id="Paper"]
 content_margin_left = 22.0
@@ -25,6 +33,15 @@ border_width_bottom = 3
 border_color = Color(0.5, 0.43, 0.3, 1)
 shadow_color = Color(0, 0, 0, 0.5)
 shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="Hint"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.03, 0.036, 0.042, 0.55)
+border_width_left = 2
+border_color = Color(1, 0.69, 0.29, 0.9)
 
 [sub_resource type="Gradient" id="PainColors"]
 offsets = PackedFloat32Array(0.66, 1)
@@ -60,7 +77,41 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("marks")
 
-[node name="CrewPanel" type="Control" parent="."]
+[node name="Eye" type="TextureRect" parent="."]
+material = SubResource("LensMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+script = ExtResource("lens")
+
+[node name="Lens" type="SubViewport" parent="Eye"]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size_2d_override_stretch = true
+render_target_update_mode = 0
+
+[node name="Compass" type="Control" parent="Eye/Lens"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("compass")
+
+[node name="Log" type="Control" parent="Eye/Lens"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("log")
+
+[node name="CrewPanel" type="Control" parent="Eye/Lens"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,7 +119,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("crew_panel")
 
-[node name="GearPanel" type="Control" parent="."]
+[node name="GearPanel" type="Control" parent="Eye/Lens"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,7 +127,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("gear_panel")
 
-[node name="JobPanel" type="Control" parent="."]
+[node name="JobPanel" type="Control" parent="Eye/Lens"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -84,7 +135,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("job_panel")
 
-[node name="Radio" type="Control" parent="." groups=["radio"]]
+[node name="Radio" type="Control" parent="Eye/Lens" groups=["radio"]]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -92,53 +143,18 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("radio")
 
-[node name="Aim" type="Control" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-script = ExtResource("crosshair")
-
-[node name="Objective" type="Label" parent="."]
+[node name="Objective" type="Label" parent="Eye/Lens"]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
 grow_horizontal = 2
-offset_top = 16.0
-offset_bottom = 46.0
+offset_top = 52.0
+offset_bottom = 78.0
 theme_type_variation = &"HudLabel"
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 
-[node name="Prompt" type="Label" parent="."]
-layout_mode = 0
-anchor_top = 0.5
-anchor_left = 0.5
-anchor_right = 0.5
-grow_horizontal = 2
-anchor_bottom = 0.5
-offset_top = 36.0
-offset_bottom = 62.0
-theme_type_variation = &"HudLabel"
-horizontal_alignment = 1
-
-[node name="Progress" type="ProgressBar" parent="."]
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -110.0
-offset_top = 90.0
-offset_right = 110.0
-offset_bottom = 102.0
-mouse_filter = 2
-max_value = 1.0
-step = 0.001
-show_percentage = false
-
-[node name="Carrying" type="Label" parent="."]
+[node name="Carrying" type="Label" parent="Eye/Lens"]
 layout_mode = 0
 anchor_top = 1.0
 anchor_left = 0.5
@@ -150,6 +166,113 @@ offset_bottom = -30.0
 theme_type_variation = &"HudLabel"
 text = "Carrying loot   G: Drop"
 horizontal_alignment = 1
+
+[node name="HeatName" type="Label" parent="Eye/Lens"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 30.0
+offset_top = 31.0
+offset_right = 230.0
+rotation = 0.055
+offset_bottom = 58.0
+grow_horizontal = 1
+theme_type_variation = &"HudLabel"
+horizontal_alignment = 0
+
+[node name="Role" type="Label" parent="Eye/Lens"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 330.0
+offset_top = -20.0
+offset_right = 330.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme_type_variation = &"HudLabel"
+vertical_alignment = 2
+
+[node name="Tips" type="PanelContainer" parent="Eye/Lens"]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_top = -212.0
+offset_right = 270.0
+offset_bottom = -134.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Hint")
+script = ExtResource("2")
+
+[node name="Text" type="Label" parent="Eye/Lens/Tips"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Captions" type="VBoxContainer" parent="Eye/Lens"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -330.0
+offset_right = -20.0
+offset_bottom = -156.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+alignment = 2
+script = ExtResource("3")
+
+[node name="Scan" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("scan")
+
+[node name="Aim" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("crosshair")
+
+[node name="Prompt" type="Label" parent="."]
+layout_mode = 0
+anchor_top = 0.5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 64.0
+anchor_bottom = 0.5
+offset_top = 30.0
+offset_bottom = 56.0
+theme_type_variation = &"HudLabel"
+
+[node name="Progress" type="ProgressBar" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 64.0
+offset_top = 84.0
+offset_right = 264.0
+offset_bottom = 90.0
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+show_percentage = false
 
 [node name="Notice" type="ProgressBar" parent="."]
 visible = false
@@ -182,69 +305,6 @@ theme_override_font_sizes/font_size = 28
 text = "Caught! Back to the van."
 horizontal_alignment = 1
 
-[node name="HeatName" type="Label" parent="."]
-layout_mode = 0
-anchor_left = 0.0
-anchor_right = 0.0
-offset_left = 30.0
-offset_top = 31.0
-offset_right = 230.0
-offset_bottom = 58.0
-grow_horizontal = 1
-theme_type_variation = &"HudLabel"
-horizontal_alignment = 0
-
-[node name="Role" type="Label" parent="."]
-layout_mode = 0
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 330.0
-offset_top = -20.0
-offset_right = 330.0
-offset_bottom = -20.0
-grow_vertical = 0
-theme_type_variation = &"HudLabel"
-vertical_alignment = 2
-
-[node name="Tips" type="PanelContainer" parent="."]
-visible = false
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -270.0
-offset_top = -212.0
-offset_right = 270.0
-offset_bottom = -134.0
-grow_vertical = 0
-mouse_filter = 2
-script = ExtResource("2")
-
-[node name="Text" type="Label" parent="Tips"]
-custom_minimum_size = Vector2(520, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 15
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="Captions" type="VBoxContainer" parent="."]
-layout_mode = 0
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -420.0
-offset_top = -330.0
-offset_right = -20.0
-offset_bottom = -156.0
-grow_horizontal = 0
-grow_vertical = 0
-mouse_filter = 2
-alignment = 2
-script = ExtResource("3")
-
 [node name="Combat" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -273,8 +333,8 @@ script = ExtResource("notes")
 
 [node name="Leads" type="Label" parent="Notes"]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 108.0
+offset_left = 30.0
+offset_top = 122.0
 offset_right = 320.0
 offset_bottom = 132.0
 theme_type_variation = &"HudLabel"

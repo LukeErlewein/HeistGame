@@ -5,6 +5,8 @@ extends HudDraw
 @export var heist: Node
 
 var _was_ready := true
+var _beats := 64.0
+var _phase := 0.0
 
 
 func _draw() -> void:
@@ -13,20 +15,39 @@ func _draw() -> void:
 		return
 	var role: Role = player.role()
 	var vitals: Node = player.vitals
-	var y := size.y - 118.0
-	plate(Rect2(16, y, 300, 102), role.color)
-	words(role.display_name.to_upper(), Vector2(30, y + 5), 24, role.color, POSTER)
+	tilt(28.0, -0.055)
+	var y := size.y - 122.0
+	plate(Rect2(22, y, 310, 104), role.color)
+	var wide := words(stream("role", role.display_name.to_upper()), Vector2(30, y + 5), 24, role.color, POSTER)
+	_pulse(player, Rect2(44 + wide, y + 8, 246 - wide, 22))
 	_bar(Vector2(30, y + 40), "ARMOR", vitals.armor, vitals.max_armor(), Color("cfe0ee"))
 	var low: bool = vitals.health < vitals.max_health() * 0.3
 	_bar(Vector2(30, y + 57), "HEALTH", vitals.health, vitals.max_health(), RED if not low or fmod(Time.get_ticks_msec() / 400.0, 2.0) < 1.4 else BONE)
 	_power(player, role, Vector2(30, y + 76))
 	if not heist.in_hideout():
 		y -= 30.0
-		_status(player, Vector2(16, y))
+		_status(player, Vector2(24, y))
 	for mate in heist.players.get_children():
 		if mate != player and not mate.is_queued_for_deletion():
 			y -= 34.0
-			_mate(mate, Vector2(16, y))
+			_mate(mate, Vector2(24, y))
+	no_tilt()
+
+
+## Your heartbeat. It goes up when you run, get noticed or get hurt.
+func _pulse(player: Node3D, box: Rect2) -> void:
+	var beats: float = 64.0 + Vector2(player.velocity.x, player.velocity.z).length() * 7.0 + heist.heat.level * 14.0 + heist.my_notice() * 22.0
+	beats += (1.0 - player.vitals.health / player.vitals.max_health()) * 40.0
+	_beats = lerpf(_beats, beats, 0.04)
+	_phase += _beats / 60.0 / 30.0
+	var line := PackedVector2Array()
+	var wide := box.size.x - 34.0
+	for i in 28:
+		var t := fposmod(_phase - (1.0 - i / 27.0) * 1.6, 1.0)
+		var up := exp(-pow((t - 0.3) * 26.0, 2.0)) - 0.35 * exp(-pow((t - 0.38) * 22.0, 2.0)) + 0.16 * exp(-pow((t - 0.62) * 11.0, 2.0))
+		line.append(box.position + Vector2(wide * i / 27.0, box.size.y * (0.66 - 0.6 * up)))
+	draw_polyline(line, Color(AMBER if _beats < 105.0 else RED, 0.85), 1.5)
+	words(str(roundi(_beats)), box.position + Vector2(box.size.x, 2.0), 15, DIM, READOUT, true)
 
 
 func _bar(at: Vector2, title: String, value: float, most: float, color: Color) -> void:
@@ -84,9 +105,10 @@ func _status(player: Node3D, at: Vector2) -> void:
 		say = "JUST A CUSTOMER"
 	var width := MENU.get_string_size(say, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 	var known: bool = player.name.to_int() in heist.known_faces and not player.net_masked
-	draw_rect(Rect2(at, Vector2(width + 32, 22)), PLATE)
-	draw_circle(at + Vector2(13, 11), 4.0, color)
-	words(say, at + Vector2(24, 2), 13, color)
+	draw_rect(Rect2(at, Vector2(width + 32, 22)), Color(PLATE, 0.4))
+	draw_rect(Rect2(at + Vector2(0, 0), Vector2(3, 22)), color)
+	draw_circle(at + Vector2(13, 11), 3.0, color)
+	words(stream("seen", say), at + Vector2(24, 2), 13, color)
 	var x := at.x + width + 40.0
 	if known:
 		x += words("FACE KNOWN", Vector2(x, at.y + 2), 13, RED) + 10.0
@@ -97,7 +119,7 @@ func _status(player: Node3D, at: Vector2) -> void:
 
 func _mate(mate: Node3D, at: Vector2) -> void:
 	var role: Role = mate.role()
-	draw_rect(Rect2(at, Vector2(196, 28)), PLATE)
+	draw_rect(Rect2(at, Vector2(196, 28)), Color(PLATE, 0.4))
 	draw_rect(Rect2(at, Vector2(3, 28)), role.color)
 	words("P%d %s" % [mate.slot + 1, role.display_name], at + Vector2(10, 1), 13)
 	if mate.is_arrested():

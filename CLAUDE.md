@@ -91,6 +91,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 
 ## Guidance for players
 
+- The HUD: panels under `Eye/Lens` in `ui/hud/heist_hud.tscn` are drawn 30 times a second into a SubViewport, and `lens.gdshader` bends them. Draw them with `HudDraw` (`plate`, `blocks`, `tilt`, `stream`). What sticks to something in the world (`marks.gd`, `sight.gd`, `scan.gd`) stays outside the lens. Everything must stay readable with `hud_float` off.
 - `ui/hud/tips.gd`: hints shown the first time something happens. `ui/menus/help_screen.gd`: the F1 pages. `crew_screen.gd`: the briefing. Role tips are `tips` in each role file.
 - When rules, keys or loot change, update these and `docs/how-to-play.md`.
 

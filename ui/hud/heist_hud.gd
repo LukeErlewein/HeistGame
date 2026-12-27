@@ -4,22 +4,23 @@ extends Control
 
 @export var heist: Node
 
-@onready var objective: Label = $Objective
+@onready var objective: Label = $Eye/Lens/Objective
 @onready var prompt: Label = $Prompt
 @onready var progress: ProgressBar = $Progress
-@onready var carrying: Label = $Carrying
+@onready var carrying: Label = $Eye/Lens/Carrying
 @onready var notice: ProgressBar = $Notice
 @onready var caught: Label = $Caught
-@onready var heat_name: Label = $HeatName
-@onready var role: Label = $Role
-@onready var tips: PanelContainer = $Tips
+@onready var heat_name: Label = $Eye/Lens/HeatName
+@onready var role: Label = $Eye/Lens/Role
+@onready var tips: PanelContainer = $Eye/Lens/Tips
 
 var _caught_time := 0.0
 var _tip_wait := 0.0
+var _was_home := true
 
 
 func _enter_tree() -> void:
-	for part in [$Notes, $CrewPanel, $JobPanel, $Sight, $Marks, $Radio, $Chatter]:
+	for part in [$Notes, $Eye, $Eye/Lens/CrewPanel, $Eye/Lens/JobPanel, $Eye/Lens/Radio, $Eye/Lens/Compass, $Eye/Lens/Log, $Sight, $Marks, $Scan, $Chatter]:
 		part.heist = heist
 
 
@@ -33,6 +34,9 @@ func _process(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("local_player")
 	objective.text = "Get ready, then get in the van" if at_home else heist.objective()
 	heat_name.visible = not at_home
+	if at_home != _was_home:
+		_was_home = at_home
+		tips.clear()
 	if at_home:
 		tips.welcome(delta)
 	elif visible and player:
@@ -91,6 +95,8 @@ func _update_notice() -> void:
 	var level: float = heist.my_notice()
 	notice.visible = level > 0.01
 	notice.value = level
+	# The scanner draws it round the crosshair instead.
+	notice.self_modulate.a = 0.0 if HudDraw.floating() else 1.0
 	notice.modulate = Settings.warning_color(level)
 
 
@@ -101,3 +107,4 @@ func _update_heat() -> void:
 	if heist.police.arriving_in >= 0:
 		heat_name.text += "   Police in %d" % heist.police.arriving_in
 	heat_name.modulate = color
+	heat_name.rotation = 0.055 if HudDraw.floating() else 0.0

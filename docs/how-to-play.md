@@ -409,9 +409,18 @@ Everyone takes one main weapon, one sidearm and one gadget.
 
 Broken guards and officers drop ammo. Walk over it to refill a fifth of what you can carry. It is gone after a minute or so.
 
+## The display in your eye
+
+- **Top:** a compass with the van and your crew, and what to do next. Heat on the left, the take and the dares on the right.
+- **Left:** the last things that happened: a bag loaded, a camera back online, a teammate down.
+- **Bottom:** your health and heartbeat, your weapon, and how you look to others.
+- **Scan:** look at a person, a camera or loot for a moment to see who they are, what they are doing, or what it is worth.
+- **The ring round the crosshair** closes while someone is noticing you.
+- Too much movement? Turn off **Floating display** in the accessibility settings. **Fewer flashes** stops only the tearing when you are hurt.
+
 ## Staying out of trouble
 
-- **The bar in the middle of the screen** fills while a guard or camera sees you. Break their line of sight before it is full.
+- **The ring round the crosshair** closes while a guard or camera sees you. Break their line of sight before it is full.
 - **Heat** is in the top left corner. It cools down while nothing happens.
 
 | Heat | What happens |

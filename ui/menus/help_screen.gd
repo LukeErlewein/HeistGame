@@ -82,6 +82,12 @@ const PAGES := {
 [b]Customers and clerks[/b] who see a mask or a weapon freeze, run, and call the police. Hold them up: point yourself at them and press [b]{shout}[/b]. On the floor they stay put for a while. Tie them up with [b]{interact}[/b] and they are hostages.
 [b]Hostages[/b] slow the police down. While the alarm is on, hold [b]{gear}[/b] on one to let them go in return for more time, or for an arrested teammate.
 Hurting bystanders costs you their doctor's bill.""",
+	"Your display": """[b]The display in your eye.[/b] Everyone in the crew has an implant that shows what matters.
+[b]Top:[/b] a compass with the van and your crew, and what to do next. The heat is on the left, the take and the dares on the right.
+[b]Left:[/b] the last things that happened. [b]Bottom:[/b] your health, your weapon, and how you look to others.
+[b]Look at a person, a camera or loot[/b] for a moment to scan it: who they are, what they are doing, and what it is worth.
+[b]The ring round the crosshair[/b] closes while someone is noticing you.
+If the display moves too much for you, turn off Floating display in the settings.""",
 	"Controls": """[b]{move_forward}, {move_left}, {move_back}, {move_right}[/b] and [b]mouse[/b]: move and look
 [b]{sprint}[/b]: sprint (loud)
 [b]{crouch}[/b]: crouch (quiet, and harder to spot)
@@ -116,7 +122,7 @@ Change any of these keys under [b]Settings[/b], in the main menu or after pressi
 [b]Health and armor[/b] are in the bottom left corner. When health runs out you are down: a teammate can hold {interact} on you within 45 seconds. After that the police take you out front.
 
 You can't shoot while you carry a bag. Shots also open display cases and break cameras.""",
-	"Getting caught": """[b]Being noticed.[/b] The bar in the middle of the screen fills while a guard or camera can see you. Get out of sight before it is full. Guards also hear sprinting, forcing and falling loot.
+	"Getting caught": """[b]Being noticed.[/b] The ring round the crosshair closes while a guard or camera can see you. Get out of sight before it is full. Guards also hear sprinting, forcing and falling loot.
 
 [b]The uniform.[/b] A spare guard uniform hangs in the break room at Ozmo's, by the staff entrance at the bank, and in the security room at The Flatline. One player can wear it, and guards and cameras ignore them. Running, crouching, loot, your light, working on something, or standing right in front of a guard makes them look twice. Once someone recognizes you, or you fire a weapon, it is useless. It never fools the police.
 

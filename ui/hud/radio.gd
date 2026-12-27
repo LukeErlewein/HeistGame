@@ -136,8 +136,9 @@ func _draw() -> void:
 		var shown := _line.left(int(_time * LETTERS))
 		var width := minf(MENU.get_string_size(_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, 600.0)
 		var name_width := POSTER.get_string_size(_who, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 14.0
-		var at := Vector2(size.x / 2.0 - width / 2.0, 58)
-		draw_rect(Rect2(at + Vector2(-name_width - 8, -2), Vector2(width + name_width + 24, 28)), PLATE)
+		var at := Vector2(size.x / 2.0 - width / 2.0, 86)
+		draw_rect(Rect2(at + Vector2(-name_width - 8, -2), Vector2(width + name_width + 24, 28)), Color(PLATE, 0.5))
+		_voice(at + Vector2(-name_width - 34, 12))
 		words(_who, at + Vector2(-name_width, 3), 14, ACID if _who == "MOTH" else AMBER, POSTER)
 		words(shown, at + Vector2(4, 1), 16)
 	if _banner_time < 4.0:
@@ -150,6 +151,13 @@ func _draw() -> void:
 			draw_rect(Rect2(size.x / 2.0 - half, middle + edge, half * 2.0, 2), Color(color, show))
 		_center(_banner, middle - 26, 30, Color(color, show), POSTER)
 		_center(_under, middle + 6, 14, Color(BONE, show), MENU)
+
+
+## A few bars that move while someone talks.
+func _voice(at: Vector2) -> void:
+	for i in 5:
+		var high := 2.0 + (absf(sin(_time * (9.0 + i * 3.1) + i)) * 9.0 if is_talking() else 0.0)
+		draw_rect(Rect2(at + Vector2(i * 4.0, -high), Vector2(2.0, high * 2.0)), ACID if _who == "MOTH" else AMBER)
 
 
 func _center(text: String, y: float, big: int, color: Color, font: Font) -> void:

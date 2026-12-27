@@ -39,7 +39,7 @@ func _on_captioned(words: String, where: Vector3) -> void:
 
 
 func _side(where: Vector3) -> String:
-	var camera := get_viewport().get_camera_3d()
+	var camera := get_tree().root.get_camera_3d()
 	if camera == null:
 		return "nearby"
 	var offset := camera.global_basis.inverse() * (where - camera.global_position)
