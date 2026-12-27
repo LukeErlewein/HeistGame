@@ -273,7 +273,7 @@ func _walk_to(goal: Vector3, speed: float, delta: float) -> bool:
 		return true
 	var way := agent.get_next_path_position() - global_position
 	way.y = 0.0
-	way = way.normalized()
+	way = ElbowRoom.around(self, way.normalized(), global_position.distance_to(goal))
 	velocity = Vector3(way.x * speed, velocity.y - 9.8 * delta if not is_on_floor() else 0.0, way.z * speed)
 	rotation.y = lerp_angle(rotation.y, atan2(-way.x, -way.z), 1.0 - exp(-8.0 * delta))
 	move_and_slide()

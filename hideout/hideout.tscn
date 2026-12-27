@@ -2337,7 +2337,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("Art150")
 
 [node name="vintage_microwave" parent="Kitchen" instance=ExtResource("art_vintage_microwave_vintage_microwave")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -5.4, 0.9, 5.5)
+transform = Transform3D(-0.6, 0, 0, 0, 0.6, 0, -0, 0, -0.6, -5.4, 0.9, 5.55)
 
 [node name="vintage_electric_kettle" parent="Kitchen" instance=ExtResource("art_vintage_electric_kettle_vintage_electric_kettle")]
 transform = Transform3D(-0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, -0.766, -4.3, 0.9, 5.5)

@@ -809,7 +809,7 @@ func _walk_to(goal: Vector3, speed: float, delta: float) -> bool:
 		return true
 	var direction := agent.get_next_path_position() - global_position
 	direction.y = 0.0
-	direction = direction.normalized()
+	direction = ElbowRoom.around(self, direction.normalized(), global_position.distance_to(goal))
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 	_face(direction, delta)
