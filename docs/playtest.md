@@ -15,9 +15,12 @@ Send everyone [how to play](how-to-play.md), but don't explain more than that. Y
 Play each at least twice, and swap roles between heists.
 
 1. Safecracker, Muscle, Hacker, Ghost
-2. Two or three people, without the Ghost
-3. Two people: Muscle and Hacker, then Safecracker and Ghost
-4. Everyone as plain Crew
+2. Grifter, Driver and any two others
+3. Two or three people, without the Ghost
+4. Two people: Muscle and Hacker, then Grifter and Driver
+5. Everyone as plain Crew
+
+Try all three places too: "Smash and Grab" at the pawn shop first, then "The Files" at the bank, then "Solo Career" at the club.
 
 ## Watch for (don't help, just write it down)
 
@@ -27,6 +30,11 @@ Play each at least twice, and swap roles between heists.
 - After the alarm, do they keep going or give up?
 - Does the Ghost make the guard too easy?
 - Does anyone go upstairs, or use the roof?
+- Do they understand that they look like customers until they put a mask on? Does being noticed ever feel unfair?
+- Does anyone find a story clue, and then use it?
+- Does anyone dance at the club without being told?
+- Is anything too loud, too quiet or annoying after ten minutes? The sound has only been tested by a machine, never by ear.
+- Does the game stutter on anyone's computer? Write down which one, and where.
 - How long does each heist take? The aim is about five minutes.
 - Do people read the briefing and hints? What do they still ask about?
 
