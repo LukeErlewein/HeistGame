@@ -776,7 +776,9 @@ func _next_point() -> void:
 
 ## Returns true once the guard is as close as they can get.
 func _walk_to(goal: Vector3, speed: float, delta: float) -> bool:
-	if _walking_to.distance_to(goal) > 0.2:
+	# Just after loading, only some levels can be walked on, and the closest
+	# floor may be in another building. Then keep asking.
+	if _walking_to.distance_to(goal) > 0.2 or agent.target_position.distance_to(goal) > 6.0:
 		_walking_to = goal
 		# Aim for the floor below. A noise can come from higher up, and the
 		# guard would circle under it without ever arriving.

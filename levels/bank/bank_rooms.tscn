@@ -4532,7 +4532,7 @@ transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, -11.2, 0
 transform = Transform3D(0.6128, 0, 0.5142, 0, 0.8, 0, -0.5142, 0, 0.6128, -12.1, 0.93, 7.5)
 
 [node name="office_notepads" parent="Office" instance=ExtResource("art_office_notepads_office_notepads")]
-transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -10.6, 0.93, 7.3)
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -10.45, 0.93, 7.18)
 
 [node name="modern_arm_chair_01" parent="Office" instance=ExtResource("art_modern_arm_chair_01_modern_arm_chair_01")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -11.2, 0.06, 8.7)
@@ -5375,7 +5375,7 @@ shape = SubResource("Art360")
 transform = Transform3D(0.0279, 0, 0.7995, 0, 0.8, 0, -0.7995, 0, 0.0279, 9.6, 0.56, -2)
 
 [node name="vintage_suitcase" parent="Back" instance=ExtResource("art_vintage_suitcase_vintage_suitcase")]
-transform = Transform3D(0.0697, 0, 0.797, 0, 0.8, 0, -0.797, 0, 0.0697, 9.6, 0.56, -1.4)
+transform = Transform3D(0.0349, 0, 0.9994, 0, 1, 0, -0.9994, 0, 0.0349, 9.6, 0.56, -1.02)
 
 [node name="cardboard_box_012" parent="Back" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
 transform = Transform3D(-0.2736, 0, 0.7518, 0, 0.8, 0, -0.7518, 0, -0.2736, 9.6, 1.04, -0.8)
@@ -5400,7 +5400,7 @@ shape = SubResource("Art360")
 transform = Transform3D(-0.0697, 0, 0.797, 0, 0.8, 0, -0.797, 0, -0.0697, 11.4, 0.56, -2)
 
 [node name="vintage_suitcase2" parent="Back" instance=ExtResource("art_vintage_suitcase_vintage_suitcase")]
-transform = Transform3D(-0.2071, 0, 0.7727, 0, 0.8, 0, -0.7727, 0, -0.2071, 11.4, 0.56, -1.4)
+transform = Transform3D(-0.0523, 0, 0.9986, 0, 1, 0, -0.9986, 0, -0.0523, 11.4, 0.56, -1.02)
 
 [node name="cardboard_box_014" parent="Back" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
 transform = Transform3D(0.3126, 0, 0.7364, 0, 0.8, 0, -0.7364, 0, 0.3126, 11.4, 1.04, -0.8)
@@ -5425,10 +5425,10 @@ shape = SubResource("Art360")
 transform = Transform3D(0.3254, 0, 0.7308, 0, 0.8, 0, -0.7308, 0, 0.3254, 13.2, 0.56, -2)
 
 [node name="vintage_suitcase3" parent="Back" instance=ExtResource("art_vintage_suitcase_vintage_suitcase")]
-transform = Transform3D(-0.3381, 0, 0.725, 0, 0.8, 0, -0.725, 0, -0.3381, 13.2, 0.56, -1.4)
+transform = Transform3D(0.0698, 0, 0.9976, 0, 1, 0, -0.9976, 0, 0.0698, 13.2, 0.56, -1.02)
 
 [node name="cardboard_box_016" parent="Back" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
-transform = Transform3D(-0.1389, 0, 0.7878, 0, 0.8, 0, -0.7878, 0, -0.1389, 13.2, 1.04, -0.8)
+transform = Transform3D(-0.1389, 0, 0.7878, 0, 0.8, 0, -0.7878, 0, -0.1389, 13.2, 1.12, -0.8)
 
 [node name="plastic_crate_023" parent="Back" instance=ExtResource("art_plastic_crate_02_plastic_crate_02")]
 transform = Transform3D(0.3126, 0, 0.7364, 0, 0.8, 0, -0.7364, 0, 0.3126, 13.2, 1.46, -2)

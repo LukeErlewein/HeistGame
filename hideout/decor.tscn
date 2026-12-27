@@ -2106,7 +2106,7 @@ transform = Transform3D(-0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, -0.9848, -1.878
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -1.7543, 0.7903, -4.1574)
 
 [node name="russian_food_cans_01" parent="Moth" instance=ExtResource("art_russian_food_cans_01_russian_food_cans_01")]
-transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -2.3481, 0.79, -4.0703)
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -2.1981, 0.79, -4.0503)
 
 [node name="plastic_thermos" parent="Moth" instance=ExtResource("art_plastic_thermos_plastic_thermos")]
 transform = Transform3D(0.6428, 0, 0.766, 0, 1, 0, -0.766, 0, 0.6428, -1.0699, 0.79, -4.112)
@@ -2170,7 +2170,7 @@ transform = Transform3D(0.9781, 0, -0.2079, 0, 1, 0, 0.2079, 0, 0.9781, 5.9407, 
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 5.3924, 0.0003, 2.129)
 
 [node name="boombox" parent="Lounge" instance=ExtResource("art_boombox_boombox")]
-transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 7.3568, 0, 5.5687)
+transform = Transform3D(0.8192, 0, 0.5736, 0, 1, 0, -0.5736, 0, 0.8192, 4.6386, 0, 1.7337)
 
 [node name="potted_plant_01" parent="Lounge" instance=ExtResource("art_potted_plant_01_potted_plant_01")]
 transform = Transform3D(0.8227, 0, 0.475, 0, 0.95, 0, -0.475, 0, 0.8227, 7.609, 0.013, 2.2174)
@@ -2182,7 +2182,7 @@ transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 4.0915, -0, 5.4825)
 transform = Transform3D(0.7518, 0, 0.2736, 0, 0.8, 0, -0.2736, 0, 0.7518, 5.5229, 0.49, 4.0327)
 
 [node name="Ukulele_01" parent="Lounge" instance=ExtResource("art_Ukulele_01_Ukulele_01")]
-transform = Transform3D(-1.1, 0, 0, 0, 1.076, 0.2287, 0, 0.2287, -1.076, 4.45, 0.005, 5.5934)
+transform = Transform3D(-1.1, 0, 0, 0, 1.076, 0.2287, 0, 0.2287, -1.076, 3.72, 0.005, 5.5634)
 
 [node name="chess_set" parent="Lounge" instance=ExtResource("art_chess_set_chess_set")]
 transform = Transform3D(0.6344, 0, 0.2958, 0, 0.7, 0, -0.2958, 0, 0.6344, 5.35, 0.49, 3.45)
@@ -2222,10 +2222,10 @@ line_spacing = -8.0
 [node name="Bar" type="Node3D" parent="."]
 
 [node name="wine_bottles_01" parent="Bar" instance=ExtResource("art_wine_bottles_01_wine_bottles_01")]
-transform = Transform3D(-0.9, 0, 0, 0, 0.9, 0, 0, 0, -0.9, -4.6781, 0.9, 5.72)
+transform = Transform3D(-0.8, 0, 0, 0, 0.8, 0, 0, 0, -0.8, -4.4783, 0.9, 5.72)
 
 [node name="brass_goblets" parent="Bar" instance=ExtResource("art_brass_goblets_brass_goblets")]
-transform = Transform3D(-0.7878, 0, 0.1389, 0, 0.8, 0, -0.1389, 0, -0.7878, -4.7512, 0.8961, 5.3874)
+transform = Transform3D(-0.7878, 0, 0.1389, 0, 0.8, 0, -0.1389, 0, -0.7878, -3.9512, 0.8961, 5.3374)
 
 [node name="Plank" type="MeshInstance3D" parent="Bar"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 1.55, 5.72)
@@ -2270,6 +2270,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("Art90")
 
 [node name="croissant" parent="Bar" instance=ExtResource("art_croissant_croissant")]
-transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -4.5509, 0.901, 5.2942)
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -4.6809, 0.901, 5.2742)
 
 [node name="Bunks" type="Node3D" parent="."]

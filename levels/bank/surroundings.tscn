@@ -2289,7 +2289,7 @@ transform = Transform3D(-0.3644, 0, -0.9313, 0, 1, 0, 0.9313, 0, -0.3644, 31, 0.
 transform = Transform3D(0.978, 0, -0.2085, 0, 1, 0, 0.2085, 0, 0.978, 13.4, 0, 22.5)
 
 [node name="cardboard_box_01" parent="Bits/FarSide" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
-transform = Transform3D(0.8638, 0, -0.681, 0, 1.1, 0, 0.681, 0, 0.8638, 14.2, 0, 22.7)
+transform = Transform3D(0.8638, 0, -0.681, 0, 1.1, 0, 0.681, 0, 0.8638, 15.3, 0, 22.7)
 
 [node name="fire_hydrant" parent="Bits/FarSide" instance=ExtResource("art_fire_hydrant_fire_hydrant")]
 transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, -9, 0.12, 20.5)
@@ -2775,7 +2775,7 @@ outline_modulate = Color(1.35, 0.55, 0.06, 1)
 transform = Transform3D(0.5039, 0, 0.8638, 0, 1, 0, -0.8638, 0, 0.5039, -19.3, 0, 6)
 
 [node name="cardboard_box_01" parent="Bits/NearSide" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
-transform = Transform3D(0.6704, 0, 0.8721, 0, 1.1, 0, -0.8721, 0, 0.6704, -18.5, 0, 6.2)
+transform = Transform3D(0.6704, 0, 0.8721, 0, 1.1, 0, -0.8721, 0, 0.6704, -17.9, 0, 6.5)
 
 [node name="compost_bags2" parent="Bits/NearSide" instance=ExtResource("art_compost_bags_compost_bags")]
 transform = Transform3D(0.9174, 0, 0.398, 0, 1, 0, -0.398, 0, 0.9174, 19.2, 0, 3.4)
@@ -3101,7 +3101,7 @@ shape = SubResource("Art49")
 transform = Transform3D(-0.3171, 0, 0.9484, 0, 1, 0, -0.9484, 0, -0.3171, -1.6, 0, -27.3)
 
 [node name="cardboard_box_01" parent="Bits/BackLane" instance=ExtResource("art_cardboard_box_01_cardboard_box_01")]
-transform = Transform3D(-0.8771, 0, -0.6638, 0, 1.1, 0, 0.6638, 0, -0.8771, -0.8, 0, -27.1)
+transform = Transform3D(-0.8771, 0, -0.6638, 0, 1.1, 0, 0.6638, 0, -0.8771, 2.1, 0, -27.0)
 
 [node name="compost_bags2" parent="Bits/BackLane" instance=ExtResource("art_compost_bags_compost_bags")]
 transform = Transform3D(0.9998, 0, 0.0213, 0, 1, 0, -0.0213, 0, 0.9998, 11, 0, -27.3)
