@@ -2027,7 +2027,7 @@ for_me_only = true
 
 [node name="VanSign" type="Label3D" parent="VanDoor"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.1, 2.75, 0)
-pixel_size = 0.00333
+pixel_size = 0.0027639
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "START THE JOB"
@@ -2678,7 +2678,7 @@ line_spacing = 0.0
 
 [node name="Words3" type="Label3D" parent="Trophies/Scoop_Club"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0.031)
-pixel_size = 0.00024
+pixel_size = 0.00020808
 alpha_cut = 1
 shaded = true
 double_sided = false

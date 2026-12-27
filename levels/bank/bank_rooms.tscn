@@ -4398,7 +4398,7 @@ mesh = SubResource("Art300")
 
 [node name="AtmWord2" type="Label3D" parent="Cash"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 2.18, 5.7)
-pixel_size = 0.00222
+pixel_size = 0.001
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "OUT OF ORDER"

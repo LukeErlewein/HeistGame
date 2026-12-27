@@ -1199,7 +1199,7 @@ mesh = SubResource("Art5")
 
 [node name="Label16" type="Label3D" parent="ShopStock"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.019, 0.623, 3.9714)
-pixel_size = 0.00047
+pixel_size = 0.00041454
 alpha_cut = 1
 modulate = Color(0.45, 0.05, 0.03, 1)
 text = "$15 each"
@@ -1755,7 +1755,7 @@ mesh = SubResource("Art11")
 
 [node name="Label43" type="Label3D" parent="ShopStock"]
 transform = Transform3D(-1, 0, 0, 0, 0.9903, -0.1392, -0, -0.1392, -0.9903, -1.9, 1.04, 4.0713)
-pixel_size = 0.00078
+pixel_size = 0.00067626
 alpha_cut = 1
 modulate = Color(0.4, 0.05, 0.03, 1)
 text = "EVERYTHING HERE
@@ -1857,7 +1857,7 @@ mesh = SubResource("Art5")
 
 [node name="Label48" type="Label3D" parent="ShopStock"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.096, 1.223, 5.6959)
-pixel_size = 0.00047
+pixel_size = 0.00041454
 alpha_cut = 1
 modulate = Color(0.45, 0.05, 0.03, 1)
 text = "$15 each"

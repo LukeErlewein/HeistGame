@@ -112,7 +112,7 @@ mesh = SubResource("Art4")
 
 [node name="Label" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.136)
-pixel_size = 0.00100
+pixel_size = 0.000683
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "FUSES\nDO NOT"

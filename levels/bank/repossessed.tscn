@@ -164,7 +164,7 @@ mesh = SubResource("Art3")
 
 [node name="Label" type="Label3D" parent="Clocks"]
 transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 8.2406, 1.223, -6.356)
-pixel_size = 0.00078
+pixel_size = 0.00064428
 alpha_cut = 1
 modulate = Color(0.45, 0.05, 0.03, 1)
 text = "MR. ABARA, 3 DAYS LATE"
@@ -269,7 +269,7 @@ mesh = SubResource("Art6")
 
 [node name="Label" type="Label3D" parent="Parlor"]
 transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 8.3193, 0.623, -4.5711)
-pixel_size = 0.00070
+pixel_size = 0.0005775
 alpha_cut = 1
 modulate = Color(0.45, 0.05, 0.03, 1)
 text = "GRANDMA (THE TV ONLY)"
@@ -287,7 +287,7 @@ mesh = SubResource("Art7")
 
 [node name="Label2" type="Label3D" parent="Parlor"]
 transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 8.9506, 0.333, -4.546)
-pixel_size = 0.00070
+pixel_size = 0.0005054
 alpha_cut = 1
 modulate = Color(0.45, 0.05, 0.03, 1)
 text = "OWNER CRIED"
@@ -354,7 +354,7 @@ mesh = SubResource("Art10")
 
 [node name="Label" type="Label3D" parent="Intake"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.124, 0.36, -5.6)
-pixel_size = 0.00094
+pixel_size = 0.0007661
 alpha_cut = 1
 modulate = Color(0.45, 0.05, 0.03, 1)
 text = "THE HENDERSONS. ALL OF IT"
@@ -371,7 +371,7 @@ mesh = SubResource("Art11")
 
 [node name="Label2" type="Label3D" parent="Intake"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.165, 2.1, -4.3)
-pixel_size = 0.00406
+pixel_size = 0.0039585
 alpha_cut = 1
 modulate = Color(2.4, 1.5, 0.6, 1)
 text = "REPOSSESSIONS"

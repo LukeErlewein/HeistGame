@@ -349,10 +349,10 @@ outline_size = 0
 line_spacing = 0.0
 
 [node name="modern_arm_chair_01" parent="Bedroom" instance=ExtResource("art_modern_arm_chair_01_modern_arm_chair_01")]
-transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 1.6, 3.2, 5.7)
+transform = Transform3D(-0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, -0.342, 1.65, 3.2, 5.05)
 
 [node name="Block" type="Node3D" parent="Bedroom"]
-transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 1.6, 3.2, 5.7)
+transform = Transform3D(-0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, -0.342, 1.65, 3.2, 5.05)
 
 [node name="Solid" type="StaticBody3D" parent="Bedroom/Block"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)

@@ -5812,10 +5812,6 @@ mesh = SubResource("Art241")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.32, 6.775)
 mesh = SubResource("Art399")
 
-[node name="Rug" type="MeshInstance3D" parent="Bedroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.207, 3.4)
-mesh = SubResource("Art400")
-
 [node name="Mattress" type="MeshInstance3D" parent="Bedroom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 3.72, 5.4)
 mesh = SubResource("Art401")

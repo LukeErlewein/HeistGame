@@ -633,7 +633,7 @@ mesh = SubResource("Art9")
 
 [node name="Words" type="Label3D" parent="Bits/Ground/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00584
+pixel_size = 0.00460776
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "24H ORGAN BANK"

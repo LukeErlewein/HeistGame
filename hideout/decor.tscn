@@ -2149,7 +2149,7 @@ mesh = SubResource("Art84")
 
 [node name="Label" type="Label3D" parent="Moth"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.95, -5.825)
-pixel_size = 0.00313
+pixel_size = 0.00271058
 alpha_cut = 1
 modulate = Color(1.3, 2.2, 0.8, 1)
 text = "MOTH IS LISTENING"
@@ -2220,7 +2220,7 @@ mesh = SubResource("Art88")
 
 [node name="Label" type="Label3D" parent="Lounge"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -1.8, 3.05, 5.825)
-pixel_size = 0.00375
+pixel_size = 0.00303
 alpha_cut = 1
 modulate = Color(2.4, 0.5, 0.35, 1)
 text = "CRIME PAYS (MOSTLY)"

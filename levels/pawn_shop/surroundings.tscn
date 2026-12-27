@@ -2206,7 +2206,7 @@ mesh = SubResource("Art34")
 
 [node name="Closed" type="Label3D" parent="Bits/Limits"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -45.638000000000005, 2.2, 13.7)
-pixel_size = 0.00630
+pixel_size = 0.0053361
 alpha_cut = 1
 modulate = Color(0.82, 0.72, 0.5, 1)
 shaded = true
@@ -2281,7 +2281,7 @@ mesh = SubResource("Art34")
 
 [node name="Closed2" type="Label3D" parent="Bits/Limits"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 46.638000000000005, 2.2, 13.7)
-pixel_size = 0.00630
+pixel_size = 0.0039123
 alpha_cut = 1
 modulate = Color(0.82, 0.72, 0.5, 1)
 shaded = true
@@ -2505,7 +2505,7 @@ mesh = SubResource("Art34")
 
 [node name="Closed3" type="Label3D" parent="Bits/Limits"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -44.638000000000005, 2.2, -29.5)
-pixel_size = 0.00630
+pixel_size = 0.004788
 alpha_cut = 1
 modulate = Color(0.82, 0.72, 0.5, 1)
 shaded = true
@@ -2598,7 +2598,7 @@ mesh = SubResource("Art34")
 
 [node name="Closed4" type="Label3D" parent="Bits/Limits"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 44.638000000000005, 2.2, -26.5)
-pixel_size = 0.00630
+pixel_size = 0.004788
 alpha_cut = 1
 modulate = Color(0.82, 0.72, 0.5, 1)
 shaded = true
@@ -3572,7 +3572,7 @@ mesh = SubResource("Art72")
 
 [node name="Words" type="Label3D" parent="Bits/FarSide/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00511
+pixel_size = 0.00436394
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "THE LAST SQUID"
@@ -3583,7 +3583,7 @@ line_spacing = -20.0
 outline_modulate = Color(1.5, 0.05, 0.03, 1)
 
 [node name="Sign2" type="Node3D" parent="Bits/FarSide"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 7.4, 3.35, 20.2)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 9.75, 3.35, 20.2)
 
 [node name="Case" type="MeshInstance3D" parent="Bits/FarSide/Sign2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
@@ -3591,7 +3591,7 @@ mesh = SubResource("Art73")
 
 [node name="Words" type="Label3D" parent="Bits/FarSide/Sign2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00624
+pixel_size = 0.00484848
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "SECOND HANDS"
@@ -3610,7 +3610,7 @@ mesh = SubResource("Art74")
 
 [node name="Words" type="Label3D" parent="Bits/FarSide/Sign3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00588
+pixel_size = 0.0048804
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "DR. GREED DENTAL"
@@ -3629,7 +3629,7 @@ mesh = SubResource("Art75")
 
 [node name="Words" type="Label3D" parent="Bits/FarSide/Sign4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00550
+pixel_size = 0.004587
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "EYES WHILE U WAIT"
@@ -4249,7 +4249,7 @@ mesh = SubResource("Art89")
 
 [node name="Words" type="Label3D" parent="Bits/EastLot/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00575
+pixel_size = 0.004554
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "CHROME & BONE"
@@ -4268,7 +4268,7 @@ mesh = SubResource("Art73")
 
 [node name="Words" type="Label3D" parent="Bits/EastLot/Sign2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00825
+pixel_size = 0.006963
 alpha_cut = 1
 modulate = Color(0.82, 0.72, 0.5, 1)
 shaded = true
@@ -4600,7 +4600,7 @@ mesh = SubResource("Art74")
 
 [node name="Words" type="Label3D" parent="Bits/WestCorner/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00778
+pixel_size = 0.00586612
 alpha_cut = 1
 modulate = Color(0.82, 0.72, 0.5, 1)
 shaded = true
@@ -4620,7 +4620,7 @@ mesh = SubResource("Art90")
 
 [node name="Words" type="Label3D" parent="Bits/WestCorner/Sign2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00475
+pixel_size = 0.0038475
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "TAILOR FOR MACHINES"
@@ -5918,7 +5918,7 @@ mesh = SubResource("Art203")
 
 [node name="Words" type="Label3D" parent="Bits/RailLane/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00549
+pixel_size = 0.00447984
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "COLD MEAT & CIRCUITS"

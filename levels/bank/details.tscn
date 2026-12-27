@@ -2158,7 +2158,7 @@ mesh = SubResource("Art29")
 
 [node name="PosterText" type="Label3D" parent="LobbyBits/OnWall6/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00085
+pixel_size = 0.00076585
 alpha_cut = 1
 shaded = true
 double_sided = false
@@ -5234,7 +5234,7 @@ mesh = SubResource("Art181")
 
 [node name="PosterText" type="Label3D" parent="ArchiveBits/OnWall2/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00056
+pixel_size = 0.0005124
 alpha_cut = 1
 shaded = true
 double_sided = false
@@ -6140,7 +6140,7 @@ mesh = SubResource("Art198")
 
 [node name="PosterText" type="Label3D" parent="OutsideBits/OnWall/Sheet"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
-pixel_size = 0.00114
+pixel_size = 0.00102942
 alpha_cut = 1
 shaded = true
 double_sided = false

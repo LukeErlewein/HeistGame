@@ -2221,7 +2221,7 @@ mesh = SubResource("Art45")
 
 [node name="Words" type="Label3D" parent="Bits/FarSide/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00467
+pixel_size = 0.00367996
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "EARPLUGS AND REGRET"
@@ -2240,7 +2240,7 @@ mesh = SubResource("Art46")
 
 [node name="Words" type="Label3D" parent="Bits/FarSide/Sign2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00500
+pixel_size = 0.00406
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "KEBAB, PROBABLY"
@@ -2259,7 +2259,7 @@ mesh = SubResource("Art47")
 
 [node name="Words" type="Label3D" parent="Bits/FarSide/Sign3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00556
+pixel_size = 0.004587
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "TEETH, SAME NIGHT"
@@ -2807,7 +2807,7 @@ distance_fade_enabled = true
 distance_fade_begin = 38.0
 
 [node name="Sign" type="Node3D" parent="Bits/NearSide"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 3.35, 10.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.4, 3.35, 10.3)
 
 [node name="Case" type="MeshInstance3D" parent="Bits/NearSide/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
@@ -2815,7 +2815,7 @@ mesh = SubResource("Art53")
 
 [node name="Words" type="Label3D" parent="Bits/NearSide/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00533
+pixel_size = 0.00428532
 alpha_cut = 1
 modulate = Color(1.9, 2.6, 1.5, 1)
 text = "USED SPEAKERS"
@@ -2834,7 +2834,7 @@ mesh = SubResource("Art54")
 
 [node name="Words" type="Label3D" parent="Bits/NearSide/Sign2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00556
+pixel_size = 0.00444244
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
 text = "THE HANGOVER CLINIC"
@@ -3183,7 +3183,7 @@ transform = Transform3D(0.9998, 0, 0.0213, 0, 1, 0, -0.0213, 0, 0.9998, 11, 0, -
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0, 0, -27.2)
 
 [node name="Sign" type="Node3D" parent="Bits/BackLane"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 3.4, -27.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 3.4, -27.7)
 
 [node name="Case" type="MeshInstance3D" parent="Bits/BackLane/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
@@ -3191,7 +3191,7 @@ mesh = SubResource("Art46")
 
 [node name="Words" type="Label3D" parent="Bits/BackLane/Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19)
-pixel_size = 0.00500
+pixel_size = 0.004075
 alpha_cut = 1
 modulate = Color(2.6, 1.5, 1.35, 1)
 text = "FOG MACHINE FOG"
