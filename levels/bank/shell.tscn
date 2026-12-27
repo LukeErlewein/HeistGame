@@ -4,81 +4,87 @@
 [ext_resource type="Material" path="res://assets/surfaces/floor_marble.tres" id="r2"]
 [ext_resource type="Material" path="res://assets/surfaces/glass.tres" id="r3"]
 [ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="r4"]
-[ext_resource type="Material" path="res://assets/surfaces/marble.tres" id="r5"]
+[ext_resource type="Material" path="res://assets/surfaces/travertine.tres" id="r5"]
 [ext_resource type="Material" path="res://assets/surfaces/plaster_plain.tres" id="r6"]
 [ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="r7"]
 [ext_resource type="Material" path="res://assets/surfaces/paint_bottle.tres" id="r8"]
-[ext_resource type="Material" path="res://assets/surfaces/concrete.tres" id="r9"]
-[ext_resource type="Material" path="res://assets/surfaces/tiles.tres" id="r10"]
-[ext_resource type="Material" path="res://assets/surfaces/panels.tres" id="r11"]
-[ext_resource type="Material" path="res://assets/surfaces/concrete_stained.tres" id="r12"]
-[ext_resource type="Material" path="res://assets/surfaces/gunmetal.tres" id="r13"]
-[ext_resource type="Material" path="res://assets/surfaces/plaster_rough.tres" id="r14"]
-[ext_resource type="Material" path="res://assets/surfaces/parts_plates.tres" id="r15"]
-[ext_resource type="Script" path="res://characters/bevel_box.gd" id="r16"]
-[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="r17"]
-[ext_resource type="Material" path="res://assets/surfaces/glow_white.tres" id="r18"]
-[ext_resource type="Material" path="res://assets/surfaces/book_red.tres" id="r19"]
-[ext_resource type="Material" path="res://assets/surfaces/leather.tres" id="r20"]
-[ext_resource type="PackedScene" path="res://assets/props/potted_plant_01/potted_plant_01.gltf" id="r21"]
-[ext_resource type="PackedScene" path="res://assets/props/stationery_supplies/stationery_supplies.gltf" id="r22"]
-[ext_resource type="FontFile" path="res://assets/fonts/bank.ttf" id="r23"]
-[ext_resource type="Material" path="res://assets/surfaces/holo_amber.tres" id="r24"]
-[ext_resource type="FontFile" path="res://assets/fonts/readout.ttf" id="r25"]
-[ext_resource type="Material" path="res://assets/surfaces/holo_green.tres" id="r26"]
-[ext_resource type="Material" path="res://assets/surfaces/paper.tres" id="r27"]
-[ext_resource type="FontFile" path="res://assets/fonts/menu_bold.ttf" id="r28"]
-[ext_resource type="Material" path="res://assets/surfaces/steel.tres" id="r29"]
-[ext_resource type="Material" path="res://assets/surfaces/cash.tres" id="r30"]
-[ext_resource type="PackedScene" path="res://assets/props/worn_metal_rack/worn_metal_rack.gltf" id="r31"]
-[ext_resource type="PackedScene" path="res://assets/props/cardboard_box_01/cardboard_box_01.gltf" id="r32"]
-[ext_resource type="PackedScene" path="res://assets/props/office_notepads/office_notepads.gltf" id="r33"]
-[ext_resource type="PackedScene" path="res://assets/props/industrial_pastic_container/industrial_pastic_container.gltf" id="r34"]
-[ext_resource type="PackedScene" path="res://assets/props/wooden_crate_01/wooden_crate_01.gltf" id="r35"]
-[ext_resource type="PackedScene" path="res://assets/props/fire_alarm/fire_alarm.gltf" id="r36"]
-[ext_resource type="PackedScene" path="res://assets/props/vintage_electric_kettle/vintage_electric_kettle.gltf" id="r37"]
-[ext_resource type="PackedScene" path="res://assets/props/vintage_microwave/vintage_microwave.gltf" id="r38"]
-[ext_resource type="PackedScene" path="res://assets/props/plastic_monobloc_chair_01/plastic_monobloc_chair_01.gltf" id="r39"]
-[ext_resource type="PackedScene" path="res://assets/props/plastic_thermos/plastic_thermos.gltf" id="r40"]
-[ext_resource type="Material" path="res://assets/surfaces/dark_glass.tres" id="r41"]
-[ext_resource type="Material" path="res://assets/surfaces/parts_red.tres" id="r42"]
-[ext_resource type="Material" path="res://assets/surfaces/book_green.tres" id="r43"]
-[ext_resource type="Material" path="res://assets/surfaces/glow_acid.tres" id="r44"]
-[ext_resource type="FontFile" path="res://assets/fonts/typewriter.ttf" id="r45"]
-[ext_resource type="PackedScene" path="res://assets/props/Television_01/Television_01.gltf" id="r46"]
-[ext_resource type="PackedScene" path="res://assets/props/boombox/boombox.gltf" id="r47"]
-[ext_resource type="PackedScene" path="res://assets/props/vintage_suitcase/vintage_suitcase.gltf" id="r48"]
-[ext_resource type="PackedScene" path="res://assets/props/mantel_clock_01/mantel_clock_01.gltf" id="r49"]
-[ext_resource type="PackedScene" path="res://assets/props/gaming_console/gaming_console.gltf" id="r50"]
-[ext_resource type="PackedScene" path="res://assets/props/horse_head/horse_head.gltf" id="r51"]
-[ext_resource type="PackedScene" path="res://assets/props/korean_fire_extinguisher_01/korean_fire_extinguisher_01.gltf" id="r52"]
-[ext_resource type="FontVariation" path="res://assets/fonts/stencil.tres" id="r53"]
-[ext_resource type="PackedScene" path="res://assets/props/wall_clock/wall_clock.gltf" id="r54"]
-[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="r55"]
-[ext_resource type="Material" path="res://assets/surfaces/book_dark.tres" id="r56"]
-[ext_resource type="Material" path="res://assets/surfaces/canvas.tres" id="r57"]
-[ext_resource type="PackedScene" path="res://assets/props/power_box_01/power_box_01.gltf" id="r58"]
-[ext_resource type="Material" path="res://assets/surfaces/rubber.tres" id="r59"]
-[ext_resource type="PackedScene" path="res://assets/props/potted_plant_02/potted_plant_02.gltf" id="r60"]
-[ext_resource type="PackedScene" path="res://assets/props/sofa_03/sofa_03.gltf" id="r61"]
-[ext_resource type="PackedScene" path="res://assets/props/plastic_broom/plastic_broom.gltf" id="r62"]
-[ext_resource type="PackedScene" path="res://assets/props/wooden_bucket_01/wooden_bucket_01.gltf" id="r63"]
-[ext_resource type="PackedScene" path="res://assets/props/old_military_crate/old_military_crate.gltf" id="r64"]
-[ext_resource type="PackedScene" path="res://assets/props/hand_truck/hand_truck.gltf" id="r65"]
-[ext_resource type="PackedScene" path="res://assets/props/plastic_crate_03/plastic_crate_03.gltf" id="r66"]
-[ext_resource type="Material" path="res://assets/surfaces/siding.tres" id="r67"]
-[ext_resource type="PackedScene" path="res://assets/props/modern_arm_chair_01/modern_arm_chair_01.gltf" id="r68"]
-[ext_resource type="PackedScene" path="res://assets/props/desk_lamp_arm_01/desk_lamp_arm_01.gltf" id="r69"]
-[ext_resource type="PackedScene" path="res://assets/props/fancy_picture_frame_01/fancy_picture_frame_01.gltf" id="r70"]
-[ext_resource type="PackedScene" path="res://assets/props/marble_bust_01/marble_bust_01.gltf" id="r71"]
-[ext_resource type="Material" path="res://assets/buildings/ad_chart.tres" id="r72"]
-[ext_resource type="PackedScene" path="res://assets/props/tea_set_01/tea_set_01.gltf" id="r73"]
-[ext_resource type="Material" path="res://assets/surfaces/worn_plates.tres" id="r74"]
-[ext_resource type="Material" path="res://assets/surfaces/car_rust.tres" id="r75"]
-[ext_resource type="PackedScene" path="res://assets/props/ceramic_vase_01/ceramic_vase_01.gltf" id="r76"]
-[ext_resource type="PackedScene" path="res://assets/props/vintage_grandfather_clock_01/vintage_grandfather_clock_01.gltf" id="r77"]
-[ext_resource type="PackedScene" path="res://assets/props/BarberShopChair_01/BarberShopChair_01.gltf" id="r78"]
-[ext_resource type="Material" path="res://assets/surfaces/felt.tres" id="r79"]
+[ext_resource type="Material" path="res://assets/surfaces/concrete_smooth.tres" id="r9"]
+[ext_resource type="Material" path="res://assets/surfaces/carpet_red.tres" id="r10"]
+[ext_resource type="Material" path="res://assets/surfaces/marble.tres" id="r11"]
+[ext_resource type="Material" path="res://assets/surfaces/terrazzo_grey.tres" id="r12"]
+[ext_resource type="Material" path="res://assets/surfaces/stone_blocks.tres" id="r13"]
+[ext_resource type="Material" path="res://assets/surfaces/panels.tres" id="r14"]
+[ext_resource type="Material" path="res://assets/surfaces/plate_floor.tres" id="r15"]
+[ext_resource type="Material" path="res://assets/surfaces/gunmetal.tres" id="r16"]
+[ext_resource type="Material" path="res://assets/surfaces/concrete.tres" id="r17"]
+[ext_resource type="Material" path="res://assets/surfaces/ceiling_office.tres" id="r18"]
+[ext_resource type="Material" path="res://assets/surfaces/wood_chevron.tres" id="r19"]
+[ext_resource type="Material" path="res://assets/surfaces/wood_panel.tres" id="r20"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_plates.tres" id="r21"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="r22"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="r23"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_white.tres" id="r24"]
+[ext_resource type="Material" path="res://assets/surfaces/book_red.tres" id="r25"]
+[ext_resource type="Material" path="res://assets/surfaces/leather.tres" id="r26"]
+[ext_resource type="PackedScene" path="res://assets/props/potted_plant_01/potted_plant_01.gltf" id="r27"]
+[ext_resource type="PackedScene" path="res://assets/props/stationery_supplies/stationery_supplies.gltf" id="r28"]
+[ext_resource type="FontFile" path="res://assets/fonts/bank.ttf" id="r29"]
+[ext_resource type="Material" path="res://assets/surfaces/holo_amber.tres" id="r30"]
+[ext_resource type="FontFile" path="res://assets/fonts/readout.ttf" id="r31"]
+[ext_resource type="Material" path="res://assets/surfaces/holo_green.tres" id="r32"]
+[ext_resource type="Material" path="res://assets/surfaces/paper.tres" id="r33"]
+[ext_resource type="FontFile" path="res://assets/fonts/menu_bold.ttf" id="r34"]
+[ext_resource type="Material" path="res://assets/surfaces/steel.tres" id="r35"]
+[ext_resource type="Material" path="res://assets/surfaces/cash.tres" id="r36"]
+[ext_resource type="PackedScene" path="res://assets/props/worn_metal_rack/worn_metal_rack.gltf" id="r37"]
+[ext_resource type="PackedScene" path="res://assets/props/cardboard_box_01/cardboard_box_01.gltf" id="r38"]
+[ext_resource type="PackedScene" path="res://assets/props/office_notepads/office_notepads.gltf" id="r39"]
+[ext_resource type="PackedScene" path="res://assets/props/industrial_pastic_container/industrial_pastic_container.gltf" id="r40"]
+[ext_resource type="PackedScene" path="res://assets/props/wooden_crate_01/wooden_crate_01.gltf" id="r41"]
+[ext_resource type="PackedScene" path="res://assets/props/fire_alarm/fire_alarm.gltf" id="r42"]
+[ext_resource type="PackedScene" path="res://assets/props/vintage_electric_kettle/vintage_electric_kettle.gltf" id="r43"]
+[ext_resource type="PackedScene" path="res://assets/props/vintage_microwave/vintage_microwave.gltf" id="r44"]
+[ext_resource type="PackedScene" path="res://assets/props/plastic_monobloc_chair_01/plastic_monobloc_chair_01.gltf" id="r45"]
+[ext_resource type="PackedScene" path="res://assets/props/plastic_thermos/plastic_thermos.gltf" id="r46"]
+[ext_resource type="Material" path="res://assets/surfaces/dark_glass.tres" id="r47"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_red.tres" id="r48"]
+[ext_resource type="Material" path="res://assets/surfaces/book_green.tres" id="r49"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_acid.tres" id="r50"]
+[ext_resource type="FontFile" path="res://assets/fonts/typewriter.ttf" id="r51"]
+[ext_resource type="PackedScene" path="res://assets/props/Television_01/Television_01.gltf" id="r52"]
+[ext_resource type="PackedScene" path="res://assets/props/boombox/boombox.gltf" id="r53"]
+[ext_resource type="PackedScene" path="res://assets/props/vintage_suitcase/vintage_suitcase.gltf" id="r54"]
+[ext_resource type="PackedScene" path="res://assets/props/mantel_clock_01/mantel_clock_01.gltf" id="r55"]
+[ext_resource type="PackedScene" path="res://assets/props/gaming_console/gaming_console.gltf" id="r56"]
+[ext_resource type="PackedScene" path="res://assets/props/horse_head/horse_head.gltf" id="r57"]
+[ext_resource type="PackedScene" path="res://assets/props/korean_fire_extinguisher_01/korean_fire_extinguisher_01.gltf" id="r58"]
+[ext_resource type="FontVariation" path="res://assets/fonts/stencil.tres" id="r59"]
+[ext_resource type="PackedScene" path="res://assets/props/wall_clock/wall_clock.gltf" id="r60"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="r61"]
+[ext_resource type="Material" path="res://assets/surfaces/book_dark.tres" id="r62"]
+[ext_resource type="Material" path="res://assets/surfaces/canvas.tres" id="r63"]
+[ext_resource type="PackedScene" path="res://assets/props/power_box_01/power_box_01.gltf" id="r64"]
+[ext_resource type="Material" path="res://assets/surfaces/rubber.tres" id="r65"]
+[ext_resource type="PackedScene" path="res://assets/props/potted_plant_02/potted_plant_02.gltf" id="r66"]
+[ext_resource type="PackedScene" path="res://assets/props/sofa_03/sofa_03.gltf" id="r67"]
+[ext_resource type="PackedScene" path="res://assets/props/plastic_broom/plastic_broom.gltf" id="r68"]
+[ext_resource type="PackedScene" path="res://assets/props/wooden_bucket_01/wooden_bucket_01.gltf" id="r69"]
+[ext_resource type="PackedScene" path="res://assets/props/old_military_crate/old_military_crate.gltf" id="r70"]
+[ext_resource type="PackedScene" path="res://assets/props/hand_truck/hand_truck.gltf" id="r71"]
+[ext_resource type="PackedScene" path="res://assets/props/plastic_crate_03/plastic_crate_03.gltf" id="r72"]
+[ext_resource type="Material" path="res://assets/surfaces/siding.tres" id="r73"]
+[ext_resource type="PackedScene" path="res://assets/props/modern_arm_chair_01/modern_arm_chair_01.gltf" id="r74"]
+[ext_resource type="PackedScene" path="res://assets/props/desk_lamp_arm_01/desk_lamp_arm_01.gltf" id="r75"]
+[ext_resource type="PackedScene" path="res://assets/props/fancy_picture_frame_01/fancy_picture_frame_01.gltf" id="r76"]
+[ext_resource type="PackedScene" path="res://assets/props/marble_bust_01/marble_bust_01.gltf" id="r77"]
+[ext_resource type="Material" path="res://assets/buildings/ad_chart.tres" id="r78"]
+[ext_resource type="PackedScene" path="res://assets/props/tea_set_01/tea_set_01.gltf" id="r79"]
+[ext_resource type="Material" path="res://assets/surfaces/worn_plates.tres" id="r80"]
+[ext_resource type="Material" path="res://assets/surfaces/car_rust.tres" id="r81"]
+[ext_resource type="PackedScene" path="res://assets/props/ceramic_vase_01/ceramic_vase_01.gltf" id="r82"]
+[ext_resource type="PackedScene" path="res://assets/props/vintage_grandfather_clock_01/vintage_grandfather_clock_01.gltf" id="r83"]
+[ext_resource type="PackedScene" path="res://assets/props/BarberShopChair_01/BarberShopChair_01.gltf" id="r84"]
+[ext_resource type="Material" path="res://assets/surfaces/felt.tres" id="r85"]
 
 [sub_resource type="BoxMesh" id="s1"]
 material = ExtResource("r2")
@@ -798,7 +804,7 @@ size = Vector3(5.5, 1.6, 0.15)
 size = Vector3(5.5, 1.6, 0.3)
 
 [sub_resource type="BoxMesh" id="s191"]
-material = ExtResource("r5")
+material = ExtResource("r11")
 size = Vector3(1.8, 0.16, 0.33)
 
 [sub_resource type="BoxMesh" id="s192"]
@@ -881,7 +887,7 @@ size = Vector3(6.8, 0.85, 0.015)
 size = Vector3(6.8, 1.05, 0.06)
 
 [sub_resource type="CylinderMesh" id="s207"]
-material = ExtResource("r5")
+material = ExtResource("r11")
 top_radius = 0.2
 bottom_radius = 0.2
 height = 3.75
@@ -892,28 +898,28 @@ rings = 1
 size = Vector3(0.4, 3.75, 0.4)
 
 [sub_resource type="BoxMesh" id="s209"]
-material = ExtResource("r10")
+material = ExtResource("r12")
 size = Vector3(12, 0.2, 7)
 
 [sub_resource type="BoxShape3D" id="s210"]
 size = Vector3(12, 0.2, 7)
 
 [sub_resource type="BoxMesh" id="s211"]
-material = ExtResource("r10")
+material = ExtResource("r12")
 size = Vector3(12, 0.2, 2.2)
 
 [sub_resource type="BoxShape3D" id="s212"]
 size = Vector3(12, 0.2, 2.2)
 
 [sub_resource type="BoxMesh" id="s213"]
-material = ExtResource("r10")
+material = ExtResource("r12")
 size = Vector3(8.9, 0.2, 4.8)
 
 [sub_resource type="BoxShape3D" id="s214"]
 size = Vector3(8.9, 0.2, 4.8)
 
 [sub_resource type="BoxMesh" id="s215"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1, 8.6, 0.15)
 
 [sub_resource type="BoxMesh" id="s216"]
@@ -924,7 +930,7 @@ size = Vector3(1, 8.6, 0.15)
 size = Vector3(1, 8.6, 0.3)
 
 [sub_resource type="BoxMesh" id="s218"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(4.4, 0.2, 0.15)
 
 [sub_resource type="BoxMesh" id="s219"]
@@ -939,7 +945,7 @@ material = ExtResource("r8")
 size = Vector3(4.4, 0.2, 0.006)
 
 [sub_resource type="BoxMesh" id="s222"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(4.4, 4.8, 0.15)
 
 [sub_resource type="BoxMesh" id="s223"]
@@ -950,7 +956,7 @@ size = Vector3(4.4, 4.8, 0.15)
 size = Vector3(4.4, 4.8, 0.3)
 
 [sub_resource type="BoxMesh" id="s225"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(4.9, 8.6, 0.15)
 
 [sub_resource type="BoxMesh" id="s226"]
@@ -969,7 +975,7 @@ material = ExtResource("r7")
 size = Vector3(4.9, 0.04, 0.008)
 
 [sub_resource type="BoxMesh" id="s230"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.4, 6.2, 0.15)
 
 [sub_resource type="BoxMesh" id="s231"]
@@ -988,7 +994,7 @@ material = ExtResource("r7")
 size = Vector3(1.4, 0.04, 0.008)
 
 [sub_resource type="BoxMesh" id="s235"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.4, 1, 0.15)
 
 [sub_resource type="BoxMesh" id="s236"]
@@ -999,7 +1005,7 @@ size = Vector3(1.4, 1, 0.15)
 size = Vector3(1.4, 1, 0.3)
 
 [sub_resource type="BoxMesh" id="s238"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(6.1, 8.6, 0.15)
 
 [sub_resource type="BoxMesh" id="s239"]
@@ -1018,7 +1024,7 @@ material = ExtResource("r7")
 size = Vector3(6.1, 0.04, 0.008)
 
 [sub_resource type="BoxMesh" id="s243"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(7.18, 8.6, 0.15)
 
 [sub_resource type="BoxMesh" id="s244"]
@@ -1037,7 +1043,7 @@ material = ExtResource("r7")
 size = Vector3(7.18, 0.04, 0.008)
 
 [sub_resource type="BoxMesh" id="s248"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.24, 1.2, 0.15)
 
 [sub_resource type="BoxMesh" id="s249"]
@@ -1056,7 +1062,7 @@ material = ExtResource("r7")
 size = Vector3(1.24, 0.04, 0.008)
 
 [sub_resource type="BoxMesh" id="s253"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.24, 5.14, 0.15)
 
 [sub_resource type="BoxMesh" id="s254"]
@@ -1067,7 +1073,7 @@ size = Vector3(1.24, 5.14, 0.15)
 size = Vector3(1.24, 5.14, 0.3)
 
 [sub_resource type="BoxMesh" id="s256"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2.38, 8.6, 0.15)
 
 [sub_resource type="BoxMesh" id="s257"]
@@ -1105,7 +1111,7 @@ size = Vector3(1.28, 1.3, 0.02)
 size = Vector3(1.4, 1.4, 0.06)
 
 [sub_resource type="BoxMesh" id="s266"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(3.85, 4, 0.15)
 
 [sub_resource type="BoxMesh" id="s267"]
@@ -1124,7 +1130,7 @@ material = ExtResource("r7")
 size = Vector3(3.85, 0.04, 0.008)
 
 [sub_resource type="BoxMesh" id="s271"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.1, 1.76, 0.15)
 
 [sub_resource type="BoxMesh" id="s272"]
@@ -1135,7 +1141,7 @@ size = Vector3(1.1, 1.76, 0.15)
 size = Vector3(1.1, 1.76, 0.3)
 
 [sub_resource type="BoxMesh" id="s274"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(6.25, 4, 0.15)
 
 [sub_resource type="BoxMesh" id="s275"]
@@ -1154,7 +1160,7 @@ material = ExtResource("r7")
 size = Vector3(6.25, 0.04, 0.008)
 
 [sub_resource type="BoxMesh" id="s279"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.6, 1.4, 0.15)
 
 [sub_resource type="BoxMesh" id="s280"]
@@ -1173,7 +1179,7 @@ material = ExtResource("r7")
 size = Vector3(1.6, 0.04, 0.008)
 
 [sub_resource type="BoxMesh" id="s284"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(8.2, 4, 0.15)
 
 [sub_resource type="BoxMesh" id="s285"]
@@ -1252,7 +1258,7 @@ material = ExtResource("r6")
 size = Vector3(1.45, 3.8, 0.1)
 
 [sub_resource type="BoxMesh" id="s305"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(1.45, 3.8, 0.1)
 
 [sub_resource type="BoxShape3D" id="s306"]
@@ -1271,7 +1277,7 @@ material = ExtResource("r6")
 size = Vector3(1.1, 1.56, 0.1)
 
 [sub_resource type="BoxMesh" id="s310"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(1.1, 1.56, 0.1)
 
 [sub_resource type="BoxMesh" id="s311"]
@@ -1279,7 +1285,7 @@ material = ExtResource("r6")
 size = Vector3(3.35, 3.8, 0.1)
 
 [sub_resource type="BoxMesh" id="s312"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(3.35, 3.8, 0.1)
 
 [sub_resource type="BoxShape3D" id="s313"]
@@ -1298,7 +1304,7 @@ material = ExtResource("r6")
 size = Vector3(2.7, 1.2, 0.1)
 
 [sub_resource type="BoxMesh" id="s317"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(2.7, 1.2, 0.1)
 
 [sub_resource type="BoxShape3D" id="s318"]
@@ -1309,7 +1315,7 @@ material = ExtResource("r6")
 size = Vector3(2.45, 3.8, 0.1)
 
 [sub_resource type="BoxMesh" id="s320"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(2.45, 3.8, 0.1)
 
 [sub_resource type="BoxShape3D" id="s321"]
@@ -1328,7 +1334,7 @@ material = ExtResource("r6")
 size = Vector3(5.85, 3.8, 0.1)
 
 [sub_resource type="BoxMesh" id="s325"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(5.85, 3.8, 0.1)
 
 [sub_resource type="BoxShape3D" id="s326"]
@@ -1365,11 +1371,11 @@ size = Vector3(0.55, 3.8, 0.2)
 size = Vector3(0.55, 3.8, 0.2)
 
 [sub_resource type="BoxMesh" id="s335"]
-material = ExtResource("r12")
+material = ExtResource("r9")
 size = Vector3(4.8, 8.2, 0.1)
 
 [sub_resource type="BoxMesh" id="s336"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(4.8, 8.2, 0.1)
 
 [sub_resource type="BoxShape3D" id="s337"]
@@ -1380,7 +1386,7 @@ material = ExtResource("r6")
 size = Vector3(0.45, 5, 0.1)
 
 [sub_resource type="BoxMesh" id="s339"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(0.45, 5, 0.1)
 
 [sub_resource type="BoxShape3D" id="s340"]
@@ -1399,14 +1405,14 @@ material = ExtResource("r6")
 size = Vector3(1.1, 1.2, 0.1)
 
 [sub_resource type="BoxMesh" id="s344"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.1, 1.2, 0.1)
 
 [sub_resource type="BoxShape3D" id="s345"]
 size = Vector3(1.1, 1.2, 0.2)
 
 [sub_resource type="BoxMesh" id="s346"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.1, 1.56, 0.1)
 
 [sub_resource type="BoxMesh" id="s347"]
@@ -1414,7 +1420,7 @@ material = ExtResource("r6")
 size = Vector3(5.45, 5, 0.1)
 
 [sub_resource type="BoxMesh" id="s348"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(5.45, 5, 0.1)
 
 [sub_resource type="BoxShape3D" id="s349"]
@@ -1470,7 +1476,7 @@ material = ExtResource("r7")
 size = Vector3(0.9, 0.06, 0.26)
 
 [sub_resource type="BoxMesh" id="s363"]
-material = ExtResource("r10")
+material = ExtResource("r12")
 size = Vector3(0.75, 0.2, 0.9)
 
 [sub_resource type="BoxShape3D" id="s364"]
@@ -1529,21 +1535,21 @@ material = ExtResource("r7")
 size = Vector3(1.35, 0.04, 0.008)
 
 [sub_resource type="BoxMesh" id="s379"]
-material = ExtResource("r10")
+material = ExtResource("r12")
 size = Vector3(5, 0.2, 0.45)
 
 [sub_resource type="BoxShape3D" id="s380"]
 size = Vector3(5, 0.2, 0.45)
 
 [sub_resource type="BoxMesh" id="s381"]
-material = ExtResource("r10")
+material = ExtResource("r12")
 size = Vector3(1.65, 0.2, 3.55)
 
 [sub_resource type="BoxShape3D" id="s382"]
 size = Vector3(1.65, 0.2, 3.55)
 
 [sub_resource type="BoxMesh" id="s383"]
-material = ExtResource("r10")
+material = ExtResource("r12")
 size = Vector3(1.75, 0.2, 1.25)
 
 [sub_resource type="BoxShape3D" id="s384"]
@@ -1620,7 +1626,7 @@ material = ExtResource("r6")
 size = Vector3(1.7, 4, 0.15)
 
 [sub_resource type="BoxMesh" id="s402"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.7, 4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s403"]
@@ -1639,7 +1645,7 @@ material = ExtResource("r6")
 size = Vector3(1.8, 1.5, 0.15)
 
 [sub_resource type="BoxMesh" id="s407"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.8, 1.5, 0.15)
 
 [sub_resource type="BoxShape3D" id="s408"]
@@ -1658,7 +1664,7 @@ material = ExtResource("r6")
 size = Vector3(1.8, 1.1, 0.15)
 
 [sub_resource type="BoxMesh" id="s412"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.8, 1.1, 0.15)
 
 [sub_resource type="BoxShape3D" id="s413"]
@@ -1669,7 +1675,7 @@ material = ExtResource("r6")
 size = Vector3(1.8, 4, 0.15)
 
 [sub_resource type="BoxMesh" id="s415"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.8, 4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s416"]
@@ -1680,7 +1686,7 @@ material = ExtResource("r6")
 size = Vector3(2, 4, 0.15)
 
 [sub_resource type="BoxMesh" id="s418"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2, 4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s419"]
@@ -1774,7 +1780,7 @@ material = ExtResource("r6")
 size = Vector3(2.3, 4, 0.15)
 
 [sub_resource type="BoxMesh" id="s443"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2.3, 4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s444"]
@@ -1793,7 +1799,7 @@ material = ExtResource("r6")
 size = Vector3(2.6, 0.8, 0.15)
 
 [sub_resource type="BoxMesh" id="s448"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2.6, 0.8, 0.15)
 
 [sub_resource type="BoxShape3D" id="s449"]
@@ -1808,7 +1814,7 @@ material = ExtResource("r6")
 size = Vector3(2.6, 1.2, 0.15)
 
 [sub_resource type="BoxMesh" id="s452"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2.6, 1.2, 0.15)
 
 [sub_resource type="BoxShape3D" id="s453"]
@@ -1819,7 +1825,7 @@ material = ExtResource("r6")
 size = Vector3(0.7, 4, 0.15)
 
 [sub_resource type="BoxMesh" id="s455"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(0.7, 4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s456"]
@@ -1830,7 +1836,7 @@ material = ExtResource("r6")
 size = Vector3(1.6, 1.5, 0.15)
 
 [sub_resource type="BoxMesh" id="s458"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.6, 1.5, 0.15)
 
 [sub_resource type="BoxShape3D" id="s459"]
@@ -1860,7 +1866,7 @@ material = ExtResource("r6")
 size = Vector3(2.1, 4, 0.15)
 
 [sub_resource type="BoxMesh" id="s466"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2.1, 4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s467"]
@@ -1879,7 +1885,7 @@ material = ExtResource("r6")
 size = Vector3(2.6, 0.9, 0.15)
 
 [sub_resource type="BoxMesh" id="s471"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2.6, 0.9, 0.15)
 
 [sub_resource type="BoxShape3D" id="s472"]
@@ -1894,7 +1900,7 @@ material = ExtResource("r6")
 size = Vector3(2.6, 1.3, 0.15)
 
 [sub_resource type="BoxMesh" id="s475"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2.6, 1.3, 0.15)
 
 [sub_resource type="BoxShape3D" id="s476"]
@@ -1905,7 +1911,7 @@ material = ExtResource("r6")
 size = Vector3(5, 4, 0.15)
 
 [sub_resource type="BoxMesh" id="s478"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(5, 4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s479"]
@@ -1924,7 +1930,7 @@ material = ExtResource("r6")
 size = Vector3(1.6, 1.2, 0.15)
 
 [sub_resource type="BoxMesh" id="s483"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.6, 1.2, 0.15)
 
 [sub_resource type="BoxShape3D" id="s484"]
@@ -1935,7 +1941,7 @@ material = ExtResource("r6")
 size = Vector3(1.6, 1.6, 0.15)
 
 [sub_resource type="BoxMesh" id="s486"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.6, 1.6, 0.15)
 
 [sub_resource type="BoxShape3D" id="s487"]
@@ -1946,7 +1952,7 @@ material = ExtResource("r6")
 size = Vector3(9.7, 4, 0.15)
 
 [sub_resource type="BoxMesh" id="s489"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(9.7, 4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s490"]
@@ -1995,7 +2001,7 @@ material = ExtResource("r6")
 size = Vector3(6, 5, 0.1)
 
 [sub_resource type="BoxMesh" id="s502"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(6, 5, 0.1)
 
 [sub_resource type="BoxShape3D" id="s503"]
@@ -2032,14 +2038,14 @@ size = Vector3(1.1, 3.8, 0.2)
 size = Vector3(1.1, 3.8, 0.2)
 
 [sub_resource type="BoxMesh" id="s512"]
-material = ExtResource("r12")
+material = ExtResource("r15")
 size = Vector3(3.6, 0.2, 7.1)
 
 [sub_resource type="BoxShape3D" id="s513"]
 size = Vector3(3.6, 0.2, 7.1)
 
 [sub_resource type="BoxMesh" id="s514"]
-material = ExtResource("r12")
+material = ExtResource("r15")
 size = Vector3(2.3, 0.2, 1.7)
 
 [sub_resource type="BoxShape3D" id="s515"]
@@ -2076,7 +2082,7 @@ rings = 1
 size = Vector3(5.3, 1.05, 0.06)
 
 [sub_resource type="BoxMesh" id="s522"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(1.3, 0.16, 0.35)
 
 [sub_resource type="BoxMesh" id="s523"]
@@ -2098,149 +2104,149 @@ rings = 1
 size = Vector3(0.05, 0.848, 1.8868)
 
 [sub_resource type="BoxMesh" id="s527"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(0.82, 0.12, 1.5)
 
 [sub_resource type="BoxShape3D" id="s528"]
 size = Vector3(0.82, 0.12, 1.5)
 
 [sub_resource type="BoxMesh" id="s529"]
-material = ExtResource("r12")
+material = ExtResource("r9")
 size = Vector3(5.3, 3.2, 0.2)
 
 [sub_resource type="BoxShape3D" id="s530"]
 size = Vector3(5.3, 3.2, 0.2)
 
 [sub_resource type="BoxMesh" id="s531"]
-material = ExtResource("r12")
+material = ExtResource("r9")
 size = Vector3(5.4, 3.4, 0.24)
 
 [sub_resource type="BoxShape3D" id="s532"]
 size = Vector3(5.4, 3.4, 0.24)
 
 [sub_resource type="BoxMesh" id="s533"]
-material = ExtResource("r12")
+material = ExtResource("r9")
 size = Vector3(2.3, 3.2, 0.2)
 
 [sub_resource type="BoxShape3D" id="s534"]
 size = Vector3(2.3, 3.2, 0.2)
 
 [sub_resource type="BoxMesh" id="s535"]
-material = ExtResource("r9")
+material = ExtResource("r17")
 size = Vector3(6.2, 0.2, 21.4)
 
 [sub_resource type="BoxShape3D" id="s536"]
 size = Vector3(6.2, 0.2, 21.4)
 
 [sub_resource type="BoxMesh" id="s537"]
-material = ExtResource("r6")
+material = ExtResource("r18")
 size = Vector3(5.85, 0.02, 6.85)
 
 [sub_resource type="BoxMesh" id="s538"]
-material = ExtResource("r6")
+material = ExtResource("r18")
 size = Vector3(17.9, 0.02, 6.75)
 
 [sub_resource type="BoxMesh" id="s539"]
-material = ExtResource("r6")
+material = ExtResource("r18")
 size = Vector3(5.75, 0.02, 13.75)
 
 [sub_resource type="BoxMesh" id="s540"]
-material = ExtResource("r6")
+material = ExtResource("r18")
 size = Vector3(6.7, 0.02, 13.85)
 
 [sub_resource type="BoxMesh" id="s541"]
-material = ExtResource("r6")
+material = ExtResource("r18")
 size = Vector3(1, 0.02, 9.95)
 
 [sub_resource type="BoxMesh" id="s542"]
-material = ExtResource("r6")
+material = ExtResource("r18")
 size = Vector3(17.7, 0.02, 6.7)
 
 [sub_resource type="BoxMesh" id="s543"]
-material = ExtResource("r11")
+material = ExtResource("r19")
 size = Vector3(18, 0.2, 7.2)
 
 [sub_resource type="BoxShape3D" id="s544"]
 size = Vector3(18, 0.2, 7.2)
 
 [sub_resource type="BoxMesh" id="s545"]
-material = ExtResource("r9")
+material = ExtResource("r18")
 size = Vector3(18.4, 0.2, 7.3)
 
 [sub_resource type="BoxShape3D" id="s546"]
 size = Vector3(18.4, 0.2, 7.3)
 
 [sub_resource type="BoxMesh" id="s547"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(7.1, 3.4, 0.15)
 
 [sub_resource type="BoxMesh" id="s548"]
-material = ExtResource("r14")
+material = ExtResource("r20")
 size = Vector3(7.1, 3.4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s549"]
 size = Vector3(7.1, 3.4, 0.3)
 
 [sub_resource type="BoxMesh" id="s550"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.45, 3.4, 0.15)
 
 [sub_resource type="BoxMesh" id="s551"]
-material = ExtResource("r14")
+material = ExtResource("r20")
 size = Vector3(1.45, 3.4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s552"]
 size = Vector3(1.45, 3.4, 0.3)
 
 [sub_resource type="BoxMesh" id="s553"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.1, 1.16, 0.15)
 
 [sub_resource type="BoxMesh" id="s554"]
-material = ExtResource("r14")
+material = ExtResource("r20")
 size = Vector3(1.1, 1.16, 0.15)
 
 [sub_resource type="BoxShape3D" id="s555"]
 size = Vector3(1.1, 1.16, 0.3)
 
 [sub_resource type="BoxMesh" id="s556"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(4.55, 3.4, 0.15)
 
 [sub_resource type="BoxMesh" id="s557"]
-material = ExtResource("r14")
+material = ExtResource("r20")
 size = Vector3(4.55, 3.4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s558"]
 size = Vector3(4.55, 3.4, 0.3)
 
 [sub_resource type="BoxMesh" id="s559"]
-material = ExtResource("r14")
+material = ExtResource("r20")
 size = Vector3(4.9, 3.4, 0.15)
 
 [sub_resource type="BoxMesh" id="s560"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(4.9, 3.4, 0.15)
 
 [sub_resource type="BoxShape3D" id="s561"]
 size = Vector3(4.9, 3.4, 0.3)
 
 [sub_resource type="BoxMesh" id="s562"]
-material = ExtResource("r14")
+material = ExtResource("r20")
 size = Vector3(0.75, 3.4, 0.2)
 
 [sub_resource type="BoxShape3D" id="s563"]
 size = Vector3(0.75, 3.4, 0.2)
 
 [sub_resource type="BoxMesh" id="s564"]
-material = ExtResource("r14")
+material = ExtResource("r20")
 size = Vector3(1.1, 1.16, 0.2)
 
 [sub_resource type="BoxShape3D" id="s565"]
 size = Vector3(1.1, 1.16, 0.2)
 
 [sub_resource type="BoxMesh" id="s566"]
-material = ExtResource("r14")
+material = ExtResource("r20")
 size = Vector3(5.05, 3.4, 0.2)
 
 [sub_resource type="BoxShape3D" id="s567"]
@@ -2254,144 +2260,144 @@ size = Vector3(30, 0.3, 21.4)
 size = Vector3(30, 0.3, 21.4)
 
 [sub_resource type="BoxMesh" id="s570"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(1, 2.9, 0.15)
 
 [sub_resource type="BoxMesh" id="s571"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(1, 2.9, 0.15)
 
 [sub_resource type="BoxShape3D" id="s572"]
 size = Vector3(1, 2.9, 0.3)
 
 [sub_resource type="BoxMesh" id="s573"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(1.6, 0.7, 0.15)
 
 [sub_resource type="BoxMesh" id="s574"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(1.6, 0.7, 0.15)
 
 [sub_resource type="BoxShape3D" id="s575"]
 size = Vector3(1.6, 0.7, 0.3)
 
 [sub_resource type="BoxMesh" id="s576"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(2.5456, 2.9, 0.15)
 
 [sub_resource type="BoxMesh" id="s577"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(2.5456, 2.9, 0.15)
 
 [sub_resource type="BoxShape3D" id="s578"]
 size = Vector3(2.5456, 2.9, 0.3)
 
 [sub_resource type="BoxMesh" id="s579"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(0.85, 2.9, 0.15)
 
 [sub_resource type="BoxMesh" id="s580"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(0.85, 2.9, 0.15)
 
 [sub_resource type="BoxShape3D" id="s581"]
 size = Vector3(0.85, 2.9, 0.3)
 
 [sub_resource type="BoxMesh" id="s582"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(1.9, 0.6, 0.15)
 
 [sub_resource type="BoxMesh" id="s583"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(1.9, 0.6, 0.15)
 
 [sub_resource type="BoxShape3D" id="s584"]
 size = Vector3(1.9, 0.6, 0.3)
 
 [sub_resource type="BoxMesh" id="s585"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(0.99, 2.9, 0.15)
 
 [sub_resource type="BoxMesh" id="s586"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(0.99, 2.9, 0.15)
 
 [sub_resource type="BoxShape3D" id="s587"]
 size = Vector3(0.99, 2.9, 0.3)
 
 [sub_resource type="BoxMesh" id="s588"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(1.62, 0.58, 0.15)
 
 [sub_resource type="BoxMesh" id="s589"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(1.62, 0.58, 0.15)
 
 [sub_resource type="BoxShape3D" id="s590"]
 size = Vector3(1.62, 0.58, 0.3)
 
 [sub_resource type="BoxMesh" id="s591"]
-material = ExtResource("r11")
+material = ExtResource("r14")
 size = Vector3(3.6, 2.9, 0.15)
 
 [sub_resource type="BoxMesh" id="s592"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(3.6, 2.9, 0.15)
 
 [sub_resource type="BoxShape3D" id="s593"]
 size = Vector3(3.6, 2.9, 0.3)
 
 [sub_resource type="BoxMesh" id="s594"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(5.6, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s595"]
 size = Vector3(5.6, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s596"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(4.5255, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s597"]
 size = Vector3(4.5255, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s598"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.8, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s599"]
 size = Vector3(1.8, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s600"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2, 0.4, 0.24)
 
 [sub_resource type="BoxShape3D" id="s601"]
 size = Vector3(2, 0.4, 0.24)
 
 [sub_resource type="BoxMesh" id="s602"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2.8284, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s603"]
 size = Vector3(2.8284, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s604"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(0.3, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s605"]
 size = Vector3(0.3, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s606"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2.25, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s607"]
 size = Vector3(2.25, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s608"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(1.1, 0.6, 0.24)
 
 [sub_resource type="BoxShape3D" id="s609"]
@@ -2406,70 +2412,70 @@ material = ExtResource("r7")
 size = Vector3(1.1, 0.06, 0.3)
 
 [sub_resource type="BoxMesh" id="s612"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(5.4, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s613"]
 size = Vector3(5.4, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s614"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(3.9, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s615"]
 size = Vector3(3.9, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s616"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(0.9, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s617"]
 size = Vector3(0.9, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s618"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(11, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s619"]
 size = Vector3(11, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s620"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(7.5, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s621"]
 size = Vector3(7.5, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s622"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2.6, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s623"]
 size = Vector3(2.6, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s624"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(2.8, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s625"]
 size = Vector3(2.8, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s626"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(8.7, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s627"]
 size = Vector3(8.7, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s628"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(9.7, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s629"]
 size = Vector3(9.7, 2.9, 0.24)
 
 [sub_resource type="BoxMesh" id="s630"]
-material = ExtResource("r9")
+material = ExtResource("r13")
 size = Vector3(6.6, 2.9, 0.24)
 
 [sub_resource type="BoxShape3D" id="s631"]
@@ -2553,105 +2559,105 @@ size = Vector3(3.1, 1.4, 0.08)
 size = Vector3(3.1, 1.4, 0.08)
 
 [sub_resource type="BoxMesh" id="s654"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(1.1, 0.05, 1)
 
 [sub_resource type="BoxShape3D" id="s655"]
 size = Vector3(1.1, 0.05, 1)
 
 [sub_resource type="BoxMesh" id="s656"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(1.1, 1.38, 0.06)
 
 [sub_resource type="BoxShape3D" id="s657"]
 size = Vector3(1.1, 1.38, 0.06)
 
 [sub_resource type="BoxMesh" id="s658"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(1, 1.38, 0.06)
 
 [sub_resource type="BoxShape3D" id="s659"]
 size = Vector3(1, 1.38, 0.06)
 
 [sub_resource type="BoxMesh" id="s660"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(3.1, 0.04, 0.96)
 
 [sub_resource type="BoxShape3D" id="s661"]
 size = Vector3(3.1, 0.04, 0.96)
 
 [sub_resource type="BoxMesh" id="s662"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(3.1, 0.04, 1.04)
 
 [sub_resource type="BoxShape3D" id="s663"]
 size = Vector3(3.1, 0.04, 1.04)
 
 [sub_resource type="BoxMesh" id="s664"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(3.1, 1.2, 0.04)
 
 [sub_resource type="BoxShape3D" id="s665"]
 size = Vector3(3.1, 1.2, 0.04)
 
 [sub_resource type="BoxMesh" id="s666"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(3.15, 0.04, 0.8)
 
 [sub_resource type="BoxShape3D" id="s667"]
 size = Vector3(3.15, 0.04, 0.8)
 
 [sub_resource type="BoxMesh" id="s668"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(3.15, 0.04, 0.88)
 
 [sub_resource type="BoxShape3D" id="s669"]
 size = Vector3(3.15, 0.04, 0.88)
 
 [sub_resource type="BoxMesh" id="s670"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(3.15, 1.2, 0.04)
 
 [sub_resource type="BoxShape3D" id="s671"]
 size = Vector3(3.15, 1.2, 0.04)
 
 [sub_resource type="BoxMesh" id="s672"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.96, 0.04, 0.98)
 
 [sub_resource type="BoxShape3D" id="s673"]
 size = Vector3(0.96, 0.04, 0.98)
 
 [sub_resource type="BoxMesh" id="s674"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(1, 1.18, 0.06)
 
 [sub_resource type="BoxShape3D" id="s675"]
 size = Vector3(1, 1.18, 0.06)
 
 [sub_resource type="BoxMesh" id="s676"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.94, 1.18, 0.06)
 
 [sub_resource type="BoxShape3D" id="s677"]
 size = Vector3(0.94, 1.18, 0.06)
 
 [sub_resource type="BoxMesh" id="s678"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.9, 1.3, 0.06)
 
 [sub_resource type="BoxShape3D" id="s679"]
 size = Vector3(0.9, 1.3, 0.06)
 
 [sub_resource type="BoxMesh" id="s680"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.85, 1.3, 0.06)
 
 [sub_resource type="BoxShape3D" id="s681"]
 size = Vector3(0.85, 1.3, 0.06)
 
 [sub_resource type="CylinderMesh" id="s682"]
-material = ExtResource("r5")
+material = ExtResource("r11")
 top_radius = 0.44
 bottom_radius = 0.5
 height = 8.4
@@ -2662,19 +2668,19 @@ rings = 1
 size = Vector3(1, 8.4, 1)
 
 [sub_resource type="BoxMesh" id="s684"]
-material = ExtResource("r9")
+material = ExtResource("r17")
 size = Vector3(1.4, 0.3, 1.4)
 
 [sub_resource type="BoxShape3D" id="s685"]
 size = Vector3(1.4, 0.3, 1.4)
 
 [sub_resource type="BoxMesh" id="s686"]
-material = ExtResource("r9")
+material = ExtResource("r17")
 size = Vector3(1.3, 0.25, 1.3)
 
 [sub_resource type="PrimitiveMesh" id="s687"]
-material = ExtResource("r9")
-script = ExtResource("r16")
+material = ExtResource("r17")
+script = ExtResource("r22")
 size = Vector3(13.2, 1.5, 3.2)
 bevel = 0.04
 
@@ -2694,7 +2700,7 @@ material = ExtResource("r7")
 size = Vector3(2.72, 0.16, 0.1)
 
 [sub_resource type="BoxMesh" id="s692"]
-material = ExtResource("r17")
+material = ExtResource("r23")
 size = Vector3(2.72, 0.03, 0.06)
 
 [sub_resource type="CylinderMesh" id="s693"]
@@ -2710,7 +2716,7 @@ material = ExtResource("r7")
 size = Vector3(1.92, 0.16, 0.1)
 
 [sub_resource type="BoxMesh" id="s695"]
-material = ExtResource("r18")
+material = ExtResource("r24")
 size = Vector3(1.92, 0.03, 0.06)
 
 [sub_resource type="CylinderMesh" id="s696"]
@@ -2730,7 +2736,7 @@ radial_segments = 20
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s698"]
-material = ExtResource("r17")
+material = ExtResource("r23")
 top_radius = 0.09
 bottom_radius = 0.09
 height = 0.01
@@ -2738,11 +2744,11 @@ radial_segments = 20
 rings = 1
 
 [sub_resource type="BoxMesh" id="s699"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(1.48, 0.07, 0.16)
 
 [sub_resource type="BoxMesh" id="s700"]
-material = ExtResource("r18")
+material = ExtResource("r24")
 size = Vector3(1.4, 0.035, 0.07)
 
 [sub_resource type="CylinderMesh" id="s701"]
@@ -2765,7 +2771,7 @@ rings = 1
 size = Vector3(0.12, 1, 0.12)
 
 [sub_resource type="CylinderMesh" id="s704"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 top_radius = 0.018
 bottom_radius = 0.018
 height = 0.31
@@ -2773,7 +2779,7 @@ radial_segments = 5
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s705"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 top_radius = 0.018
 bottom_radius = 0.018
 height = 0.3
@@ -2781,7 +2787,7 @@ radial_segments = 5
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s706"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 top_radius = 0.018
 bottom_radius = 0.018
 height = 0.28
@@ -2789,7 +2795,7 @@ radial_segments = 5
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s707"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 top_radius = 0.018
 bottom_radius = 0.018
 height = 0.27
@@ -2800,8 +2806,8 @@ rings = 1
 size = Vector3(1.8, 0.46, 0.5)
 
 [sub_resource type="PrimitiveMesh" id="s709"]
-material = ExtResource("r20")
-script = ExtResource("r16")
+material = ExtResource("r26")
+script = ExtResource("r22")
 size = Vector3(1.8, 0.12, 0.5)
 bevel = 0.03
 
@@ -2816,8 +2822,8 @@ size = Vector3(0.5874, 1.3502, 0.6336)
 size = Vector3(1.6, 1.05, 0.6)
 
 [sub_resource type="PrimitiveMesh" id="s713"]
-material = ExtResource("r15")
-script = ExtResource("r16")
+material = ExtResource("r21")
+script = ExtResource("r22")
 size = Vector3(1.56, 0.92, 0.52)
 bevel = 0.01
 
@@ -2826,8 +2832,8 @@ material = ExtResource("r7")
 size = Vector3(1.54, 0.08, 0.44)
 
 [sub_resource type="PrimitiveMesh" id="s715"]
-material = ExtResource("r5")
-script = ExtResource("r16")
+material = ExtResource("r11")
+script = ExtResource("r22")
 size = Vector3(1.65, 0.05, 0.65)
 bevel = 0.01
 
@@ -2840,7 +2846,7 @@ material = ExtResource("r7")
 size = Vector3(5.85, 0.55, 0.04)
 
 [sub_resource type="QuadMesh" id="s718"]
-material = ExtResource("r24")
+material = ExtResource("r30")
 size = Vector2(5.8, 0.5)
 
 [sub_resource type="BoxMesh" id="s719"]
@@ -2848,19 +2854,19 @@ material = ExtResource("r7")
 size = Vector3(1.35, 0.95, 0.04)
 
 [sub_resource type="QuadMesh" id="s720"]
-material = ExtResource("r26")
+material = ExtResource("r32")
 size = Vector2(1.3, 0.9)
 
 [sub_resource type="QuadMesh" id="s721"]
-material = ExtResource("r24")
+material = ExtResource("r30")
 size = Vector2(1.3, 0.9)
 
 [sub_resource type="BoxMesh" id="s722"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.56, 0.28, 0.02)
 
 [sub_resource type="BoxMesh" id="s723"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.5, 0.24, 0.004)
 
 [sub_resource type="BoxMesh" id="s724"]
@@ -2871,8 +2877,8 @@ size = Vector3(1.3, 0.4, 0.02)
 size = Vector3(6.2, 1.04, 0.7)
 
 [sub_resource type="PrimitiveMesh" id="s726"]
-material = ExtResource("r15")
-script = ExtResource("r16")
+material = ExtResource("r21")
+script = ExtResource("r22")
 size = Vector3(6.16, 0.91, 0.62)
 bevel = 0.01
 
@@ -2881,8 +2887,8 @@ material = ExtResource("r7")
 size = Vector3(6.14, 0.08, 0.54)
 
 [sub_resource type="PrimitiveMesh" id="s728"]
-material = ExtResource("r29")
-script = ExtResource("r16")
+material = ExtResource("r35")
+script = ExtResource("r22")
 size = Vector3(6.25, 0.05, 0.75)
 bevel = 0.01
 
@@ -2902,40 +2908,40 @@ material = ExtResource("r7")
 size = Vector3(0.5, 0.32, 0.025)
 
 [sub_resource type="QuadMesh" id="s733"]
-material = ExtResource("r26")
+material = ExtResource("r32")
 size = Vector2(0.46, 0.28)
 
 [sub_resource type="BoxShape3D" id="s734"]
 size = Vector3(1.4, 0.76, 0.8)
 
 [sub_resource type="PrimitiveMesh" id="s735"]
-material = ExtResource("r29")
-script = ExtResource("r16")
+material = ExtResource("r35")
+script = ExtResource("r22")
 size = Vector3(1.4, 0.04, 0.8)
 bevel = 0.008
 
 [sub_resource type="BoxMesh" id="s736"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(0.045, 0.72, 0.045)
 
 [sub_resource type="BoxMesh" id="s737"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(1.3, 0.02, 0.7)
 
 [sub_resource type="BoxMesh" id="s738"]
-material = ExtResource("r30")
+material = ExtResource("r36")
 size = Vector3(0.17, 0.05, 0.08)
 
 [sub_resource type="BoxMesh" id="s739"]
-material = ExtResource("r30")
+material = ExtResource("r36")
 size = Vector3(0.17, 0.1, 0.08)
 
 [sub_resource type="BoxMesh" id="s740"]
-material = ExtResource("r30")
+material = ExtResource("r36")
 size = Vector3(0.17, 0.15, 0.08)
 
 [sub_resource type="BoxMesh" id="s741"]
-material = ExtResource("r30")
+material = ExtResource("r36")
 size = Vector3(0.17, 0.2, 0.08)
 
 [sub_resource type="BoxShape3D" id="s742"]
@@ -2945,31 +2951,31 @@ size = Vector3(0.9154, 1.9, 0.6)
 size = Vector3(2.2, 2.1, 0.45)
 
 [sub_resource type="BoxMesh" id="s744"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(0.035, 2.1, 0.035)
 
 [sub_resource type="BoxMesh" id="s745"]
-material = ExtResource("r29")
+material = ExtResource("r35")
 size = Vector3(2.2, 0.03, 0.45)
 
 [sub_resource type="BoxMesh" id="s746"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(1.58, 0.07, 0.16)
 
 [sub_resource type="BoxMesh" id="s747"]
-material = ExtResource("r18")
+material = ExtResource("r24")
 size = Vector3(1.5, 0.035, 0.07)
 
 [sub_resource type="BoxMesh" id="s748"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.4, 0.2, 0.004)
 
 [sub_resource type="BoxShape3D" id="s749"]
 size = Vector3(1.6, 0.76, 0.75)
 
 [sub_resource type="PrimitiveMesh" id="s750"]
-material = ExtResource("r11")
-script = ExtResource("r16")
+material = ExtResource("r14")
+script = ExtResource("r22")
 size = Vector3(1.6, 0.04, 0.75)
 bevel = 0.008
 
@@ -2983,12 +2989,12 @@ size = Vector3(1.5, 0.4, 0.02)
 
 [sub_resource type="PrimitiveMesh" id="s753"]
 material = ExtResource("r7")
-script = ExtResource("r16")
+script = ExtResource("r22")
 size = Vector3(0.56, 0.34, 0.025)
 bevel = 0.008
 
 [sub_resource type="QuadMesh" id="s754"]
-material = ExtResource("r26")
+material = ExtResource("r32")
 size = Vector2(0.52, 0.3)
 
 [sub_resource type="BoxMesh" id="s755"]
@@ -2996,15 +3002,15 @@ material = ExtResource("r7")
 size = Vector3(0.05, 0.1, 0.04)
 
 [sub_resource type="BoxMesh" id="s756"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.42, 0.02, 0.14)
 
 [sub_resource type="BoxShape3D" id="s757"]
 size = Vector3(2.6, 0.9, 0.62)
 
 [sub_resource type="PrimitiveMesh" id="s758"]
-material = ExtResource("r13")
-script = ExtResource("r16")
+material = ExtResource("r16")
+script = ExtResource("r22")
 size = Vector3(2.56, 0.77, 0.54)
 bevel = 0.01
 
@@ -3013,8 +3019,8 @@ material = ExtResource("r7")
 size = Vector3(2.54, 0.08, 0.46)
 
 [sub_resource type="PrimitiveMesh" id="s760"]
-material = ExtResource("r29")
-script = ExtResource("r16")
+material = ExtResource("r35")
+script = ExtResource("r22")
 size = Vector3(2.65, 0.05, 0.67)
 bevel = 0.01
 
@@ -3022,13 +3028,13 @@ bevel = 0.01
 size = Vector3(1.1, 0.76, 0.8)
 
 [sub_resource type="PrimitiveMesh" id="s762"]
-material = ExtResource("r29")
-script = ExtResource("r16")
+material = ExtResource("r35")
+script = ExtResource("r22")
 size = Vector3(1.1, 0.04, 0.8)
 bevel = 0.008
 
 [sub_resource type="BoxMesh" id="s763"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(1, 0.02, 0.7)
 
 [sub_resource type="BoxShape3D" id="s764"]
@@ -3039,12 +3045,12 @@ size = Vector3(0.95, 1.9, 0.7)
 
 [sub_resource type="PrimitiveMesh" id="s766"]
 material = ExtResource("r7")
-script = ExtResource("r16")
+script = ExtResource("r22")
 size = Vector3(0.95, 1.9, 0.7)
 bevel = 0.03
 
 [sub_resource type="BoxMesh" id="s767"]
-material = ExtResource("r41")
+material = ExtResource("r47")
 size = Vector3(0.6, 1.1, 0.02)
 
 [sub_resource type="BoxMesh" id="s768"]
@@ -3052,61 +3058,61 @@ material = ExtResource("r4")
 size = Vector3(0.56, 0.012, 0.02)
 
 [sub_resource type="BoxMesh" id="s769"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.07, 0.12, 0.014)
 
 [sub_resource type="BoxMesh" id="s770"]
-material = ExtResource("r42")
+material = ExtResource("r48")
 size = Vector3(0.07, 0.12, 0.014)
 
 [sub_resource type="BoxMesh" id="s771"]
-material = ExtResource("r30")
+material = ExtResource("r36")
 size = Vector3(0.07, 0.12, 0.014)
 
 [sub_resource type="BoxMesh" id="s772"]
-material = ExtResource("r43")
+material = ExtResource("r49")
 size = Vector3(0.07, 0.12, 0.014)
 
 [sub_resource type="BoxMesh" id="s773"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.16, 0.5, 0.03)
 
 [sub_resource type="BoxMesh" id="s774"]
-material = ExtResource("r44")
+material = ExtResource("r50")
 size = Vector3(0.11, 0.07, 0.008)
 
 [sub_resource type="BoxMesh" id="s775"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(0.56, 0.18, 0.02)
 
 [sub_resource type="BoxMesh" id="s776"]
-material = ExtResource("r44")
+material = ExtResource("r50")
 size = Vector3(0.85, 0.16, 0.02)
 
 [sub_resource type="BoxMesh" id="s777"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(1.28, 0.07, 0.16)
 
 [sub_resource type="BoxMesh" id="s778"]
-material = ExtResource("r18")
+material = ExtResource("r24")
 size = Vector3(1.2, 0.035, 0.07)
 
 [sub_resource type="BoxMesh" id="s779"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.36, 0.24, 0.004)
 
 [sub_resource type="BoxShape3D" id="s780"]
 size = Vector3(0.5, 0.9, 0.5)
 
 [sub_resource type="PrimitiveMesh" id="s781"]
-material = ExtResource("r20")
-script = ExtResource("r16")
+material = ExtResource("r26")
+script = ExtResource("r22")
 size = Vector3(0.48, 0.08, 0.46)
 bevel = 0.03
 
 [sub_resource type="PrimitiveMesh" id="s782"]
-material = ExtResource("r20")
-script = ExtResource("r16")
+material = ExtResource("r26")
+script = ExtResource("r22")
 size = Vector3(0.46, 0.46, 0.06)
 bevel = 0.03
 
@@ -3126,50 +3132,50 @@ size = Vector3(0.07, 0.04, 0.5)
 size = Vector3(1.4, 2.1, 0.45)
 
 [sub_resource type="BoxMesh" id="s787"]
-material = ExtResource("r29")
+material = ExtResource("r35")
 size = Vector3(1.4, 0.03, 0.45)
 
 [sub_resource type="BoxMesh" id="s788"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.6, 0.26, 0.02)
 
 [sub_resource type="BoxShape3D" id="s789"]
 size = Vector3(0.3439, 0.6699, 0.5346)
 
 [sub_resource type="BoxMesh" id="s790"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(1.38, 0.07, 0.16)
 
 [sub_resource type="BoxMesh" id="s791"]
-material = ExtResource("r18")
+material = ExtResource("r24")
 size = Vector3(1.3, 0.035, 0.07)
 
 [sub_resource type="BoxShape3D" id="s792"]
 size = Vector3(0.28, 0.6593, 0.3674)
 
 [sub_resource type="BoxMesh" id="s793"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.5, 0.15, 0.02)
 
 [sub_resource type="BoxMesh" id="s794"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.55, 0.15, 0.02)
 
 [sub_resource type="BoxMesh" id="s795"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.4, 0.15, 0.02)
 
 [sub_resource type="BoxShape3D" id="s796"]
 size = Vector3(2.1, 1.9, 0.5)
 
 [sub_resource type="PrimitiveMesh" id="s797"]
-material = ExtResource("r13")
-script = ExtResource("r16")
+material = ExtResource("r16")
+script = ExtResource("r22")
 size = Vector3(2.1, 1.9, 0.48)
 bevel = 0.01
 
 [sub_resource type="BoxMesh" id="s798"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.39, 1.8, 0.015)
 
 [sub_resource type="BoxMesh" id="s799"]
@@ -3181,15 +3187,15 @@ material = ExtResource("r4")
 size = Vector3(0.025, 0.12, 0.02)
 
 [sub_resource type="BoxMesh" id="s801"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.4, 0.46, 0.004)
 
 [sub_resource type="BoxShape3D" id="s802"]
 size = Vector3(2.2, 0.76, 0.8)
 
 [sub_resource type="PrimitiveMesh" id="s803"]
-material = ExtResource("r11")
-script = ExtResource("r16")
+material = ExtResource("r14")
+script = ExtResource("r22")
 size = Vector3(2.2, 0.04, 0.8)
 bevel = 0.008
 
@@ -3206,11 +3212,11 @@ material = ExtResource("r7")
 size = Vector3(0.81, 0.51, 0.04)
 
 [sub_resource type="QuadMesh" id="s807"]
-material = ExtResource("r26")
+material = ExtResource("r32")
 size = Vector2(0.76, 0.46)
 
 [sub_resource type="QuadMesh" id="s808"]
-material = ExtResource("r24")
+material = ExtResource("r30")
 size = Vector2(0.76, 0.46)
 
 [sub_resource type="BoxShape3D" id="s809"]
@@ -3218,158 +3224,158 @@ size = Vector3(0.62, 2, 0.8)
 
 [sub_resource type="PrimitiveMesh" id="s810"]
 material = ExtResource("r7")
-script = ExtResource("r16")
+script = ExtResource("r22")
 size = Vector3(0.62, 2, 0.8)
 bevel = 0.02
 
 [sub_resource type="BoxMesh" id="s811"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.54, 0.11, 0.012)
 
 [sub_resource type="BoxMesh" id="s812"]
-material = ExtResource("r44")
+material = ExtResource("r50")
 size = Vector3(0.03, 0.014, 0.008)
 
 [sub_resource type="BoxMesh" id="s813"]
-material = ExtResource("r55")
+material = ExtResource("r61")
 size = Vector3(0.03, 0.014, 0.008)
 
 [sub_resource type="BoxMesh" id="s814"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(0.54, 0.11, 0.012)
 
 [sub_resource type="BoxMesh" id="s815"]
-material = ExtResource("r17")
+material = ExtResource("r23")
 size = Vector3(0.03, 0.014, 0.008)
 
 [sub_resource type="BoxShape3D" id="s816"]
 size = Vector3(1.2, 2.05, 0.32)
 
 [sub_resource type="BoxMesh" id="s817"]
-material = ExtResource("r56")
+material = ExtResource("r62")
 size = Vector3(0.035, 2.05, 0.035)
 
 [sub_resource type="BoxMesh" id="s818"]
-material = ExtResource("r56")
+material = ExtResource("r62")
 size = Vector3(1.2, 0.03, 0.32)
 
 [sub_resource type="BoxMesh" id="s819"]
-material = ExtResource("r56")
+material = ExtResource("r62")
 size = Vector3(1.2, 2.05, 0.012)
 
 [sub_resource type="BoxMesh" id="s820"]
-material = ExtResource("r56")
+material = ExtResource("r62")
 size = Vector3(0.03, 2.05, 0.32)
 
 [sub_resource type="BoxMesh" id="s821"]
-material = ExtResource("r43")
+material = ExtResource("r49")
 size = Vector3(0.044, 0.192, 0.2)
 
 [sub_resource type="BoxMesh" id="s822"]
-material = ExtResource("r43")
+material = ExtResource("r49")
 size = Vector3(0.11, 0.192, 0.2)
 
 [sub_resource type="BoxMesh" id="s823"]
-material = ExtResource("r20")
+material = ExtResource("r26")
 size = Vector3(0.066, 0.214, 0.2)
 
 [sub_resource type="BoxMesh" id="s824"]
-material = ExtResource("r57")
+material = ExtResource("r63")
 size = Vector3(0.11, 0.258, 0.2)
 
 [sub_resource type="BoxMesh" id="s825"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 size = Vector3(0.176, 0.17, 0.2)
 
 [sub_resource type="BoxMesh" id="s826"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 size = Vector3(0.11, 0.17, 0.2)
 
 [sub_resource type="BoxMesh" id="s827"]
-material = ExtResource("r43")
+material = ExtResource("r49")
 size = Vector3(0.066, 0.192, 0.2)
 
 [sub_resource type="BoxMesh" id="s828"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 size = Vector3(0.088, 0.17, 0.2)
 
 [sub_resource type="BoxMesh" id="s829"]
-material = ExtResource("r57")
+material = ExtResource("r63")
 size = Vector3(0.044, 0.258, 0.2)
 
 [sub_resource type="BoxMesh" id="s830"]
-material = ExtResource("r43")
+material = ExtResource("r49")
 size = Vector3(0.154, 0.192, 0.2)
 
 [sub_resource type="BoxMesh" id="s831"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.044, 0.236, 0.2)
 
 [sub_resource type="BoxMesh" id="s832"]
-material = ExtResource("r20")
+material = ExtResource("r26")
 size = Vector3(0.044, 0.214, 0.2)
 
 [sub_resource type="BoxMesh" id="s833"]
-material = ExtResource("r20")
+material = ExtResource("r26")
 size = Vector3(0.11, 0.214, 0.2)
 
 [sub_resource type="BoxMesh" id="s834"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.11, 0.236, 0.2)
 
 [sub_resource type="BoxMesh" id="s835"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.176, 0.236, 0.2)
 
 [sub_resource type="BoxMesh" id="s836"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.066, 0.236, 0.2)
 
 [sub_resource type="BoxMesh" id="s837"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.132, 0.236, 0.2)
 
 [sub_resource type="BoxMesh" id="s838"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 size = Vector3(0.154, 0.17, 0.2)
 
 [sub_resource type="BoxMesh" id="s839"]
-material = ExtResource("r43")
+material = ExtResource("r49")
 size = Vector3(0.132, 0.192, 0.2)
 
 [sub_resource type="BoxMesh" id="s840"]
-material = ExtResource("r20")
+material = ExtResource("r26")
 size = Vector3(0.132, 0.214, 0.2)
 
 [sub_resource type="BoxMesh" id="s841"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.088, 0.236, 0.2)
 
 [sub_resource type="BoxMesh" id="s842"]
-material = ExtResource("r43")
+material = ExtResource("r49")
 size = Vector3(0.088, 0.192, 0.2)
 
 [sub_resource type="BoxMesh" id="s843"]
-material = ExtResource("r20")
+material = ExtResource("r26")
 size = Vector3(0.176, 0.214, 0.2)
 
 [sub_resource type="BoxMesh" id="s844"]
-material = ExtResource("r57")
+material = ExtResource("r63")
 size = Vector3(0.088, 0.258, 0.2)
 
 [sub_resource type="BoxMesh" id="s845"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 size = Vector3(0.066, 0.17, 0.2)
 
 [sub_resource type="BoxMesh" id="s846"]
-material = ExtResource("r57")
+material = ExtResource("r63")
 size = Vector3(0.176, 0.258, 0.2)
 
 [sub_resource type="BoxShape3D" id="s847"]
 size = Vector3(0.4626, 0.5031, 0.402)
 
 [sub_resource type="CylinderMesh" id="s848"]
-material = ExtResource("r59")
+material = ExtResource("r65")
 top_radius = 0.03
 bottom_radius = 0.03
 height = 0.26
@@ -3377,7 +3383,7 @@ radial_segments = 5
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s849"]
-material = ExtResource("r59")
+material = ExtResource("r65")
 top_radius = 0.03
 bottom_radius = 0.03
 height = 0.27
@@ -3385,7 +3391,7 @@ radial_segments = 5
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s850"]
-material = ExtResource("r59")
+material = ExtResource("r65")
 top_radius = 0.03
 bottom_radius = 0.03
 height = 0.29
@@ -3393,7 +3399,7 @@ radial_segments = 5
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s851"]
-material = ExtResource("r59")
+material = ExtResource("r65")
 top_radius = 0.03
 bottom_radius = 0.03
 height = 0.3
@@ -3401,7 +3407,7 @@ radial_segments = 5
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s852"]
-material = ExtResource("r59")
+material = ExtResource("r65")
 top_radius = 0.03
 bottom_radius = 0.03
 height = 0.32
@@ -3409,7 +3415,7 @@ radial_segments = 5
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s853"]
-material = ExtResource("r59")
+material = ExtResource("r65")
 top_radius = 0.03
 bottom_radius = 0.03
 height = 0.34
@@ -3417,7 +3423,7 @@ radial_segments = 5
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s854"]
-material = ExtResource("r59")
+material = ExtResource("r65")
 top_radius = 0.03
 bottom_radius = 0.03
 height = 0.36
@@ -3425,7 +3431,7 @@ radial_segments = 5
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s855"]
-material = ExtResource("r59")
+material = ExtResource("r65")
 top_radius = 0.03
 bottom_radius = 0.03
 height = 0.38
@@ -3433,7 +3439,7 @@ radial_segments = 5
 rings = 1
 
 [sub_resource type="BoxMesh" id="s856"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(5.2, 0.06, 0.5)
 
 [sub_resource type="BoxShape3D" id="s857"]
@@ -3441,61 +3447,61 @@ size = Vector3(0.8, 2, 0.6)
 
 [sub_resource type="PrimitiveMesh" id="s858"]
 material = ExtResource("r7")
-script = ExtResource("r16")
+script = ExtResource("r22")
 size = Vector3(0.8, 2, 0.5)
 bevel = 0.03
 
 [sub_resource type="PrimitiveMesh" id="s859"]
 material = ExtResource("r4")
-script = ExtResource("r16")
+script = ExtResource("r22")
 size = Vector3(0.7, 0.08, 0.2)
 bevel = 0.01
 
 [sub_resource type="PrimitiveMesh" id="s860"]
-material = ExtResource("r15")
-script = ExtResource("r16")
+material = ExtResource("r21")
+script = ExtResource("r22")
 size = Vector3(0.7, 0.8, 0.06)
 bevel = 0.01
 
 [sub_resource type="QuadMesh" id="s861"]
-material = ExtResource("r26")
+material = ExtResource("r32")
 size = Vector2(0.46, 0.34)
 
 [sub_resource type="BoxMesh" id="s862"]
-material = ExtResource("r44")
+material = ExtResource("r50")
 size = Vector3(0.76, 0.2, 0.04)
 
 [sub_resource type="BoxMesh" id="s863"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(0.16, 0.012, 0.1)
 
 [sub_resource type="BoxShape3D" id="s864"]
 size = Vector3(1.6, 0.46, 0.5)
 
 [sub_resource type="PrimitiveMesh" id="s865"]
-material = ExtResource("r20")
-script = ExtResource("r16")
+material = ExtResource("r26")
+script = ExtResource("r22")
 size = Vector3(1.6, 0.12, 0.5)
 bevel = 0.03
 
 [sub_resource type="BoxMesh" id="s866"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(1.68, 0.07, 0.16)
 
 [sub_resource type="BoxMesh" id="s867"]
-material = ExtResource("r18")
+material = ExtResource("r24")
 size = Vector3(1.6, 0.035, 0.07)
 
 [sub_resource type="BoxMesh" id="s868"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.8, 0.34, 0.02)
 
 [sub_resource type="BoxShape3D" id="s869"]
 size = Vector3(1.8, 0.76, 0.75)
 
 [sub_resource type="PrimitiveMesh" id="s870"]
-material = ExtResource("r11")
-script = ExtResource("r16")
+material = ExtResource("r14")
+script = ExtResource("r22")
 size = Vector3(1.8, 0.04, 0.75)
 bevel = 0.008
 
@@ -3507,27 +3513,27 @@ size = Vector3(1.7, 0.4, 0.02)
 size = Vector3(1.4, 2.05, 0.32)
 
 [sub_resource type="BoxMesh" id="s873"]
-material = ExtResource("r56")
+material = ExtResource("r62")
 size = Vector3(1.4, 0.03, 0.32)
 
 [sub_resource type="BoxMesh" id="s874"]
-material = ExtResource("r56")
+material = ExtResource("r62")
 size = Vector3(1.4, 2.05, 0.012)
 
 [sub_resource type="BoxMesh" id="s875"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.154, 0.236, 0.2)
 
 [sub_resource type="BoxMesh" id="s876"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 size = Vector3(0.044, 0.17, 0.2)
 
 [sub_resource type="BoxMesh" id="s877"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 size = Vector3(0.132, 0.17, 0.2)
 
 [sub_resource type="BoxMesh" id="s878"]
-material = ExtResource("r57")
+material = ExtResource("r63")
 size = Vector3(0.066, 0.258, 0.2)
 
 [sub_resource type="BoxShape3D" id="s879"]
@@ -3537,7 +3543,7 @@ size = Vector3(0.631, 0.7571, 0.5916)
 size = Vector3(1.6933, 0.6933, 0.5736)
 
 [sub_resource type="BoxMesh" id="s881"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.46, 0.4, 0.004)
 
 [sub_resource type="BoxShape3D" id="s882"]
@@ -3550,7 +3556,7 @@ size = Vector3(0.367, 0.5499, 0.3422)
 size = Vector3(0.5933, 1.4025, 0.6925)
 
 [sub_resource type="BoxMesh" id="s885"]
-material = ExtResource("r67")
+material = ExtResource("r73")
 size = Vector3(4.4, 0.7, 0.1)
 
 [sub_resource type="BoxMesh" id="s886"]
@@ -3558,15 +3564,15 @@ material = ExtResource("r4")
 size = Vector3(4.4, 0.07, 0.14)
 
 [sub_resource type="BoxMesh" id="s887"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.6, 0.3, 0.02)
 
 [sub_resource type="BoxMesh" id="s888"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(1.08, 0.07, 0.16)
 
 [sub_resource type="BoxMesh" id="s889"]
-material = ExtResource("r17")
+material = ExtResource("r23")
 size = Vector3(1, 0.035, 0.07)
 
 [sub_resource type="CylinderMesh" id="s890"]
@@ -3597,8 +3603,8 @@ rings = 1
 size = Vector3(2.2, 0.76, 0.95)
 
 [sub_resource type="PrimitiveMesh" id="s894"]
-material = ExtResource("r5")
-script = ExtResource("r16")
+material = ExtResource("r11")
+script = ExtResource("r22")
 size = Vector3(2.2, 0.04, 0.95)
 bevel = 0.008
 
@@ -3610,46 +3616,46 @@ size = Vector3(0.04, 0.72, 0.89)
 size = Vector3(0.8203, 1.0229, 0.9866)
 
 [sub_resource type="BoxMesh" id="s897"]
-material = ExtResource("r19")
+material = ExtResource("r25")
 size = Vector3(4.2, 0.014, 3.6)
 
 [sub_resource type="BoxShape3D" id="s898"]
 size = Vector3(1.6, 2.2, 0.32)
 
 [sub_resource type="BoxMesh" id="s899"]
-material = ExtResource("r56")
+material = ExtResource("r62")
 size = Vector3(0.035, 2.2, 0.035)
 
 [sub_resource type="BoxMesh" id="s900"]
-material = ExtResource("r56")
+material = ExtResource("r62")
 size = Vector3(1.6, 0.03, 0.32)
 
 [sub_resource type="BoxMesh" id="s901"]
-material = ExtResource("r56")
+material = ExtResource("r62")
 size = Vector3(1.6, 2.2, 0.012)
 
 [sub_resource type="BoxMesh" id="s902"]
-material = ExtResource("r56")
+material = ExtResource("r62")
 size = Vector3(0.03, 2.2, 0.32)
 
 [sub_resource type="BoxMesh" id="s903"]
-material = ExtResource("r20")
+material = ExtResource("r26")
 size = Vector3(0.154, 0.214, 0.2)
 
 [sub_resource type="BoxMesh" id="s904"]
-material = ExtResource("r57")
+material = ExtResource("r63")
 size = Vector3(0.154, 0.258, 0.2)
 
 [sub_resource type="BoxMesh" id="s905"]
-material = ExtResource("r57")
+material = ExtResource("r63")
 size = Vector3(0.132, 0.258, 0.2)
 
 [sub_resource type="BoxMesh" id="s906"]
-material = ExtResource("r20")
+material = ExtResource("r26")
 size = Vector3(0.088, 0.214, 0.2)
 
 [sub_resource type="BoxMesh" id="s907"]
-material = ExtResource("r43")
+material = ExtResource("r49")
 size = Vector3(0.176, 0.192, 0.2)
 
 [sub_resource type="BoxShape3D" id="s908"]
@@ -3662,13 +3668,13 @@ size = Vector3(0.2717, 0.5149, 0.2997)
 size = Vector3(0.36, 1, 0.36)
 
 [sub_resource type="PrimitiveMesh" id="s911"]
-material = ExtResource("r5")
-script = ExtResource("r16")
+material = ExtResource("r11")
+script = ExtResource("r22")
 size = Vector3(0.36, 1, 0.36)
 bevel = 0.02
 
 [sub_resource type="CylinderMesh" id="s912"]
-material = ExtResource("r59")
+material = ExtResource("r65")
 top_radius = 0.01
 bottom_radius = 0.01
 height = 1.1
@@ -3684,7 +3690,7 @@ radial_segments = 20
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s914"]
-material = ExtResource("r17")
+material = ExtResource("r23")
 top_radius = 0.075
 bottom_radius = 0.075
 height = 0.02
@@ -3698,23 +3704,23 @@ size = Vector3(0.7012, 0.8412, 0.6574)
 size = Vector3(4.2, 0.76, 1.3)
 
 [sub_resource type="PrimitiveMesh" id="s917"]
-material = ExtResource("r5")
-script = ExtResource("r16")
+material = ExtResource("r11")
+script = ExtResource("r22")
 size = Vector3(4.2, 0.06, 1.3)
 bevel = 0.02
 
 [sub_resource type="PrimitiveMesh" id="s918"]
 material = ExtResource("r7")
-script = ExtResource("r16")
+script = ExtResource("r22")
 size = Vector3(2.8, 0.7, 0.4)
 bevel = 0.02
 
 [sub_resource type="BoxMesh" id="s919"]
-material = ExtResource("r26")
+material = ExtResource("r32")
 size = Vector3(2.6, 0.015, 0.5)
 
 [sub_resource type="QuadMesh" id="s920"]
-material = ExtResource("r72")
+material = ExtResource("r78")
 size = Vector2(3, 1.5)
 
 [sub_resource type="BoxMesh" id="s921"]
@@ -3726,29 +3732,29 @@ size = Vector3(1.6, 0.9, 0.6)
 
 [sub_resource type="PrimitiveMesh" id="s923"]
 material = ExtResource("r7")
-script = ExtResource("r16")
+script = ExtResource("r22")
 size = Vector3(1.56, 0.77, 0.52)
 bevel = 0.01
 
 [sub_resource type="BoxMesh" id="s924"]
-material = ExtResource("r55")
+material = ExtResource("r61")
 size = Vector3(1.2, 0.035, 0.07)
 
 [sub_resource type="BoxShape3D" id="s925"]
 size = Vector3(1.4, 0.76, 0.75)
 
 [sub_resource type="PrimitiveMesh" id="s926"]
-material = ExtResource("r11")
-script = ExtResource("r16")
+material = ExtResource("r14")
+script = ExtResource("r22")
 size = Vector3(1.4, 0.04, 0.75)
 bevel = 0.008
 
 [sub_resource type="BoxMesh" id="s927"]
-material = ExtResource("r74")
+material = ExtResource("r80")
 size = Vector3(2.4, 0.012, 2.4)
 
 [sub_resource type="BoxMesh" id="s928"]
-material = ExtResource("r27")
+material = ExtResource("r33")
 size = Vector3(0.7, 0.2, 0.02)
 
 [sub_resource type="CylinderMesh" id="s929"]
@@ -3776,7 +3782,7 @@ radial_segments = 10
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s932"]
-material = ExtResource("r75")
+material = ExtResource("r81")
 top_radius = 0.06
 bottom_radius = 0.06
 height = 5.2
@@ -3784,7 +3790,7 @@ radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s933"]
-material = ExtResource("r75")
+material = ExtResource("r81")
 top_radius = 0.06
 bottom_radius = 0.06
 height = 4.45
@@ -3792,7 +3798,7 @@ radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s934"]
-material = ExtResource("r75")
+material = ExtResource("r81")
 top_radius = 0.081
 bottom_radius = 0.081
 height = 0.132
@@ -3803,11 +3809,11 @@ rings = 1
 size = Vector3(2.2, 2.2, 0.5)
 
 [sub_resource type="BoxMesh" id="s936"]
-material = ExtResource("r13")
+material = ExtResource("r16")
 size = Vector3(0.035, 2.2, 0.035)
 
 [sub_resource type="BoxMesh" id="s937"]
-material = ExtResource("r29")
+material = ExtResource("r35")
 size = Vector3(2.2, 0.03, 0.5)
 
 [sub_resource type="BoxShape3D" id="s938"]
@@ -3823,17 +3829,17 @@ size = Vector3(1.6387, 0.671, 0.5551)
 size = Vector3(2.4, 0.86, 1.1)
 
 [sub_resource type="PrimitiveMesh" id="s942"]
-material = ExtResource("r13")
-script = ExtResource("r16")
+material = ExtResource("r16")
+script = ExtResource("r22")
 size = Vector3(2.2, 0.86, 0.9)
 bevel = 0.03
 
 [sub_resource type="BoxMesh" id="s943"]
-material = ExtResource("r79")
+material = ExtResource("r85")
 size = Vector3(2.4, 0.03, 1.1)
 
 [sub_resource type="BoxMesh" id="s944"]
-material = ExtResource("r15")
+material = ExtResource("r21")
 size = Vector3(0.4, 0.34, 0.024)
 
 [sub_resource type="BoxMesh" id="s945"]
@@ -3845,7 +3851,7 @@ material = ExtResource("r4")
 size = Vector3(0.4, 0.34, 0.024)
 
 [sub_resource type="CylinderMesh" id="s947"]
-material = ExtResource("r18")
+material = ExtResource("r24")
 top_radius = 0.02
 bottom_radius = 0.02
 height = 3.35
@@ -3853,7 +3859,7 @@ radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderMesh" id="s948"]
-material = ExtResource("r18")
+material = ExtResource("r24")
 top_radius = 0.02
 bottom_radius = 0.02
 height = 2.37
@@ -5603,7 +5609,7 @@ transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.75, 0)
 use_collision = true
 polygon = PackedVector2Array(-7.85, 0.9, -5.6, 0.9, -3.4, -1.3, 3.4, -1.3, 5.6, 0.9, 7.85, 0.9, 7.85, 0, 4, -3.85, -4, -3.85, -7.85, 0)
 depth = 0.25
-material = ExtResource("r2")
+material = ExtResource("r10")
 
 [node name="Step" type="MeshInstance3D" parent="Gallery"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.7, 0.1105, 7.05)
@@ -7451,7 +7457,7 @@ transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.2, 0)
 use_collision = true
 polygon = PackedVector2Array(-15, -4, -4.1, -4, -8, 0, -8, 8, -6, 10, -15, 10)
 depth = 0.2
-material = ExtResource("r10")
+material = ExtResource("r12")
 
 [node name="Wall" type="MeshInstance3D" parent="West"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.15, 2, 9.925)
@@ -8641,7 +8647,7 @@ transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.8, 0)
 use_collision = true
 polygon = PackedVector2Array(-9, -4, -4.1, -4, -8.1, 0, -8.1, 8, -6, 10.2, -9, 10.2)
 depth = 0.2
-material = ExtResource("r9")
+material = ExtResource("r17")
 
 [node name="Floor2" type="MeshInstance3D" parent="Tops"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1, 3.9, -0.5)
@@ -8656,7 +8662,7 @@ transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.8, 0)
 use_collision = true
 polygon = PackedVector2Array(4.1, -4, 9, -4, 9, 10.2, 6, 10.2, 8.1, 8, 8.1, 0)
 depth = 0.2
-material = ExtResource("r9")
+material = ExtResource("r17")
 
 [node name="Floor3" type="MeshInstance3D" parent="Tops"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.925, 3.79, -7.425)
@@ -8692,7 +8698,7 @@ mesh = SubResource("s543")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, -7.5)
 shape = SubResource("s544")
 
-[node name="Floor2" type="MeshInstance3D" parent="Offices"]
+[node name="Ceiling" type="MeshInstance3D" parent="Offices"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -7.55)
 mesh = SubResource("s545")
 
@@ -9218,7 +9224,7 @@ mesh = SubResource("s630")
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.4, -2.95, 2.9)
 shape = SubResource("s631")
 
-[node name="Floor2" type="MeshInstance3D" parent="Below"]
+[node name="Ceiling" type="MeshInstance3D" parent="Below"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.85, -1.45, 3.9)
 mesh = SubResource("s632")
 
@@ -9226,7 +9232,7 @@ mesh = SubResource("s632")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.85, -1.45, 3.9)
 shape = SubResource("s633")
 
-[node name="Floor3" type="MeshInstance3D" parent="Below"]
+[node name="Ceiling2" type="MeshInstance3D" parent="Below"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, -1.45, 4)
 mesh = SubResource("s634")
 
@@ -9234,7 +9240,7 @@ mesh = SubResource("s634")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, -1.45, 4)
 shape = SubResource("s635")
 
-[node name="Floor4" type="MeshInstance3D" parent="Below"]
+[node name="Ceiling3" type="MeshInstance3D" parent="Below"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, -1.45, -0.9)
 mesh = SubResource("s636")
 
@@ -9242,7 +9248,7 @@ mesh = SubResource("s636")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, -1.45, -0.9)
 shape = SubResource("s637")
 
-[node name="Floor5" type="MeshInstance3D" parent="Below"]
+[node name="Ceiling4" type="MeshInstance3D" parent="Below"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.45, -2.875)
 mesh = SubResource("s638")
 
@@ -9250,7 +9256,7 @@ mesh = SubResource("s638")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.45, -2.875)
 shape = SubResource("s639")
 
-[node name="Floor6" type="MeshInstance3D" parent="Below"]
+[node name="Ceiling5" type="MeshInstance3D" parent="Below"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -1.45, 5.325)
 mesh = SubResource("s640")
 
@@ -9258,7 +9264,7 @@ mesh = SubResource("s640")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -1.45, 5.325)
 shape = SubResource("s641")
 
-[node name="Floor7" type="MeshInstance3D" parent="Below"]
+[node name="Ceiling6" type="MeshInstance3D" parent="Below"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.225, -1.45, 5.325)
 mesh = SubResource("s642")
 
@@ -9266,7 +9272,7 @@ mesh = SubResource("s642")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.225, -1.45, 5.325)
 shape = SubResource("s643")
 
-[node name="Floor8" type="MeshInstance3D" parent="Below"]
+[node name="Ceiling7" type="MeshInstance3D" parent="Below"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.925, -1.45, 5.775)
 mesh = SubResource("s644")
 
@@ -9274,7 +9280,7 @@ mesh = SubResource("s644")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.925, -1.45, 5.775)
 shape = SubResource("s645")
 
-[node name="Floor9" type="MeshInstance3D" parent="Below"]
+[node name="Ceiling8" type="MeshInstance3D" parent="Below"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, -1.45, 1.475)
 mesh = SubResource("s646")
 
@@ -9282,7 +9288,7 @@ mesh = SubResource("s646")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, -1.45, 1.475)
 shape = SubResource("s647")
 
-[node name="Floor10" type="MeshInstance3D" parent="Below"]
+[node name="Ceiling9" type="MeshInstance3D" parent="Below"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.45, 7.85)
 mesh = SubResource("s648")
 
@@ -10257,28 +10263,28 @@ transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, -3.0697,
 cast_shadow = 0
 mesh = SubResource("s710")
 
-[node name="potted_plant_01" parent="HallThings" instance=ExtResource("r21")]
+[node name="potted_plant_01" parent="HallThings" instance=ExtResource("r27")]
 transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, -2.0959, 0.0137, 11.4146)
 
 [node name="Shape269" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, -2.1, 0.6751, 11.35)
 shape = SubResource("s711")
 
-[node name="potted_plant_012" parent="HallThings" instance=ExtResource("r21")]
+[node name="potted_plant_012" parent="HallThings" instance=ExtResource("r27")]
 transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 2.1644, 0.0137, 11.3572)
 
 [node name="Shape270" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 2.1, 0.6751, 11.35)
 shape = SubResource("s711")
 
-[node name="potted_plant_013" parent="HallThings" instance=ExtResource("r21")]
+[node name="potted_plant_013" parent="HallThings" instance=ExtResource("r27")]
 transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -4.6479, 0.0137, -2.4116)
 
 [node name="Shape271" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -4.7, 0.6751, -2.45)
 shape = SubResource("s711")
 
-[node name="potted_plant_014" parent="HallThings" instance=ExtResource("r21")]
+[node name="potted_plant_014" parent="HallThings" instance=ExtResource("r27")]
 transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 4.7521, 0.0137, -2.4116)
 
 [node name="Shape272" type="CollisionShape3D" parent="Solid"]
@@ -10302,7 +10308,7 @@ mesh = SubResource("s714")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.4, 1.025, 4.6)
 mesh = SubResource("s715")
 
-[node name="stationery_supplies" parent="HallThings" instance=ExtResource("r22")]
+[node name="stationery_supplies" parent="HallThings" instance=ExtResource("r28")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.4, 1.1237, 4.0876)
 
 [node name="Box44" type="MeshInstance3D" parent="HallThings"]
@@ -10316,7 +10322,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.75, 0.7, 0.55, 1)
 text = "STAFF ONLY"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
@@ -10327,7 +10333,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(1.7, 1.3, 0.7, 1)
 text = "LAST NATIONAL BANK"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 
 [node name="Text3" type="Label3D" parent="HallThings"]
@@ -10337,7 +10343,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.6, 0.55, 0.45, 1)
 text = "FOUNDED 2041   DEPOSITS GUARANTEED BY THE CITY"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
@@ -10358,7 +10364,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(1, 0.62, 0.28, 1)
 text = "CASHIER 1   OPEN          CASHIER 2   OPEN          CASHIER 3   CLOSED"
-font = ExtResource("r25")
+font = ExtResource("r31")
 font_size = 64
 
 [node name="Box46" type="MeshInstance3D" parent="HallThings"]
@@ -10381,7 +10387,7 @@ text = "SAVINGS      0.10 %
 HOME LOAN   14.20 %
 VEHICLE     17.90 %
 MEDICAL     21.50 %"
-font = ExtResource("r25")
+font = ExtResource("r31")
 font_size = 64
 
 [node name="Box47" type="MeshInstance3D" parent="HallThings"]
@@ -10403,7 +10409,7 @@ modulate = Color(1, 0.62, 0.28, 1)
 text = "MISSED A PAYMENT?
 TALK TO US FIRST.
 ROOM 2"
-font = ExtResource("r25")
+font = ExtResource("r31")
 font_size = 64
 
 [node name="Board" type="MeshInstance3D" parent="HallThings"]
@@ -10419,7 +10425,7 @@ outline_size = 0
 modulate = Color(0.08, 0.08, 0.08, 1)
 text = "NO WEAPONS   NO MASKS
 CAMERAS IN OPERATION"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -10436,7 +10442,7 @@ outline_size = 0
 modulate = Color(0.1, 0.09, 0.08, 1)
 text = "BRANCH CLOSES 23:00
 MACHINES OPEN DAY AND NIGHT"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
@@ -10453,7 +10459,7 @@ outline_size = 0
 modulate = Color(1.3, 1.1, 0.7, 1)
 text = "CASH MACHINES
 CONSULTING ROOMS"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 
 [node name="Shape274" type="CollisionShape3D" parent="Solid"]
@@ -10517,7 +10523,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.65, 0.6, 0.5, 1)
 text = "CASHIER 1"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
@@ -10538,7 +10544,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.65, 0.6, 0.5, 1)
 text = "CASHIER 2"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
@@ -10559,7 +10565,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.65, 0.6, 0.5, 1)
 text = "CASHIER 3"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
@@ -10626,23 +10632,23 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10.5, 0.81, 5.905)
 cast_shadow = 0
 mesh = SubResource("s739")
 
-[node name="worn_metal_rack" parent="CashOffice" instance=ExtResource("r31")]
+[node name="worn_metal_rack" parent="CashOffice" instance=ExtResource("r37")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.16, 0, 9.0977)
 
 [node name="Shape276" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.16, 0.95, 9.1)
 shape = SubResource("s742")
 
-[node name="cardboard_box_01" parent="CashOffice" instance=ExtResource("r32")]
+[node name="cardboard_box_01" parent="CashOffice" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -11.2063, 0.4454, 9.1008)
 
-[node name="office_notepads" parent="CashOffice" instance=ExtResource("r33")]
+[node name="office_notepads" parent="CashOffice" instance=ExtResource("r39")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.1788, 0.92, 9.2964)
 
-[node name="cardboard_box_012" parent="CashOffice" instance=ExtResource("r32")]
+[node name="cardboard_box_012" parent="CashOffice" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.55, 0, 0.55, 0, -0.55, 0, 0, -11.1981, 0.9237, 8.9006)
 
-[node name="industrial_pastic_container" parent="CashOffice" instance=ExtResource("r34")]
+[node name="industrial_pastic_container" parent="CashOffice" instance=ExtResource("r40")]
 transform = Transform3D(0, 0, 0.6, 0, 0.6, 0, -0.6, 0, 0, -11.1797, 1.42, 9.1004)
 
 [node name="Shape277" type="CollisionShape3D" parent="Solid"]
@@ -10685,40 +10691,40 @@ mesh = SubResource("s745")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.235, 2.06, 0.4)
 mesh = SubResource("s745")
 
-[node name="industrial_pastic_container2" parent="CashOffice" instance=ExtResource("r34")]
+[node name="industrial_pastic_container2" parent="CashOffice" instance=ExtResource("r40")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -11.2346, 0.155, 1.1505)
 
-[node name="cardboard_box_013" parent="CashOffice" instance=ExtResource("r32")]
+[node name="cardboard_box_013" parent="CashOffice" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -11.2613, 0.1604, 0.6508)
 
-[node name="wooden_crate_01" parent="CashOffice" instance=ExtResource("r35")]
+[node name="wooden_crate_01" parent="CashOffice" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, 0.55, 0, 0.55, 0, -0.55, 0, 0, -11.2396, 0.1594, 0.15)
 
-[node name="cardboard_box_014" parent="CashOffice" instance=ExtResource("r32")]
+[node name="cardboard_box_014" parent="CashOffice" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.65, 0, 0.65, 0, -0.65, 0, 0, -11.2564, 0.1594, -0.3493)
 
-[node name="cardboard_box_015" parent="CashOffice" instance=ExtResource("r32")]
+[node name="cardboard_box_015" parent="CashOffice" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -11.2613, 0.8004, 1.1508)
 
-[node name="wooden_crate_012" parent="CashOffice" instance=ExtResource("r35")]
+[node name="wooden_crate_012" parent="CashOffice" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, 0.55, 0, 0.55, 0, -0.55, 0, 0, -11.2396, 0.7994, 0.65)
 
-[node name="cardboard_box_016" parent="CashOffice" instance=ExtResource("r32")]
+[node name="cardboard_box_016" parent="CashOffice" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.65, 0, 0.65, 0, -0.65, 0, 0, -11.2564, 0.7994, 0.1507)
 
-[node name="industrial_pastic_container3" parent="CashOffice" instance=ExtResource("r34")]
+[node name="industrial_pastic_container3" parent="CashOffice" instance=ExtResource("r40")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -11.2346, 0.795, -0.3495)
 
-[node name="wooden_crate_013" parent="CashOffice" instance=ExtResource("r35")]
+[node name="wooden_crate_013" parent="CashOffice" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, 0.55, 0, 0.55, 0, -0.55, 0, 0, -11.2396, 1.4394, 1.15)
 
-[node name="cardboard_box_017" parent="CashOffice" instance=ExtResource("r32")]
+[node name="cardboard_box_017" parent="CashOffice" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.65, 0, 0.65, 0, -0.65, 0, 0, -11.2564, 1.4394, 0.6507)
 
-[node name="industrial_pastic_container4" parent="CashOffice" instance=ExtResource("r34")]
+[node name="industrial_pastic_container4" parent="CashOffice" instance=ExtResource("r40")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -11.2346, 1.435, 0.1505)
 
-[node name="cardboard_box_018" parent="CashOffice" instance=ExtResource("r32")]
+[node name="cardboard_box_018" parent="CashOffice" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -11.2613, 1.4404, -0.3492)
 
 [node name="Box32" type="MeshInstance3D" parent="CashOffice"]
@@ -10776,7 +10782,7 @@ outline_size = 0
 modulate = Color(0.1, 0.09, 0.08, 1)
 text = "TILL LIMIT 4,000
 DROP EXCESS EVERY 2 HOURS"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -10823,7 +10829,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10.252, 0.765, 9.26)
 cast_shadow = 0
 mesh = SubResource("s756")
 
-[node name="fire_alarm" parent="CashOffice" instance=ExtResource("r36")]
+[node name="fire_alarm" parent="CashOffice" instance=ExtResource("r42")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.4704, 1.5774, 6.2)
 
 [node name="Shape279" type="CollisionShape3D" parent="Solid"]
@@ -10845,10 +10851,10 @@ mesh = SubResource("s759")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.5, 0.875, 0.4)
 mesh = SubResource("s760")
 
-[node name="vintage_electric_kettle" parent="Kitchen" instance=ExtResource("r37")]
+[node name="vintage_electric_kettle" parent="Kitchen" instance=ExtResource("r43")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.5, 0.9, -0.4045)
 
-[node name="vintage_microwave" parent="Kitchen" instance=ExtResource("r38")]
+[node name="vintage_microwave" parent="Kitchen" instance=ExtResource("r44")]
 transform = Transform3D(0, 0, 0.6, 0, 0.6, 0, -0.6, 0, 0, -14.5582, 0.9, 0.9199)
 
 [node name="Shape280" type="CollisionShape3D" parent="Solid"]
@@ -10884,14 +10890,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.14, 1.9)
 cast_shadow = 0
 mesh = SubResource("s763")
 
-[node name="plastic_monobloc_chair_01" parent="Kitchen" instance=ExtResource("r39")]
+[node name="plastic_monobloc_chair_01" parent="Kitchen" instance=ExtResource("r45")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, 0, 2.6778)
 
 [node name="Shape281" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, 0.4399, 2.7)
 shape = SubResource("s764")
 
-[node name="plastic_thermos" parent="Kitchen" instance=ExtResource("r40")]
+[node name="plastic_thermos" parent="Kitchen" instance=ExtResource("r46")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2844, 0.76, 1.8)
 
 [node name="Shape282" type="CollisionShape3D" parent="Solid"]
@@ -11054,7 +11060,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.05, 0.04, 0.03, 1)
 text = "SOYLINE"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -11104,7 +11110,7 @@ modulate = Color(0.1, 0.09, 0.08, 1)
 text = "SAFE DRIVERS NEEDED
 NIGHT TRANSPORT, DOUBLE RATE
 SEE NOTICE IN DOCK"
-font = ExtResource("r45")
+font = ExtResource("r51")
 font_size = 64
 shaded = true
 
@@ -11220,22 +11226,22 @@ mesh = SubResource("s787")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.615, 2.06, 4.3)
 mesh = SubResource("s787")
 
-[node name="Television_01" parent="Repossession" instance=ExtResource("r46")]
+[node name="Television_01" parent="Repossession" instance=ExtResource("r52")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -14.5989, 0.155, 4.65)
 
-[node name="boombox" parent="Repossession" instance=ExtResource("r47")]
+[node name="boombox" parent="Repossession" instance=ExtResource("r53")]
 transform = Transform3D(0, 0, 0.6, 0, 0.6, 0, -0.6, 0, 0, -14.6269, 0.155, 3.95)
 
-[node name="vintage_suitcase" parent="Repossession" instance=ExtResource("r48")]
+[node name="vintage_suitcase" parent="Repossession" instance=ExtResource("r54")]
 transform = Transform3D(0, 0, 0.3, 0, 0.3, 0, -0.3, 0, 0, -14.6122, 0.795, 4.6502)
 
-[node name="mantel_clock_01" parent="Repossession" instance=ExtResource("r49")]
+[node name="mantel_clock_01" parent="Repossession" instance=ExtResource("r55")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.615, 0.7945, 3.95)
 
-[node name="wooden_crate_01" parent="Repossession" instance=ExtResource("r35")]
+[node name="wooden_crate_01" parent="Repossession" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, 0.6, 0, 0.6, 0, -0.6, 0, 0, -14.62, 1.4398, 4.65)
 
-[node name="gaming_console" parent="Repossession" instance=ExtResource("r50")]
+[node name="gaming_console" parent="Repossession" instance=ExtResource("r56")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.6373, 1.4353, 3.95)
 
 [node name="Shape286" type="CollisionShape3D" parent="Solid"]
@@ -11278,22 +11284,22 @@ mesh = SubResource("s787")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.615, 2.06, 5.8)
 mesh = SubResource("s787")
 
-[node name="vintage_suitcase2" parent="Repossession" instance=ExtResource("r48")]
+[node name="vintage_suitcase2" parent="Repossession" instance=ExtResource("r54")]
 transform = Transform3D(0, 0, 0.3, 0, 0.3, 0, -0.3, 0, 0, -14.6122, 0.155, 6.1502)
 
-[node name="mantel_clock_012" parent="Repossession" instance=ExtResource("r49")]
+[node name="mantel_clock_012" parent="Repossession" instance=ExtResource("r55")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.615, 0.1545, 5.45)
 
-[node name="wooden_crate_012" parent="Repossession" instance=ExtResource("r35")]
+[node name="wooden_crate_012" parent="Repossession" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, 0.6, 0, 0.6, 0, -0.6, 0, 0, -14.62, 0.7998, 6.15)
 
-[node name="gaming_console2" parent="Repossession" instance=ExtResource("r50")]
+[node name="gaming_console2" parent="Repossession" instance=ExtResource("r56")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.6373, 0.7953, 5.45)
 
-[node name="Television_012" parent="Repossession" instance=ExtResource("r46")]
+[node name="Television_012" parent="Repossession" instance=ExtResource("r52")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -14.5989, 1.435, 6.15)
 
-[node name="boombox2" parent="Repossession" instance=ExtResource("r47")]
+[node name="boombox2" parent="Repossession" instance=ExtResource("r53")]
 transform = Transform3D(0, 0, 0.6, 0, 0.6, 0, -0.6, 0, 0, -14.6269, 1.435, 5.45)
 
 [node name="Board" type="MeshInstance3D" parent="Repossession"]
@@ -11309,7 +11315,7 @@ outline_size = 0
 modulate = Color(0.08, 0.08, 0.08, 1)
 text = "RECOVERED GOODS
 TAG BEFORE STORAGE"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -11334,7 +11340,7 @@ distance_fade_length = 8
 omni_range = 5.5
 omni_attenuation = 1.2
 
-[node name="horse_head" parent="Repossession" instance=ExtResource("r51")]
+[node name="horse_head" parent="Repossession" instance=ExtResource("r57")]
 transform = Transform3D(-1.5035, 0, -0.5472, 0, 1.6, 0, 0.5472, 0, -1.5035, -12.1693, 0, 9.4841)
 
 [node name="Shape287" type="CollisionShape3D" parent="Solid"]
@@ -11427,7 +11433,7 @@ distance_fade_length = 8
 omni_range = 5
 omni_attenuation = 1.2
 
-[node name="korean_fire_extinguisher_01" parent="Corridor" instance=ExtResource("r52")]
+[node name="korean_fire_extinguisher_01" parent="Corridor" instance=ExtResource("r58")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.6, 0, -4.2632)
 
 [node name="Shape288" type="CollisionShape3D" parent="Solid"]
@@ -11447,7 +11453,7 @@ outline_size = 0
 modulate = Color(0.08, 0.08, 0.08, 1)
 text = "VAULT LEVEL
 TWO-PERSON RULE APPLIES"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -11463,7 +11469,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.08, 0.08, 0.08, 1)
 text = "SERVERS"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
@@ -11479,7 +11485,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.08, 0.08, 0.08, 1)
 text = "SECURITY"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
@@ -11495,7 +11501,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.08, 0.08, 0.08, 1)
 text = "DOCK"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
@@ -11541,7 +11547,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.1, 0.1, 0.1, 1)
 text = "01"
-font = ExtResource("r53")
+font = ExtResource("r59")
 font_size = 64
 shaded = true
 
@@ -11577,7 +11583,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.1, 0.1, 0.1, 1)
 text = "02"
-font = ExtResource("r53")
+font = ExtResource("r59")
 font_size = 64
 shaded = true
 
@@ -11613,7 +11619,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.1, 0.1, 0.1, 1)
 text = "03"
-font = ExtResource("r53")
+font = ExtResource("r59")
 font_size = 64
 shaded = true
 
@@ -11649,7 +11655,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.1, 0.1, 0.1, 1)
 text = "04"
-font = ExtResource("r53")
+font = ExtResource("r59")
 font_size = 64
 shaded = true
 
@@ -11685,7 +11691,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.1, 0.1, 0.1, 1)
 text = "05"
-font = ExtResource("r53")
+font = ExtResource("r59")
 font_size = 64
 shaded = true
 
@@ -11745,11 +11751,11 @@ GATE     OKORO
 HALL     UNIT 3
 VAULT    LINDQVIST
 SYSTEMS  K. PELL"
-font = ExtResource("r45")
+font = ExtResource("r51")
 font_size = 64
 shaded = true
 
-[node name="wall_clock" parent="StaffRoom" instance=ExtResource("r54")]
+[node name="wall_clock" parent="StaffRoom" instance=ExtResource("r60")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.82, 2.2602, -8.4)
 
 [node name="Shape291" type="CollisionShape3D" parent="Solid"]
@@ -11821,7 +11827,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.55, 1, 0.3, 1)
 text = "CAM 1"
-font = ExtResource("r25")
+font = ExtResource("r31")
 font_size = 64
 
 [node name="Box11" type="MeshInstance3D" parent="Security"]
@@ -11841,7 +11847,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.55, 1, 0.3, 1)
 text = "CAM 2"
-font = ExtResource("r25")
+font = ExtResource("r31")
 font_size = 64
 
 [node name="Box12" type="MeshInstance3D" parent="Security"]
@@ -11861,7 +11867,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.55, 1, 0.3, 1)
 text = "CAM 3"
-font = ExtResource("r25")
+font = ExtResource("r31")
 font_size = 64
 
 [node name="Box13" type="MeshInstance3D" parent="Security"]
@@ -11881,7 +11887,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(1, 0.62, 0.28, 1)
 text = "NO SIGNAL"
-font = ExtResource("r25")
+font = ExtResource("r31")
 font_size = 64
 
 [node name="Shape293" type="CollisionShape3D" parent="Solid"]
@@ -12374,7 +12380,7 @@ distance_fade_length = 8
 omni_range = 5
 omni_attenuation = 1.2
 
-[node name="plastic_thermos" parent="Security" instance=ExtResource("r40")]
+[node name="plastic_thermos" parent="Security" instance=ExtResource("r46")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7844, 0.76, -9.5)
 
 [node name="Shape295" type="CollisionShape3D" parent="Solid"]
@@ -13976,7 +13982,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.67, 1.72, -9.383)
 cast_shadow = 0
 mesh = SubResource("s812")
 
-[node name="power_box_01" parent="Servers" instance=ExtResource("r58")]
+[node name="power_box_01" parent="Servers" instance=ExtResource("r64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6563, 1.2516, -10.7725)
 
 [node name="Shape304" type="CollisionShape3D" parent="Solid"]
@@ -14247,7 +14253,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.02, 0.06, 0.02, 1)
 text = "CASH  24H"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -14291,7 +14297,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.02, 0.06, 0.02, 1)
 text = "CASH  24H"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -14335,7 +14341,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.02, 0.06, 0.02, 1)
 text = "CASH  24H"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -14504,7 +14510,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.05, 0.04, 0.03, 1)
 text = "H2O  0.60"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -14537,7 +14543,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14.5, 0.17, 7.25)
 cast_shadow = 0
 mesh = SubResource("s710")
 
-[node name="potted_plant_01" parent="Machines" instance=ExtResource("r21")]
+[node name="potted_plant_01" parent="Machines" instance=ExtResource("r27")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4447, 0.0137, 5.2469)
 
 [node name="Shape312" type="CollisionShape3D" parent="Solid"]
@@ -14578,7 +14584,7 @@ outline_size = 0
 modulate = Color(0.08, 0.08, 0.08, 1)
 text = "BEWARE OF LENS SKIMMERS
 COVER YOUR EYE WHEN SCANNING"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -14999,14 +15005,14 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 9.34, 1.78, -2.487)
 cast_shadow = 0
 mesh = SubResource("s844")
 
-[node name="potted_plant_02" parent="Consulting" instance=ExtResource("r60")]
+[node name="potted_plant_02" parent="Consulting" instance=ExtResource("r66")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 14.3415, 0, -3.2175)
 
 [node name="Shape318" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3, 0.3785, -3.3)
 shape = SubResource("s879")
 
-[node name="sofa_03" parent="Consulting" instance=ExtResource("r61")]
+[node name="sofa_03" parent="Consulting" instance=ExtResource("r67")]
 transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 12.2, -0.0004, -3.5724)
 
 [node name="Shape319" type="CollisionShape3D" parent="Solid"]
@@ -15050,20 +15056,20 @@ THE BANK MAY COLLECT GOODS
 OF EQUAL VALUE.
 
 CONTRACT, SECTION 9"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
 [node name="Closet" type="Node3D" parent="."]
 
-[node name="plastic_broom" parent="Closet" instance=ExtResource("r62")]
+[node name="plastic_broom" parent="Closet" instance=ExtResource("r68")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.45, 0.0001, -0.5053)
 
 [node name="Shape320" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.45, 0.5988, -0.75)
 shape = SubResource("s882")
 
-[node name="wooden_bucket_01" parent="Closet" instance=ExtResource("r63")]
+[node name="wooden_bucket_01" parent="Closet" instance=ExtResource("r69")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.501, -0.0001, -1.5011)
 
 [node name="Shape321" type="CollisionShape3D" parent="Solid"]
@@ -15083,17 +15089,17 @@ omni_attenuation = 1.2
 
 [node name="DockThings" type="Node3D" parent="."]
 
-[node name="old_military_crate" parent="DockThings" instance=ExtResource("r64")]
+[node name="old_military_crate" parent="DockThings" instance=ExtResource("r70")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.5809, -1, -7.6053)
 
-[node name="hand_truck" parent="DockThings" instance=ExtResource("r65")]
+[node name="hand_truck" parent="DockThings" instance=ExtResource("r71")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 9.3494, -1, -9.6)
 
 [node name="Shape322" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 9.6, -0.2987, -9.6)
 shape = SubResource("s884")
 
-[node name="plastic_crate_03" parent="DockThings" instance=ExtResource("r66")]
+[node name="plastic_crate_03" parent="DockThings" instance=ExtResource("r72")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 9.5, -1, -6.4)
 
 [node name="Box" type="MeshInstance3D" parent="DockThings"]
@@ -15124,7 +15130,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.6, 0.55, 0.4, 1)
 text = "TRUCK MUST BE LOCKED WHILE LOADING"
-font = ExtResource("r53")
+font = ExtResource("r59")
 font_size = 64
 shaded = true
 
@@ -15149,7 +15155,7 @@ outline_size = 0
 modulate = Color(0.55, 0.05, 0.02, 1)
 text = "CASH STAIR
 KEEP CLEAR"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -15255,14 +15261,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.116, 4.765, -8.76)
 cast_shadow = 0
 mesh = SubResource("s756")
 
-[node name="modern_arm_chair_01" parent="ManagerOffice" instance=ExtResource("r68")]
+[node name="modern_arm_chair_01" parent="ManagerOffice" instance=ExtResource("r74")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6034, 3.9996, -9.5678)
 
 [node name="Shape324" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 4.5114, -9.65)
 shape = SubResource("s896")
 
-[node name="desk_lamp_arm_01" parent="ManagerOffice" instance=ExtResource("r69")]
+[node name="desk_lamp_arm_01" parent="ManagerOffice" instance=ExtResource("r75")]
 transform = Transform3D(-0.6108, 0, 0.2223, 0, 0.65, 0, -0.2223, 0, -0.6108, -5.413, 4.8172, -8.6976)
 
 [node name="Box8" type="MeshInstance3D" parent="ManagerOffice"]
@@ -15952,17 +15958,17 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.63, 5.878, -8.269)
 cast_shadow = 0
 mesh = SubResource("s906")
 
-[node name="sofa_03" parent="ManagerOffice" instance=ExtResource("r61")]
+[node name="sofa_03" parent="ManagerOffice" instance=ExtResource("r67")]
 transform = Transform3D(0, 0, 0.72, 0, 0.72, 0, -0.72, 0, 0, -8.486, 3.9995, -5.4)
 
 [node name="Shape327" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.487, 4.4026, -5.4)
 shape = SubResource("s908")
 
-[node name="fancy_picture_frame_01" parent="ManagerOffice" instance=ExtResource("r70")]
+[node name="fancy_picture_frame_01" parent="ManagerOffice" instance=ExtResource("r76")]
 transform = Transform3D(-1.5, 0, 0, 0, 1.5, 0, 0, 0, -1.5, -6.6, 5.7481, -4.1872)
 
-[node name="marble_bust_01" parent="ManagerOffice" instance=ExtResource("r71")]
+[node name="marble_bust_01" parent="ManagerOffice" instance=ExtResource("r77")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.9447, 4.9999, -4.613)
 
 [node name="Shape328" type="CollisionShape3D" parent="Solid"]
@@ -16004,7 +16010,7 @@ distance_fade_length = 8
 omni_range = 6.5
 omni_attenuation = 1.2
 
-[node name="potted_plant_02" parent="ManagerOffice" instance=ExtResource("r60")]
+[node name="potted_plant_02" parent="ManagerOffice" instance=ExtResource("r66")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1039, 3.9999, -6.2084)
 
 [node name="Shape330" type="CollisionShape3D" parent="Solid"]
@@ -16018,7 +16024,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.7, 0.62, 0.45, 1)
 text = "D. CRAKE   BRANCH MANAGER"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
@@ -16272,10 +16278,10 @@ mesh = SubResource("s714")
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.45, 4.875, -9)
 mesh = SubResource("s715")
 
-[node name="tea_set_01" parent="Boardroom" instance=ExtResource("r73")]
+[node name="tea_set_01" parent="Boardroom" instance=ExtResource("r79")]
 transform = Transform3D(0, 0, -0.55, 0, 0.55, 0, 0.55, 0, 0, 8.4271, 4.9005, -9.0102)
 
-[node name="potted_plant_01" parent="Boardroom" instance=ExtResource("r21")]
+[node name="potted_plant_01" parent="Boardroom" instance=ExtResource("r27")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.3447, 4.0137, -4.5531)
 
 [node name="Shape339" type="CollisionShape3D" parent="Solid"]
@@ -16375,7 +16381,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.6, 0.55, 0.45, 1)
 text = "V1"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 
@@ -16439,7 +16445,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.55, 0.05, 0.02, 1)
 text = "LASER GRID ACTIVE"
-font = ExtResource("r28")
+font = ExtResource("r34")
 font_size = 64
 shaded = true
 
@@ -16515,31 +16521,31 @@ mesh = SubResource("s937")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.93, -2.24, 0.7)
 mesh = SubResource("s937")
 
-[node name="cardboard_box_01" parent="Archive" instance=ExtResource("r32")]
+[node name="cardboard_box_01" parent="Archive" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.85, 0, 0.85, 0, -0.85, 0, 0, -9.9579, -4.2393, 1.4009)
 
-[node name="vintage_suitcase" parent="Archive" instance=ExtResource("r48")]
+[node name="vintage_suitcase" parent="Archive" instance=ExtResource("r54")]
 transform = Transform3D(0, 0, 0.38, 0, 0.38, 0, -0.38, 0, 0, -9.9265, -4.245, 0.7003)
 
-[node name="boombox" parent="Archive" instance=ExtResource("r47")]
+[node name="boombox" parent="Archive" instance=ExtResource("r53")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -9.9439, -4.245, 0)
 
-[node name="ceramic_vase_01" parent="Archive" instance=ExtResource("r76")]
+[node name="ceramic_vase_01" parent="Archive" instance=ExtResource("r82")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.93, -3.5729, 1.4)
 
-[node name="mantel_clock_01" parent="Archive" instance=ExtResource("r49")]
+[node name="mantel_clock_01" parent="Archive" instance=ExtResource("r55")]
 transform = Transform3D(0, 0, 1.2, 0, 1.2, 0, -1.2, 0, 0, -9.93, -3.5722, 0.7)
 
-[node name="industrial_pastic_container" parent="Archive" instance=ExtResource("r34")]
+[node name="industrial_pastic_container" parent="Archive" instance=ExtResource("r40")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -9.9296, -3.5717, 0.0005)
 
-[node name="wooden_crate_01" parent="Archive" instance=ExtResource("r35")]
+[node name="wooden_crate_01" parent="Archive" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -9.9358, -2.8928, 1.4)
 
-[node name="Television_01" parent="Archive" instance=ExtResource("r46")]
+[node name="Television_01" parent="Archive" instance=ExtResource("r52")]
 transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -9.9116, -2.8983, 0.7)
 
-[node name="cardboard_box_012" parent="Archive" instance=ExtResource("r32")]
+[node name="cardboard_box_012" parent="Archive" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.85, 0, 0.85, 0, -0.85, 0, 0, -9.9579, -2.8926, 0.0009)
 
 [node name="Shape342" type="CollisionShape3D" parent="Solid"]
@@ -16582,31 +16588,31 @@ mesh = SubResource("s937")
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.02, -2.24, 0.7)
 mesh = SubResource("s937")
 
-[node name="wooden_crate_012" parent="Archive" instance=ExtResource("r35")]
+[node name="wooden_crate_012" parent="Archive" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, -0.7, 0, 0.7, 0, 0.7, 0, 0, -11.0142, -4.2394, 0)
 
-[node name="Television_012" parent="Archive" instance=ExtResource("r46")]
+[node name="Television_012" parent="Archive" instance=ExtResource("r52")]
 transform = Transform3D(0, 0, -0.8, 0, 0.8, 0, 0.8, 0, 0, -11.0384, -4.245, 0.7)
 
-[node name="cardboard_box_013" parent="Archive" instance=ExtResource("r32")]
+[node name="cardboard_box_013" parent="Archive" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, -0.85, 0, 0.85, 0, 0.85, 0, 0, -10.9921, -4.2393, 1.3991)
 
-[node name="vintage_suitcase2" parent="Archive" instance=ExtResource("r48")]
+[node name="vintage_suitcase2" parent="Archive" instance=ExtResource("r54")]
 transform = Transform3D(0, 0, -0.38, 0, 0.38, 0, 0.38, 0, 0, -11.0235, -3.5716, -0.0003)
 
-[node name="boombox2" parent="Archive" instance=ExtResource("r47")]
+[node name="boombox2" parent="Archive" instance=ExtResource("r53")]
 transform = Transform3D(0, 0, -0.7, 0, 0.7, 0, 0.7, 0, 0, -11.0061, -3.5717, 0.7)
 
-[node name="ceramic_vase_012" parent="Archive" instance=ExtResource("r76")]
+[node name="ceramic_vase_012" parent="Archive" instance=ExtResource("r82")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.02, -3.5729, 1.4)
 
-[node name="mantel_clock_012" parent="Archive" instance=ExtResource("r49")]
+[node name="mantel_clock_012" parent="Archive" instance=ExtResource("r55")]
 transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, -11.02, -2.8989, 0)
 
-[node name="industrial_pastic_container2" parent="Archive" instance=ExtResource("r34")]
+[node name="industrial_pastic_container2" parent="Archive" instance=ExtResource("r40")]
 transform = Transform3D(0, 0, -0.7, 0, 0.7, 0, 0.7, 0, 0, -11.0204, -2.8983, 0.6995)
 
-[node name="wooden_crate_013" parent="Archive" instance=ExtResource("r35")]
+[node name="wooden_crate_013" parent="Archive" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, -0.7, 0, 0.7, 0, 0.7, 0, 0, -11.0142, -2.8928, 1.4)
 
 [node name="Shape343" type="CollisionShape3D" parent="Solid"]
@@ -16649,31 +16655,31 @@ mesh = SubResource("s937")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.93, -2.24, 3.7)
 mesh = SubResource("s937")
 
-[node name="ceramic_vase_013" parent="Archive" instance=ExtResource("r76")]
+[node name="ceramic_vase_013" parent="Archive" instance=ExtResource("r82")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.93, -4.2462, 4.4)
 
-[node name="mantel_clock_013" parent="Archive" instance=ExtResource("r49")]
+[node name="mantel_clock_013" parent="Archive" instance=ExtResource("r55")]
 transform = Transform3D(0, 0, 1.2, 0, 1.2, 0, -1.2, 0, 0, -9.93, -4.2456, 3.7)
 
-[node name="industrial_pastic_container3" parent="Archive" instance=ExtResource("r34")]
+[node name="industrial_pastic_container3" parent="Archive" instance=ExtResource("r40")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -9.9296, -4.245, 3.0005)
 
-[node name="wooden_crate_014" parent="Archive" instance=ExtResource("r35")]
+[node name="wooden_crate_014" parent="Archive" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -9.9358, -3.5661, 4.4)
 
-[node name="Television_013" parent="Archive" instance=ExtResource("r46")]
+[node name="Television_013" parent="Archive" instance=ExtResource("r52")]
 transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -9.9116, -3.5717, 3.7)
 
-[node name="cardboard_box_014" parent="Archive" instance=ExtResource("r32")]
+[node name="cardboard_box_014" parent="Archive" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.85, 0, 0.85, 0, -0.85, 0, 0, -9.9579, -3.5659, 3.0009)
 
-[node name="vintage_suitcase3" parent="Archive" instance=ExtResource("r48")]
+[node name="vintage_suitcase3" parent="Archive" instance=ExtResource("r54")]
 transform = Transform3D(0, 0, 0.38, 0, 0.38, 0, -0.38, 0, 0, -9.9265, -2.8983, 4.4003)
 
-[node name="boombox3" parent="Archive" instance=ExtResource("r47")]
+[node name="boombox3" parent="Archive" instance=ExtResource("r53")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -9.9439, -2.8983, 3.7)
 
-[node name="ceramic_vase_014" parent="Archive" instance=ExtResource("r76")]
+[node name="ceramic_vase_014" parent="Archive" instance=ExtResource("r82")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.93, -2.8995, 3)
 
 [node name="Shape344" type="CollisionShape3D" parent="Solid"]
@@ -16716,31 +16722,31 @@ mesh = SubResource("s937")
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.02, -2.24, 3.7)
 mesh = SubResource("s937")
 
-[node name="vintage_suitcase4" parent="Archive" instance=ExtResource("r48")]
+[node name="vintage_suitcase4" parent="Archive" instance=ExtResource("r54")]
 transform = Transform3D(0, 0, -0.38, 0, 0.38, 0, 0.38, 0, 0, -11.0235, -4.245, 2.9997)
 
-[node name="boombox4" parent="Archive" instance=ExtResource("r47")]
+[node name="boombox4" parent="Archive" instance=ExtResource("r53")]
 transform = Transform3D(0, 0, -0.7, 0, 0.7, 0, 0.7, 0, 0, -11.0061, -4.245, 3.7)
 
-[node name="ceramic_vase_015" parent="Archive" instance=ExtResource("r76")]
+[node name="ceramic_vase_015" parent="Archive" instance=ExtResource("r82")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.02, -4.2462, 4.4)
 
-[node name="mantel_clock_014" parent="Archive" instance=ExtResource("r49")]
+[node name="mantel_clock_014" parent="Archive" instance=ExtResource("r55")]
 transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, -11.02, -3.5722, 3)
 
-[node name="industrial_pastic_container4" parent="Archive" instance=ExtResource("r34")]
+[node name="industrial_pastic_container4" parent="Archive" instance=ExtResource("r40")]
 transform = Transform3D(0, 0, -0.7, 0, 0.7, 0, 0.7, 0, 0, -11.0204, -3.5717, 3.6995)
 
-[node name="wooden_crate_015" parent="Archive" instance=ExtResource("r35")]
+[node name="wooden_crate_015" parent="Archive" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, -0.7, 0, 0.7, 0, 0.7, 0, 0, -11.0142, -3.5661, 4.4)
 
-[node name="Television_014" parent="Archive" instance=ExtResource("r46")]
+[node name="Television_014" parent="Archive" instance=ExtResource("r52")]
 transform = Transform3D(0, 0, -0.8, 0, 0.8, 0, 0.8, 0, 0, -11.0384, -2.8983, 3)
 
-[node name="cardboard_box_015" parent="Archive" instance=ExtResource("r32")]
+[node name="cardboard_box_015" parent="Archive" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, -0.85, 0, 0.85, 0, 0.85, 0, 0, -10.9921, -2.8926, 3.6991)
 
-[node name="vintage_suitcase5" parent="Archive" instance=ExtResource("r48")]
+[node name="vintage_suitcase5" parent="Archive" instance=ExtResource("r54")]
 transform = Transform3D(0, 0, -0.38, 0, 0.38, 0, 0.38, 0, 0, -11.0235, -2.8983, 4.3997)
 
 [node name="Shape345" type="CollisionShape3D" parent="Solid"]
@@ -16783,31 +16789,31 @@ mesh = SubResource("s937")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.93, -2.24, 6.7)
 mesh = SubResource("s937")
 
-[node name="wooden_crate_016" parent="Archive" instance=ExtResource("r35")]
+[node name="wooden_crate_016" parent="Archive" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -9.9358, -4.2394, 7.4)
 
-[node name="Television_015" parent="Archive" instance=ExtResource("r46")]
+[node name="Television_015" parent="Archive" instance=ExtResource("r52")]
 transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -9.9116, -4.245, 6.7)
 
-[node name="cardboard_box_016" parent="Archive" instance=ExtResource("r32")]
+[node name="cardboard_box_016" parent="Archive" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, 0.85, 0, 0.85, 0, -0.85, 0, 0, -9.9579, -4.2393, 6.0009)
 
-[node name="vintage_suitcase6" parent="Archive" instance=ExtResource("r48")]
+[node name="vintage_suitcase6" parent="Archive" instance=ExtResource("r54")]
 transform = Transform3D(0, 0, 0.38, 0, 0.38, 0, -0.38, 0, 0, -9.9265, -3.5716, 7.4003)
 
-[node name="boombox5" parent="Archive" instance=ExtResource("r47")]
+[node name="boombox5" parent="Archive" instance=ExtResource("r53")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -9.9439, -3.5717, 6.7)
 
-[node name="ceramic_vase_016" parent="Archive" instance=ExtResource("r76")]
+[node name="ceramic_vase_016" parent="Archive" instance=ExtResource("r82")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.93, -3.5729, 6)
 
-[node name="mantel_clock_015" parent="Archive" instance=ExtResource("r49")]
+[node name="mantel_clock_015" parent="Archive" instance=ExtResource("r55")]
 transform = Transform3D(0, 0, 1.2, 0, 1.2, 0, -1.2, 0, 0, -9.93, -2.8989, 7.4)
 
-[node name="industrial_pastic_container5" parent="Archive" instance=ExtResource("r34")]
+[node name="industrial_pastic_container5" parent="Archive" instance=ExtResource("r40")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -9.9296, -2.8983, 6.7005)
 
-[node name="wooden_crate_017" parent="Archive" instance=ExtResource("r35")]
+[node name="wooden_crate_017" parent="Archive" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, 0.7, 0, 0.7, 0, -0.7, 0, 0, -9.9358, -2.8928, 6)
 
 [node name="Shape346" type="CollisionShape3D" parent="Solid"]
@@ -16850,48 +16856,48 @@ mesh = SubResource("s937")
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.02, -2.24, 6.7)
 mesh = SubResource("s937")
 
-[node name="mantel_clock_016" parent="Archive" instance=ExtResource("r49")]
+[node name="mantel_clock_016" parent="Archive" instance=ExtResource("r55")]
 transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, -11.02, -4.2456, 6)
 
-[node name="industrial_pastic_container6" parent="Archive" instance=ExtResource("r34")]
+[node name="industrial_pastic_container6" parent="Archive" instance=ExtResource("r40")]
 transform = Transform3D(0, 0, -0.7, 0, 0.7, 0, 0.7, 0, 0, -11.0204, -4.245, 6.6995)
 
-[node name="wooden_crate_018" parent="Archive" instance=ExtResource("r35")]
+[node name="wooden_crate_018" parent="Archive" instance=ExtResource("r41")]
 transform = Transform3D(0, 0, -0.7, 0, 0.7, 0, 0.7, 0, 0, -11.0142, -4.2394, 7.4)
 
-[node name="Television_016" parent="Archive" instance=ExtResource("r46")]
+[node name="Television_016" parent="Archive" instance=ExtResource("r52")]
 transform = Transform3D(0, 0, -0.8, 0, 0.8, 0, 0.8, 0, 0, -11.0384, -3.5717, 6)
 
-[node name="cardboard_box_017" parent="Archive" instance=ExtResource("r32")]
+[node name="cardboard_box_017" parent="Archive" instance=ExtResource("r38")]
 transform = Transform3D(0, 0, -0.85, 0, 0.85, 0, 0.85, 0, 0, -10.9921, -3.5659, 6.6991)
 
-[node name="vintage_suitcase7" parent="Archive" instance=ExtResource("r48")]
+[node name="vintage_suitcase7" parent="Archive" instance=ExtResource("r54")]
 transform = Transform3D(0, 0, -0.38, 0, 0.38, 0, 0.38, 0, 0, -11.0235, -3.5716, 7.3997)
 
-[node name="boombox6" parent="Archive" instance=ExtResource("r47")]
+[node name="boombox6" parent="Archive" instance=ExtResource("r53")]
 transform = Transform3D(0, 0, -0.7, 0, 0.7, 0, 0.7, 0, 0, -11.0061, -2.8983, 6)
 
-[node name="ceramic_vase_017" parent="Archive" instance=ExtResource("r76")]
+[node name="ceramic_vase_017" parent="Archive" instance=ExtResource("r82")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.02, -2.8995, 6.7)
 
-[node name="mantel_clock_017" parent="Archive" instance=ExtResource("r49")]
+[node name="mantel_clock_017" parent="Archive" instance=ExtResource("r55")]
 transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, -11.02, -2.8989, 7.4)
 
-[node name="vintage_grandfather_clock_01" parent="Archive" instance=ExtResource("r77")]
+[node name="vintage_grandfather_clock_01" parent="Archive" instance=ExtResource("r83")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -7.2, -4.3999, 9.0718)
 
 [node name="Shape347" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -7.2, -3.3047, 9.0467)
 shape = SubResource("s938")
 
-[node name="BarberShopChair_01" parent="Archive" instance=ExtResource("r78")]
+[node name="BarberShopChair_01" parent="Archive" instance=ExtResource("r84")]
 transform = Transform3D(0.7794, 0, 0.45, 0, 0.9, 0, -0.45, 0, 0.7794, -7.4878, -4.4, -0.7798)
 
 [node name="Shape348" type="CollisionShape3D" parent="Solid"]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -7.4, -3.7299, -0.6)
 shape = SubResource("s939")
 
-[node name="sofa_03" parent="Archive" instance=ExtResource("r61")]
+[node name="sofa_03" parent="Archive" instance=ExtResource("r67")]
 transform = Transform3D(0, 0, 0.6, 0, 0.6, 0, -0.6, 0, 0, -13.1617, -4.4004, 8.1)
 
 [node name="Shape349" type="CollisionShape3D" parent="Solid"]
@@ -16989,7 +16995,7 @@ double_sided = false
 outline_size = 0
 modulate = Color(0.6, 0.55, 0.45, 1)
 text = "RECOVERED GOODS   K - Z"
-font = ExtResource("r23")
+font = ExtResource("r29")
 font_size = 64
 shaded = true
 

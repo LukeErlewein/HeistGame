@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/SheetMetal001/Color.jpg" id="Color"]
+[ext_resource type="Texture2D" path="res://assets/textures/SheetMetal001/NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" path="res://assets/textures/SheetMetal001/Roughness.jpg" id="Roughness"]
+
+[resource]
+resource_name = "metal_mesh"
+albedo_texture = ExtResource("Color")
+albedo_color = Color(0.95, 0.92, 0.88, 1)
+metallic = 0.7
+roughness_texture = ExtResource("Roughness")
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+uv1_triplanar = true
+uv1_world_triplanar = true

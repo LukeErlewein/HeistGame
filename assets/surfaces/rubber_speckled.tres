@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/Rubber001/Color.jpg" id="Color"]
+[ext_resource type="Texture2D" path="res://assets/textures/Rubber001/NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" path="res://assets/textures/Rubber001/Roughness.jpg" id="Roughness"]
+
+[resource]
+resource_name = "rubber_speckled"
+albedo_texture = ExtResource("Color")
+albedo_color = Color(1, 0.96, 0.9, 1)
+roughness_texture = ExtResource("Roughness")
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+uv1_world_triplanar = true

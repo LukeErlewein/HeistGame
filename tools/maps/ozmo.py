@@ -3,6 +3,7 @@ from kit import *
 import ozmo_shell, ozmo_dress, ozmo_out, ozmo_play
 
 m = Map("Shell")
+m.skin = SKINS["ozmo"]
 ozmo_shell.build(m)
 ozmo_dress.furnish(m)
 m.s.save("levels/pawn_shop/shell.tscn")

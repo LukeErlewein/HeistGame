@@ -3,6 +3,7 @@ from level import *
 import bank_shell, bank_dress, bank_out, bank_play
 
 m = Map("Shell")
+m.skin = SKINS["bank"]
 bank_shell.build(m)
 bank_dress.furnish(m)
 m.s.save("levels/bank/shell.tscn")

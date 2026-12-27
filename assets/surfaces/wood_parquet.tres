@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/WoodFloor070/Color.jpg" id="Color"]
+[ext_resource type="Texture2D" path="res://assets/textures/WoodFloor070/NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" path="res://assets/textures/WoodFloor070/Roughness.jpg" id="Roughness"]
+
+[resource]
+resource_name = "wood_parquet"
+albedo_texture = ExtResource("Color")
+albedo_color = Color(0.75, 0.66, 0.56, 1)
+roughness_texture = ExtResource("Roughness")
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+uv1_triplanar = true
+uv1_world_triplanar = true

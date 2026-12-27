@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/PaintedPlaster018/Color.jpg" id="Color"]
+[ext_resource type="Texture2D" path="res://assets/textures/PaintedPlaster018/NormalGL.jpg" id="NormalGL"]
+
+[resource]
+resource_name = "plaster_flaking"
+albedo_texture = ExtResource("Color")
+albedo_color = Color(0.5, 0.47, 0.46, 1)
+roughness = 0.88
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true
+uv1_world_triplanar = true

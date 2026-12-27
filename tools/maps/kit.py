@@ -7,6 +7,7 @@ inside a wall, inside another thing, or in the way of a door.
 
 Directions: x is east, z is south, y is up. A thing facing S looks toward +z.
 """
+from surfaces import SKINS
 import json, math, os
 from fonts import measure
 
@@ -154,11 +155,23 @@ def overlap(a, b):
     return least
 
 
+def skinned(part):
+    """What is built in here is a floor, a wall or a ceiling of its room."""
+    def wrap(build):
+        def inside(self, room, *a, **k):
+            was, self.part_of = self.part_of, (room, part)
+            try: return build(self, room, *a, **k)
+            finally: self.part_of = was
+        return inside
+    return wrap
+
+
 class Map:
     def __init__(self, name):
         self.s = Scene(name, "levels/merge_meshes.gd")
         self.rooms, self.solids, self.clear, self.walls = {}, [], [], []
         self.solid_node = None
+        self.skin, self.part_of = {}, None
         self.dado = None  # paint for the lower part of plain walls
         self.power = 1.0  # makes every lamp brighter or darker
 
@@ -169,6 +182,10 @@ class Map:
         return self.rooms[name]
 
     def mat(self, m):
+        # Each building swaps the general materials for its own. See surfaces.py.
+        if self.skin and self.part_of:
+            room, part = self.part_of
+            m = self.skin.get("%s:%s:%s" % (room, part, m)) or self.skin.get("%s:%s" % (part, m)) or m
         return self.s.res("assets/surfaces/%s.tres" % m if "/" not in m else m, "Material")
 
     def _collide(self, p, size, turn=0.0, tilt=0.0, layer=1, roll=0.0):
@@ -219,17 +236,22 @@ class Map:
 
     # --- building ---
 
+    @skinned("floor")
     def floor(self, room, x0, z0, x1, z1, y, mat, thick=.2, solid=True):
         """A slab whose top is at y."""
         self.box(room, ((x0 + x1) / 2, y - thick / 2, (z0 + z1) / 2), (abs(x1 - x0), thick, abs(z1 - z0)), mat, solid=solid, name="Floor")
 
-    ceiling = floor
+    @skinned("ceiling")
+    def ceiling(self, room, x0, z0, x1, z1, y, mat, thick=.2, solid=True):
+        self.box(room, ((x0 + x1) / 2, y - thick / 2, (z0 + z1) / 2), (abs(x1 - x0), thick, abs(z1 - z0)), mat, solid=solid, name="Ceiling")
 
+    @skinned("floor")
     def shape(self, room, points, y, mat, thick=.2, solid=True):
         """A slab with any outline, given as x, z corners."""
         self.s.node("Slab", "CSGPolygon3D", self.room(room), {"transform": Raw(xform((0, y - thick, 0), basis(0, 90))), "use_collision": solid,
             "polygon": Raw("PackedVector2Array(%s)" % ", ".join("%s, %s" % (n(x), n(z)) for x, z in points)), "depth": float(thick), "material": self.mat(mat)})
 
+    @skinned("wall")
     def wall(self, room, a, b, y0, y1, mat, back=None, thick=.2, holes=(), skirt=None, trim="parts_dark", solid=True):
         """A wall from a to b. `mat` is on the left side as you walk from a to b,
         `back` on the right. Holes: dict(at, w, h, y=0, kind=door|window|open|gap)."""
@@ -297,6 +319,7 @@ class Map:
             elif low - y0 < .5:
                 self.clear.append(Thing("doorway in %s at %.1f, %.1f" % (room, cx, cz), cx, low + .05, cz, h["w"] - .1, 1.8, thick + 1.5, turn))
 
+    @skinned("floor")
     def stairs(self, room, x, z, y0, y1, up, width, run, mat="concrete", rail=None, thick=.16, edge="parts_dark"):
         """Steps going up toward `up` from the middle of their lowest edge."""
         ux, uz = way(up)

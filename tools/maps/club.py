@@ -2,6 +2,7 @@ from level import *
 import club_shell, club_dress, club_out
 
 m = Map("Shell")
+m.skin = SKINS["club"]
 club_shell.build(m)
 club_dress.furnish(m)
 m.s.save("levels/club/shell.tscn")

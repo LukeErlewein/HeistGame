@@ -33,3 +33,7 @@ Python 3, nothing to install. Each map has four files that say where things are,
 After running, it lists things that stick into a wall, into each other, or block a door. Keep that at 0. Text on a sign shrinks until it fits.
 
 **Don't edit these scenes in Godot:** the next run overwrites them. After moving walls or furniture, bake the navigation again: open `bank.tscn`, select `Navigation`, click Bake NavigationMesh and save.
+
+### Materials per building
+
+`tools/maps/surfaces.py` writes the materials and holds `SKINS`: which building uses which one. The shell scripts keep using general names such as `tiles`, and `kit.py` swaps in the building's own. After a change run `python tools/maps/surfaces.py` and then the map's script.

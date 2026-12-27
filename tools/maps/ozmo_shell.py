@@ -24,6 +24,7 @@ def build(m):
            [door(16.1, 1.2, 2.3, y=.9), door(6.0, 1.1, 2.24, y=4.1), gap(11.1, 1.2, .5, 7.5)], None)
     m.wall(r, (9, -1.5), (-3.95, -1.5), 0, U - .2, "plaster_rough", P, .2, [door(5.3, 1.1), window(10.2, 1.5, 1.05, 1.1)])
     m.shape(r, [(-4.2, -1.6), (9.1, -1.6), (9.1, 4.25), (5.25, 8.1), (-4.2, 8.1)], 6.6, "concrete")
+    m.shape(r, [(-3.94, -1.4), (8.84, -1.4), (8.84, 4.1), (5.1, 7.84), (-3.94, 7.84)], 6.39, "wood_ceiling", .02, solid=False)
     # --- The gallery round the shop, and the stairs up to it ---
     r = "Gallery"
     m.floor(r, -3.95, -1.4, 8.85, .1, U, "worn_plates", .16)
