@@ -136,6 +136,15 @@ def furnish(m):
     m.prop(r, "old_military_crate", 12.4, -14.2, 90); m.prop(r, "hand_truck", 7.2, -15.0, "E"); keg(m, r, 12.95, -10.0); keg(m, r, 12.5, -10.0); keg(m, r, 12.95, -10.0, .6); m.prop(r, "plastic_crate_03", 12.8, -12.2, 0); m.prop(r, "plastic_crate_03", 12.8, -12.2, 8, .32, solid=False)
     m.tube(r, 9.8, ROOF - .22, -12.6, 0, 1.6, energy=1.3, reach=7); m.text(r, "BEER IN   EMPTIES OUT", 13.34, 2.2, -12.6, "W", "stencil", .2, (.5, .45, .35))
     m.tube(r, -13.9, ROOF - .3, -12, 90, 1.2, energy=1.0, reach=6)
+    # The landing over the cold stairs: where the club keeps what it doesn't use tonight
+    r = "Landing"
+    m.tube(r, -10.4, ROOF - .22, -12.6, 90, 1.4, energy=1.2, reach=6)
+    s = m.shelf(r, -8.98, -13.6, "W", 2.0, 2.1, .45)
+    for lv in range(3):
+        for i, dx in enumerate((-.65, 0, .62)): m.prop(r, ("cardboard_box_01", "industrial_pastic_container", "plastic_crate_03")[(i + lv * 2) % 3], *s.at(dx), "W", s.levels[lv], (.75, .65, .8)[(i + lv * 2) % 3], solid=False)
+    m.prop(r, "plastic_monobloc_chair_01", -9.15, -11.3, 250); m.prop(r, "metal_stool_01", -9.2, -12.2, 0)
+    m.prop(r, "plastic_monobloc_chair_01", -9.15, -10.4, "W"); m.prop(r, "old_military_crate", -11.4, -15.2, 0); m.prop(r, "Barrel_01", -9.2, -15.3, 0)
+    m.sign(r, "MIND THE STEP\nCOLD ROOMS BELOW", -11.0, 1.8, -15.84, "S", .7, .26, "paper", "bold", .06)
     # ============================ Behind the stage ============================
     r = "BackStage"
     m.light(r, (-.6, -1.6, -4.4), RED, 1.3, 5.5); m.light(r, (7.0, -1.6, -4.4), AMBER, 1.3, 5.5)

@@ -414,6 +414,9 @@ func _set_up_light(light: Light3D) -> void:
 		# The city's glow: no shadows beyond the end of the street.
 		light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		light.directional_shadow_max_distance = 60.0
+		# Tighter than usual, or it shines in between the walls and the roof.
+		light.shadow_normal_bias = 0.8
+		light.shadow_bias = 0.05
 	elif light.distance_fade_enabled:
 		light.distance_fade_shadow = 13.0
 
