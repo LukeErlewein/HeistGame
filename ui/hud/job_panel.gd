@@ -26,7 +26,23 @@ func _draw() -> void:
 	words(_clock(heist.elapsed), Vector2(right - 16, 33), 28, BONE, READOUT, true)
 	words("TAKE", Vector2(right - 216, 69), 12, DIM)
 	words(Jobs.money(roundi(_shown_worth)), Vector2(right - 16, 64), 20, ACID, READOUT, true)
+	_dares(right)
 	_heat()
+
+
+## The side bets, crossed out once they are lost.
+func _dares(right: float) -> void:
+	var y := 102.0
+	for id: StringName in Dares.BY_JOB[heist.job]:
+		var gone: bool = id in heist.dares_lost
+		var line := Dares.text(id, heist.job)
+		var wide := MENU.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+		words(line, Vector2(right - 16, y), 13, Color(BONE, 0.4) if gone else BONE, MENU, true)
+		if gone:
+			draw_line(Vector2(right - 16 - wide, y + 10), Vector2(right - 16, y + 10), Color(BONE, 0.6), 1.5)
+		else:
+			draw_rect(Rect2(right - 28 - wide, y + 6, 7, 7), ACID)
+		y += 19
 
 
 func _heat() -> void:

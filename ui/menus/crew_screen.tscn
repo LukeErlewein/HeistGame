@@ -223,6 +223,15 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
 
+[node name="Dares" type="RichTextLabel" parent="Center/Panel/Margin/Row/Column/JobBoard"]
+custom_minimum_size = Vector2(300, 78)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
 [node name="Fund" type="Label" parent="Center/Panel/Margin/Row/Column/JobBoard"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.72, 0.36, 1)

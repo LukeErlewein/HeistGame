@@ -200,6 +200,10 @@ func _on_heist_ended() -> void:
 				time, heist.bags_out, heist.bags_needed()]
 	if heist.bill.get("fines", 0) + heist.bill.get("hush", 0) > 0:
 		%ResultDetail.text += "\nTaken off: %s for doctors and damage, %s so nobody remembers a face." % [Jobs.money(heist.bill.fines), Jobs.money(heist.bill.hush)]
+	var won_dares: Array = heist.bill.get("dares", []) if won else []
+	if not won_dares.is_empty():
+		%ResultDetail.text += "\nDares: %s. %s extra." % [", ".join(won_dares.map(func(id: StringName) -> String: return Dares.ALL[id][0])),
+				Jobs.money(won_dares.size() * Dares.pay(heist.job))]
 	%ResultTable.fill(heist)
 	pause.hide()
 	complete_screen.show()

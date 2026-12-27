@@ -8,6 +8,7 @@ var _prep: Dictionary[StringName, Button] = {}
 
 @onready var job_row: GridContainer = $Jobs
 @onready var about: Label = $About
+@onready var dares: RichTextLabel = $Dares
 @onready var fund: Label = $Fund
 @onready var prep_grid: GridContainer = $Prep
 
@@ -37,6 +38,13 @@ func _process(_delta: float) -> void:
 	about.text = "%s\nBags: %d of %d.  Pays x%s.%s" % [heist.contract().description, heist.bags_needed(),
 			heist.bags_in_level(), heist.contract().pay,
 			"" if multiplayer.is_server() else "  The host picks the job."]
+	dares.text = "DARES, %s each\n" % Jobs.money(Dares.pay(heist.job))
+	for id: StringName in Dares.BY_JOB[heist.job]:
+		dares.text += "%s  %s: %s\n" % ["[color=#a6ff4d]DONE[/color]" if Dares.is_done(id, heist.job, heist.jobs_done) else "[color=#9a9c98]OPEN[/color]",
+				Dares.ALL[id][0], Dares.text(id, heist.job)]
+	for id in _jobs:
+		_jobs[id].text = "%s\n%s  %d/3" % [Jobs.find(id).display_name, "Bank" if Jobs.find(id).site == &"Bank" else "Ozmo's",
+				Dares.done_count(id, heist.jobs_done)]
 	fund.text = "PREPARE    Crew fund: %s" % Jobs.money(left)
 	for id in _prep:
 		_prep[id].set_pressed_no_signal(id in heist.prep)

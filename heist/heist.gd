@@ -73,6 +73,8 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 @export var jobs_done := {}
 ## What the bags in the van are worth. Set just before `result` too.
 @export var take := 0
+## Dares that can't be won anymore. See Dares.
+@export var dares_lost: Array = []
 ## Taken off that: doctor's bills.
 @export var fines := 0
 ## Added to it: loose cash that needs no bag.
@@ -218,6 +220,7 @@ func _physics_process(delta: float) -> void:
 		elapsed = int(_clock)
 		bags_out = bags_in_van()
 		take = _worth_in_van()
+		_watch_dares()
 		if _everyone_escaped():
 			_get_paid()
 			_write_report()
@@ -350,19 +353,28 @@ func _write_report() -> void:
 
 ## Host only.
 func _get_paid() -> void:
-	bill = {"fines": fines, "hush": 0}
+	bill = {"fines": fines, "hush": 0, "dares": Dares.won(self, _counts).filter(func(id: StringName) -> bool: return id not in dares_lost)}
 	for id: int in known_faces:
 		if not Roles.find(roles.get(id, Roles.NONE)).forgettable:
 			fines += HUSH_MONEY
 			bill.hush += HUSH_MONEY
 	take = _worth_in_van()
-	fund += take
+	fund += take + bill.dares.size() * Dares.pay(job)
 	var done := jobs_done.duplicate()
+	for id: StringName in bill.dares:
+		Dares.mark(id, job, done)
 	done[job] = done.get(job, 0) + 1
-	if _read_everything():
+	if read_everything():
 		done["scoop_" + site.name.to_lower()] = 1
 	jobs_done = done
 	CrewFund.store(fund, jobs_done)
+
+
+## Host only. A lost dare stays lost.
+func _watch_dares() -> void:
+	for id: StringName in Dares.lost(self, _counts):
+		if id not in dares_lost:
+			dares_lost = dares_lost + [id]
 
 
 ## What the crew would be paid if it left now, before fines.
@@ -477,7 +489,7 @@ func trade_hostage(person: Node3D, player: Node3D) -> void:
 func read_clue(clue: StringName, player: Node3D) -> void:
 	if clue not in clues:
 		clues = clues + [clue]
-		if _read_everything():
+		if read_everything():
 			pocketed += Stories.SCOOP
 	_open_page.rpc_id(player.name.to_int(), clue)
 
@@ -487,7 +499,8 @@ func _open_page(clue: StringName) -> void:
 	page_opened.emit(clue)
 
 
-func _read_everything() -> bool:
+## Every clue in the building.
+func read_everything() -> bool:
 	return Stories.clues_at(site.name).all(func(id: StringName) -> bool: return id in clues)
 
 
@@ -737,6 +750,7 @@ func _reset() -> void:
 	take = 0
 	fines = 0
 	pocketed = 0
+	dares_lost = []
 	clues = []
 	known_faces = []
 	traded = 0

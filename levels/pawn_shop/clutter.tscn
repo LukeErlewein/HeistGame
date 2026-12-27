@@ -341,6 +341,7 @@ pixel_size = 0.00129
 alpha_cut = 1
 modulate = Color(0.82, 0.72, 0.5, 1)
 shaded = true
+double_sided = false
 text = "IN CASE OF YOU"
 font = ExtResource("sign_handwriting")
 font_size = 128
