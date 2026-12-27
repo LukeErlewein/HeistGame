@@ -115,8 +115,8 @@ People talk. Stand near a customer or a teller and listen: some of what they say
 | Loot | Where | Ways in |
 |---|---|---|
 | Safe | Office, ground floor | See below |
-| Guns | Gun cabinet behind the counter | Hacker 5 s, Muscle 3 s (loud), charge, anyone 20 s (noisy) |
-| Chrome hands, memory chips | On the two display cases in the shop | Safecracker or Ghost 3 s, Muscle 1 s (loud), anyone 8 s (noisy) |
+| Guns | Gun cabinet behind the counter | Hacker 2.5 s, Muscle 2 s (loud), charge, anyone 20 s (noisy) |
+| Chrome hands, memory chips | On the two display cases in the shop | Safecracker 2 s, Ghost 2.5 s, Muscle 1 s (loud), anyone 8 s (noisy) |
 | Till money | Till on the counter | Same |
 | Savings, heirlooms | Two boxes upstairs | Same |
 | Stolen parts | Workshop, west of the shop | Same |
@@ -128,22 +128,24 @@ Take the stairs down from the hall behind the workshop. A corridor of lasers com
 
 | How | Who | Time | Noise |
 |---|---|---|---|
-| Crack it | Safecracker | 14 s | Silent |
-| Hack it | Hacker | 12 s | Silent |
-| Breaching charge | Safecracker, once per heist | 2 s, then a 4 s fuse | Very loud |
-| Pry it open | Muscle | 10 s | Loud |
+| Crack it | Safecracker | 8 s | Silent |
+| Hack it | Hacker | 6 s | Silent |
+| Breaching charge | Safecracker, once per heist | 1 s, then a 4 s fuse | Very loud |
+| Pry it open | Muscle | 6 s | Loud |
 | Drill | Anyone | About a minute | Noisy. It jams, and needs a kick (E) to go on. |
 
 ### Ways into the safe
 
+Times are for the role named. Where it says anyone, some roles are a bit faster or slower.
+
 | How | Who | Time | Noise |
 |---|---|---|---|
-| Crack it | Safecracker | 6 s | Silent |
-| Breaching charge | Safecracker, once | 2 s, then a 4 s fuse | Very loud |
-| Tear it out and carry it | Muscle | 4 s | Loud |
+| Crack it | Safecracker | 3.5 s | Silent |
+| Breaching charge | Safecracker, once | 1 s, then a 4 s fuse | Very loud |
+| Tear it out and carry it | Muscle | 2.5 s | Loud |
 | The code, from a note upstairs | Anyone | 3 s | Silent |
 | The key, from the guard's belt | Anyone who has it | 3 s | Silent |
-| Force it | Anyone | 20 s | Noisy |
+| Force it | Anyone | 20 s, Muscle 12 s | Noisy |
 
 ## The bank
 
