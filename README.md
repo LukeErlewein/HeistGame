@@ -12,13 +12,13 @@ Made for Godot 4.8 (standard version).
 2. Choose **Debug > Customize Run Instances**, turn on **Enable Multiple Instances**, and set the count to 2 or more.
 3. Press **F5**. Click **Host** in one window and **Join** in the others.
 
-Everyone picks a role, then the host clicks **Start heist**.
+You start in the hideout: job table, lockers for roles, weapon wall, shooting range. The host starts the job at the van.
 
 To skip the menu, put `-- --host` in one instance's launch arguments and `-- --join=127.0.0.1` in the rest.
 
 ## Play with friends
 
-- **Same network:** the host's address is on the crew screen, and in the top-left corner while playing. Others type it in and click Join. Allow Godot through Windows Firewall if asked.
+- **Same network:** the host's address is in the top-left corner. Others type it in and click Join. Allow Godot through Windows Firewall if asked.
 - **Over the internet:** the host has to forward UDP port 7777, or everyone can use a VPN such as Tailscale. Steam can replace this later.
 
 ## Build a copy for friends

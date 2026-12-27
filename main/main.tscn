@@ -8,18 +8,26 @@
 [ext_resource type="PackedScene" path="res://ui/menus/help_screen.tscn" id="6_help"]
 [ext_resource type="PackedScene" path="res://ui/menus/settings_screen.tscn" id="8_settings"]
 [ext_resource type="Script" path="res://ui/menus/fit_center.gd" id="fit"]
+[ext_resource type="PackedScene" path="res://hideout/hideout.tscn" id="9_hideout"]
 
 [node name="Main" type="Node3D" unique_id=1849330572]
 script = ExtResource("1_0wfyh")
 
 [node name="PawnShop" type="Node3D" parent="." unique_id=1032148169 instance=ExtResource("2_sugp2")]
 
+[node name="Hideout" parent="." node_paths=PackedStringArray("heist", "crew_screen") instance=ExtResource("9_hideout")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
+heist = NodePath("../Heist")
+crew_screen = NodePath("../UI/CrewScreen")
+
 [node name="Players" type="Node3D" parent="." unique_id=793334751]
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=451366009]
 spawn_path = NodePath("../Players")
 
-[node name="Heist" parent="." node_paths=PackedStringArray("safe", "escape_zone", "players", "shutter", "alarm_lights", "patrol_routes", "police_spawns", "arrest_spots", "code_note", "safe_key", "gun_cabinet", "roof_hatch", "security_panel") instance=ExtResource("3_heist")]
+[node name="Heist" parent="." node_paths=PackedStringArray("hideout_spawns", "spawn_points", "safe", "escape_zone", "players", "shutter", "alarm_lights", "patrol_routes", "police_spawns", "arrest_spots", "code_note", "safe_key", "gun_cabinet", "roof_hatch", "security_panel") instance=ExtResource("3_heist")]
+hideout_spawns = NodePath("../Hideout/SpawnPoints")
+spawn_points = NodePath("../PawnShop/SpawnPoints")
 safe = NodePath("../PawnShop/Props/Safe")
 escape_zone = NodePath("../PawnShop/Markers/EscapeZone")
 players = NodePath("../Players")
@@ -286,7 +294,7 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-text = "Play again"
+text = "Back to the hideout"
 
 [node name="CompleteLeaveButton" type="Button" parent="UI/Complete/Center/Panel/Margin/Column"]
 unique_name_in_owner = true

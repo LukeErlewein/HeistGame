@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Job" format=3]
+
+[ext_resource type="Script" path="res://heist/job.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Smash and Grab"
+description = "Ozmo keeps his takings in the office safe. Get in, empty it, and grab what you can carry. A good first job."
+must_have = Array[String]([""])
+extra_bags = 2
+pay = 1.0
+extra_officers = 0
+faster_police = 0.0
+on_edge = false

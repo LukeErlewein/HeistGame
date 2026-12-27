@@ -1,0 +1,54 @@
+class_name Jobs
+## All contracts, in the order the job board shows them, what loot is worth,
+## and what a crew can buy before going in.
+
+const FIRST := &"safe"
+const ALL: Dictionary[StringName, Job] = {
+	&"safe": preload("res://heist/jobs/safe.tres"),
+	&"vault": preload("res://heist/jobs/vault.tres"),
+	&"everything": preload("res://heist/jobs/everything.tres"),
+}
+
+## By a bag's `contents`. "" is the safe's bag.
+const WORTH: Dictionary[String, int] = {
+	"": 15000,
+	"the guns": 9000,
+	"the chrome hands": 6000,
+	"the memory chips": 5000,
+	"the till money": 2500,
+	"the savings": 4000,
+	"the heirlooms": 6500,
+	"the stolen parts": 5500,
+	"the gold": 22000,
+	"the bearer chips": 14000,
+	"the relic": 18000,
+}
+
+## Name, what it does, and price. Used up on one job.
+const PREP: Dictionary[StringName, Array] = {
+	&"side_door": ["Bribe the night cook", "The staff door in the west lane is unlocked.", 3000],
+	&"code": ["Buy Ozmo's diary", "You know the safe code from the start.", 5000],
+	&"jammer": ["Phone jammer", "The first police take 25 seconds longer.", 4000],
+	&"cameras": ["Pay the camera man", "Cameras and lasers are off for the first 75 seconds.", 5000],
+	&"drill": ["Diamond drill bit", "The vault drill is twice as fast and never jams.", 6000],
+	&"charge": ["Second charge", "The Safecracker brings two breaching charges.", 4500],
+}
+
+
+static func find(id: StringName) -> Job:
+	return ALL.get(id, ALL[FIRST])
+
+
+static func worth(contents: String) -> int:
+	return WORTH.get(contents, 3000)
+
+
+static func price(prep: Array) -> int:
+	return prep.reduce(func(sum: int, id: StringName) -> int: return sum + PREP[id][2], 0)
+
+
+static func money(amount: int) -> String:
+	var digits := str(absi(amount))
+	for i in range(digits.length() - 3, 0, -3):
+		digits = digits.insert(i, ",")
+	return ("-$" if amount < 0 else "$") + digits

@@ -28,11 +28,17 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	visible = not heist.complete and heist.is_playing(multiplayer.get_unique_id())
+	var at_home: bool = heist.in_hideout()
+	visible = at_home or (not heist.complete and heist.is_playing(multiplayer.get_unique_id()))
 	var player := get_tree().get_first_node_in_group("local_player")
-	objective.text = heist.objective()
-	bags.text = "Bags in the van: %d/%d    %s" % [heist.bags_in_van(), heist.bags_needed(), clock(heist.elapsed)]
-	if visible and player:
+	objective.text = "Get ready, then get in the van" if at_home else heist.objective()
+	bags.text = "%s    Crew fund: %s" % [heist.contract().display_name, Jobs.money(heist.fund)] if at_home \
+			else "Bags in the van: %d/%d    %s" % [heist.bags_in_van(), heist.bags_needed(), clock(heist.elapsed)]
+	heat_name.visible = not at_home
+	heat_bar.visible = not at_home
+	if at_home:
+		tips.welcome(delta)
+	elif visible and player:
 		tips.update(delta, heist, player)
 	else:
 		tips.clear()

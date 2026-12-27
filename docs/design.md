@@ -75,4 +75,4 @@ The question to answer: is robbing the same shop with a different crew actually 
 10. [x] Bigger pawn shop: workshop, basement, lasers and a vault
 11. [ ] Playtest with four people (see `playtest.md`)
 
-Not yet: SWAT, money, unlocks, prep, other levels, Steam.
+Also in: a hideout, three jobs at Ozmo's, money and preparations. Not yet: SWAT, unlocks, other levels, Steam.

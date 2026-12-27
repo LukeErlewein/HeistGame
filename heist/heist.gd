@@ -23,8 +23,11 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 }
 
 @export var players: Node3D
-## Bags needed on top of one for each crew member. One is always from the safe.
-@export var extra_bags := 2
+## Bags needed on top of what the job asks for.
+@export var extra_bags := 0
+## One spot per player slot, in the hideout and by the van.
+@export var hideout_spawns: Node3D
+@export var spawn_points: Node3D
 @export_group("In the level")
 @export var safe: Node3D
 @export var escape_zone: Node3D
@@ -56,8 +59,18 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 			restarted.emit()
 ## Network ids. Always assign a new array, so the change is noticed and sent.
 @export var arrested: Array = []
-## False while the crew is still picking roles.
+## False while the crew is in the hideout.
 @export var started := false
+## The contract on the board. See Jobs.
+@export var job: StringName = Jobs.FIRST
+## What the crew bought for the next job. Always assign a new array.
+@export var prep: Array = []
+## The crew's money, kept on the host's computer.
+@export var fund := 0
+## Job id -> how often it was done.
+@export var jobs_done := {}
+## What the bags in the van are worth. Set just before `result` too.
+@export var take := 0
 ## Network id -> role id. Assign a new dictionary to change it.
 @export var roles := {}
 ## Network id -> the weapon and gadget ids they asked for. See loadout_of().
@@ -69,7 +82,7 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 		if value and not code_known:
 			Sound.play(&"paper")
 		code_known = value
-## The Safecracker has one breaching charge per heist.
+## The Safecracker's breaching charges are gone. One per heist, or two.
 @export var charge_used := false
 
 var complete: bool:
@@ -81,6 +94,7 @@ var _clock := 0.0
 var _spawned := 0
 ## Host only. Network id -> gadgets used.
 var _gadgets_used := {}
+var _charges_used := 0
 
 @onready var loot: Node3D = $Loot
 @onready var loot_spawner: MultiplayerSpawner = $LootSpawner
@@ -120,7 +134,12 @@ func _ready() -> void:
 	police.routes = patrol_routes
 	police.officer_arrived.connect(_watch)
 	heat.level_changed.connect(_on_heat_level_changed)
-	Network.session_started.connect(_reset)
+	Network.session_started.connect(func() -> void:
+		if multiplayer.is_server():
+			var saved := CrewFund.load_all()
+			fund = saved.money
+			jobs_done = saved.done
+		_reset())
 	Network.session_ended.connect(func(_reason: String) -> void:
 		roles = {}
 		loadouts = {}
@@ -136,7 +155,9 @@ func _physics_process(delta: float) -> void:
 		_clock += delta
 		elapsed = int(_clock)
 		bags_out = bags_in_van()
+		take = _worth_in_van()
 		if _everyone_escaped():
+			_get_paid()
 			result = Result.ESCAPED
 		elif _everyone_arrested():
 			result = Result.FAILED
@@ -156,6 +177,80 @@ func _physics_process(delta: float) -> void:
 		police.update(delta, heat.level == heat.Level.ALARM, _last_seen, gunfire)
 
 
+# --- The hideout ---
+
+func in_hideout() -> bool:
+	return Network.in_session and not started and not complete
+
+
+## Where this crew member starts, and goes back to.
+func home_of(slot: int) -> Transform3D:
+	return (spawn_points if started else hideout_spawns).get_child(slot).global_transform
+
+
+func contract() -> Job:
+	return Jobs.find(job)
+
+
+func has_prep(id: StringName) -> bool:
+	return id in prep
+
+
+## Only the host picks the job. Works on every machine; the host checks.
+func choose_job(id: StringName) -> void:
+	if multiplayer.is_server() and in_hideout() and id in Jobs.ALL:
+		job = id
+
+
+## Buy something for the next job, or change your mind. Anyone may.
+func toggle_prep(id: StringName) -> void:
+	_request_prep.rpc_id(1, id)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _request_prep(id: StringName) -> void:
+	if not multiplayer.is_server() or not in_hideout() or id not in Jobs.PREP:
+		return
+	if id in prep:
+		prep = prep.filter(func(p: StringName) -> bool: return p != id)
+	elif Jobs.price(prep) + Jobs.PREP[id][2] <= fund:
+		prep = prep + [id]
+
+
+## Host only. Pays for the prep and puts it to work.
+func _use_prep() -> void:
+	fund -= Jobs.price(prep)
+	CrewFund.store(fund, jobs_done)
+	police.extra_officers = contract().extra_officers
+	police.head_start = -contract().faster_police + (25.0 if has_prep(&"jammer") else 0.0)
+	if contract().on_edge:
+		heat.add(heat.suspicious_at)
+	if has_prep(&"code"):
+		code_known = true
+	if has_prep(&"side_door"):
+		for door in get_tree().get_nodes_in_group("staff_doors"):
+			door.open = true
+	if has_prep(&"cameras"):
+		for thing in get_tree().get_nodes_in_group("cameras") + get_tree().get_nodes_in_group("lasers"):
+			thing.switch_off(75.0)
+
+
+## Host only.
+func _get_paid() -> void:
+	fund += take
+	var done := jobs_done.duplicate()
+	done[job] = done.get(job, 0) + 1
+	jobs_done = done
+	CrewFund.store(fund, jobs_done)
+
+
+func _worth_in_van() -> int:
+	var total := 0
+	for bag in _loot_in_zone():
+		total += Jobs.worth(bag.contents)
+	return int(total * contract().pay)
+
+
 # --- Roles ---
 
 ## Ask for a role. Works on every machine; the host decides.
@@ -173,6 +268,8 @@ func start() -> void:
 			filled[player.name.to_int()] = Roles.NONE
 	roles = filled
 	started = true
+	_use_prep()
+	_send_to_spawn.rpc(false, true)
 
 
 ## Late joiners are not playing until they have picked a role.
@@ -309,13 +406,13 @@ func restart() -> void:
 	if not multiplayer.is_server():
 		return
 	_reset()
-	_send_to_spawn.rpc(false)
+	_send_to_spawn.rpc(false, false)
 
 
 ## How many bags the crew has to get out. Bigger crews need more.
 func bags_needed() -> int:
 	var crew := _crew().size() if started else players.get_child_count()
-	return clampi(crew + extra_bags, 1, bags_in_level())
+	return clampi(crew + contract().extra_bags + extra_bags, 1, bags_in_level())
 
 
 ## Everything worth taking: the safe, the gun cabinet and the cases.
@@ -342,9 +439,14 @@ func objective() -> String:
 		return "Free your arrested teammate out front"
 	if _loot_escaped():
 		return "Everyone to the green loading pad: %d/%d there" % [_players_escaped(), _crew().size()]
-	if not safe.open and not safe.taken:
+	for wanted in contract().must_have:
+		if wanted and not _has_escaped(wanted):
+			var out := loot.get_children().any(func(l: Node) -> bool: return l.contents == wanted)
+			if out or "" not in contract().must_have or _has_escaped(""):
+				return "Take %s to the van" % wanted if out else "Get %s out of the vault in the basement" % wanted
+	if "" in contract().must_have and not safe.open and not safe.taken:
 		return "Get into the safe" if not code_known else "Get into the safe (you have the code)"
-	if not _safe_loot_escaped():
+	if "" in contract().must_have and not _has_escaped(""):
 		return "Take the loot from the safe to the van"
 	var missing := bags_needed() - bags_in_van()
 	return "Get %d more %s to the van" % [missing, "bag" if missing == 1 else "bags"]
@@ -364,6 +466,10 @@ func _reset() -> void:
 	safe.taken = false
 	code_known = false
 	charge_used = false
+	_charges_used = 0
+	take = 0
+	if multiplayer.is_server():
+		prep = []
 	if multiplayer.is_server():
 		code_note.shuffle()
 	shutter.broken = false
@@ -391,10 +497,12 @@ func _reset() -> void:
 
 # Everyone moves their own player, so the host has to ask them to go back.
 @rpc("authority", "call_local", "reliable")
-func _send_to_spawn(was_caught: bool) -> void:
+func _send_to_spawn(was_caught: bool, on_the_job := true) -> void:
 	var player := players.get_node_or_null(str(multiplayer.get_unique_id()))
 	if player:
-		player.respawn()
+		# `started` may arrive a moment after this.
+		var home: Node3D = (spawn_points if on_the_job else hideout_spawns).get_child(player.slot)
+		player.place(home.global_position, home.global_rotation.y)
 		if was_caught:
 			i_was_caught.emit()
 
@@ -490,7 +598,8 @@ func _on_safe_torn_out(player: Node3D) -> void:
 
 
 func _on_charge_planted(target: Node3D, where: Vector3) -> void:
-	charge_used = true
+	_charges_used += 1
+	charge_used = _charges_used >= (2 if has_prep(&"charge") else 1)
 	_spawned += 1
 	gear_spawner.spawn({"number": _spawned, "kind": &"charge", "target": get_path_to(target), "position": where})
 
@@ -526,11 +635,11 @@ func _everyone_escaped() -> bool:
 
 ## Enough bags are in the van, and one of them is from the safe.
 func _loot_escaped() -> bool:
-	return bags_in_van() >= bags_needed() and _safe_loot_escaped()
+	return bags_in_van() >= bags_needed() and contract().must_have.all(_has_escaped)
 
 
-func _safe_loot_escaped() -> bool:
-	return _loot_in_zone().any(func(l: Node) -> bool: return l.contents.is_empty())
+func _has_escaped(contents: String) -> bool:
+	return _loot_in_zone().any(func(l: Node) -> bool: return l.contents == contents)
 
 
 func _loot_in_zone() -> Array[Node]:

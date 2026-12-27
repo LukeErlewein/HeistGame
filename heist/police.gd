@@ -16,6 +16,11 @@ const OFFICER := preload("res://npcs/police/officer.tscn")
 ## Seconds a broken officer lies there.
 @export var clear_after := 12.0
 
+## Host only, set by the Heist for each job: seconds added before the first
+## wave, and officers added to every wave.
+var head_start := 0.0
+var extra_officers := 0
+
 ## Seconds until they arrive, or -1. Sent to everyone.
 @export var arriving_in := -1
 ## The Hacker has used the one delay. Sent to everyone.
@@ -42,6 +47,8 @@ func _ready() -> void:
 func reset() -> void:
 	for officer in officers.get_children():
 		officer.queue_free()
+	head_start = 0.0
+	extra_officers = 0
 	_countdown = delay
 	arriving_in = -1
 	delay_used = false
@@ -66,7 +73,7 @@ func update(delta: float, alarm: bool, last_seen: Vector3, gunfire := false) -> 
 	var present := officers.get_children().filter(
 			func(o: Node) -> bool: return not o.is_queued_for_deletion() and o.state != o.State.BROKEN)
 	if not alarm:
-		_countdown = delay
+		_countdown = maxf(delay + (head_start if wave == 0 else 0.0), 6.0)
 		arriving_in = -1
 		for officer in present:
 			if officer.state != officer.State.STUNNED:
@@ -84,7 +91,7 @@ func update(delta: float, alarm: bool, last_seen: Vector3, gunfire := false) -> 
 		_countdown = delay
 		arriving_in = -1
 		wave += 1
-		var count := officer_count + (clampi(wave - 1, 0, most_extra) if gunfire else 0)
+		var count := officer_count + extra_officers + (clampi(wave - 1, 0, most_extra) if gunfire else 0)
 		for i in count:
 			_sent += 1
 			var point: Node3D = spawn_points.get_child(i % spawn_points.get_child_count())

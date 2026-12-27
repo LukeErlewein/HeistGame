@@ -9,7 +9,7 @@
 properties/0/path = NodePath(".:bags_out")
 properties/0/spawn = true
 properties/0/replication_mode = 2
-properties/1/path = NodePath(".:result")
+properties/1/path = NodePath(".:take")
 properties/1/spawn = true
 properties/1/replication_mode = 2
 properties/2/path = NodePath(".:arrested")
@@ -36,6 +36,21 @@ properties/8/replication_mode = 2
 properties/9/path = NodePath(".:gunfire")
 properties/9/spawn = true
 properties/9/replication_mode = 2
+properties/10/path = NodePath(".:job")
+properties/10/spawn = true
+properties/10/replication_mode = 2
+properties/11/path = NodePath(".:prep")
+properties/11/spawn = true
+properties/11/replication_mode = 2
+properties/12/path = NodePath(".:fund")
+properties/12/spawn = true
+properties/12/replication_mode = 2
+properties/13/path = NodePath(".:jobs_done")
+properties/13/spawn = true
+properties/13/replication_mode = 2
+properties/14/path = NodePath(".:result")
+properties/14/spawn = true
+properties/14/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="HeatReplication"]
 properties/0/path = NodePath(".:value")

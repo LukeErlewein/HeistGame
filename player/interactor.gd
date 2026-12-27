@@ -62,6 +62,9 @@ func _update_local(delta: float) -> void:
 	elif target and not stopped:  # The press that stops a job must not start it again.
 		for key in Interactable.KEYS:
 			if Input.is_action_just_pressed(key) and target.option_for(player, key):
+				if target.for_me_only:
+					target.used_here.emit(target.option_for(player, key).id)
+					break
 				holding = target.option_for(player, key)
 				held_for = 0.0
 				_request_start.rpc_id(1, target.get_path(), key)
@@ -104,7 +107,7 @@ func _request_start(path: NodePath, key: StringName) -> void:
 	if not multiplayer.is_server():
 		return
 	_host_target = get_node_or_null(path) as Interactable
-	_host_option = _host_target.option_for(player, key) if _host_target else null
+	_host_option = _host_target.option_for(player, key) if _host_target and not _host_target.for_me_only else null
 	_host_held_for = 0.0
 	_host_noise_time = 0.0
 

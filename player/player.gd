@@ -37,8 +37,6 @@ const LANDING_NOISE := 6.0
 
 var slot := 0
 var crouching := false
-var _spawn_position := Vector3.ZERO
-var _spawn_yaw := 0.0
 var _capsule: CapsuleShape3D
 var _last_position := Vector3.ZERO
 var _shown_speed := 0.0
@@ -75,8 +73,6 @@ func _enter_tree() -> void:
 	$Body/Rig.kind = CharacterRig.Kind.FEMALE if slot % 2 else CharacterRig.Kind.MALE
 	net_position = position
 	net_yaw = rotation.y
-	_spawn_position = position
-	_spawn_yaw = rotation.y
 	_last_position = position
 
 
@@ -125,7 +121,7 @@ func role() -> Role:
 
 ## Whether they can do anything: in the heist, on their feet, not under arrest.
 func can_act() -> bool:
-	return heist.is_playing(name.to_int()) and not is_arrested() and not is_down()
+	return (heist.is_playing(name.to_int()) or heist.in_hideout()) and not is_arrested() and not is_down()
 
 
 func is_down() -> bool:
@@ -157,12 +153,13 @@ func is_arrested() -> bool:
 
 
 func is_at_spawn() -> bool:
-	return position.distance_to(_spawn_position) < SPAWN_RADIUS
+	return position.distance_to(heist.home_of(slot).origin) < SPAWN_RADIUS
 
 
 ## Only call this on the machine that owns the player.
 func respawn() -> void:
-	place(_spawn_position, _spawn_yaw)
+	var home: Transform3D = heist.home_of(slot)
+	place(home.origin, home.basis.get_euler().y)
 
 
 ## Only call this on the machine that owns the player.
@@ -243,7 +240,7 @@ func _move(delta: float) -> void:
 	move_and_slide()
 
 	if position.y < FALL_LIMIT:
-		position = _spawn_position
+		position = heist.home_of(slot).origin
 		velocity = Vector3.ZERO
 
 

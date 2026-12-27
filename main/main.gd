@@ -8,7 +8,6 @@ const PLAYER_SCENE := preload("res://player/player.tscn")
 
 @onready var players: Node3D = $Players
 @onready var spawner: MultiplayerSpawner = $PlayerSpawner
-@onready var spawn_points: Node3D = $PawnShop/SpawnPoints
 @onready var menu: Control = $UI/Menu
 @onready var menu_camera: Camera3D = $MenuCamera
 @onready var address_field: LineEdit = %Address
@@ -67,6 +66,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif help_screen.visible:
 		if event.is_action_pressed("pause"):
 			help_screen.hide()
+	elif crew_screen.open and event.is_action_pressed("pause"):
+		crew_screen.close()
 	elif Network.in_session and not heist.complete and not crew_screen.visible and event.is_action_pressed("pause"):
 		_set_paused(not pause.visible)
 
@@ -84,7 +85,8 @@ func _on_peer_disconnected(id: int) -> void:
 
 
 func _spawn_player(id: int) -> void:
-	spawner.spawn({"id": id, "slot": _first_free_slot()})
+	var slot := _first_free_slot()
+	spawner.spawn({"id": id, "slot": slot, "home": heist.home_of(slot)})
 
 
 func _first_free_slot() -> int:
@@ -100,9 +102,8 @@ func _create_player(data: Dictionary) -> Node:
 	var player := PLAYER_SCENE.instantiate()
 	player.name = str(data.id)
 	player.slot = data.slot
-	var point: Marker3D = spawn_points.get_child(data.slot)
-	player.position = point.global_position
-	player.rotation.y = point.global_rotation.y
+	player.position = data.home.origin
+	player.rotation.y = data.home.basis.get_euler().y
 	return player
 
 
@@ -185,10 +186,10 @@ func _on_heist_ended() -> void:
 	var time: String = "%d:%02d" % [heist.elapsed / 60, heist.elapsed % 60]
 	%ResultTitle.text = "HEIST COMPLETE" if won else "HEIST FAILED"
 	if won:
-		%ResultDetail.text = "Everyone got out in %s with %d of %d bags." % [
-				time, heist.bags_out, heist.bags_in_level()]
+		%ResultDetail.text = "Everyone got out in %s with %d of %d bags.\nThe take: %s. Crew fund: %s." % [
+				time, heist.bags_out, heist.bags_in_level(), Jobs.money(heist.take), Jobs.money(heist.fund)]
 		%ResultDetail.text += "\nYou cleaned the place out!" if heist.bags_out == heist.bags_in_level() \
-				else "\nTry it again with other roles, or go for every bag."
+				else "\nBack at the hideout you can spend it on the next job."
 	else:
 		%ResultDetail.text = "The whole crew was arrested after %s, with %d of %d bags in the van.\nTip: free arrested teammates before going back for loot." % [
 				time, heist.bags_out, heist.bags_needed()]

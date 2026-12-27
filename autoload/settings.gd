@@ -195,6 +195,12 @@ func _quality() -> int:
 
 # --- Saving ---
 
+## Where the crew's money is kept: next to the settings, so test windows
+## with their own settings have their own money too.
+func save_path() -> String:
+	return _path.get_basename() + "_crew.cfg" if _path != SAVE_PATH else "user://crew.cfg"
+
+
 func _load() -> void:
 	var file := ConfigFile.new()
 	if file.load(_path) != OK:

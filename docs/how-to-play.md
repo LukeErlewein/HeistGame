@@ -4,21 +4,37 @@ You and up to three friends rob Ozmo's Pawn. Get enough bags of loot into the va
 
 ## The job
 
-1. **Pick roles.** There can be one of each, and any number of plain Crew.
-2. **Pick weapons.** Under **Arsenal**, on the same screen. See [Weapons](#weapons).
-3. **Get in.** You start in the back lot by the van. There is a back door, a front door, a locked staff door down the lane on the west side, and outside stairs up to a locked roof hatch.
-4. **Open the safe** in the office. Its loot is always needed.
+You start in the **hideout**. Walk around, try your weapons at the range, and get ready:
+
+1. **Pick a job** at the table in the middle, and buy preparations with the crew's money. See [Jobs and money](#jobs-and-money).
+2. **Pick roles** at the lockers, and **weapons** at the weapon wall. One of each role, and any number of plain Crew. See [Weapons](#weapons).
+3. **Drive off.** The host uses the van. You arrive in the back lot behind the shop. There is a back door, a front door, a locked staff door down the lane on the west side, and outside stairs up to a locked roof hatch.
+4. **Get what the job asks for:** the bag from the office safe, the gold from the vault, or both.
 5. **Fill the van.** Drop bags on the green loading pad with G.
 6. **Leave.** Once enough bags are in, everyone stands on the loading pad.
 
-| Players | Bags needed, out of 11 |
-|---|---|
-| 1 | 3 |
-| 2 | 4 |
-| 3 | 5 |
-| 4 | 6 |
+Every extra bag in the van is extra money, so decide together when to stop.
 
-Extra bags are for showing off: try to empty the place.
+## Jobs and money
+
+Only the host picks the job. Anyone can buy or cancel a preparation until you leave.
+
+| Job | Must have | Bags needed, out of 11 | Pays |
+|---|---|---|---|
+| Smash and Grab | The safe's bag | 2, plus 1 per player | x1 |
+| The Gold | The gold in the vault | 3, plus 1 per player | x1.5 |
+| Everything Must Go | Both | 6, plus 1 per player | x2, but the guards are on edge and more police come sooner |
+
+The gold, the relic and the safe's bag are worth the most, and the till the least. The money goes into the crew fund, which is saved on the host's computer. A failed job pays nothing. Finished jobs leave a trophy on the shelf.
+
+| Preparation | Price | For one job |
+|---|---|---|
+| Bribe the night cook | $3,000 | The staff door in the west lane is unlocked |
+| Phone jammer | $4,000 | The first police take 25 seconds longer |
+| Second charge | $4,500 | The Safecracker brings two breaching charges |
+| Buy Ozmo's diary | $5,000 | You know the safe code from the start |
+| Pay the camera man | $5,000 | Cameras and lasers are off for the first 75 seconds |
+| Diamond drill bit | $6,000 | The vault drill is twice as fast and never jams |
 
 ## Controls
 
@@ -142,7 +158,7 @@ Playing without sound? Turn on **Captions for sounds** in the settings.
 
 ## Settings
 
-Open **Settings** from the main menu, the crew screen, or by pressing Esc. Changes work at once and are saved on your computer.
+Open **Settings** from the main menu, the job table, or by pressing Esc. Changes work at once and are saved on your computer.
 
 | Tab | What is there |
 |---|---|
@@ -163,7 +179,7 @@ Game slow? Lower **Quality** first, then **Picture detail**.
 
 ## Joining a game
 
-- **Same network:** the host clicks Host and reads out the address on the crew screen. Friends type it and click Join.
+- **Same network:** the host clicks Host and reads out the address in the top-left corner. Friends type it and click Join.
 - **Over the internet:** everyone uses a VPN such as Tailscale, or the host forwards UDP port 7777.
 
 | Problem | Try this |

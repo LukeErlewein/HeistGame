@@ -31,10 +31,17 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - `heist/heist.gd` (`Heist` in `main.tscn`) runs the objective, the win and the restart. `_reset()` also runs when a session ends: put new shared state back there.
 - To make something usable, add an `Interactable` child to a physics body and connect `interacted`, which fires on the host only. `player/interactor.gd` does the aiming, requests and host checks.
 - For several ways to use one thing, fill the Interactable's `options` with `UseOption` resources: key (`interact` E or `gear` F), hold time, allowed roles, noise. The first allowed option per key wins. `interacted` passes the option id.
-- `Heist.started` is false on the crew screen. Check `player.can_act()` before letting a player do anything.
+- `Heist.started` is false in the hideout, where players can walk around and shoot too (`Heist.in_hideout()`). Check `player.can_act()` before letting a player do anything.
 - `loot_bag.gd` also runs the torn-out safe (`is_safe`).
 - `safe.gd` and `loot_bag.gd` are the pattern for synced shared state.
 - Physics layers: 1 World, 2 Players, 3 Loot, 4 Guards, 5 Glass (solid, but guards see through it). Players walk through each other, so nobody blocks a doorway.
+
+## Hideout, jobs and money
+
+- `hideout/hideout.tscn` sits 150 m from the shop in `main.tscn`. `Heist.home_of(slot)` says where a player belongs: hideout, or by the van. Only the place in use is drawn.
+- Things there use an Interactable with `for_me_only`, which emits `used_here` on the user's own machine and opens the crew screen on a tab.
+- Jobs are `heist/jobs/*.tres`, listed in `jobs.gd` with what each bag is worth (by its `contents`) and the preparations. New loot needs a line in `WORTH`. Preparations take effect in `Heist._use_prep()`, or where something asks `heist.has_prep()`.
+- The crew fund is saved by `heist/crew_fund.gd` on the host only. A test must pass `--settings=user://test_x.cfg`, or it changes the player's real money.
 
 ## Roles
 

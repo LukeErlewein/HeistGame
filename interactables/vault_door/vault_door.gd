@@ -79,7 +79,7 @@ func blast() -> void:
 
 
 func _work(delta: float) -> void:
-	_drilled += delta
+	_drilled += delta * (2.0 if heist.has_prep(&"drill") else 1.0)
 	percent = int(_drilled / drill_time * 100.0)
 	_noise_in -= delta
 	if _noise_in <= 0.0:
@@ -125,7 +125,7 @@ func _on_interacted(_player: Node3D, option: StringName) -> void:
 		&"drill":
 			_drilled = 0.0
 			_jam_at.clear()
-			for i in jams:
+			for i in (0 if heist.has_prep(&"drill") else jams):
 				_jam_at.append(drill_time * (i + randf_range(0.35, 0.85)) / jams)
 			drill = Drill.RUNNING
 		&"unjam":

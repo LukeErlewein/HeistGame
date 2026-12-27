@@ -34,6 +34,20 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 			"A teammate was arrested. They are out front: use {interact} on them to free them. If everyone is arrested, the heist fails.")
 	_offer("cased", heist.bags_in_van() > 0,
 			"That bag is safe. When enough bags are in the van, everyone has to stand on the green loading pad to leave.")
+	_show_next(delta)
+
+
+## In the hideout.
+func welcome(delta: float) -> void:
+	if not Settings.get_value("hints"):
+		clear()
+		return
+	_offer("hideout", true,
+			"This is your hideout. Pick a job at the table, a role at the lockers and weapons at the wall. The host starts the job at the van. {fire} shoots at the range.")
+	_show_next(delta)
+
+
+func _show_next(delta: float) -> void:
 	_time_left -= delta
 	if _time_left <= 0.0:
 		visible = not _queue.is_empty()

@@ -5,12 +5,16 @@ extends Node3D
 
 ## Host only. The player has finished using this. `option` is a UseOption id.
 signal interacted(player: Node3D, option: StringName)
+## Only with `for_me_only`: on the machine of whoever used it.
+signal used_here(option: StringName)
 
 const KEYS: Array[StringName] = [&"interact", &"gear"]
 
 ## For things with one simple use. Ignored if `options` has anything in it.
 @export var prompt := "Use"
 @export var hold_time := 0.0
+## Opens something on the user's own screen, so the host has no say in it.
+@export var for_me_only := false
 ## For each key, the first option the player is allowed to use wins.
 @export var options: Array[UseOption] = []
 

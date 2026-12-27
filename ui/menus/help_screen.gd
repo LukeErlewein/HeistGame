@@ -3,11 +3,19 @@ extends Control
 ## from the role files, so it can't go out of date.
 
 const PAGES := {
+	"The hideout": """[b]Everyone starts here, and comes back after each job.[/b]
+
+[b]Table:[/b] the host picks the job. Anyone can buy preparations with the crew's money. They last one job.
+[b]Lockers:[/b] pick your role.
+[b]Weapon wall:[/b] pick weapons and a gadget. Try them at the shooting range.
+[b]Van:[/b] the host starts the job here.
+
+[b]Money:[/b] every bag in the van when you leave pays. The gold, the relic and the safe's bag are worth the most. Harder jobs pay more. A failed job pays nothing. The money is saved on the host's computer.""",
 	"The job": """[b]Rob Ozmo's Pawn and get everyone out.[/b]
 
 1. Get in. The van and the back door are in the back lot. There is also a front door, a locked staff door down the west lane, and outside stairs to a locked roof hatch.
-2. Open the safe in the office. Its loot is always needed.
-3. Fill the van with more loot. Look for the [b]gun cabinet[/b], the [b]display cases[/b] and the [b]till[/b] downstairs, and two [b]boxes[/b] upstairs, a case in the [b]workshop[/b], and the [b]vault[/b] in the basement. Bigger crews need more bags.
+2. Get what the job asks for: the bag from the office [b]safe[/b], the [b]gold[/b] in the vault, or both.
+3. Fill the van with more loot. Every extra bag pays. Look for the [b]gun cabinet[/b], the [b]display cases[/b] and the [b]till[/b] downstairs, and two [b]boxes[/b] upstairs, a case in the [b]workshop[/b], and the [b]vault[/b] in the basement. Bigger crews need more bags.
 4. Drop each bag on the [b]green loading pad[/b] by the van.
 5. When enough bags are in, everyone stands on the green loading pad to leave.
 
@@ -28,7 +36,7 @@ const PAGES := {
 [b]{help}[/b]: this screen. The game keeps running behind it.
 
 Change any of these keys under [b]Settings[/b], in the main menu or after pressing Esc. That is also where sound, graphics and accessibility are.""",
-	"Weapons": """[b]Before the heist,[/b] pick a main weapon, a sidearm and a gadget under [b]Arsenal[/b] on the crew screen. Some belong to one role only.
+	"Weapons": """[b]Before the heist,[/b] pick a main weapon, a sidearm and a gadget at the [b]weapon wall[/b] in the hideout. Some belong to one role only.
 
 [b]Quiet or loud.[/b] Darts, bolts, the crowbar and the Ghost's Hush make little noise. Any other gun sets off the alarm, and from then on guards and police shoot back. Each police wave is bigger than the last.
 
@@ -53,7 +61,7 @@ You can't shoot while you carry a bag. Shots also open display cases and break c
 
 Up to four people can play, and people can join while a heist is running. There can be one of each role, and any number of plain Crew.
 
-Only the host can start the heist or play again. If the host leaves, the game ends for everyone.""",
+Only the host can pick the job, start it, or go back to the hideout. If the host leaves, the game ends for everyone.""",
 }
 
 @onready var tabs: TabContainer = %Tabs

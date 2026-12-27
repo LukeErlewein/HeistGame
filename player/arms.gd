@@ -37,7 +37,7 @@ var _shown: StringName
 var _held: Node3D
 var _held_id: StringName
 var _host_ready_at := 0
-var _was_playing := false
+var _supplies := []
 
 @onready var player: CharacterBody3D = owner
 @onready var camera: Camera3D = get_parent()
@@ -123,10 +123,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_local(delta: float) -> void:
-	var playing: bool = player.heist.is_playing(player.name.to_int())
-	if playing and not _was_playing:
+	var playing: bool = player.can_act() or player.heist.is_playing(player.name.to_int())
+	# Full pockets on every new heist, and in the hideout after every new pick.
+	var supplies := [playing, player.heist.started, loadout() if player.heist.in_hideout() else []]
+	if supplies != _supplies:
+		_supplies = supplies
 		restock()
-	_was_playing = playing
 	_next_shot -= delta
 	_drawn_for += delta
 	var loot: Node3D = player.carried_loot()
@@ -276,7 +278,8 @@ func _request_fire(hands: Hands, from: Vector3, directions: PackedVector3Array) 
 		best = maxi(best, struck[thing])
 	if best > 0:
 		_confirm_hit.rpc_id(player.name.to_int(), best > 1)
-	player.heist.on_shot(player, held)
+	if player.heist.started:
+		player.heist.on_shot(player, held)
 	for id in multiplayer.get_peers():
 		if id != player.name.to_int():
 			_show_others.rpc_id(id, hands, from, directions)
