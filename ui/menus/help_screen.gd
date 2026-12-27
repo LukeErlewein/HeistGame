@@ -3,13 +3,13 @@ extends Control
 ## from the role files, so it can't go out of date.
 
 const PAGES := {
-	"The job": """[b]Rob the pawn shop and get everyone out.[/b]
+	"The job": """[b]Rob Ozmo's Moon Pawn and get everyone out.[/b]
 
-1. Get in. The van and the back door are in the alley. There is also a front door, and a fire escape to a locked roof hatch.
+1. Get in. The ship and the back door are in the back lot. There is also a front door, and an outside ramp to a locked roof hatch.
 2. Open the safe in the office. Its loot is always needed.
-3. Fill the van with more loot. Look for the [b]gun cabinet[/b], the [b]display cases[/b] and the [b]cash register[/b] downstairs, and two [b]boxes[/b] upstairs. Bigger crews need more bags.
-4. Drop each bag in the [b]green zone[/b] by the van.
-5. When enough bags are in, everyone stands in the green zone to leave.
+3. Fill the ship with more loot. Look for the [b]ray gun cabinet[/b], the [b]display cases[/b] and the [b]till[/b] downstairs, and two [b]boxes[/b] upstairs. Bigger crews need more bags.
+4. Drop each bag on the [b]mint landing pad[/b] by the ship.
+5. When enough bags are in, everyone stands on the mint landing pad to leave.
 
 [b]Ways into the safe:[/b] crack it, blow it open, tear it out, force it, find the code upstairs, or take the key from the guard's belt. Some of these need a certain role.""",
 	"Controls": """[b]WASD[/b] and [b]mouse[/b]: move and look
@@ -28,7 +28,7 @@ const PAGES := {
 [b]Suspicious:[/b] the guard walks faster and spots you faster. It cools down if you lie low.
 [b]Alarm:[/b] the back shutter drops and police come to the front. Raise the shutter at the security panel by the back door.
 
-[b]Caught by the guard:[/b] you drop your loot and go back to the van.
+[b]Caught by the guard:[/b] you drop your loot and go back to the ship.
 [b]Arrested by police:[/b] you wait out front until a teammate holds E on you. If everyone is arrested, the heist fails.""",
 	"Roles": "",
 	"Playing together": """[b]Host:[/b] click Host. Your address is in the top left corner.

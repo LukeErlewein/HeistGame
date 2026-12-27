@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://art/print.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="Print"]
+render_priority = -128
+shader = ExtResource("1")
+shader_parameter/inks = PackedColorArray(0.1843, 0.4196, 0.3686, 1, 0.5608, 0.7529, 0.6275, 1, 0.9098, 0.851, 0.3569, 1, 0.8157, 0.5412, 0.1137, 1, 0.9412, 0.5412, 0.4706, 1, 0.8706, 0.2275, 0.1333, 1, 0.8745, 0.902, 0.8235, 1, 0.4784, 0.2471, 0.4078, 1)
+
+[sub_resource type="QuadMesh" id="Quad"]
+material = SubResource("Print")
+size = Vector2(2, 2)
+
+[node name="Print" type="MeshInstance3D"]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("Quad")

@@ -169,7 +169,7 @@ func _on_heist_ended() -> void:
 		%ResultDetail.text += "\nYou cleaned the place out!" if heist.bags_out == heist.bags_in_level() \
 				else "\nTry it again with other roles, or go for every bag."
 	else:
-		%ResultDetail.text = "The whole crew was arrested after %s, with %d of %d bags in the van.\nTip: free arrested teammates before going back for loot." % [
+		%ResultDetail.text = "The whole crew was arrested after %s, with %d of %d bags in the ship.\nTip: free arrested teammates before going back for loot." % [
 				time, heist.bags_out, heist.bags_needed()]
 	pause.hide()
 	complete_screen.show()

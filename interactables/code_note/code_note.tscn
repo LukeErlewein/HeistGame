@@ -2,21 +2,31 @@
 
 [ext_resource type="Script" path="res://interactables/code_note/code_note.gd" id="1"]
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
+[ext_resource type="Material" path="res://assets/materials/chalk.tres" id="art_chalk"]
+[ext_resource type="Material" path="res://assets/materials/vermilion.tres" id="art_vermilion"]
 
 [sub_resource type="BoxShape3D" id="Shape"]
 size = Vector3(0.4, 0.12, 0.4)
-
-[sub_resource type="StandardMaterial3D" id="Paper"]
-albedo_color = Color(0.95, 0.93, 0.8, 1)
-
-[sub_resource type="BoxMesh" id="Mesh"]
-material = SubResource("Paper")
-size = Vector3(0.3, 0.02, 0.22)
 
 [sub_resource type="SceneReplicationConfig" id="Replication"]
 properties/0/path = NodePath(".:spot")
 properties/0/spawn = true
 properties/0/replication_mode = 2
+
+[sub_resource type="BoxMesh" id="Art0"]
+material = ExtResource("art_chalk")
+size = Vector3(0.3, 0.02, 0.22)
+
+
+[sub_resource type="BoxMesh" id="Art1"]
+material = ExtResource("art_vermilion")
+size = Vector3(0.2, 0.004, 0.02)
+
+
+[sub_resource type="BoxMesh" id="Art2"]
+material = ExtResource("art_vermilion")
+size = Vector3(0.15, 0.004, 0.02)
+
 
 [node name="CodeNote" type="StaticBody3D"]
 collision_layer = 4
@@ -27,7 +37,7 @@ script = ExtResource("1")
 shape = SubResource("Shape")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
-mesh = SubResource("Mesh")
+mesh = SubResource("Art0")
 
 [node name="Label" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
@@ -44,3 +54,15 @@ hold_time = 1.0
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("Replication")
+
+[node name="Writing" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.012, -0.06)
+mesh = SubResource("Art1")
+
+[node name="Writing2" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.012, -0.005)
+mesh = SubResource("Art2")
+
+[node name="Writing3" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.012, 0.05)
+mesh = SubResource("Art1")

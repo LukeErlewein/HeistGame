@@ -9,6 +9,7 @@ Your crew choice should change how a heist plays out.
 - Each role super-specializes in one thing. Other roles can dabble in it, but worse.
 - Weapons are exclusive to each role.
 - Every mission can be finished in several ways, depending on the crew.
+- Set on a far-off moon, printed in cheap ink. See `art-style.md`.
 - Heat rises on a sliding scale, ending in a SWAT-style response.
 - Money buys new weapons, new gear, and prep for the next heist.
 - At least 7 levels in the final game, starting small and getting more grandiose.
@@ -72,4 +73,4 @@ The question to answer: is robbing the same shop with a different crew actually 
 8. [x] Enough loot and guidance for a session of about five minutes (see `how-to-play.md`)
 9. [ ] Playtest with four people (see `playtest.md`)
 
-Not yet: SWAT, money, unlocks, prep, other levels, final art, Steam.
+Not yet: SWAT, money, unlocks, prep, other levels, Steam.

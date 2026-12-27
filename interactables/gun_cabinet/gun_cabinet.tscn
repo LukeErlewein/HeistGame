@@ -3,6 +3,12 @@
 [ext_resource type="Script" path="res://interactables/gun_cabinet/gun_cabinet.gd" id="1"]
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
 [ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
+[ext_resource type="Material" path="res://assets/materials/plum.tres" id="art_plum"]
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="art_black"]
+[ext_resource type="Material" path="res://assets/materials/sulfur.tres" id="art_sulfur"]
+[ext_resource type="Material" path="res://assets/materials/vermilion.tres" id="art_vermilion"]
+[ext_resource type="Script" path="res://art/lathe_mesh.gd" id="art_lathe_mesh"]
+[ext_resource type="FontFile" path="res://assets/fonts/ozmo_poster.ttf" id="art_ozmo_poster"]
 
 [sub_resource type="Resource" id="Option0"]
 script = ExtResource("opt")
@@ -40,30 +46,50 @@ roles = Array[StringName]([&"safecracker"])
 [sub_resource type="BoxShape3D" id="Shape"]
 size = Vector3(1.8, 1.94, 0.48)
 
-[sub_resource type="StandardMaterial3D" id="Metal"]
-albedo_color = Color(0.42352942, 0.47843137, 0.5372549, 1)
-roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="Dark"]
-albedo_color = Color(0.08, 0.08, 0.1, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BodyMesh"]
-material = SubResource("Metal")
-size = Vector3(1.8, 1.94, 0.42)
-
-[sub_resource type="BoxMesh" id="InsideMesh"]
-material = SubResource("Dark")
-size = Vector3(1.6, 1.74, 0.02)
-
-[sub_resource type="BoxMesh" id="DoorMesh"]
-material = SubResource("Metal")
-size = Vector3(1.8, 1.94, 0.05)
-
 [sub_resource type="SceneReplicationConfig" id="Replication"]
 properties/0/path = NodePath(".:open")
 properties/0/spawn = true
 properties/0/replication_mode = 2
+
+[sub_resource type="BoxMesh" id="Art0"]
+material = ExtResource("art_plum")
+size = Vector3(1.8, 1.94, 0.42)
+
+
+[sub_resource type="BoxMesh" id="Art1"]
+material = ExtResource("art_black")
+size = Vector3(1.6, 1.74, 0.02)
+
+
+[sub_resource type="BoxMesh" id="Art2"]
+material = ExtResource("art_plum")
+size = Vector3(1.8, 1.94, 0.05)
+
+
+[sub_resource type="BoxMesh" id="Art3"]
+material = ExtResource("art_sulfur")
+size = Vector3(0.76, 1.7, 0.03)
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_vermilion")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.05, -0.2, 0.09, -0.15, 0.09, -0.02, 0.05, 0.02, 0.08, 0.06, 0.04, 0.09, 0.065, 0.13, 0.02, 0.17, 0.02, 0.24)
+sides = 10
+stretch = Vector2(1, 0.3)
+
+
+[sub_resource type="BoxMesh" id="Art5"]
+material = ExtResource("art_black")
+size = Vector3(0.08, 0.2, 0.03)
+
+
+[sub_resource type="PrimitiveMesh" id="Art6"]
+material = ExtResource("art_vermilion")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.12, 0, 0.12, 0.05, 0.06, 0.07)
+sides = 6
+
 
 [node name="GunCabinet" type="StaticBody3D"]
 script = ExtResource("1")
@@ -73,15 +99,15 @@ shape = SubResource("Shape")
 
 [node name="Body" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03)
-mesh = SubResource("BodyMesh")
+mesh = SubResource("Art0")
 
 [node name="Inside" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.18)
-mesh = SubResource("InsideMesh")
+mesh = SubResource("Art1")
 
 [node name="Door" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.215)
-mesh = SubResource("DoorMesh")
+mesh = SubResource("Art2")
 
 [node name="BagSpawn" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0.8)
@@ -92,3 +118,48 @@ options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("Replication")
+
+[node name="Panel" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 0.025)
+mesh = SubResource("Art3")
+
+[node name="Panel2" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 0.025)
+mesh = SubResource("Art3")
+
+[node name="Sign" type="Node3D" parent="Door"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.25, 0.05)
+
+[node name="Barrel" type="MeshInstance3D" parent="Door/Sign"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.05, 0.05, 0)
+mesh = SubResource("Art4")
+
+[node name="Grip" type="MeshInstance3D" parent="Door/Sign"]
+transform = Transform3D(0.9511, 0.309, 0, -0.309, 0.9511, 0, 0, 0, 1, -0.17, -0.09, 0)
+mesh = SubResource("Art5")
+
+[node name="Sign2" type="Node3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.25, 0.05)
+
+[node name="Barrel" type="MeshInstance3D" parent="Door/Sign2"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.05, 0.05, 0)
+mesh = SubResource("Art4")
+
+[node name="Grip" type="MeshInstance3D" parent="Door/Sign2"]
+transform = Transform3D(0.9511, 0.309, 0, -0.309, 0.9511, 0, 0, 0, 1, -0.17, -0.09, 0)
+mesh = SubResource("Art5")
+
+[node name="Lock" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.15, 0.03)
+mesh = SubResource("Art6")
+
+[node name="Warning" type="Label3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, 0.045)
+pixel_size = 0.0018
+alpha_cut = 1
+modulate = Color(0.004, 0.008, 0.007, 1)
+text = "NOT TOYS"
+font = ExtResource("art_ozmo_poster")
+font_size = 128
+outline_size = 0
+line_spacing = -20.0

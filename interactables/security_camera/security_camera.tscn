@@ -3,6 +3,10 @@
 [ext_resource type="Script" path="res://interactables/security_camera/security_camera.gd" id="1"]
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
 [ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
+[ext_resource type="Material" path="res://assets/materials/mustard.tres" id="art_mustard"]
+[ext_resource type="Script" path="res://art/lathe_mesh.gd" id="art_lathe_mesh"]
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="art_black"]
+[ext_resource type="Material" path="res://assets/materials/vermilion_lamp.tres" id="art_vermilion_lamp"]
 
 [sub_resource type="Resource" id="Option0"]
 script = ExtResource("opt")
@@ -15,18 +19,6 @@ noise = 8.0
 
 [sub_resource type="BoxShape3D" id="Shape"]
 size = Vector3(0.3, 0.3, 0.4)
-
-[sub_resource type="StandardMaterial3D" id="Dark"]
-albedo_color = Color(0.12, 0.13, 0.16, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="Mesh"]
-material = SubResource("Dark")
-size = Vector3(0.18, 0.18, 0.36)
-
-[sub_resource type="BoxMesh" id="MountMesh"]
-material = SubResource("Dark")
-size = Vector3(0.1, 0.24, 0.1)
 
 [sub_resource type="SceneReplicationConfig" id="Replication"]
 properties/0/path = NodePath(".:net_yaw")
@@ -42,6 +34,27 @@ properties/3/path = NodePath(".:broken")
 properties/3/spawn = true
 properties/3/replication_mode = 2
 
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_mustard")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.06, -0.2, 0.13, -0.14, 0.15, 0, 0.1, 0.12, 0.11, 0.2)
+sides = 12
+
+
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_black")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.03, -0.2, 0.03, 0.1, 0.12, 0.17, 0.13, 0.2)
+sides = 8
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_vermilion_lamp")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.1, -0.02, 0.085, 0.02, 0.04, 0.04)
+sides = 12
+
+
 [node name="SecurityCamera" type="StaticBody3D" groups=["cameras"]]
 script = ExtResource("1")
 
@@ -50,17 +63,19 @@ shape = SubResource("Shape")
 
 [node name="Mount" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-mesh = SubResource("MountMesh")
+mesh = SubResource("Art1")
 
 [node name="Head" type="Node3D" parent="."]
 
 [node name="Mesh" type="MeshInstance3D" parent="Head"]
-mesh = SubResource("Mesh")
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("Art0")
 
 [node name="Beam" type="SpotLight3D" parent="Head"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
-light_color = Color(1, 0.15, 0.1, 1)
-light_energy = 4.0
+light_color = Color(1, 0.02, 0.01, 1)
+light_energy = 12.0
+spot_attenuation = 0.6
 spot_range = 9.0
 spot_angle = 25.0
 
@@ -71,3 +86,8 @@ options = Array[ExtResource("opt")]([SubResource("Option0")])
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_interval = 0.05
 replication_config = SubResource("Replication")
+
+
+[node name="Lens" type="MeshInstance3D" parent="Head/Beam"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.01)
+mesh = SubResource("Art2")

@@ -3,7 +3,7 @@ extends StaticBody3D
 ## player or lying on the floor. The host decides which.
 
 @export var guard: Node3D
-@export var belt_offset := Vector3(0.3, 0.9, 0.12)
+@export var belt_offset := Vector3(0.34, 0.9, 0.12)
 
 # Sent to everyone by the MultiplayerSynchronizer.
 @export_group("Network")

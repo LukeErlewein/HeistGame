@@ -21,7 +21,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	light.material_override.emission = Color.RED if shutter.closed else Color.GREEN
+	light.material_override.emission = Color(1, 0.02, 0.01) if shutter.closed else Color(0.27, 0.53, 0.35)
 
 
 func _can_use(_player: Node3D, option: StringName) -> bool:

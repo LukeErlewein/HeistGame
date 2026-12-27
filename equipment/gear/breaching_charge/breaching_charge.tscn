@@ -1,13 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://equipment/gear/breaching_charge/breaching_charge.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="Red"]
-albedo_color = Color(0.75, 0.15, 0.12, 1)
-
-[sub_resource type="BoxMesh" id="BodyMesh"]
-material = SubResource("Red")
-size = Vector3(0.24, 0.16, 0.1)
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="art_black"]
+[ext_resource type="Material" path="res://assets/materials/vermilion.tres" id="art_vermilion"]
+[ext_resource type="Script" path="res://art/lathe_mesh.gd" id="art_lathe_mesh"]
 
 [sub_resource type="StandardMaterial3D" id="Fire"]
 transparency = 1
@@ -25,11 +21,23 @@ properties/1/path = NodePath(".:exploded")
 properties/1/spawn = true
 properties/1/replication_mode = 2
 
+[sub_resource type="BoxMesh" id="Art0"]
+material = ExtResource("art_black")
+size = Vector3(0.24, 0.1, 0.08)
+
+
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_vermilion")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.034, 0, 0.034, 0.2, 0.01, 0.22)
+sides = 8
+
+
 [node name="BreachingCharge" type="Node3D" groups=["charges"]]
 script = ExtResource("1")
 
 [node name="Body" type="MeshInstance3D" parent="."]
-mesh = SubResource("BodyMesh")
+mesh = SubResource("Art0")
 
 [node name="Flash" type="MeshInstance3D" parent="."]
 visible = false
@@ -51,3 +59,15 @@ outline_size = 16
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_interval = 0.1
 replication_config = SubResource("Replication")
+
+[node name="Stick" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, -0.11, 0.03)
+mesh = SubResource("Art1")
+
+[node name="Stick2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0.03)
+mesh = SubResource("Art1")
+
+[node name="Stick3" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, -0.11, 0.03)
+mesh = SubResource("Art1")

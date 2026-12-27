@@ -3,6 +3,13 @@
 [ext_resource type="Script" path="res://interactables/security_panel/security_panel.gd" id="1"]
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
 [ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
+[ext_resource type="Material" path="res://assets/materials/mustard.tres" id="art_mustard"]
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="art_black"]
+[ext_resource type="Script" path="res://art/lathe_mesh.gd" id="art_lathe_mesh"]
+[ext_resource type="Material" path="res://assets/materials/mint_lamp.tres" id="art_mint_lamp"]
+[ext_resource type="Material" path="res://assets/materials/vermilion.tres" id="art_vermilion"]
+[ext_resource type="Material" path="res://assets/materials/chalk.tres" id="art_chalk"]
+[ext_resource type="Material" path="res://assets/materials/pine.tres" id="art_pine"]
 
 [sub_resource type="Resource" id="Option0"]
 script = ExtResource("opt")
@@ -38,16 +45,64 @@ roles = Array[StringName]([&"hacker"])
 [sub_resource type="BoxShape3D" id="Shape"]
 size = Vector3(0.18, 0.8, 0.8)
 
-[sub_resource type="StandardMaterial3D" id="Tech"]
-albedo_color = Color(0.30980393, 0.7019608, 0.64705884, 1)
-roughness = 0.9
+[sub_resource type="BoxMesh" id="Art0"]
+material = ExtResource("art_mustard")
+size = Vector3(0.16, 0.8, 0.8)
 
-[sub_resource type="BoxMesh" id="Mesh"]
-material = SubResource("Tech")
-size = Vector3(0.18, 0.8, 0.8)
 
-[sub_resource type="BoxMesh" id="LightMesh"]
-size = Vector3(0.04, 0.1, 0.1)
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_black")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.06, -0.03, 0.06, 0.02, 0.03, 0.05)
+sides = 10
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_black")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.22, 0, 0.22, 0.05, 0.18, 0.06)
+sides = 20
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_mint_lamp")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.17, 0, 0.1, 0.03)
+sides = 20
+
+
+[sub_resource type="BoxMesh" id="Art4"]
+material = ExtResource("art_black")
+size = Vector3(0.006, 0.012, 0.3)
+
+
+[sub_resource type="PrimitiveMesh" id="Art5"]
+material = ExtResource("art_vermilion")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.02, 0, 0.015, 0.12, 0.04, 0.14, 0.02, 0.18)
+sides = 8
+
+
+[sub_resource type="PrimitiveMesh" id="Art6"]
+material = ExtResource("art_chalk")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.02, 0, 0.015, 0.12, 0.04, 0.14, 0.02, 0.18)
+sides = 8
+
+
+[sub_resource type="PrimitiveMesh" id="Art7"]
+material = ExtResource("art_chalk")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.05, 0, 0.04, 0.05)
+sides = 8
+
+
+[sub_resource type="PrimitiveMesh" id="Art8"]
+material = ExtResource("art_pine")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.05, 0, 0.05, 0.35)
+sides = 8
+
 
 [node name="SecurityPanel" type="StaticBody3D"]
 script = ExtResource("1")
@@ -56,12 +111,60 @@ script = ExtResource("1")
 shape = SubResource("Shape")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
-mesh = SubResource("Mesh")
+mesh = SubResource("Art0")
 
 [node name="Light" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.25, 0.25)
-mesh = SubResource("LightMesh")
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.1, 0.27, 0.27)
+mesh = SubResource("Art1")
 
 [node name="Interactable" type="Node3D" parent="."]
 script = ExtResource("2")
 options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option1"), SubResource("Option2"), SubResource("Option3")])
+
+[node name="Scope" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.07, 0.12, -0.1)
+mesh = SubResource("Art2")
+
+[node name="ScopeGlass" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.12, 0.12, -0.1)
+mesh = SubResource("Art3")
+
+[node name="ScopeLine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.153, 0.12, -0.1)
+mesh = SubResource("Art4")
+
+[node name="ScopeLine2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.866, 0, 0.866, 0.5, 0.153, 0.12, -0.1)
+mesh = SubResource("Art4")
+
+[node name="ScopeLine3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.5, -0.866, 0, 0.866, -0.5, 0.153, 0.12, -0.1)
+mesh = SubResource("Art4")
+
+[node name="Lever" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0.866, 0, -0.866, 0.5, 0, 0, 0, 1, 0.08, -0.27, -0.22)
+mesh = SubResource("Art5")
+
+[node name="Lever2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2079, 0.9781, 0, -0.9781, 0.2079, 0, 0, 0, 1, 0.08, -0.27, -0.02)
+mesh = SubResource("Art6")
+
+[node name="Lever3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1045, 0.9945, 0, -0.9945, -0.1045, 0, 0, 0, 1, 0.08, -0.27, 0.18)
+mesh = SubResource("Art5")
+
+[node name="Knob" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.08, 0.06, 0.27)
+mesh = SubResource("Art7")
+
+[node name="Knob2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.08, -0.07, 0.27)
+mesh = SubResource("Art7")
+
+[node name="Pipe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0.2)
+mesh = SubResource("Art8")
+
+[node name="Pipe2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.2)
+mesh = SubResource("Art8")

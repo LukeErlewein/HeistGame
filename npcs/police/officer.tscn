@@ -1,10 +1,22 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://npcs/guards/guard.tscn" id="1"]
+[ext_resource type="Material" path="res://assets/materials/chalk.tres" id="art_chalk"]
+[ext_resource type="Material" path="res://assets/materials/vermilion_lamp.tres" id="art_vermilion_lamp"]
+[ext_resource type="Script" path="res://art/lathe_mesh.gd" id="art_lathe_mesh"]
+[ext_resource type="Material" path="res://assets/materials/vermilion.tres" id="art_vermilion"]
 
-[sub_resource type="StandardMaterial3D" id="Uniform"]
-albedo_color = Color(0.75, 0.78, 0.85, 1)
-roughness = 0.9
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_vermilion_lamp")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.05, 0, 0.07, 0.04, 0.05, 0.15, 0.02, 0.17)
+sides = 8
+
+
+[sub_resource type="BoxMesh" id="Art1"]
+material = ExtResource("art_vermilion")
+size = Vector3(0.15, 0.15, 0.03)
+
 
 [node name="Officer" instance=ExtResource("1")]
 arrests = true
@@ -14,4 +26,19 @@ chase_speed = 5.2
 pause_time = 1.5
 
 [node name="Body" parent="."]
-material_override = SubResource("Uniform")
+material_override = ExtResource("art_chalk")
+
+[node name="HeadShell" parent="Body"]
+material_override = ExtResource("art_chalk")
+
+[node name="Siren" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.86, 0.02)
+mesh = SubResource("Art0")
+
+[node name="Siren2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.86, 0.02)
+mesh = SubResource("Art0")
+
+[node name="Badge" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.7071, -0.7071, 0, 0.7071, 0.7071, 0, 0, 0, 1, 0, 0.12, -0.34)
+mesh = SubResource("Art1")

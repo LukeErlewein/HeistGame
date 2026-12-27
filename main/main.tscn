@@ -6,11 +6,14 @@
 [ext_resource type="PackedScene" path="res://ui/hud/heist_hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" path="res://ui/menus/crew_screen.tscn" id="5_crew"]
 [ext_resource type="PackedScene" path="res://ui/menus/help_screen.tscn" id="6_help"]
+[ext_resource type="PackedScene" path="res://art/print.tscn" id="7_print"]
 
 [node name="Main" type="Node3D" unique_id=1849330572]
 script = ExtResource("1_0wfyh")
 
 [node name="PawnShop" type="Node3D" parent="." unique_id=1032148169 instance=ExtResource("2_sugp2")]
+
+[node name="Print" parent="." instance=ExtResource("7_print")]
 
 [node name="Players" type="Node3D" parent="." unique_id=793334751]
 
@@ -33,7 +36,7 @@ roof_hatch = NodePath("../PawnShop/RoofHatch")
 security_panel = NodePath("../PawnShop/Props/SecurityPanel")
 
 [node name="MenuCamera" type="Camera3D" parent="." unique_id=1979746276]
-transform = Transform3D(0.83957016, 0.13023452, -0.5274096, 0, 0.9708392, 0.23973165, 0.5432513, -0.20127155, 0.8150876, -11, 7, 17)
+transform = Transform3D(0.83957016, 0.13023452, -0.5274096, 0, 0.9708392, 0.23973165, 0.5432513, -0.20127155, 0.8150876, -8, 6.5, 17.5)
 fov = 60.0
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1637250862]
@@ -53,8 +56,7 @@ offset_left = 20.0
 offset_top = 16.0
 offset_right = 20.0
 offset_bottom = 16.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
+theme_type_variation = &"HudLabel"
 
 [node name="Crosshair" type="ColorRect" parent="UI/HUD" unique_id=128906482]
 layout_mode = 0
@@ -62,11 +64,21 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -2.0
-offset_top = -2.0
-offset_right = 2.0
-offset_bottom = 2.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
 mouse_filter = 2
+color = Color(0.08, 0.13, 0.12, 1)
+
+[node name="Dot" type="ColorRect" parent="UI/HUD/Crosshair"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 6.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.94, 0.95, 0.86, 1)
 
 [node name="HeistHUD" parent="UI/HUD" node_paths=PackedStringArray("heist") instance=ExtResource("4_hud")]
 layout_mode = 1
@@ -84,6 +96,7 @@ anchor_bottom = 1.0
 
 [node name="Center" type="CenterContainer" parent="UI/Menu" unique_id=25543143]
 layout_mode = 0
+anchor_left = 0.55
 anchor_right = 1.0
 anchor_bottom = 1.0
 
@@ -104,14 +117,15 @@ theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="UI/Menu/Center/Panel/Margin/Column" unique_id=2001463354]
 layout_mode = 2
-theme_override_font_sizes/font_size = 34
-text = "HEIST GAME"
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 40
+text = "OZMO'S LAST NIGHT"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="UI/Menu/Center/Panel/Margin/Column"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
-text = "Rob a pawn shop with up to 4 people"
+text = "A moon pawn shop. A bad idea. Up to 4 crew."
 horizontal_alignment = 1
 
 [node name="HostButton" type="Button" parent="UI/Menu/Center/Panel/Margin/Column" unique_id=1878376902]
@@ -231,7 +245,8 @@ theme_override_constants/separation = 12
 [node name="ResultTitle" type="Label" parent="UI/Complete/Center/Panel/Margin/Column"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 34
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 40
 text = "HEIST COMPLETE"
 horizontal_alignment = 1
 

@@ -232,7 +232,7 @@ func _physics_process(delta: float) -> void:
 	$Body.rotation.x = PI / 2.0 if is_down else 0.0
 	$Body.position.y = 0.3 if is_down else 0.9
 	$Cap.visible = not is_down
-	mark.modulate = Color.RED if state == State.CHASE else Color.YELLOW
+	mark.modulate = Color("f0563c") if state == State.CHASE else Color("e8d95b")
 
 
 # --- Senses ---

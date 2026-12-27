@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## result to everyone else. Other people's players just glide to what arrives.
 
 const COLORS: Array[Color] = [
-	Color("e8b04b"), Color("4ba3e8"), Color("e8604b"), Color("6fce7a"),
+	Color("e8d95b"), Color("de3a22"), Color("8fc0a0"), Color("7a3f68"),
 ]
 const STAND_HEIGHT := 1.8
 const CROUCH_HEIGHT := 1.1
@@ -69,7 +69,10 @@ func _ready() -> void:
 
 	var material := StandardMaterial3D.new()
 	material.albedo_color = COLORS[slot % COLORS.size()]
+	material.roughness = 1.0
+	material.metallic_specular = 0.0
 	$Body/Torso.material_override = material
+	$Head/Visor/Helmet.material_override = material
 
 	# Teammates use this to free an arrested player.
 	interactable.condition = func(rescuer: Node3D, _option: StringName) -> bool:
@@ -159,6 +162,7 @@ func _physics_process(delta: float) -> void:
 		_follow_network(delta)
 	_update_height(delta)
 	$NameTag.text = "Player %d\n%s" % [slot + 1, role().display_name]
+	_show_role_gear()
 	if multiplayer.is_server():
 		_make_noise(delta)
 
@@ -243,6 +247,14 @@ func _update_height(delta: float) -> void:
 		collider.position.y = height / 2.0
 	head.position.y = move_toward(head.position.y, height - EYE_OFFSET, 5.0 * delta)
 	body.scale.y = height / STAND_HEIGHT
+
+
+## Each role wears something of its own on its helmet.
+func _show_role_gear() -> void:
+	var id := String(role_id())
+	for gear in $Head/Visor/RoleGear.get_children():
+		gear.visible = gear.name == id
+	$Body/MusclePads.visible = id == "muscle"
 
 
 func _has_room_to_stand() -> bool:

@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://interactables/safe/safe.gd" id="1"]
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="2"]
 [ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
+[ext_resource type="Material" path="res://assets/materials/pine.tres" id="art_pine"]
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="art_black"]
+[ext_resource type="Material" path="res://assets/materials/mustard.tres" id="art_mustard"]
+[ext_resource type="Script" path="res://art/lathe_mesh.gd" id="art_lathe_mesh"]
+[ext_resource type="Material" path="res://assets/materials/chalk.tres" id="art_chalk"]
 
 [sub_resource type="Resource" id="OptionKey"]
 script = ExtResource("opt")
@@ -54,30 +59,6 @@ noise = 10.0
 [sub_resource type="BoxShape3D" id="Shape"]
 size = Vector3(1, 1.24, 0.9)
 
-[sub_resource type="StandardMaterial3D" id="Gold"]
-albedo_color = Color(0.84705883, 0.69803923, 0.23529412, 1)
-roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="Dark"]
-albedo_color = Color(0.08, 0.08, 0.1, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BodyMesh"]
-material = SubResource("Gold")
-size = Vector3(1, 1.24, 0.82)
-
-[sub_resource type="BoxMesh" id="InsideMesh"]
-material = SubResource("Dark")
-size = Vector3(0.84, 1.08, 0.02)
-
-[sub_resource type="BoxMesh" id="DoorMesh"]
-material = SubResource("Gold")
-size = Vector3(1, 1.24, 0.08)
-
-[sub_resource type="BoxMesh" id="HandleMesh"]
-material = SubResource("Dark")
-size = Vector3(0.22, 0.06, 0.06)
-
 [sub_resource type="SceneReplicationConfig" id="Replication"]
 properties/0/path = NodePath(".:open")
 properties/0/spawn = true
@@ -85,6 +66,68 @@ properties/0/replication_mode = 2
 properties/1/path = NodePath(".:taken")
 properties/1/spawn = true
 properties/1/replication_mode = 2
+
+[sub_resource type="BoxMesh" id="Art0"]
+material = ExtResource("art_pine")
+size = Vector3(1, 1.24, 0.82)
+
+
+[sub_resource type="BoxMesh" id="Art1"]
+material = ExtResource("art_black")
+size = Vector3(0.84, 1.08, 0.02)
+
+
+[sub_resource type="BoxMesh" id="Art2"]
+material = ExtResource("art_pine")
+size = Vector3(1, 1.24, 0.08)
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_mustard")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.05, 0, 0.05, 0.08, 0.08, 0.1, 0.04, 0.13)
+sides = 10
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_mustard")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.44, 0, 0.44, 0.03, 0.38, 0.06)
+sides = 24
+
+
+[sub_resource type="PrimitiveMesh" id="Art5"]
+material = ExtResource("art_chalk")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.24, 0, 0.22, 0.07, 0.1, 0.08, 0.08, 0.13)
+sides = 12
+
+
+[sub_resource type="BoxMesh" id="Art6"]
+material = ExtResource("art_black")
+size = Vector3(0.62, 0.05, 0.04)
+
+
+[sub_resource type="PrimitiveMesh" id="Art7"]
+material = ExtResource("art_mustard")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.045, 0, 0.03, 0.03)
+sides = 6
+
+
+[sub_resource type="PrimitiveMesh" id="Art8"]
+material = ExtResource("art_mustard")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.05, 0, 0.09, 0.03, 0.05, 0.08)
+sides = 8
+
+
+[sub_resource type="PrimitiveMesh" id="Art9"]
+material = ExtResource("art_mustard")
+script = ExtResource("art_lathe_mesh")
+profile = PackedVector2Array(0.045, 0, 0.045, 0.2)
+sides = 8
+
 
 [node name="Safe" type="StaticBody3D"]
 script = ExtResource("1")
@@ -94,22 +137,22 @@ shape = SubResource("Shape")
 
 [node name="Body" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04)
-mesh = SubResource("BodyMesh")
+mesh = SubResource("Art0")
 
 [node name="Inside" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.365)
-mesh = SubResource("InsideMesh")
+mesh = SubResource("Art1")
 
 [node name="Hinge" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.42)
 
 [node name="Door" type="MeshInstance3D" parent="Hinge"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
-mesh = SubResource("DoorMesh")
+mesh = SubResource("Art2")
 
 [node name="Handle" type="MeshInstance3D" parent="Hinge"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0.06)
-mesh = SubResource("HandleMesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+mesh = SubResource("Art3")
 
 [node name="Interactable" type="Node3D" parent="."]
 script = ExtResource("2")
@@ -120,3 +163,55 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.2, 1)
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("Replication")
+
+[node name="Plate" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.5, 0, 0.03)
+mesh = SubResource("Art4")
+
+[node name="Dial" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.5, 0, 0.08)
+mesh = SubResource("Art5")
+
+[node name="Spoke" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(0.9659, -0.2588, 0, 0.2588, 0.9659, 0, 0, 0, 1, 0.5, 0, 0.18)
+mesh = SubResource("Art6")
+
+[node name="Spoke2" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(0.2588, -0.9659, 0, 0.9659, 0.2588, 0, 0, 0, 1, 0.5, 0, 0.18)
+mesh = SubResource("Art6")
+
+[node name="Spoke3" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(-0.7071, -0.7071, 0, 0.7071, -0.7071, 0, 0, 0, 1, 0.5, 0, 0.18)
+mesh = SubResource("Art6")
+
+[node name="Bolt" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.08, -0.53, 0.03)
+mesh = SubResource("Art7")
+
+[node name="Bolt2" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.08, 0.53, 0.03)
+mesh = SubResource("Art7")
+
+[node name="Bolt3" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.92, -0.53, 0.03)
+mesh = SubResource("Art7")
+
+[node name="Bolt4" type="MeshInstance3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.92, 0.53, 0.03)
+mesh = SubResource("Art7")
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, -0.68, 0.2)
+mesh = SubResource("Art8")
+
+[node name="Foot2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, -0.68, 0.2)
+mesh = SubResource("Art8")
+
+[node name="HingePin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.45, 0.42)
+mesh = SubResource("Art9")
+
+[node name="HingePin2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.25, 0.42)
+mesh = SubResource("Art9")

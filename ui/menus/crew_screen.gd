@@ -4,10 +4,10 @@ extends Control
 
 signal help_requested
 
-const BRIEFING := """Rob the pawn shop tonight. Get %d of its %d bags of loot to the van, then get everyone out.
+const BRIEFING := """Rob Ozmo's Moon Pawn tonight. Get %d of its %d bags of loot to the ship, then get everyone out.
 
 - One bag must come from the safe in the office.
-- The rest: the gun cabinet, two display cases and the cash register downstairs, and two boxes upstairs.
+- The rest: the ray gun cabinet, two display cases and the till downstairs, and two boxes upstairs.
 - A guard walks the ground floor, and cameras watch the shop and the back hall.
 - The safe code is written down somewhere upstairs. The guard carries the key.
 

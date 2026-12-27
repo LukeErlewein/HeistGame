@@ -16,7 +16,7 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 	_offer("role_" + player.role_id(), true,
 			"%s: %s" % [player.role().display_name, player.role().tips])
 	_offer("carrying", player.is_carrying(),
-			"Loot slows you down. Take it to the green zone by the van in the back alley, then press G to drop it there.")
+			"Loot slows you down. Take it to the mint landing pad by the ship in the back lot, then press G to drop it there.")
 	_offer("noticed", _is_noticed(),
 			"Someone is noticing you. Get out of their sight before the bar fills. Crouching helps against guards.")
 	_offer("suspicious", heist.heat.level == heist.heat.Level.SUSPICIOUS,
@@ -26,7 +26,7 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 	_offer("arrested", heist.arrested.any(func(id: int) -> bool: return id != multiplayer.get_unique_id()),
 			"A teammate was arrested. They are out front: hold E on them to free them. If everyone is arrested, the heist fails.")
 	_offer("cased", heist.bags_in_van() > 0,
-			"That bag is safe. When enough bags are in the van, everyone has to stand in the green zone to leave.")
+			"That bag is safe. When enough bags are in the ship, everyone has to stand on the mint landing pad to leave.")
 	_time_left -= delta
 	if _time_left <= 0.0:
 		visible = not _queue.is_empty()

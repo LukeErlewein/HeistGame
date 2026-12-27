@@ -10,11 +10,11 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - One prototype step at a time (list in `docs/design.md`). Agree on a short plan before building a step.
 - Each step must work in multiplayer, including for someone who joins late.
 - Keep a scene and its script together in its feature folder.
-- Gray-box shapes only. Ask before adding plugins or assets.
+- Follow `docs/art-style.md`: eight inks, lathe-turned shapes, our own fonts. No generic neon sci-fi. Ask before adding plugins or outside assets.
 - Run the game and check for errors before saying something works. Say what couldn't be tested.
 - Say when to close or reload Godot before changing files it has open. The editor can overwrite outside changes to open scenes and `project.godot`.
 - Commit after each working step.
-- Don't build yet: SWAT, money, unlocks, prep, other levels, final art, Steam.
+- Don't build yet: SWAT, money, unlocks, prep, other levels, Steam.
 
 ## Multiplayer
 
@@ -76,6 +76,8 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 
 - `levels/pawn_shop/pawn_shop.tscn` is built from CSG boxes. Under `Building`, nodes named `Hole...` cut the doorways.
 - `Markers` holds labels too, some with the same names as props.
+- `dressing.tscn` is only for looks. Its few `Solid` bodies are outside the guard's routes. The ship is dressing around the `VanBody` and `VanHood` colliders.
+- Code relies on these model nodes: player `Body/Torso`, `Body/MusclePads`, `Head/Visor/Helmet`, `Head/Visor/RoleGear`; guard `Body` and `Cap`.
 
 ## Running it
 
