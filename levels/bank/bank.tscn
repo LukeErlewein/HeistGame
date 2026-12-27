@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://levels/bank/surroundings.tscn" id="around"]
 [ext_resource type="Script" path="res://levels/site.gd" id="root_script"]
 [ext_resource type="PackedScene" path="res://levels/bank/bank_rooms.tscn" id="art_bank_bank_rooms"]
+[ext_resource type="PackedScene" path="res://levels/bank/repossessed.tscn" id="repossessed"]
 [ext_resource type="PackedScene" path="res://levels/bank/details.tscn" id="art_bank_details"]
 [ext_resource type="PackedScene" path="res://heist/escape_zone.tscn" id="art_heist_escape_zone"]
 [ext_resource type="PackedScene" path="res://interactables/safe/safe.tscn" id="art_safe_safe"]
@@ -46,6 +47,8 @@ arrest_spots = NodePath("ArrestSpots")
 
 [node name="Rooms" parent="." instance=ExtResource("art_bank_bank_rooms")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Repossessed" parent="." instance=ExtResource("repossessed")]
 
 [node name="Details" parent="." instance=ExtResource("art_bank_details")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

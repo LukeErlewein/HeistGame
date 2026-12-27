@@ -58,9 +58,11 @@ func _choose_music(playing: bool) -> void:
 	if heist.complete:
 		Sound.music({"base": 0.5})
 	elif not playing:
-		Sound.music({"base": 0.8, "tune": 0.8})
+		Sound.music({"lounge": 0.9, "tune": 0.55})
+	elif heist.heat.level == heist.heat.Level.ALARM and heist.police.present() > 0:
+		Sound.music({"alarm": 1.0, "assault": 1.0})
 	elif heist.heat.level == heist.heat.Level.ALARM:
-		Sound.music({"base": 0.5, "tense": 0.6, "alarm": 1.0})
+		Sound.music({"base": 0.5, "tense": 0.6, "alarm": 0.75})
 	elif heist.heat.level == heist.heat.Level.SUSPICIOUS:
 		Sound.music({"base": 0.9, "tense": 0.9})
 	else:

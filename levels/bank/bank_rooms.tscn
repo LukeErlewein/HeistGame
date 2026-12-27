@@ -3933,7 +3933,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.7, 1.13)
 mesh = SubResource("Art276")
 
 [node name="Rates" type="Label3D" parent="Lobby"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.2, 1.18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.62, 1.18)
 pixel_size = 0.00262
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)

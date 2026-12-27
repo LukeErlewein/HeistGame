@@ -10,7 +10,7 @@ signal captioned(words: String, where: Vector3)
 
 const FOLDER := "res://assets/audio/sfx/%s.wav"
 const MUSIC := "res://assets/audio/music/%s.wav"
-const LAYERS: Array[String] = ["base", "tune", "tense", "alarm"]
+const LAYERS: Array[String] = ["base", "tune", "tense", "alarm", "assault", "lounge"]
 
 ## db: how loud. far: how many meters it carries. bus: which volume slider.
 ## files: picks one at random. caption: what the captions say.
@@ -132,8 +132,8 @@ var _last_caption := {}
 var _hushed_until := 0
 var _music: AudioStreamPlayer
 var _mix := AudioStreamSynchronized.new()
-var _levels: Array[float] = [0.0, 0.0, 0.0, 0.0]
-var _wanted: Array[float] = [0.0, 0.0, 0.0, 0.0]
+var _levels: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+var _wanted: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
 
 func _ready() -> void:

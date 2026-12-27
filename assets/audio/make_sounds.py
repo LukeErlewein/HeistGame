@@ -812,6 +812,58 @@ def music_alarm():
     return track
 
 
+def music_assault():
+    """Goes on top of the alarm while the police are inside: an acid bass that
+    opens and closes, rolling hats, a big snare and a lead like a siren."""
+    track, rng = _song(), random.Random(53)
+    line = (12, 12, 24, 12, 15, 12, 24, 27, 12, 12, 24, 19, 12, 22, 24, 18)
+    for bar, root in enumerate(ROOTS):
+        for i, step in enumerate(line):
+            pitch = note(root + step)
+            open_ = 500 + 2600 * (0.5 - 0.5 * math.cos(TAU * (bar * 16 + i) / 64))
+            sound = smooth(smooth(tone(pitch, pitch, 0.16, 11, "saw"), open_), open_ * 1.4)
+            _hit(track, sound, bar, i / 4, 0.8 if i % 4 == 0 else 0.6)
+            _hit(track, noise(0.035, 90, 10000, 6000, rng=rng), bar, i / 4, 0.5 if i % 4 == 2 else 0.22)
+        for beat in (0, 0.75, 1.5, 2, 2.75, 3.5):
+            _hit(track, tone(170, 40, 0.26, 12), bar, beat, 1.0)
+        for beat in (1, 3):
+            _hit(track, noise(0.3, 11, 7000, 700, rng=rng), bar, beat, 1.2)
+            _hit(track, tone(240, 150, 0.16, 18, "tri"), bar, beat, 0.8)
+        lead = ((0, 36, 1.4), (1.5, 39, 0.4), (2, 38, 1.8)) if bar % 2 == 0 else ((0, 43, 0.9), (1, 42, 0.9), (2, 39, 1.8))
+        for beat, step, length in lead:
+            pitch = note(root * 0 + step)
+            for detune in (0.994, 1.006):
+                _hit(track, smooth(tone(pitch * detune * 0.97, pitch * detune, length * BEAT, 1.6, "saw", 0.02), 2600), bar, beat, 0.16)
+    # The last bar rolls into the first.
+    for i in range(16):
+        _hit(track, noise(0.09, 30, 6000, 900, rng=rng), 7, i / 4, 0.25 + 0.06 * i)
+    return track
+
+
+def music_lounge():
+    """The hideout: a lazy, swung beat under soft chords, with a dusty needle."""
+    track, rng = _song(), random.Random(54)
+    chords = ((0, 3, 7, 10), (0, 3, 7, 14), (0, 4, 7, 11), (0, 4, 7, 14), (0, 3, 7, 10), (0, 3, 9, 10), (0, 4, 10, 13), (0, 4, 10, 15))
+    for bar, root in enumerate(ROOTS):
+        for beat, gain in ((0, 1.0), (2.67, 0.55)):
+            for i, step in enumerate(chords[bar]):
+                pitch = note(24 + root + step)
+                key = add(tone(pitch, pitch, 1.9, 1.9, "tri", 0.01), tone(pitch * 2.003, pitch * 2.003, 0.8, 5), gain=0.35)
+                _hit(track, smooth(key, 1300), bar, beat + i * 0.03, 0.2 * gain)
+        for beat, step in ((0, 0), (1.67, 0), (2, 7), (3.67, 10)):
+            _hit(track, smooth(tone(note(root + step), note(root + step), 0.5, 5, "tri", 0.01), 420), bar, beat, 1.0)
+        for beat in (0, 1.67, 2.33):
+            _hit(track, tone(105, 45, 0.24, 13), bar, beat, 1.0)
+        for beat in (1, 3):
+            _hit(track, noise(0.13, 26, 3600, 900, rng=rng), bar, beat, 0.75)
+        for beat in range(4):
+            _hit(track, noise(0.04, 70, 7500, 4500, rng=rng), bar, beat, 0.22)
+            _hit(track, noise(0.04, 80, 7500, 4500, rng=rng), bar, beat + 0.67, 0.13)
+    for _ in range(70):
+        add(track, noise(0.006, 400, 6000, 1500, rng=rng), rng.uniform(0, BEAT * 32 - 0.1), rng.uniform(0.05, 0.2), True)
+    return track
+
+
 # --- Saving ---
 
 # --- Handling weapons, and people ---
@@ -1010,7 +1062,7 @@ EFFECTS = (
     power_up, power_ready, decoy_loop,
     mark, guard_talk_1, guard_talk_2, person_talk_1, person_talk_2, moth_talk_1, moth_talk_2,
 )
-MUSIC = (music_base, music_tune, music_tense, music_alarm)
+MUSIC = (music_base, music_tune, music_tense, music_alarm, music_assault, music_lounge)
 
 
 def make(name):

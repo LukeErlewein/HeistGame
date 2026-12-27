@@ -46,6 +46,7 @@
 [ext_resource type="FontFile" path="res://assets/fonts/handwriting.ttf" id="sign_handwriting"]
 [ext_resource type="FontVariation" path="res://assets/fonts/stencil.tres" id="sign_stencil"]
 [ext_resource type="FontFile" path="res://assets/fonts/typewriter.ttf" id="sign_typewriter"]
+[ext_resource type="FontFile" path="res://assets/fonts/handwriting.ttf" id="sgn_fonts_handwriting"]
 
 [sub_resource type="StandardMaterial3D" id="Art0"]
 albedo_color = Color(0.8, 0.76, 0.64, 1)
@@ -1446,6 +1447,7 @@ material = ExtResource("art_surfaces_steel")
 script = ExtResource("art_characters_bevel_box")
 size = Vector3(0.82, 0.012, 0.02)
 bevel = 0.003
+
 
 
 [node name="Details" type="Node3D"]
@@ -6359,3 +6361,32 @@ effect = 2
 prompt = "Log in as Kevin"
 look = "Terminal"
 seconds = 90.0
+
+[node name="BoardText" type="Label3D" parent="LobbyBits/Block5"]
+transform = Transform3D(1, 0, 0, 0, 0.9744, 0.225, 0, -0.225, 0.9744, 0, 1.12, 0.17)
+pixel_size = 0.00203
+alpha_cut = 1
+modulate = Color(0.9, 0.88, 0.8, 1)
+text = "TODAY"
+font = ExtResource("sgn_fonts_handwriting")
+font_size = 96
+outline_size = 0
+double_sided = false
+shaded = true
+line_spacing = -8.0
+
+[node name="BoardText2" type="Label3D" parent="LobbyBits/Block5"]
+transform = Transform3D(1, 0, 0, 0, 0.9744, 0.225, 0, -0.225, 0.9744, 0, 0.78, 0.25)
+pixel_size = 0.00095
+alpha_cut = 1
+modulate = Color(0.9, 0.88, 0.8, 1)
+text = "Breathing fee    $4
+Queue fee    $6
+Fee fee    $9
+Free pen    sold out"
+font = ExtResource("sgn_fonts_handwriting")
+font_size = 96
+outline_size = 0
+double_sided = false
+shaded = true
+line_spacing = -8.0
