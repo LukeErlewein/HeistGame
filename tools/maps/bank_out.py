@@ -6,8 +6,8 @@ from pieces import bench
 
 def outside(m):
     r = "Ground"
-    street(m, r, -40, 40, 15.6, 31.6, 2.8)
-    m.floor(r, -40, 12, 40, 15.6, 0, "concrete", .3); m.floor(r, -15, 10, -4, 12, 0, "concrete", .3); m.floor(r, 4, 10, 15.2, 12, 0, "concrete", .3)
+    street(m, r, -48, 48, 15.6, 31.6, 2.8)
+    m.floor(r, -48, 12, 48, 15.6, 0, "concrete", .3); m.floor(r, -15, 10, -4, 12, 0, "concrete", .3); m.floor(r, 4, 10, 15.2, 12, 0, "concrete", .3)
     m.floor(r, -20.2, -25, -15, 12, 0, "wet_road", .3); m.floor(r, 15, -25, 20.2, 12, 0, "wet_road", .3)
     m.floor(r, -15, -25, 9.2, -10.9, 0, "wet_road", .3); m.floor(r, 14.4, -25, 15, -10.9, 0, "wet_road", .3); m.floor(r, 9.2, -25, 14.4, -15.6, 0, "wet_road", .3)
     a = math.degrees(math.atan2(1, 4.6)); L = math.hypot(4.6, 1)
@@ -50,6 +50,7 @@ def outside(m):
     car(m, r, "sedan_dark", -5.6, 19.5, "E"); car(m, r, "sedan", 13.5, 19.5, "E"); car(m, r, "van", -27, 19.6, "E"); car(m, r, "sedan_rust", 9.5, 27.8, "W"); car(m, r, "sedan_dark", -22, 27.8, "W")
     for x in (-13, 3.4, 21): drip(m, r, x, 18.75)
     roadblock(m, r, -39, 18.4, 28.8, "NO ENTRY"); roadblock(m, r, 39, 18.4, 28.8, "NO ENTRY")
+    crowd(m, 39, 16.4, 30.8)
     for x in (-39.6, 39.6): limit(m, x, 11, x, 32)
     limit(m, -40, 31.9, 40, 31.9); limit(m, -40, 11.9, -20.3, 11.9); limit(m, 20.3, 11.9, 40, 11.9)
     bridge(m, r, (-20, 11.6), (-20, 31.8), 8.4, 2.4, "CIVIC LINK   LEVEL 2")

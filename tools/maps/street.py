@@ -169,3 +169,19 @@ def drip(m, r, x, z, w=.9):
     """A grate in the road with light under it."""
     m.box(r, (x, .004, z), (w, .01, .5), "parts_dark", shadow=False)
     for i in range(7): m.box(r, (x - w / 2 + w * (i + .5) / 7, .012, z), (.03, .012, .46), "parts_steel", shadow=False)
+
+
+def walker(m, x, z, face, length, kind=0, coat=(.2, .2, .22), umbrella=None, y=0.0, stands=False, speed=1.05):
+    """Someone who walks `length` meters toward `face` and back, where no player can come."""
+    m.s.node("Walker", "Node3D", m.room("People"), {"transform": Raw(xform((x, y, z), basis(yaw(face) - 90))), "script": m.s.res("levels/shared/passerby.gd", "Script"), "kind": kind, "coat": Raw(color(coat)),
+        "length": float(length), "speed": float(speed), "stands": stands, **({"umbrella": m.s.res("levels/shared/umbrella_%s.tscn" % umbrella, "PackedScene")} if umbrella else {})})
+
+
+def crowd(m, x, z0, z1):
+    """People at both ends of the street, behind the roadblocks."""
+    for s in (-1, 1):
+        walker(m, s * (x + 1.6), z0 + 1, "S", z1 - z0 - 2, 0, (.3, .28, .22), "red" if s < 0 else "amber")
+        walker(m, s * (x + 2.6), z1 - 1, "N", z1 - z0 - 3, 1, (.36, .1, .07), "acid", speed=.9)
+        walker(m, s * (x + 3.4), z0 + 3, "S", z1 - z0 - 5, 2, speed=1.3)
+        walker(m, s * (x + 1.2), z0 + 2.2, "W" if s > 0 else "E", 0, 1, (.16, .3, .12), stands=True)
+        walker(m, s * (x + 2.1), z0 + 2.4, "E" if s > 0 else "W", 0, 0, (.12, .13, .16), stands=True)

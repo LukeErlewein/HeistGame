@@ -4,7 +4,7 @@ from street import *
 
 def outside(m):
     r = "Ground"
-    street(m, r, -40, 40, 8.1, 24, 3.0)
+    street(m, r, -48, 48, 8.1, 24, 3.0)
     m.shape(r, [(5.2, 8.12), (9.12, 4.2), (9.12, 8.12)], 0, "concrete_stained", .3)
     m.floor(r, 9.12, -10.6, 15.2, 8.12, 0, "tiles", .3)                 # market lane
     m.floor(r, 10.05, -24.2, 15.2, -10.6, 0, "wet_road", .3)
@@ -93,6 +93,7 @@ def outside(m):
     m.light(r, (-1.5, 2.1, 21.7), WHITE, 1.2, 5)
     car(m, r, "sedan_dark", -25, 12.2, "E"); car(m, r, "sedan_rust", -12.6, 12.2, "E"); car(m, r, "van", 23, 20.0, "W"); car(m, r, "sedan", 13.5, 20.1, "W"); car(m, r, "sedan_rust", -24, 20.0, "W")
     roadblock(m, r, -39, 11.1, 21, "NO ENTRY"); roadblock(m, r, 39, 11.1, 21, "NO ENTRY")
+    crowd(m, 39, 9.1, 23)
     for x in (-39.6, 39.6): limit(m, x, 7, x, 25)
     limit(m, -40, 24.3, 40, 24.3); limit(m, 19, 7.8, 27, 7.8)
     m.box(r, (22.9, 1.6, 7.8), (7.6, 3.2, .3), "brick_old", solid=True)

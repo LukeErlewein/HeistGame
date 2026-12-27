@@ -85,7 +85,7 @@ def furnish(m):
         m.part(r, t, (0, .2, .05), (.24, .4, .4), "parts_steel", .04); m.part(r, t, (0, .41, .08), (.36, .05, .46), "parts_steel", .02); m.part(r, t, (0, .66, -.24), (.36, .36, .14), "parts_steel", .03)
     c = m.counter(r, -9.78, -3.2, 3.2, .5, "W", h=.86, front="parts_plates", top="marble"); m.tops["sink"] = c.top
     for z in (-4.2, -3.2, -2.2): m.box(r, (-9.52, 1.6, z), (.8, .8, .02), "mirror", 90, shadow=False); m.cyl(r, (-9.82, .875, z), .17, .02, "parts_dark"); m.rod(r, (-9.6, .87, z), (-9.66, 1.05, z), .014, "parts_steel")
-    m.tube(r, -11.6, ROOF - .22, -3.2, 90, 1.4, energy=1.1, reach=6); m.text(r, "call your mother", -9.518, 1.35, -.9, "W", "hand", .1, (.5, .08, .05), roll=4); m.text(r, "HE DIDNT BREATHE\nTHE WHOLE SET", -13.36, 1.5, -2.45, "E", "hand", .08, (.08, .08, .07)); m.text(r, "M + N", -13.36, 1.3, -5.1, "E", "hand", .09, (.5, .08, .05))
+    m.tube(r, -11.6, ROOF - .22, -3.2, 90, 1.4, energy=1.1, reach=6); m.text(r, "L + D  2063", -9.518, 1.35, -.9, "W", "hand", .1, (.5, .08, .05), roll=4); m.text(r, "HE DIDNT BREATHE\nTHE WHOLE SET", -13.36, 1.5, -2.45, "E", "hand", .08, (.08, .08, .07)); m.text(r, "M + N", -13.36, 1.3, -5.1, "E", "hand", .09, (.5, .08, .05))
     r = "ClosetThings"
     m.prop(r, "plastic_broom", -5.6, -4.9, 20); m.prop(r, "wooden_bucket_01", -8.7, -4.8, 0); m.light(r, (-7.6, 2.5, -3.6), AMBER, .7, 4); s = m.shelf(r, -9.29, -2.6, "E", 1.6, 1.9, .4)
     for lv in range(3): m.prop(r, "cardboard_box_01", *s.at(-.35), "E", s.levels[lv], .75, solid=False); m.prop(r, "industrial_pastic_container", *s.at(.35), "E", s.levels[lv], .7, solid=False)

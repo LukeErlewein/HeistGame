@@ -36,7 +36,7 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 - `ui/theme.tres` styles every menu. HUD text uses its `HudLabel` type, titles use `TitleLabel`.
 - `assets/props/` holds furniture: drag a `.gltf` file into a scene. It has no collision of its own.
 - `levels/merge_meshes.gd` on a scene full of small pieces joins them when the level loads, so they draw fast.
-- `levels/pawn_shop/dressing.tscn` holds everything in the level that is only for looks, and the lamps. After adding something solid, bake the navigation again (see `CLAUDE.md`).
+- The three maps come from scripts in `tools/maps/`: furniture and signs are in the `*_dress.py` files, the streets in `*_out.py`. Bake the navigation again after moving something solid (see `CLAUDE.md`).
 
 - **Clothes** are cut from the body models by `characters/tailor.gd`, so they move with the body. Run it with `--headless --path . -s characters/tailor.gd` after changing a cut. In code: `CharacterRig.wear()` puts on a kit (`kit_guard`, `kit_police`, `kit_heavy`, `kit_apron_*`, `kit_cap_*`), and `dress_down(coat, trousers, garment, look)` dresses someone from the street, with a face and hair picked by `look`.
 - `levels/club/` has its own shaders: the dance floor, the mirror ball and the cones of the moving lights. `party.gd` runs all of them on the beat, slower and softer with Reduce flashing on.

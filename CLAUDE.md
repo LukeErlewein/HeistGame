@@ -68,7 +68,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 
 ## Roles
 
-- Each role is a `Role` resource (`roles/<role>/<role>.tres`), listed in `roles/roles.gd`. Ids: `safecracker`, `muscle`, `hacker`, `ghost`, `crew` (no specialty).
+- Each role is a `Role` resource (`roles/<role>/<role>.tres`), listed in `roles/roles.gd`. Ids: `safecracker`, `muscle`, `hacker`, `ghost`, `grifter`, `driver`, `crew` (no specialty).
 - `Heist.roles` maps peer id to role id. Assign a new dictionary to change it. One of each role, any number of `crew`. Late joiners pick before they can play.
 - Don't preload role files from `role.gd`: they need that script first, so they load empty.
 - `equipment/gear/breaching_charge/` calls `blast()` on whatever it is planted on.
@@ -76,7 +76,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 ## What only one role can do
 
 - `interactables/breach/` is a weak wall, grating or duct (`kind`). `by_hand` and `by_winch` say who may open it.
-- `player/dial.gd`: the Safecracker's dial. `player/netrunner.gd`: the Hacker in the cameras, with `net_use()` on whatever a camera sees. `interactables/winch/`: the Driver's cable. `player.climb_reach()`: how high someone climbs. Customers with `boss` give the Grifter a voice (`Heist.voices`).
+- `player/dial.gd`: the Safecracker's dial. `player/netrunner.gd`: the Hacker in the cameras, with `net_use()` on whatever a camera sees. `interactables/winch/`: the Driver's cable. `player.climb_reach()`: how high someone climbs. Customers with `boss` give the Grifter a voice (`Heist.voice`).
 - `vault_door.gd` has an emergency release on the inside.
 
 ## Weapons and health

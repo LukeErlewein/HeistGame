@@ -6,9 +6,9 @@ from club_shell import spoke, RW, K, ROOF, C
 
 def outside(m):
     r = "Ground"
-    street(m, r, -40, 40, 16.0, 32.0, 2.8)
-    m.floor(r, -40, 12, -9, 16, 0, "concrete", .3); m.shape(r, [(-15, 6), (-9, 12), (-15, 12)], 0, "concrete", .3); m.shape(r, [(-9, 12), (-1.2, 12), (.36, 12.85), (.36, 16), (-9, 16)], 0, "concrete", .3)
-    m.floor(r, .36, 12.85, 5.64, 16, 0, "concrete", .3); m.shape(r, [(5.64, 12.85), (10.21, 10.21), (11.2, 8.5), (17.6, 8.5), (17.6, 16), (5.64, 16)], 0, "concrete", .3); m.floor(r, 17.6, 12, 40, 16, 0, "concrete", .3)
+    street(m, r, -48, 48, 16.0, 32.0, 2.8)
+    m.floor(r, -48, 12, -9, 16, 0, "concrete", .3); m.shape(r, [(-15, 6), (-9, 12), (-15, 12)], 0, "concrete", .3); m.shape(r, [(-9, 12), (-1.2, 12), (.36, 12.85), (.36, 16), (-9, 16)], 0, "concrete", .3)
+    m.floor(r, .36, 12.85, 5.64, 16, 0, "concrete", .3); m.shape(r, [(5.64, 12.85), (10.21, 10.21), (11.2, 8.5), (17.6, 8.5), (17.6, 16), (5.64, 16)], 0, "concrete", .3); m.floor(r, 17.6, 12, 48, 16, 0, "concrete", .3)
     m.floor(r, -20.6, -27, -15, 12, 0, "wet_road", .3); m.floor(r, 17.6, -27, 22.2, 12, 0, "wet_road", .3); m.floor(r, 13.5, -16.1, 17.6, -9.2, 0, "wet_road", .3)
     m.floor(r, -15, -27, 17.6, -19, 0, "wet_road", .3); m.floor(r, -1.4, -19, 17.6, -15.9, 0, "wet_road", .3)
     # --- Neighbours ---
@@ -57,6 +57,7 @@ def outside(m):
     m.vending(r, -23.6, 12.16, "S", words="SOYLINE", glow="glow_acid", c=GREEN); m.back(r, "utility_box_02", -26, 12.2, "S"); m.prop(r, "fire_hydrant", -17.5, 18.0, 0); m.vending(r, 25.2, 12.16, "S", words="H2O  0.60", glow="glow_amber", c=AMBER)
     for x in (-19, -3, 16): drip(m, r, x, 19.15)
     roadblock(m, r, -39, 18.8, 29.2, "NO ENTRY"); roadblock(m, r, 39, 18.8, 29.2, "NO ENTRY")
+    crowd(m, 39, 16.8, 31.2)
     for x in (-39.6, 39.6): limit(m, x, 11, x, 32.6)
     limit(m, -40, 32.3, 40, 32.3); limit(m, -40, 11.9, -20.7, 11.9); limit(m, 22.3, 11.9, 40, 11.9)
     bridge(m, r, (26, 11.6), (26, 32.2), 8.6, 2.4, "TRANSIT   PLATFORM 3")
