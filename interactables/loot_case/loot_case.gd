@@ -34,6 +34,14 @@ func _ready() -> void:
 	interactable.interacted.connect(_on_interacted)
 
 
+## Host only. A shotgun is a key too.
+func take_hit(player: Node3D, weapon: Weapon, _where: Vector3) -> int:
+	if open or not weapon.opens_cases or player.global_position.distance_to(global_position) > 5.0:
+		return 0
+	_on_interacted(player, &"shot")
+	return 2
+
+
 func _process(delta: float) -> void:
 	lid.rotation.x = move_toward(lid.rotation.x, deg_to_rad(-100.0) if open else 0.0, 5.0 * delta)
 

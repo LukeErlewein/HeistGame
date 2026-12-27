@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Smoke Bomb"
+description = "Nobody sees through the cloud for 14 seconds. Not guards, not cameras, not you. Bring two."
+slot = 2
+roles = Array[StringName]([])
+gear = &"smoke"
+uses = 2
+magazine = 0
+spare = 0
+noise = 0.0
+damage = 0.0

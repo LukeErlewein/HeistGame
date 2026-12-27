@@ -17,6 +17,8 @@ const NAMES := ["Clean", "Suspicious", "ALARM"]
 @export var catching := 30.0
 @export var shoving := 10.0
 @export var seen_on_camera := 15.0
+@export var finding_body := 25.0
+@export var missed_radio := 25.0
 @export_group("Cooling")
 ## Quiet seconds before heat starts to fall.
 @export var cool_delay := 10.0

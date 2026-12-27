@@ -161,7 +161,9 @@ func _show_keys() -> void:
 	%PauseHelpButton.text = Settings.with_keys("How to play ({help})")
 	%Controls.text = Settings.with_keys("""{move_forward} {move_left} {move_back} {move_right} move   {sprint} sprint
 {crouch} crouch   {jump} jump   {interact} use
-{gear} gear or special move   {drop} drop loot""")
+{gear} special move   {drop} drop loot   {gadget} gadget
+{fire} shoot   {aim} aim   {reload} reload
+{weapon_main} {weapon_sidearm} weapons   {holster} put away""")
 
 
 ## Only frees the mouse. The game keeps running because others are playing.

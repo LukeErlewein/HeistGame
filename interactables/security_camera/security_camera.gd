@@ -62,6 +62,18 @@ func reset() -> void:
 	_reported.clear()
 
 
+## Host only. Shot. The Hacker's gun only switches it off for a while.
+func take_hit(_player: Node3D, weapon: Weapon, _where: Vector3) -> int:
+	if broken or (weapon.damage <= 0.0 and weapon.stun_time <= 0.0):
+		return 0
+	if &"hacker" in weapon.roles:
+		switch_off(20.0)
+	else:
+		broken = true
+		noticed = {}
+	return 2
+
+
 func is_working() -> bool:
 	return not off and not broken
 
@@ -116,6 +128,8 @@ func _can_see(player: Node3D) -> bool:
 	var target: Vector3 = player.head.global_position
 	var offset := target - head.global_position
 	if offset.length() > sight_range:
+		return false
+	if SmokeBomb.blocks(get_tree(), head.global_position, target):
 		return false
 	var forward := -head.global_basis.z
 	var angle := Vector2(forward.x, forward.z).angle_to(Vector2(offset.x, offset.z))

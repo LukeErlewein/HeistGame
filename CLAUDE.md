@@ -14,7 +14,7 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - Run the game and check for errors before saying something works. Say what couldn't be tested.
 - Say when to close or reload Godot before changing files it has open. The editor can overwrite outside changes to open scenes and `project.godot`.
 - Commit after each working step.
-- Don't build yet: SWAT, money, unlocks, prep, other levels, Steam.
+- Allowed since December 2026: weapons, a hideout, bigger maps, money, more jobs. Still not: Steam.
 
 ## Multiplayer
 
@@ -42,6 +42,16 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - `Heist.roles` maps peer id to role id. Assign a new dictionary to change it. One of each role, any number of `crew`. Late joiners pick before they can play.
 - Don't preload role files from `role.gd`: they need that script first, so they load empty.
 - `equipment/gear/breaching_charge/` calls `blast()` on whatever it is planted on.
+
+## Weapons and health
+
+- Each weapon or gadget is a `Weapon` resource, `equipment/weapons/<id>/<id>.tres` or in its `equipment/gear/` folder, listed in `equipment/weapons/weapons.gd`. Models hold the grip at the origin, point along -Z, and have the markers `Muzzle`, `Sight` and `Left`.
+- `Heist.loadouts` holds what people asked for. Read `Heist.loadout_of(id)`, which is always legal for their role.
+- `player/arms.gd` is what a player holds. `net_hands` is synced. The shooter's own machine finds what was hit, the host checks and applies it through `take_hit(player, weapon, point)`. Give anything that can be shot that function.
+- `Heist.on_shot()` makes noise. `Weapon.is_loud()` sets `Heist.gunfire`: alarm, guards shoot back, bigger police waves.
+- `player/vitals.gd` is health, armor, being down. Host only: `take_damage()`, `heal()`, `revive()`.
+- Things that gadgets put in the world are in `Heist.GEAR` and spawn through `GearSpawner`. `SmokeBomb.blocks()` tells whether a cloud is in the way.
+- `ui/menus/arsenal.gd` lists it all by itself. `ui/hud/combat_hud.gd` shows health and ammo.
 
 ## Guidance for players
 

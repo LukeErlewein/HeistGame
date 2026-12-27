@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Jitterbug"
+description = "A tiny drone that flies at the nearest guard and shocks them for 12 seconds. Bring two."
+slot = 2
+roles = Array[StringName]([&"hacker"])
+gear = &"drone"
+uses = 2
+magazine = 0
+spare = 0
+noise = 0.0
+damage = 0.0

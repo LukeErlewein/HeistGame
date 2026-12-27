@@ -13,7 +13,14 @@ enum Result { NONE, ESCAPED, FAILED }
 
 const LOOT_BAG := preload("res://interactables/loot_bag/loot_bag.tscn")
 const TORN_SAFE := preload("res://interactables/torn_safe/torn_safe.tscn")
-const CHARGE := preload("res://equipment/gear/breaching_charge/breaching_charge.tscn")
+## Things that gadgets and roles put in the world.
+const GEAR: Dictionary[StringName, PackedScene] = {
+	&"charge": preload("res://equipment/gear/breaching_charge/breaching_charge.tscn"),
+	&"smoke": preload("res://equipment/gear/smoke_bomb/smoke_bomb.tscn"),
+	&"drone": preload("res://equipment/gear/shock_drone/shock_drone.tscn"),
+	&"medic": preload("res://equipment/gear/supply_bag/medic_bag.tscn"),
+	&"ammo": preload("res://equipment/gear/supply_bag/ammo_bag.tscn"),
+}
 
 @export var players: Node3D
 ## Bags needed on top of one for each crew member. One is always from the safe.
@@ -53,6 +60,10 @@ const CHARGE := preload("res://equipment/gear/breaching_charge/breaching_charge.
 @export var started := false
 ## Network id -> role id. Assign a new dictionary to change it.
 @export var roles := {}
+## Network id -> the weapon and gadget ids they asked for. See loadout_of().
+@export var loadouts := {}
+## Someone fired a loud gun. From here on guards and police shoot back.
+@export var gunfire := false
 @export var code_known := false:
 	set(value):
 		if value and not code_known:
@@ -68,6 +79,8 @@ var complete: bool:
 var _last_seen := Vector3.ZERO
 var _clock := 0.0
 var _spawned := 0
+## Host only. Network id -> gadgets used.
+var _gadgets_used := {}
 
 @onready var loot: Node3D = $Loot
 @onready var loot_spawner: MultiplayerSpawner = $LootSpawner
@@ -79,7 +92,7 @@ var _spawned := 0
 
 func _ready() -> void:
 	loot_spawner.spawn_function = _create_loot
-	gear_spawner.spawn_function = _create_charge
+	gear_spawner.spawn_function = _create_gear
 	for thing in [safe, shutter, code_note, gun_cabinet, security_panel]:
 		thing.heist = self
 	safe.opened.connect(_on_safe_opened)
@@ -103,6 +116,7 @@ func _ready() -> void:
 	Network.session_started.connect(_reset)
 	Network.session_ended.connect(func(_reason: String) -> void:
 		roles = {}
+		loadouts = {}
 		_reset())
 
 
@@ -126,12 +140,13 @@ func _physics_process(delta: float) -> void:
 	for guard in get_tree().get_nodes_in_group("guards"):
 		guard.active = running
 		guard.on_edge = heat.level >= heat.Level.SUSPICIOUS
+		guard.may_shoot = gunfire
 		if running and guard.state == guard.State.CHASE:
 			chase_on = true
 			_last_seen = guard.goal()
 	if running:
 		heat.update(delta, chase_on)
-		police.update(delta, heat.level == heat.Level.ALARM, _last_seen)
+		police.update(delta, heat.level == heat.Level.ALARM, _last_seen, gunfire)
 
 
 # --- Roles ---
@@ -174,12 +189,103 @@ func _request_role(role: StringName) -> void:
 	roles = changed
 
 
+# --- Weapons ---
+
+## Ask to carry a weapon or gadget. Works on every machine; the host decides.
+func choose_weapon(id: StringName) -> void:
+	_request_weapon.rpc_id(1, id)
+
+
+## What someone carries: main, sidearm and gadget. Always allowed for their role.
+func loadout_of(id: int) -> Array[StringName]:
+	return Weapons.loadout(roles.get(id, Roles.NONE), loadouts.get(id, []))
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _request_weapon(weapon: StringName) -> void:
+	var id := multiplayer.get_remote_sender_id()
+	var wanted := Weapons.find(weapon)
+	if not multiplayer.is_server() or wanted == null or is_playing(id) \
+			or not wanted.allows(roles.get(id, Roles.NONE)):
+		return
+	var full := loadout_of(id)
+	full[wanted.slot] = weapon
+	var changed := loadouts.duplicate()
+	changed[id] = full
+	loadouts = changed
+
+
+## Host only. A player fired or swung something.
+func on_shot(player: Node3D, weapon: Weapon) -> void:
+	get_tree().call_group("guards", "hear", player.global_position, weapon.noise)
+	if weapon.is_loud():
+		_last_seen = player.global_position
+		_go_loud()
+
+
+func _go_loud() -> void:
+	if not gunfire:
+		gunfire = true
+		heat.raise_alarm()
+
+
+## Host only. Returns whether they had one left.
+func use_gadget(player: Node3D, direction: Vector3) -> bool:
+	var id := player.name.to_int()
+	var gadget := Weapons.find(loadout_of(id)[Weapon.Slot.GADGET])
+	if _gadgets_used.get(id, 0) >= gadget.uses:
+		return false
+	_gadgets_used[id] = _gadgets_used.get(id, 0) + 1
+	_spawned += 1
+	var eyes: Vector3 = player.global_position + Vector3.UP * 1.45
+	var data := {"number": _spawned, "kind": gadget.gear, "position": eyes + direction * 0.45}
+	if gadget.gear in [&"medic", &"ammo"]:
+		var ahead := Vector3(direction.x, 0, direction.z).normalized()
+		data.position = _floor_below(player.global_position + ahead * 0.9, player.global_position)
+	var thing := gear_spawner.spawn(data)
+	if gadget.gear in [&"smoke", &"drone"]:
+		thing.velocity = direction * 9.0 + Vector3.UP * 1.5
+		if thing is RigidBody3D:
+			thing.linear_velocity = thing.velocity
+		else:
+			thing.sender = player
+	return true
+
+
+func _floor_below(wanted: Vector3, fallback: Vector3) -> Vector3:
+	var space := players.get_world_3d().direct_space_state
+	var chest := fallback + Vector3.UP
+	var blocked := space.intersect_ray(PhysicsRayQueryParameters3D.create(chest, wanted + Vector3.UP, 1 | 16))
+	var from := chest if blocked else wanted + Vector3.UP
+	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 3.0, 1))
+	return hit.position if hit else fallback
+
+
 # --- During the heist ---
+
+## Host only. Shot down. They drop everything and wait for a teammate.
+func on_player_down(player: Node3D) -> void:
+	player.drop_loot()
+	safe_key.drop_from(player.name.to_int())
+
+
+## Host only. The police take them out front.
+func arrest(player: Node3D) -> void:
+	var id := player.name.to_int()
+	if id in arrested:
+		return
+	player.drop_loot()
+	safe_key.drop_from(id)
+	arrested = arrested + [id]
+	var spot: Node3D = arrest_spots.get_child(player.slot)
+	_send_to_arrest_spot.rpc_id(id, spot.global_position, spot.global_rotation.y)
+
+
 
 ## Whether a breaching charge is about to go off on this.
 func has_charge_on(thing: Node3D) -> bool:
 	return gear.get_children().any(
-			func(c: Node) -> bool: return c.target == thing and not c.is_queued_for_deletion())
+			func(c: Node) -> bool: return c.get("target") == thing and not c.is_queued_for_deletion())
 
 
 ## Host only. A teammate freed them.
@@ -223,6 +329,8 @@ func my_notice() -> float:
 
 
 func objective() -> String:
+	if _crew().any(func(p: Node) -> bool: return p.is_down()):
+		return "A teammate is down! Patch them up"
 	if not arrested.is_empty():
 		return "Free your arrested teammate out front"
 	if _loot_escaped():
@@ -240,6 +348,11 @@ func _reset() -> void:
 	for thing in loot.get_children() + gear.get_children():
 		thing.queue_free()
 	started = false
+	gunfire = false
+	_gadgets_used.clear()
+	if multiplayer.is_server():
+		for player in players.get_children():
+			player.vitals.reset()
 	safe.open = false
 	safe.taken = false
 	code_known = false
@@ -288,6 +401,9 @@ func _send_to_arrest_spot(where: Vector3, yaw: float) -> void:
 func _watch(guard: Node3D) -> void:
 	guard.caught.connect(_on_player_caught.bind(guard))
 	guard.radioed.connect(heat.raise_alarm)
+	guard.broke.connect(_on_guard_broke.bind(guard))
+	guard.found_body.connect(func() -> void: heat.add(heat.finding_body))
+	guard.radio_unanswered.connect(func() -> void: heat.add(heat.missed_radio))
 	guard.state_changed.connect(_on_guard_state_changed.bind(guard))
 
 
@@ -301,6 +417,15 @@ func _on_guard_state_changed(from: int, to: int, guard: Node3D) -> void:
 		heat.add(heat.shoving)
 
 
+func _on_guard_broke(quietly: bool, guard: Node3D) -> void:
+	if not quietly:
+		_go_loud()
+	# Whoever is close takes the ammo off them.
+	for player in _crew():
+		if player.global_position.distance_to(guard.global_position) < 25.0:
+			player.arms.refill.rpc_id(player.name.to_int(), 0.15)
+
+
 func _on_camera_spotted(player: Node3D) -> void:
 	_last_seen = player.global_position
 	heat.add(heat.seen_on_camera)
@@ -312,9 +437,7 @@ func _on_player_caught(player: Node3D, guard: Node3D) -> void:
 	heat.add(heat.catching)
 	var id := player.name.to_int()
 	if guard.arrests:
-		arrested = arrested + [id]
-		var spot: Node3D = arrest_spots.get_child(player.slot)
-		_send_to_arrest_spot.rpc_id(id, spot.global_position, spot.global_rotation.y)
+		arrest(player)
 	else:
 		_send_to_spawn.rpc_id(id, true)
 
@@ -346,7 +469,7 @@ func _crew() -> Array[Node]:
 
 func _everyone_arrested() -> bool:
 	return not _crew().is_empty() and _crew().all(
-			func(p: Node) -> bool: return p.is_arrested())
+			func(p: Node) -> bool: return p.is_arrested() or p.is_down())
 
 
 func _on_safe_opened() -> void:
@@ -360,7 +483,7 @@ func _on_safe_torn_out(player: Node3D) -> void:
 func _on_charge_planted(target: Node3D, where: Vector3) -> void:
 	charge_used = true
 	_spawned += 1
-	gear_spawner.spawn({"number": _spawned, "target": get_path_to(target), "position": where})
+	gear_spawner.spawn({"number": _spawned, "kind": &"charge", "target": get_path_to(target), "position": where})
 
 
 func _spawn_loot(is_safe: bool, where: Vector3, contents := "") -> Node3D:
@@ -379,12 +502,13 @@ func _create_loot(data: Dictionary) -> Node:
 
 
 ## Runs on every machine.
-func _create_charge(data: Dictionary) -> Node:
-	var charge := CHARGE.instantiate()
-	charge.name = "Charge%d" % data.number
-	charge.target = get_node(data.target)
-	charge.position = data.position
-	return charge
+func _create_gear(data: Dictionary) -> Node:
+	var thing: Node3D = GEAR[data.kind].instantiate()
+	thing.name = "Gear%d" % data.number
+	if "target" in data:
+		thing.target = get_node(data.target)
+	thing.position = data.position
+	return thing
 
 
 func _everyone_escaped() -> bool:

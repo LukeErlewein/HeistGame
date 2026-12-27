@@ -18,6 +18,7 @@ extends Control
 @onready var tips: PanelContainer = $Tips
 
 var _caught_time := 0.0
+var _wants_crosshair := true
 
 
 func _ready() -> void:
@@ -35,6 +36,7 @@ func _process(delta: float) -> void:
 		tips.update(delta, heist, player)
 	else:
 		tips.clear()
+	crosshair.visible = _wants_crosshair and not (player != null and player.arms.aiming)
 	prompt.visible = player != null and player.interactor.target != null
 	progress.visible = player != null and player.interactor.progress() > 0.0
 	carrying.visible = player != null and player.is_carrying()
@@ -42,8 +44,10 @@ func _process(delta: float) -> void:
 	_update_heat()
 	_caught_time -= delta
 	var is_arrested: bool = player != null and player.is_arrested()
-	caught.visible = _caught_time > 0.0 or is_arrested
-	caught.text = "Arrested! Wait for a teammate to free you." if is_arrested \
+	var is_down: bool = player != null and player.is_down()
+	caught.visible = _caught_time > 0.0 or is_arrested or is_down
+	caught.text = "You are down! A teammate can patch you up. %d" % player.vitals.bleeding if is_down \
+			else "Arrested! Wait for a teammate to free you." if is_arrested \
 			else "Caught! Back to the van."
 	if prompt.visible:
 		prompt.text = _prompt_text(player)
@@ -79,7 +83,7 @@ func _prompt_text(player: Node3D) -> String:
 
 func _show_crosshair() -> void:
 	var size: int = Settings.get_value("crosshair")
-	crosshair.visible = size != Settings.Aim.OFF
+	_wants_crosshair = size != Settings.Aim.OFF
 	crosshair.scale = Vector2.ONE * (2.5 if size == Settings.Aim.LARGE else 1.0)
 
 

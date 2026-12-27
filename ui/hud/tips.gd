@@ -16,6 +16,12 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 		return
 	_offer("role_" + player.role_id(), true,
 			"%s: %s" % [player.role().display_name, player.role().tips])
+	_offer("armed", heist.elapsed > 9.0,
+			"{weapon_main} and {weapon_sidearm} take out your weapons, {holster} puts them away, {gadget} uses your gadget. Loud guns set off the alarm.")
+	_offer("radio", get_tree().get_nodes_in_group("guards").any(func(g: Node) -> bool: return g.radio_call > 0.0),
+			"A broken guard's radio is calling. Hold {gear} next to them to answer, or someone gets suspicious.")
+	_offer("gunfire", heist.gunfire,
+			"Shots fired! Guards and police shoot back now. Stay behind cover, and hold {interact} on teammates who go down.")
 	_offer("carrying", player.is_carrying(),
 			"Loot slows you down. Take it to the green loading pad by the van in the back lot, then press {drop} to drop it there.")
 	_offer("noticed", _is_noticed(),

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://equipment/weapons/hush/hush.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+display_name = "Hush"
+description = "Silenced. Two to the body or one to the head breaks a guard who has not seen you."
+slot = 1
+roles = Array[StringName]([&"ghost"])
+sound = &"shot_hush"
+damage = 36.0
+spread = 0.35
+fire_time = 0.2
+magazine = 10
+spare = 40
+reload_time = 1.4
+noise = 5.0
+recoil = 0.7
+zoom = 1.35

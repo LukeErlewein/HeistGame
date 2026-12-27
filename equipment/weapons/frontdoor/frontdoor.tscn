@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/surfaces/parts_plates.tres" id="art_surfaces_parts_plates"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/glass.tres" id="art_surfaces_glass"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="FontFile" path="res://assets/fonts/ozmo_text.ttf" id="art_fonts_ozmo_text"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="art_surfaces_glow_amber"]
+[ext_resource type="Material" path="res://assets/surfaces/rubber.tres" id="art_surfaces_rubber"]
+
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_plates")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.62, 1, 0.035)
+bevel = 0.03
+
+
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.05, 0.92, 0.02)
+bevel = 0.008
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_glass")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.36, 0.14, 0.05)
+bevel = 0.01
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.42, 0.03, 0.055)
+bevel = 0.008
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_surfaces_glow_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.5, 0.05, 0.012)
+bevel = 0.004
+
+
+[sub_resource type="PrimitiveMesh" id="Art5"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.06, 0.06, 0.04)
+bevel = 0.02
+
+
+[sub_resource type="PrimitiveMesh" id="Art6"]
+material = ExtResource("art_surfaces_rubber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.03, 0.14, 0.03)
+bevel = 0.01
+
+
+[sub_resource type="PrimitiveMesh" id="Art7"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.025, 0.02, 0.23)
+bevel = 0.006
+
+
+[node name="Frontdoor" type="Node3D"]
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.02, -0.24)
+mesh = SubResource("Art0")
+
+[node name="Rib" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.02, -0.262)
+mesh = SubResource("Art1")
+
+[node name="Rib2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.02, -0.262)
+mesh = SubResource("Art1")
+
+[node name="Window" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.33, -0.24)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="WindowBar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.245, -0.24)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="WindowBar2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.415, -0.24)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Words" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -0.2, -0.05, -0.266)
+pixel_size = 0.00178
+alpha_cut = 1
+modulate = Color(2.6, 2.2, 1.5, 1)
+text = "NOPE"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 26
+line_spacing = -20.0
+outline_modulate = Color(1.35, 0.55, 0.06, 1)
+
+[node name="Stripe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.36, -0.262)
+mesh = SubResource("Art4")
+
+[node name="Knob" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, -0.12, -0.29)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Art6")
+
+[node name="HandleArm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, -0.11)
+cast_shadow = 0
+mesh = SubResource("Art7")
+
+[node name="HandleArm2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, -0.11)
+cast_shadow = 0
+mesh = SubResource("Art7")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, -0.3)
+
+[node name="Sight" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.1)
+
+[node name="Left" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, -0.05, -0.02)

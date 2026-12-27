@@ -40,6 +40,8 @@ static var _library: AnimationLibrary
 var extras: Dictionary[StringName, Node3D] = {}
 
 var _speed := 0.0
+var _hand: BoneAttachment3D
+var _aim: AimPose
 
 
 func _ready() -> void:
@@ -174,3 +176,24 @@ func attach(thing: Node3D, bone: String, at: Transform3D) -> void:
 	skeleton.add_child(holder)
 	holder.add_child(thing)
 	thing.transform = skeleton.get_bone_global_rest(skeleton.find_bone(bone)).affine_inverse() * at
+
+
+## Puts something in the right hand and raises both arms to aim it. The thing's
+## grip is at its origin and it points along -Z. Null empties the hands.
+func hold(scene: PackedScene) -> Node3D:
+	if _aim == null:
+		_aim = AimPose.new()
+		skeleton.add_child(_aim)
+		_aim.setup(player.get_animation(&"Pistol_Aim_Neutral"))
+		_hand = BoneAttachment3D.new()
+		_hand.bone_name = "hand_r"
+		skeleton.add_child(_hand)
+	for old in _hand.get_children():
+		old.queue_free()
+	_aim.active = scene != null
+	if scene == null:
+		return null
+	var thing: Node3D = scene.instantiate()
+	_hand.add_child(thing)
+	thing.transform = _aim.grip
+	return thing

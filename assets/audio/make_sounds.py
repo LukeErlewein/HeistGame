@@ -419,7 +419,126 @@ def rain_loop():
     return out
 
 
-# --- Music: eight bars in D minor at 100 beats a minute ---
+# --- Weapons ---
+
+def _shot(seed, body, tail, crack, seconds=0.6, low=60):
+    """A gun: a sharp crack, a thump and a tail that rolls away between buildings."""
+    rng, track = random.Random(seed), silence(seconds)
+    add(track, noise(0.05, 60, 12000, 1500, 0.0004, rng), gain=crack)
+    add(track, noise(0.16, 26, body, 120, 0.0006, rng), gain=1.1)
+    add(track, tone(low * 3, low, 0.16, 20), gain=1.0)
+    add(track, smooth(noise(seconds, 7.5, tail, 90, 0.004, rng), tail), 0.01, 0.55)
+    return track
+
+
+def shot_pistol(): return _shot(61, 4200, 1500, 1.0, 0.5, 70)
+def shot_heavy(): return _shot(62, 3000, 1300, 1.2, 0.9, 44)
+def shot_smg(): return _shot(63, 5200, 1900, 0.8, 0.32, 92)
+def shot_rifle(): return _shot(64, 4600, 1700, 1.1, 0.55, 64)
+def shot_mg(): return _shot(65, 3400, 1400, 0.9, 0.42, 50)
+def shot_shotgun(): return _shot(66, 2600, 1100, 1.0, 1.0, 40)
+
+
+def shot_hush():
+    track = silence(0.22)
+    add(track, smooth(noise(0.1, 40, 2600, 200, 0.001, random.Random(67)), 2200), gain=1.0)
+    add(track, metal(900, 0.12, 40), 0.02, 0.25)
+    return track
+
+
+def shot_dart():
+    track = silence(0.3)
+    add(track, noise(0.12, 30, 6000, 1800, 0.002, random.Random(68)), gain=0.8)
+    return add(track, tone(500, 180, 0.12, 24), gain=0.5)
+
+
+def shot_bolt():
+    track = silence(0.5)
+    add(track, pluck(95, 0.45, 0.985, 0.8, random.Random(69)), gain=1.0)
+    return add(track, noise(0.14, 20, 5000, 1500, 0.01, random.Random(70)), gain=0.35)
+
+
+def swing():
+    return smooth(noise(0.28, 9, 2400, 400, 0.09, random.Random(71)), 2600)
+
+
+def shield_hit():
+    track = silence(0.6)
+    add(track, metal(310, 0.6, 9), gain=1.0)
+    return add(track, noise(0.04, 60, 9000, 2000, rng=random.Random(72)), gain=0.8)
+
+
+def android_break():
+    """Falling apart: a crunch, sparks and a voice running down."""
+    rng, track = random.Random(73), silence(1.2)
+    add(track, noise(0.2, 16, 3000, 200, rng=rng), gain=1.0)
+    for i in range(6):
+        add(track, noise(0.03, 70, 10000, 3000, rng=rng), 0.08 + i * rng.uniform(0.05, 0.1), 0.6)
+    add(track, tone(420, 55, 0.8, 3, "saw"), 0.05, 0.35)
+    add(track, metal(150, 0.6, 9), 0.5, 0.8)
+    return add(track, metal(210, 0.4, 12), 0.72, 0.5)
+
+
+def zap():
+    rng, track = random.Random(74), silence(0.7)
+    for i in range(14):
+        add(track, tone(rng.uniform(90, 160), 60, 0.05, 20, "saw"), i * 0.04, 0.6)
+        add(track, noise(0.03, 60, 12000, 3000, rng=rng), i * 0.04 + rng.uniform(0, 0.02), 0.7)
+    return track
+
+
+def smoke():
+    return smooth(noise(1.6, 2.2, 7000, 900, 0.03, random.Random(75)), 5000)
+
+
+def drone_loop():
+    count = int(0.5 * RATE)
+    return [0.4 * math.sin(TAU * 220 * i / RATE) + 0.3 * math.sin(TAU * 226 * i / RATE)
+            + 0.25 * math.sin(TAU * 440 * i / RATE) * math.sin(TAU * 24 * i / RATE) for i in range(count)]
+
+
+def radio_beep():
+    track = silence(0.5)
+    add(track, tone(1450, 1450, 0.09, 6, "square"), gain=0.5)
+    add(track, tone(1450, 1450, 0.09, 6, "square"), 0.14, 0.5)
+    return add(track, noise(0.2, 14, 3500, 1200, 0.01, random.Random(76)), 0.26, 0.25)
+
+
+def draw():
+    track = silence(0.25)
+    add(track, noise(0.09, 26, 3500, 600, 0.02, random.Random(77)), gain=0.6)
+    return add(track, metal(1300, 0.08, 45), 0.11, 0.5)
+
+
+def reload():
+    rng, track = random.Random(78), silence(0.8)
+    add(track, metal(700, 0.1, 40), gain=0.7)
+    add(track, noise(0.06, 40, 4000, 500, rng=rng), 0.34, 0.8)
+    add(track, metal(1000, 0.1, 38), 0.35, 0.7)
+    return add(track, metal(1500, 0.09, 45), 0.6, 0.6)
+
+
+def empty():
+    return add(silence(0.12), metal(1900, 0.06, 60), gain=0.8)
+
+
+def hit():
+    return add(silence(0.1), metal(2100, 0.08, 45), gain=0.7)
+
+
+def hit_break():
+    track = silence(0.35)
+    add(track, metal(1500, 0.2, 20), gain=0.8)
+    return add(track, tone(520, 180, 0.2, 14, "square"), 0.03, 0.4)
+
+
+def hurt():
+    track = silence(0.4)
+    add(track, tone(150, 60, 0.2, 14), gain=1.0)
+    return add(track, smooth(noise(0.18, 18, 1800, 200, rng=random.Random(79)), 1500), gain=0.8)
+
+
+# --- Music ---
 
 BEAT = 0.6
 BARS = 8
@@ -509,6 +628,8 @@ EFFECTS = (
     bag_up, bag_drop, safe_open, safe_tear, case_open, slide, shutter, paper, key, smash, power_down,
     work_loop, force_loop, fuse_beep, blast, notice, guard_hm, guard_alert, caught, arrested, freed, cash,
     win, lose, alarm_loop, siren_loop, wind_loop, hum_loop, rain_loop,
+    shot_pistol, shot_heavy, shot_smg, shot_rifle, shot_mg, shot_shotgun, shot_hush, shot_dart, shot_bolt, swing,
+    shield_hit, android_break, zap, smoke, drone_loop, radio_beep, draw, reload, empty, hit, hit_break, hurt,
 )
 MUSIC = (music_base, music_tune, music_tense, music_alarm)
 

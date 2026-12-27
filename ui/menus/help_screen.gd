@@ -19,10 +19,22 @@ const PAGES := {
 [b]{interact}[/b]: use what you are looking at. Hold it if the prompt says Hold.
 [b]{gear}[/b]: your role's special move or gear, when a prompt shows it
 [b]{drop}[/b]: drop what you carry
+[b]{weapon_main}[/b] and [b]{weapon_sidearm}[/b]: take out your main weapon or sidearm. [b]{holster}[/b]: put it away
+[b]{fire}[/b], [b]{aim}[/b], [b]{reload}[/b]: shoot, aim, reload
+[b]{gadget}[/b]: use your gadget
 [b]Esc[/b]: free the mouse, change settings, or leave the game
 [b]{help}[/b]: this screen. The game keeps running behind it.
 
 Change any of these keys under [b]Settings[/b], in the main menu or after pressing Esc. That is also where sound, graphics and accessibility are.""",
+	"Weapons": """[b]Before the heist,[/b] pick a main weapon, a sidearm and a gadget under [b]Arsenal[/b] on the crew screen. Some belong to one role only.
+
+[b]Quiet or loud.[/b] Darts, bolts, the crowbar and the Ghost's Hush make little noise. Any other gun sets off the alarm, and from then on guards and police shoot back. Each police wave is bigger than the last.
+
+[b]Broken guards.[/b] Another guard who finds one raises the heat. A moment after a guard breaks, their radio calls: hold {gear} next to them to answer it, or the heat rises.
+
+[b]Health and armor[/b] are in the bottom left corner. When health runs out you are down: a teammate can hold {interact} on you within 45 seconds. After that the police take you out front.
+
+You can't shoot while you carry a bag. Shots also open display cases and break cameras.""",
 	"Getting caught": """[b]Being noticed.[/b] The bar in the middle of the screen fills while a guard or camera can see you. Get out of sight before it is full. Guards also hear sprinting, forcing and falling loot.
 
 [b]Heat[/b] is in the top right corner.

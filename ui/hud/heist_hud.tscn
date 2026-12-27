@@ -3,6 +3,17 @@
 [ext_resource type="Script" path="res://ui/hud/heist_hud.gd" id="1"]
 [ext_resource type="Script" path="res://ui/hud/tips.gd" id="2"]
 [ext_resource type="Script" path="res://ui/hud/captions.gd" id="3"]
+[ext_resource type="Script" path="res://ui/hud/combat_hud.gd" id="4"]
+
+[sub_resource type="Gradient" id="PainColors"]
+offsets = PackedFloat32Array(0.45, 1)
+colors = PackedColorArray(0.6, 0.02, 0.01, 0, 0.6, 0.02, 0.01, 0.9)
+
+[sub_resource type="GradientTexture2D" id="PainTexture"]
+gradient = SubResource("PainColors")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.1, 0.5)
 
 [node name="HeistHUD" type="Control"]
 layout_mode = 3
@@ -122,9 +133,9 @@ layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
-offset_top = -16.0
+offset_top = -50.0
 offset_right = 20.0
-offset_bottom = -16.0
+offset_bottom = -50.0
 grow_vertical = 0
 theme_type_variation = &"HudLabel"
 vertical_alignment = 2
@@ -169,11 +180,145 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -420.0
-offset_top = -180.0
+offset_top = -270.0
 offset_right = -20.0
-offset_bottom = -16.0
+offset_bottom = -106.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 alignment = 2
 script = ExtResource("3")
+
+[node name="Combat" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="Pain" type="TextureRect" parent="Combat"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("PainTexture")
+expand_mode = 1
+
+[node name="Armor" type="ProgressBar" parent="Combat"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -40.0
+offset_right = 240.0
+offset_bottom = -32.0
+mouse_filter = 2
+show_percentage = false
+
+[node name="Health" type="ProgressBar" parent="Combat"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -28.0
+offset_right = 240.0
+offset_bottom = -16.0
+mouse_filter = 2
+show_percentage = false
+
+[node name="Ammo" type="Label" parent="Combat"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -76.0
+offset_right = -20.0
+offset_bottom = -46.0
+grow_horizontal = 0
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 2
+
+[node name="Gun" type="Label" parent="Combat"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -98.0
+offset_right = -20.0
+offset_bottom = -76.0
+grow_horizontal = 0
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 2
+
+[node name="Gadget" type="Label" parent="Combat"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -38.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 0
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+
+[node name="HitMark" type="Control" parent="Combat"]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+
+[node name="A" type="ColorRect" parent="Combat/HitMark"]
+layout_mode = 0
+offset_left = -16
+offset_top = -12
+offset_right = -6
+offset_bottom = -10
+rotation = 0.785
+pivot_offset = Vector2(5, 1)
+mouse_filter = 2
+
+[node name="B" type="ColorRect" parent="Combat/HitMark"]
+layout_mode = 0
+offset_left = 6
+offset_top = -12
+offset_right = 16
+offset_bottom = -10
+rotation = -0.785
+pivot_offset = Vector2(5, 1)
+mouse_filter = 2
+
+[node name="C" type="ColorRect" parent="Combat/HitMark"]
+layout_mode = 0
+offset_left = -16
+offset_top = 10
+offset_right = -6
+offset_bottom = 12
+rotation = -0.785
+pivot_offset = Vector2(5, 1)
+mouse_filter = 2
+
+[node name="D" type="ColorRect" parent="Combat/HitMark"]
+layout_mode = 0
+offset_left = 6
+offset_top = 10
+offset_right = 16
+offset_bottom = 12
+rotation = 0.785
+pivot_offset = Vector2(5, 1)
+mouse_filter = 2

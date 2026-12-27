@@ -53,6 +53,7 @@ var _work_sounds: Array[AudioStreamPlayer3D] = []
 ## Only used when these are set to "Press once".
 var _crouch_on := false
 var _sprint_on := false
+var _tilt := 0.0
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
@@ -60,6 +61,8 @@ var _sprint_on := false
 @onready var rig: CharacterRig = $Body/Rig
 @onready var collider: CollisionShape3D = $Collider
 @onready var interactor: Node = $Interactor
+@onready var arms: Node3D = $Head/Camera/Arms
+@onready var vitals: Node = $Vitals
 @onready var heist: Node = get_tree().get_first_node_in_group("heist")
 @onready var interactable: Interactable = $Interactable
 
@@ -67,6 +70,8 @@ var _sprint_on := false
 func _enter_tree() -> void:
 	# The node is named after its owner's network id.
 	set_multiplayer_authority(name.to_int())
+	# Health belongs to the host, so nobody can heal themselves by cheating.
+	$Vitals.set_multiplayer_authority(1)
 	$Body/Rig.kind = CharacterRig.Kind.FEMALE if slot % 2 else CharacterRig.Kind.MALE
 	net_position = position
 	net_yaw = rotation.y
@@ -83,15 +88,19 @@ func _ready() -> void:
 	_dress()
 
 	# Teammates use this to free an arrested player.
-	interactable.condition = func(rescuer: Node3D, _option: StringName) -> bool:
-		return is_arrested() and not rescuer.is_arrested()
-	interactable.interacted.connect(func(_rescuer: Node3D, _option: StringName) -> void: heist.free_player(self))
+	interactable.condition = func(rescuer: Node3D, option: StringName) -> bool:
+		return rescuer.can_act() and (is_down() if option == &"revive" else is_arrested())
+	interactable.interacted.connect(func(_rescuer: Node3D, option: StringName) -> void:
+		if option == &"revive":
+			vitals.revive()
+		else:
+			heist.free_player(self))
+	vitals.went_down.connect(func() -> void: Sound.play_at(&"body_fall", global_position))
 
 	_work_sounds = [Sound.loop(&"work_loop", self), Sound.loop(&"force_loop", self)]
 	_walked_from = position
 
 	if is_multiplayer_authority():
-		camera.fov = Settings.get_value("field_of_view")
 		Settings.changed.connect(_on_setting_changed)
 		add_to_group("local_player")
 		camera.make_current()
@@ -101,9 +110,7 @@ func _ready() -> void:
 
 
 func _on_setting_changed(id: String) -> void:
-	if id == "field_of_view":
-		camera.fov = Settings.get_value(id)
-	elif id in ["toggle_crouch", "toggle_sprint"]:
+	if id in ["toggle_crouch", "toggle_sprint"]:
 		_crouch_on = false
 		_sprint_on = false
 
@@ -116,9 +123,13 @@ func role() -> Role:
 	return Roles.find(role_id())
 
 
-## Whether they can do anything: in the heist, and not under arrest.
+## Whether they can do anything: in the heist, on their feet, not under arrest.
 func can_act() -> bool:
-	return heist.is_playing(name.to_int()) and not is_arrested()
+	return heist.is_playing(name.to_int()) and not is_arrested() and not is_down()
+
+
+func is_down() -> bool:
+	return vitals.down
 
 
 ## The bag or safe this player carries, or null.
@@ -199,7 +210,7 @@ func _move(delta: float) -> void:
 		if has_control and Input.is_action_just_pressed("crouch"):
 			_crouch_on = not _crouch_on
 		wants_crouch = _crouch_on and can_act()
-	if wants_crouch:
+	if wants_crouch or is_down():
 		crouching = true
 	elif crouching and _has_room_to_stand():
 		crouching = false
@@ -220,8 +231,9 @@ func _move(delta: float) -> void:
 			speed = minf(speed, role().crouch_speed)
 	elif crouching:
 		speed = role().crouch_speed
-	elif has_control and _wants_sprint(input):
+	elif has_control and not arms.aiming and _wants_sprint(input):
 		speed = sprint_speed
+	speed *= arms.move_speed()
 
 	var target := basis * Vector3(input.x, 0, input.y) * speed
 	var rate := acceleration if is_on_floor() else air_acceleration
@@ -285,6 +297,11 @@ func _make_sounds(delta: float) -> void:
 		Sound.play_at(&"step", position, -14.0 if crouching else 5.0 if running else 0.0, randf_range(0.92, 1.08))
 
 
+## How fast they move, as the host sees it.
+func ground_speed() -> float:
+	return _ground_speed
+
+
 ## Host only. Works from how the player moves, so clients can't skip it.
 func _make_noise(delta: float) -> void:
 	var moved := (position - _last_position) / delta
@@ -313,7 +330,10 @@ func _update_height(delta: float) -> void:
 	if not is_equal_approx(_capsule.height, height):
 		_capsule.height = height
 		collider.position.y = height / 2.0
-	head.position.y = move_toward(head.position.y, height - EYE_OFFSET, 5.0 * delta)
+	var eyes := 0.45 if is_down() else height - EYE_OFFSET
+	head.position.y = move_toward(head.position.y, eyes, 5.0 * delta)
+	_tilt = move_toward(_tilt, 0.5 if is_down() else 0.0, 2.0 * delta)
+	camera.rotation.z = _tilt
 
 
 ## The lights on a player's clothes and the tint of their jacket show who it is.
@@ -340,6 +360,11 @@ func _animate(delta: float) -> void:
 	for gear in rig.extras:
 		rig.extras[gear].visible = id != "" and String(gear).begins_with(id + "_")
 	_shown_speed = lerpf(_shown_speed, _real_speed, 1.0 - exp(-12.0 * delta))
+	if is_down():
+		if rig.action.is_empty():
+			rig.play_once(&"Death01", 1.4, true)
+		return
+	rig.stop_action()
 	var idle := &"Idle"
 	if is_arrested():
 		idle = &"Crouch_Idle"

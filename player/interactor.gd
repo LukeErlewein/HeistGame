@@ -85,7 +85,7 @@ func _find_target() -> Interactable:
 	# Look past teammates, so they never block a safe or a bag.
 	var skip: Array[RID] = [player.get_rid()]
 	for other in get_tree().get_nodes_in_group("players"):
-		if not other.is_arrested():
+		if not other.is_arrested() and not other.is_down():
 			skip.append(other.get_rid())
 	query.exclude = skip
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(query)

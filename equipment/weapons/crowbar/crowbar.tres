@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://equipment/weapons/crowbar/crowbar.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+display_name = "Crowbar"
+description = "No bullets, no noise. Knocks a guard out for 14 seconds from arm's length."
+slot = 0
+roles = Array[StringName]([])
+sound = &"swing"
+damage = 0.0
+stun_time = 14.0
+reach = 2.2
+fire_time = 0.8
+magazine = 0
+spare = 0
+noise = 4.0
+recoil = 0.0
+zoom = 1.0

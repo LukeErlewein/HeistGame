@@ -9,11 +9,19 @@ const OFFICER := preload("res://npcs/police/officer.tscn")
 @export var delay := 20.0
 @export var officer_count := 2
 @export var hacker_delay := 30.0
+## Once shots are fired, each wave is bigger, up to this many more officers.
+@export var most_extra := 3
+## From this wave on, one officer per wave is a heavy.
+@export var heavies_from := 2
+## Seconds a broken officer lies there.
+@export var clear_after := 12.0
 
 ## Seconds until they arrive, or -1. Sent to everyone.
 @export var arriving_in := -1
 ## The Hacker has used the one delay. Sent to everyone.
 @export var delay_used := false
+## How many waves have come. Sent to everyone.
+@export var wave := 0
 
 ## Set by the Heist.
 var spawn_points: Node3D
@@ -37,6 +45,7 @@ func reset() -> void:
 	_countdown = delay
 	arriving_in = -1
 	delay_used = false
+	wave = 0
 
 
 func can_be_delayed() -> bool:
@@ -50,9 +59,12 @@ func hold_off() -> void:
 
 
 ## Host only. `last_seen` is where the crew was last spotted.
-func update(delta: float, alarm: bool, last_seen: Vector3) -> void:
+func update(delta: float, alarm: bool, last_seen: Vector3, gunfire := false) -> void:
+	for officer in officers.get_children():
+		if officer.state == officer.State.BROKEN and officer.down_time() > clear_after:
+			officer.queue_free()
 	var present := officers.get_children().filter(
-			func(o: Node) -> bool: return not o.is_queued_for_deletion())
+			func(o: Node) -> bool: return not o.is_queued_for_deletion() and o.state != o.State.BROKEN)
 	if not alarm:
 		_countdown = delay
 		arriving_in = -1
@@ -71,10 +83,13 @@ func update(delta: float, alarm: bool, last_seen: Vector3) -> void:
 	if _countdown <= 0.0:
 		_countdown = delay
 		arriving_in = -1
-		for i in officer_count:
+		wave += 1
+		var count := officer_count + (clampi(wave - 1, 0, most_extra) if gunfire else 0)
+		for i in count:
 			_sent += 1
 			var point: Node3D = spawn_points.get_child(i % spawn_points.get_child_count())
-			var officer := spawner.spawn({"number": _sent, "position": point.global_position})
+			var officer := spawner.spawn({"number": _sent, "heavy": gunfire and wave >= heavies_from and i == 0,
+					"position": point.global_position + Vector3(0, 0, floorf(i / 2.0) * 1.1)})
 			officer_arrived.emit(officer)
 			officer.respond(last_seen)
 
@@ -85,4 +100,6 @@ func _create_officer(data: Dictionary) -> Node:
 	officer.name = "Officer%d" % data.number
 	officer.position = data.position
 	officer.routes = routes
+	if data.heavy:
+		officer.make_heavy()
 	return officer

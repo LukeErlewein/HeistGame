@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://equipment/weapons/needle/needle.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+display_name = "Needle"
+description = "The Ghost's crossbow. One silent bolt breaks almost anything. Then you wait."
+slot = 0
+roles = Array[StringName]([&"ghost"])
+sound = &"shot_bolt"
+damage = 130.0
+spread = 0.15
+fire_time = 0.5
+magazine = 1
+spare = 9
+reload_time = 1.9
+noise = 2.0
+recoil = 1.2
+zoom = 2.2

@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://equipment/gear/supply_bag/supply_bag.gd" id="root_script"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_red.tres" id="art_surfaces_parts_red"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/boots.tres" id="art_surfaces_boots"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_white.tres" id="art_surfaces_glow_white"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="art_interactables_interactable"]
+
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.55, 0.32, 0.32)
+bevel = 0.07
+
+
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.05, 0.34, 0.34)
+bevel = 0.02
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.46, 0.012, 0.02)
+bevel = 0.004
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_glow_white")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.16, 0.1, 0.012)
+bevel = 0.006
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_surfaces_boots")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.2, 0.03, 0.035)
+bevel = 0.012
+
+
+[sub_resource type="BoxShape3D" id="Art5"]
+size = Vector3(0.6, 0.38, 0.4)
+
+
+[sub_resource type="SceneReplicationConfig" id="Art6"]
+properties/0/path = NodePath(".:left")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+
+[node name="SupplyBag" type="StaticBody3D"]
+script = ExtResource("root_script")
+collision_layer = 4
+collision_mask = 0
+kind = "medic"
+
+[node name="Bag" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+mesh = SubResource("Art0")
+
+[node name="Strap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.17, 0)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Strap2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.17, 0)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Zip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, 0)
+mesh = SubResource("Art2")
+
+[node name="Tag" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0.165)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("Art5")
+
+[node name="Interactable" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+script = ExtResource("art_interactables_interactable")
+hold_time = 1.5
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+pixel_size = 0.003
+billboard = 1
+modulate = Color(1, 0.72, 0.36, 1)
+outline_modulate = Color(0.02, 0.024, 0.028, 1)
+font_size = 48
+outline_size = 14
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+replication_config = SubResource("Art6")

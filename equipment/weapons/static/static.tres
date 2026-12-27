@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://equipment/weapons/static/static.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+display_name = "Static"
+description = "The Hacker's own SMG. Very fast. Shots only switch cameras off, so they come back quietly."
+slot = 0
+roles = Array[StringName]([&"hacker"])
+sound = &"shot_smg"
+damage = 15.0
+spread = 1.9
+automatic = true
+fire_time = 0.066
+magazine = 34
+spare = 170
+reload_time = 1.6
+noise = 26.0
+recoil = 0.55
+zoom = 1.35

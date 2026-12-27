@@ -19,6 +19,7 @@ Bigger crews need more bags. Agree on a plan: who opens the safe, who deals with
 var _buttons: Dictionary[StringName, Button] = {}
 
 @onready var list: VBoxContainer = %RoleList
+@onready var arsenal: Control = %Arsenal
 @onready var start_button: Button = %StartButton
 @onready var wait_label: Label = %CrewWaitLabel
 
@@ -33,10 +34,21 @@ func _ready() -> void:
 		button.pressed.connect(func() -> void: heist.choose_role(id))
 		list.add_child(button)
 		_buttons[id] = button
+	arsenal.heist = heist
+	%RoleTab.pressed.connect(show_arsenal.bind(false))
+	%ArsenalTab.pressed.connect(show_arsenal.bind(true))
 	start_button.pressed.connect(heist.start)
 	%HelpButton.pressed.connect(help_requested.emit)
 	%CrewSettingsButton.pressed.connect(settings_requested.emit)
 	%CrewLeaveButton.pressed.connect(Network.leave)
+
+
+## Swaps between picking a role and picking weapons.
+func show_arsenal(on: bool) -> void:
+	arsenal.visible = on
+	list.visible = not on
+	%RoleTab.set_pressed_no_signal(not on)
+	%ArsenalTab.set_pressed_no_signal(on)
 
 
 ## Who is here and, for the host, the address friends should type.

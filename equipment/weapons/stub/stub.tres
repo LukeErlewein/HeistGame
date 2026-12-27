@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://equipment/weapons/stub/stub.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+display_name = "Stub"
+description = "Cheap, loud and honest. Held together with tape."
+slot = 1
+roles = Array[StringName]([])
+sound = &"shot_pistol"
+damage = 26.0
+spread = 0.8
+fire_time = 0.17
+magazine = 12
+spare = 48
+reload_time = 1.3
+noise = 28.0
+recoil = 1.1
+zoom = 1.2

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://player/player.gd" id="1_3vyb7"]
 [ext_resource type="Script" path="res://player/interactor.gd" id="2_inter"]
+[ext_resource type="Script" path="res://player/arms.gd" id="arms"]
+[ext_resource type="Script" path="res://player/vitals.gd" id="vitals"]
 [ext_resource type="Script" path="res://interactables/interactable.gd" id="3_use"]
 [ext_resource type="Script" path="res://interactables/use_option.gd" id="opt"]
 [ext_resource type="Script" path="res://characters/character_rig.gd" id="art_characters_character_rig"]
@@ -31,6 +33,27 @@ key = &"interact"
 prompt = "Free teammate"
 hold_time = 5.0
 
+[sub_resource type="Resource" id="Option2"]
+script = ExtResource("opt")
+id = &"revive"
+key = &"interact"
+prompt = "Patch up teammate"
+hold_time = 3.5
+
+[sub_resource type="SceneReplicationConfig" id="VitalsReplication"]
+properties/0/path = NodePath(".:health")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:armor")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:down")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:bleeding")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2els"]
 radius = 0.3
 height = 1.8
@@ -51,6 +74,9 @@ properties/3/replication_mode = 1
 properties/4/path = NodePath(".:net_working")
 properties/4/spawn = true
 properties/4/replication_mode = 2
+properties/5/path = NodePath("Head/Camera/Arms:net_hands")
+properties/5/spawn = true
+properties/5/replication_mode = 2
 
 [sub_resource type="CylinderMesh" id="Art0"]
 material = ExtResource("art_surfaces_parts_dark")
@@ -244,7 +270,7 @@ script = ExtResource("2_inter")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 script = ExtResource("3_use")
 prompt = "Free teammate"
-options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option1")])
+options = Array[ExtResource("opt")]([SubResource("Option0"), SubResource("Option1"), SubResource("Option2")])
 
 [node name="NameTag" type="Label3D" parent="." unique_id=1987700369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38, 0)
@@ -450,3 +476,12 @@ mesh = SubResource("Art21")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, -0.1)
 cast_shadow = 0
 mesh = SubResource("Art22")
+
+[node name="Arms" type="Node3D" parent="Head/Camera"]
+script = ExtResource("arms")
+
+[node name="Vitals" type="Node" parent="."]
+script = ExtResource("vitals")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="Vitals"]
+replication_config = SubResource("VitalsReplication")

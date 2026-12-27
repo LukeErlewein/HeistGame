@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://equipment/weapons/doorbell/doorbell.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+display_name = "Doorbell"
+description = "The Safecracker's shotgun. Devastating up close, and it opens locked cases. Everyone will know."
+slot = 0
+roles = Array[StringName]([&"safecracker"])
+sound = &"shot_shotgun"
+damage = 13.0
+pellets = 9
+spread = 3.6
+fire_time = 0.8
+magazine = 6
+spare = 30
+reload_time = 2.4
+noise = 48.0
+recoil = 4.2
+zoom = 1.2
+opens_cases = true
+move_speed = 0.95
+headshot = 1.4

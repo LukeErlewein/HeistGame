@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://equipment/weapons/clerk/clerk.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+display_name = "Clerk"
+description = "A plain, dependable carbine. Good at everything, best at nothing."
+slot = 0
+roles = Array[StringName]([])
+sound = &"shot_rifle"
+damage = 23.0
+spread = 1.1
+automatic = true
+fire_time = 0.12
+magazine = 24
+spare = 96
+reload_time = 1.9
+noise = 38.0
+recoil = 0.9
+zoom = 1.5
+move_speed = 0.95

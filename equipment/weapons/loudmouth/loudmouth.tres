@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://equipment/weapons/loudmouth/loudmouth.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+display_name = "Loudmouth"
+description = "Five huge shots. Everyone in the city hears each one."
+slot = 1
+roles = Array[StringName]([])
+sound = &"shot_heavy"
+damage = 62.0
+spread = 0.5
+fire_time = 0.42
+magazine = 5
+spare = 20
+reload_time = 2.2
+noise = 45.0
+recoil = 3.4
+zoom = 1.3

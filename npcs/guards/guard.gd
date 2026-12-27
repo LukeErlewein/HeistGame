@@ -8,8 +8,14 @@ signal caught(player: Node3D)
 signal state_changed(from: State, to: State)
 ## Host only. The guard kept someone in sight long enough to call it in.
 signal radioed
+## Host only. Shot to pieces. `quietly` when nobody could have noticed.
+signal broke(quietly: bool)
+## Host only. Found another guard on the floor.
+signal found_body
+## Host only. The radio of a quietly broken guard rang out.
+signal radio_unanswered
 
-enum State { PATROL, SUSPICIOUS, SEARCH, CHASE, LEAVE, STUNNED }
+enum State { PATROL, SUSPICIOUS, SEARCH, CHASE, LEAVE, STUNNED, BROKEN }
 
 const EYE_HEIGHT := 1.65
 const BLOCKS_SIGHT := 1  # World only, so guards see through glass.
@@ -17,13 +23,17 @@ const SUSPICIOUS_AT := 0.4
 const CATCH_DISTANCE := 1.1
 const MARKS := {
 	State.PATROL: "", State.SUSPICIOUS: "?", State.SEARCH: "?", State.CHASE: "!",
-	State.LEAVE: "", State.STUNNED: "zzz",
+	State.LEAVE: "", State.STUNNED: "zzz", State.BROKEN: "",
 }
 
 const SOUNDS := {
-	State.SUSPICIOUS: &"guard_hm", State.CHASE: &"guard_alert", State.STUNNED: &"body_fall",
+	State.SUSPICIOUS: &"guard_hm", State.CHASE: &"guard_alert", State.STUNNED: &"body_fall", State.BROKEN: &"android_break",
 }
 const STRIDE := 0.95
+const GUN := preload("res://equipment/weapons/stub/stub.tscn")
+const RIFLE := preload("res://equipment/weapons/clerk/clerk.tscn")
+## Seconds to answer the radio of a guard who was broken quietly.
+const RADIO_TIME := 18.0
 
 ## Each child is one route, made of Marker3D points walked in a loop.
 @export var routes: Node3D
@@ -57,6 +67,16 @@ const STRIDE := 0.95
 @export var stun_recovery := 5.0
 ## How long a silent takedown from behind keeps them down.
 @export var takedown_time := 45.0
+@export_group("Fighting")
+@export var max_health := 100.0
+@export var shot_damage := 9.0
+## Seconds between shots in a burst, shots in a burst, and the pause after it.
+@export var shot_time := 0.28
+@export var burst := 3
+@export var burst_pause := 1.3
+@export var shoot_range := 16.0
+## How long darts and shocks work, compared to normal.
+@export var stun_factor := 1.0
 @export_group("When on edge")
 ## Used from heat level 1 up.
 @export var edgy_speed := 1.3
@@ -75,11 +95,25 @@ const STRIDE := 0.95
 ## How much each player has been noticed: network id -> 0 to 1.
 @export var noticed := {}
 @export var can_be_shoved := true
+## Set with `may_shoot`, for the others to see.
+@export var shooting := false
+## Seconds left to answer this guard's radio, or -1.
+@export var radio_call := -1:
+	set(value):
+		if value > 0 and value != radio_call and is_node_ready():
+			Sound.play_at(&"radio_beep", global_position)
+		radio_call = value
 
 ## Host only. The Heist turns this on while a heist is running.
 var active := false
 ## Host only. Heat has reached Suspicious or more.
 var on_edge := false
+## Host only. Shots have been fired, so this is no longer about throwing people out.
+var may_shoot := false
+## Host only.
+var health := 0.0
+## Host only. Another guard has seen them lying here.
+var was_found := false
 ## The safe key, if this guard is the one who starts with it.
 var key: Node3D
 ## Host only. They went down without a fuss, so nobody noticed.
@@ -106,6 +140,11 @@ var _walked := 0.0
 var _real_speed := 0.0
 var _shown_speed := 0.0
 var _walked_from := Vector3.ZERO
+var _radio_left := 0.0
+var _aim_time := 0.0
+var _next_shot := 0.0
+var _shots_left := 0
+var _is_holding := false
 
 @onready var agent: NavigationAgent3D = $Agent
 @onready var mark: Label3D = $Mark
@@ -116,6 +155,7 @@ var _walked_from := Vector3.ZERO
 
 func _ready() -> void:
 	_home = global_position
+	health = max_health
 	interactable.condition = _can_use
 	interactable.interacted.connect(_on_interacted)
 	if arrests:
@@ -134,6 +174,11 @@ func reset() -> void:
 	noticed = {}
 	velocity = Vector3.ZERO
 	can_be_shoved = true
+	health = max_health
+	was_found = false
+	radio_call = -1
+	may_shoot = false
+	shooting = false
 	global_position = _route[0].global_position
 	net_position = position
 	_enter(State.PATROL)
@@ -154,7 +199,7 @@ func leave() -> void:
 
 
 func _can_use(player: Node3D, option: StringName) -> bool:
-	var is_up := state != State.STUNNED
+	var is_up := not is_down()
 	var has_key: bool = key != null and key.on_guard
 	match option:
 		&"shove":
@@ -166,6 +211,8 @@ func _can_use(player: Node3D, option: StringName) -> bool:
 			return is_up and has_key and state != State.CHASE and _is_behind(player)
 		&"take":
 			return not is_up and has_key
+		&"answer":
+			return radio_call > 0
 	return false
 
 
@@ -181,6 +228,8 @@ func _on_interacted(player: Node3D, option: StringName) -> void:
 			stun()
 		&"takedown":
 			stun(takedown_time, true)
+		&"answer":
+			radio_call = -1
 		_:
 			key.give_to(player)
 
@@ -188,12 +237,72 @@ func _on_interacted(player: Node3D, option: StringName) -> void:
 ## Host only. Knocked down for a while.
 func stun(seconds := stun_time, quietly := false) -> void:
 	went_down_quietly = quietly
+	was_found = false
 	_down_for = seconds
 	can_be_shoved = false
 	_recovery = seconds + stun_recovery
 	noticed = {}
 	_target_id = 0
 	_enter(State.STUNNED)
+
+
+## Host only. Shot, struck or shocked. Returns 0 for nothing, 1 for a hit and
+## 2 when it put them on the floor.
+func take_hit(player: Node3D, weapon: Weapon, where: Vector3) -> int:
+	if not active or is_down():
+		return 0
+	var unaware := state != State.CHASE
+	if weapon.stun_time > 0.0:
+		stun(weapon.stun_time * stun_factor, unaware)
+		return 2
+	var amount := weapon.damage
+	if where.y - global_position.y > 1.5:
+		amount *= weapon.headshot
+	if unaware:
+		amount *= 2.0
+	health -= amount
+	if health <= 0.0:
+		var quietly := unaware and not weapon.is_loud()
+		_break(quietly)
+		return 2
+	_target_id = player.name.to_int()
+	noticed[_target_id] = 1.0
+	_goal = player.global_position
+	if state != State.CHASE:
+		_enter(State.CHASE)
+	return 1
+
+
+func _break(quietly: bool) -> void:
+	went_down_quietly = quietly
+	was_found = false
+	can_be_shoved = false
+	noticed = {}
+	_target_id = 0
+	_radio_left = RADIO_TIME if quietly and not arrests else 0.0
+	_enter(State.BROKEN)
+	broke.emit(quietly)
+
+
+## Host only. Seconds since they fell.
+func down_time() -> float:
+	return _state_time
+
+
+## A bigger, tougher officer. Call before adding them, on every machine.
+func make_heavy() -> void:
+	max_health = 320.0
+	chase_speed = 3.6
+	shot_damage = 15.0
+	burst = 7
+	shot_time = 0.14
+	burst_pause = 2.0
+	stun_factor = 0.2
+	$Body.scale = Vector3.ONE * 1.14
+
+
+func is_down() -> bool:
+	return state in [State.STUNNED, State.BROKEN]
 
 
 func is_leaving() -> bool:
@@ -218,7 +327,7 @@ func _pick_route() -> void:
 
 ## Host only. Something made a noise that carries `radius` meters.
 func hear(where: Vector3, radius: float) -> void:
-	if active and state not in [State.CHASE, State.LEAVE, State.STUNNED] and global_position.distance_to(where) <= radius:
+	if active and state not in [State.CHASE, State.LEAVE, State.STUNNED, State.BROKEN] and global_position.distance_to(where) <= radius:
 		_goal = where
 		_enter(State.SUSPICIOUS)
 
@@ -229,7 +338,9 @@ func _physics_process(delta: float) -> void:
 			if not can_be_shoved:
 				_recovery -= delta
 				can_be_shoved = _recovery <= 0.0
-			if state not in [State.LEAVE, State.STUNNED]:
+			_run_radio(delta)
+			shooting = may_shoot
+			if state not in [State.LEAVE, State.STUNNED, State.BROKEN]:
 				_look(delta)
 				_think(delta)
 			_move(delta)
@@ -251,11 +362,15 @@ func _physics_process(delta: float) -> void:
 ## Runs on every machine.
 func _animate(delta: float) -> void:
 	_shown_speed = lerpf(_shown_speed, _real_speed, 1.0 - exp(-12.0 * delta))
-	var is_down := state == State.STUNNED
-	beam.visible = not is_down
-	if is_down and rig.action.is_empty():
+	var down := is_down()
+	beam.visible = not down
+	var armed := state == State.CHASE and shooting
+	if armed != _is_holding:
+		_is_holding = armed
+		rig.hold((RIFLE if arrests else GUN) if armed else null)
+	if down and rig.action.is_empty():
 		rig.play_once(&"Death01", 1.4, true)
-	elif not is_down:
+	elif not down:
 		rig.stop_action()
 		rig.move(_shown_speed)
 
@@ -265,7 +380,7 @@ func _make_step_sounds(delta: float) -> void:
 	var moved := position - _walked_from
 	_walked_from = position
 	_real_speed = minf(Vector2(moved.x, moved.z).length() / delta, 9.0)
-	if moved.length() > 0.5 or state == State.STUNNED:
+	if moved.length() > 0.5 or is_down():
 		return
 	_walked += Vector2(moved.x, moved.z).length()
 	if _walked > STRIDE:
@@ -298,11 +413,42 @@ func _look(delta: float) -> void:
 				level -= forget_rate * delta
 		updated[id] = clampf(level, 0.0, 1.0)
 	noticed = updated
+	if not arrests:
+		_look_for_bodies()
+
+
+func _look_for_bodies() -> void:
+	for other in get_tree().get_nodes_in_group("guards"):
+		if other == self or other.arrests or not other.is_down() or other.was_found:
+			continue
+		var offset: Vector3 = other.global_position - global_position
+		if offset.length() < sight_range and (-global_basis.z).angle_to(offset) < deg_to_rad(sight_angle / 2.0) \
+				and _has_line_to(other.global_position + Vector3.UP * 0.4):
+			other.was_found = true
+			found_body.emit()
+			hear(other.global_position, 99.0)
+
+
+## A broken guard's radio keeps calling until someone answers or it is too late.
+func _run_radio(delta: float) -> void:
+	if state != State.BROKEN or _radio_left <= 0.0:
+		return
+	if _radio_left == RADIO_TIME:
+		radio_call = int(RADIO_TIME)
+	if radio_call < 0:
+		_radio_left = 0.0  # Answered.
+		return
+	_radio_left -= delta
+	if radio_call != ceili(_radio_left):
+		radio_call = ceili(_radio_left)
+	if _radio_left <= 0.0:
+		radio_call = -1
+		radio_unanswered.emit()
 
 
 func _can_see(player: Node3D) -> bool:
 	# The crew is safe at their own starting spot, so nobody is caught on arrival.
-	if player.is_at_spawn() or player.is_arrested() or _ignored.get(player.name.to_int(), 0.0) > 0.0:
+	if player.is_at_spawn() or player.is_arrested() or player.is_down() or _ignored.get(player.name.to_int(), 0.0) > 0.0:
 		return false
 	var offset := player.global_position - global_position
 	var flat := Vector3(offset.x, 0, offset.z)
@@ -317,6 +463,8 @@ func _can_see(player: Node3D) -> bool:
 
 
 func _has_line_to(point: Vector3) -> bool:
+	if SmokeBomb.blocks(get_tree(), global_position + Vector3.UP * EYE_HEIGHT, point):
+		return false
 	var query := PhysicsRayQueryParameters3D.create(
 			global_position + Vector3.UP * EYE_HEIGHT, point, BLOCKS_SIGHT)
 	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
@@ -367,6 +515,9 @@ func _chase(spotted: Node3D, delta: float) -> void:
 			radioed.emit()
 		_goal = target.global_position
 		var offset := target.global_position - global_position
+		if may_shoot:
+			_shoot_at(target, delta)
+			return
 		if Vector2(offset.x, offset.z).length() < CATCH_DISTANCE and absf(offset.y) < 1.4:
 			ignore(_target_id, 3.0)
 			_enter(State.SEARCH)
@@ -374,10 +525,43 @@ func _chase(spotted: Node3D, delta: float) -> void:
 		return
 	_unseen_for += delta
 	_in_sight_for = 0.0
+	_aim_time = 0.0
 	if target and not target.is_at_spawn() and _unseen_for < chase_memory:
 		_goal = target.global_position
 	elif _unseen_for > 6.0:
 		_enter(State.SEARCH)
+
+
+func _shoot_at(target: Node3D, delta: float) -> void:
+	var distance := global_position.distance_to(target.global_position)
+	_aim_time += delta
+	_next_shot -= delta
+	if _aim_time < 0.7 or _next_shot > 0.0 or distance > shoot_range:
+		return
+	if _shots_left <= 0:
+		_shots_left = burst
+	_shots_left -= 1
+	_next_shot = shot_time if _shots_left > 0 else burst_pause * randf_range(0.8, 1.3)
+	# Running, crouching and keeping your distance all help.
+	var speed: float = Vector2(target.velocity.x, target.velocity.z).length() if target.is_multiplayer_authority() \
+			else target.ground_speed()
+	var chance := clampf(0.8 - distance * 0.03 - speed * 0.05 - (0.12 if target.crouching else 0.0), 0.12, 0.75)
+	var aim: Vector3 = target.head.global_position + Vector3.DOWN * 0.35
+	var struck := randf() < chance
+	if not struck:
+		aim += Vector3(randf_range(-0.7, 0.7), randf_range(-0.2, 0.7), randf_range(-0.7, 0.7))
+	_show_shot.rpc(aim)
+	if struck:
+		target.vitals.take_damage(shot_damage, global_position)
+
+
+@rpc("authority", "call_local", "unreliable")
+func _show_shot(at: Vector3) -> void:
+	var muzzle := global_position + Vector3.UP * 1.45 - global_basis.z * 0.6
+	Sound.play_at(&"shot_rifle" if arrests else &"shot_pistol", muzzle, -2.0, randf_range(0.9, 1.0))
+	ShotEffects.flash(rig)
+	var beyond := muzzle + (at - muzzle) * 1.6
+	ShotEffects.tracer(get_parent(), muzzle, beyond, Color(1, 0.35, 0.25))
 
 
 func _most_noticed_visible() -> Node3D:
@@ -403,7 +587,10 @@ func _move(delta: float) -> void:
 			if _walk_to(_goal, suspicious_speed, delta) or _stuck_time > 2.0:
 				_enter(State.SEARCH)
 		State.CHASE:
-			if _walk_to(_goal, chase_speed, delta):
+			if may_shoot and _target_id in _visible_ids and global_position.distance_to(_goal) < shoot_range * 0.55:
+				_stop(delta)
+				_face(_goal - global_position, delta)
+			elif _walk_to(_goal, chase_speed, delta):
 				if _unseen_for > chase_memory:
 					_enter(State.SEARCH)
 				else:
@@ -411,6 +598,9 @@ func _move(delta: float) -> void:
 		State.SEARCH:
 			_stop(delta)
 			_look_around(delta)
+		State.BROKEN:
+			_stop(delta)
+			_state_time += delta
 		State.STUNNED:
 			_stop(delta)
 			_state_time += delta

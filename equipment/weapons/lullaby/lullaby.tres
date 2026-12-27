@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://equipment/weapons/lullaby/lullaby.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+display_name = "Lullaby"
+description = "The Muscle's machine gun. Eighty rounds before you have to think. Heavy."
+slot = 0
+roles = Array[StringName]([&"muscle"])
+sound = &"shot_mg"
+damage = 21.0
+spread = 2.2
+automatic = true
+fire_time = 0.088
+magazine = 80
+spare = 160
+reload_time = 3.6
+noise = 50.0
+recoil = 0.85
+zoom = 1.25
+move_speed = 0.8

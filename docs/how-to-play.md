@@ -5,10 +5,11 @@ You and up to three friends rob Ozmo's Pawn. Get enough bags of loot into the va
 ## The job
 
 1. **Pick roles.** There can be one of each, and any number of plain Crew.
-2. **Get in.** You start in the back lot by the van. There is a back door, a front door, and outside stairs up to a locked roof hatch.
-3. **Open the safe** in the office. Its loot is always needed.
-4. **Fill the van.** Drop bags on the green loading pad with G.
-5. **Leave.** Once enough bags are in, everyone stands on the loading pad.
+2. **Pick weapons.** Under **Arsenal**, on the same screen. See [Weapons](#weapons).
+3. **Get in.** You start in the back lot by the van. There is a back door, a front door, and outside stairs up to a locked roof hatch.
+4. **Open the safe** in the office. Its loot is always needed.
+5. **Fill the van.** Drop bags on the green loading pad with G.
+6. **Leave.** Once enough bags are in, everyone stands on the loading pad.
 
 | Players | Bags needed, out of 7 |
 |---|---|
@@ -32,6 +33,11 @@ Every key except Esc can be changed under **Settings**.
 | E | Use what you are looking at |
 | F | Your role's special move, when a prompt shows it |
 | G | Drop what you carry |
+| 1, 2 | Main weapon, sidearm |
+| 3 | Put your weapon away |
+| Mouse buttons | Left shoots, right aims |
+| R | Reload |
+| Q | Use your gadget |
 | F1 | Help |
 | Esc | Free the mouse, change settings, leave the game |
 
@@ -63,6 +69,39 @@ Every key except Esc can be changed under **Settings**.
 - **Hacker:** switches the cameras off for 45 seconds, opens the gun cabinet silently, and can delay the police once.
 - **Ghost:** knocks the guard out from behind for 45 seconds, steals the safe key, picks cases and the roof hatch fast, and frees teammates fast.
 - **Crew:** no specialty. Slower and noisier at most things.
+
+## Weapons
+
+Everyone takes one main weapon, one sidearm and one gadget.
+
+| Main weapon | Who | What it is | Noise |
+|---|---|---|---|
+| Clerk | Anyone | A plain rifle | Alarm |
+| Crowbar | Anyone | Knocks a guard out for 14 seconds | Quiet |
+| Doorbell | Safecracker | Shotgun | Alarm |
+| Static | Hacker | Very fast submachine gun | Alarm |
+| Needle | Ghost | Crossbow | Quiet |
+| Lullaby | Muscle | Machine gun, 80 rounds | Alarm |
+| Front Door | Muscle | Riot shield. Stops shots from the front. | Quiet |
+
+| Sidearm | Who | What it is | Noise |
+|---|---|---|---|
+| Stub | Anyone | Small pistol | Alarm |
+| Nod-Off | Anyone | Dart gun. Puts a guard to sleep. | Quiet |
+| Loudmouth | Anyone | Big revolver | Alarm |
+| Hush | Ghost | Silenced pistol | Quiet |
+
+| Gadget | Who | What it does |
+|---|---|---|
+| Smoke bomb, two | Anyone | Nobody sees through the cloud |
+| Medic bag | Anyone | Three heals for the crew |
+| Ammo bag | Anyone | Three refills for the crew |
+| Jitterbug, two | Hacker | A drone that shocks the nearest guard |
+
+- **A loud shot is an alarm.** From then on guards and police shoot back, and every police wave is bigger than the last.
+- **Broken guards get found.** A moment after one breaks, their radio calls. Hold F next to them to answer it.
+- **Down?** A teammate can hold E on you within 45 seconds. After that, you are arrested.
+- You can't shoot while carrying a bag.
 
 ## Staying out of trouble
 

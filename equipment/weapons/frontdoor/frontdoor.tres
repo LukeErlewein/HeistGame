@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://equipment/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://equipment/weapons/frontdoor/frontdoor.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+display_name = "Front Door"
+description = "The Muscle's riot shield. Stops every shot from the front. Swing it to flatten a guard."
+slot = 0
+roles = Array[StringName]([&"muscle"])
+sound = &"swing"
+damage = 10.0
+stun_time = 8.0
+reach = 2.4
+fire_time = 1.0
+magazine = 0
+spare = 0
+noise = 8.0
+recoil = 0.0
+zoom = 1.0
+is_shield = true
+move_speed = 0.8
