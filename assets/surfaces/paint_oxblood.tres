@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/PaintedPlaster017/Color.jpg" id="Color"]
+[ext_resource type="Texture2D" path="res://assets/textures/PaintedPlaster017/NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" path="res://assets/textures/PaintedPlaster017/Roughness.jpg" id="Roughness"]
+
+[resource]
+resource_name = "paint_oxblood"
+albedo_texture = ExtResource("Color")
+albedo_color = Color(0.30, 0.085, 0.06, 1)
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+normal_scale = 0.6
+roughness_texture = ExtResource("Roughness")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
+uv1_world_triplanar = true

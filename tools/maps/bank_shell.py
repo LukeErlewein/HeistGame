@@ -21,6 +21,7 @@ def loop(m, r, pts, y0, y1, mat, back, thick, holes, skirt=None):
 
 
 def build(m):
+    m.dado = "paint_bottle"
     IN, OUT, PL = "marble", "concrete", "plaster_plain"
     r = "Hall"
     # The floor is in pieces round the glass (3 x 3 m) that looks down into the vault

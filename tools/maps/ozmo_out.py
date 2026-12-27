@@ -78,7 +78,7 @@ def outside(m):
     m.prop(r, "outdoor_table_chair_set_01", -17.3, 9.6, 90)
     m.prop(r, "outdoor_table_chair_set_01", -20.0, 9.6, 90)
     m.back(r, "utility_box_02", -13.0, 8.2, "S")
-    for x, z, f in ((-26, 10.7, "S"), (-3.4, 10.7, "S"), (17.5, 10.7, "S"), (-14, 21.4, "N"), (14.5, 21.4, "N"), (30, 21.4, "N")): lamp(m, r, x, z, f, lit=abs(x) < 27)
+    for x, z, f in ((-26, 10.7, "S"), (-3.4, 10.7, "S"), (17.5, 10.7, "S"), (-14, 21.4, "N"), (14.5, 21.4, "N"), (30, 21.4, "N")): lamp(m, r, x, z, f, lit=True)
     for x in (-22.5, -1.0, 20): drip(m, r, x, 12.2)
     # Bus stop across the street
     t = m.made(r, "bus shelter", -1.5, 0, 22.0, 3.4, 2.4, 1.3, "N", solid=False)
@@ -94,6 +94,7 @@ def outside(m):
     car(m, r, "sedan_dark", -25, 12.2, "E"); car(m, r, "sedan_rust", -12.6, 12.2, "E"); car(m, r, "van", 23, 20.0, "W"); car(m, r, "sedan", 13.5, 20.1, "W"); car(m, r, "sedan_rust", -24, 20.0, "W")
     roadblock(m, r, -39, 11.1, 21, "NO ENTRY"); roadblock(m, r, 39, 11.1, 21, "NO ENTRY")
     crowd(m, 39, 9.1, 23)
+    for s in (-1, 1): lamp(m, r, s * 42.5, 10.7, "S", WHITE, energy=4.0); lamp(m, r, s * 34.5, 21.4, "N", AMBER)  # the far ends
     for x in (-39.6, 39.6): limit(m, x, 7, x, 25)
     limit(m, -40, 24.3, 40, 24.3); limit(m, 19, 7.8, 27, 7.8)
     m.box(r, (22.9, 1.6, 7.8), (7.6, 3.2, .3), "brick_old", solid=True)
@@ -146,7 +147,7 @@ def outside(m):
     m.light(r, (-6.7, 2.7, -5.8), WHITE, 1.2, 5); m.box(r, (-6.7, 2.55, -5.22), (.4, .1, .14), "glow_white", shadow=False)
     m.light(r, (10.8, 2.3, -12.2), AMBER, 1.0, 4)
     for a, b in (((-4.2, 6.0, -9.6), (-18, 6.6, -14)), ((8.8, 6.4, -9.6), (4, 7.2, -24)), ((-9, 6.5, -24), (2, 6.2, -9.7))): m.cable(r, a, b, .9)
-    advert(m, r, -6.5, 9.6, -23.9, "S", 6.4, 3.8, "bowl", None, RED)
+    advert(m, r, -6.5, 9.6, -23.9, "S", 5.4, 3.9, "argent", None, RED)
     # The way out for the van, and the walls round the yard
     m.box(r, (12.6, 1.2, -23.9), (5.2, 2.4, .1), "siding", solid=True); m.box(r, (12.6, 2.5, -23.9), (5.4, .14, .2), "parts_dark")
     limit(m, 9, -24.1, 16, -24.1); limit(m, -19, -24.1, 9, -24.1)

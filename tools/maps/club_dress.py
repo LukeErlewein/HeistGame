@@ -26,6 +26,13 @@ def bottles(m, r, x, z, face, y, w, seed=0):
         m.cyl(r, (px, y + h / 2, pz), .035, h, mat, sides=8); m.cyl(r, (px, y + h + .04, pz), .013, .08, mat, sides=6)
 
 
+def keg(m, r, x, z, y=0.0):
+    """A steel beer keg, 60 cm high."""
+    m.cyl(r, (x, y + .3, z), .2, .52, "parts_steel", solid=True, sides=18)
+    for lift in (.03, .2, .4, .57): m.cyl(r, (x, y + lift, z), .208, .035, "gunmetal", sides=18)
+    m.cyl(r, (x, y + .57, z), .05, .05, "parts_dark", sides=10)
+
+
 def furnish(m):
     m.tops = {}
     m.power = 1.7
@@ -118,7 +125,15 @@ def furnish(m):
     m.prop(r, "desk_lamp_arm_01", 1.6, -13.3, 160, d.top, .65); m.books(r, -2.08, -11.6, "E", 0, 1.8, 2.2, 6); m.pendant(r, 2.4, ROOF - .2, -12.4, .7, WARM, 1.6, 6.5, True); m.prop(r, "potted_plant_02", 5.8, -15.2, 0)
     m.back(r, "fancy_picture_frame_01", 6.29, -14.2, "W", 1.3, 1.3); m.screen(r, -.4, 1.7, -15.84, "S", 1.2, .7, "amber", "BAR TOTAL\n11,482", .11)
     r = "Loading"
-    m.prop(r, "old_military_crate", 12.4, -14.4, 90); m.prop(r, "hand_truck", 7.2, -15.0, "E"); m.prop(r, "Barrel_01", 12.9, -10.2, 0); m.prop(r, "Barrel_01", 12.2, -10.0, 60); m.prop(r, "plastic_crate_03", 12.8, -12.2, 0); m.prop(r, "plastic_crate_03", 12.8, -12.2, 8, .32, solid=False)
+    for x, n in ((11.3, 3), (11.9, 2), (12.5, 3), (13.1, 2)):   # beer kegs along the back wall
+        for lv in range(n): keg(m, r, x, -15.45, lv * .6)
+    keg(m, r, 7.0, -14.2); keg(m, r, 7.0, -13.7)
+    s = m.shelf(r, 6.86, -11.6, "E", 2.0, 2.1, .45)
+    for lv in range(3):
+        for i, dx in enumerate((-.65, 0, .62)): m.prop(r, ("cardboard_box_01", "plastic_crate_03", "industrial_pastic_container")[(i + lv) % 3], *s.at(dx), "E", s.levels[lv], (.8, .75, .65)[(i + lv) % 3], solid=False)
+    m.paper(r, "DELIVERIES\n\nTUE  KEGS\nTHU  ICE\nFRI  KEGS, GLASS\n\nCOUNT THEM IN.\nCOUNT THEM OUT.", 13.39, 1.65, -13.9, "W", .34, .44, "type", .032)
+    m.pipe(r, [(13.25, ROOF - .3, -9.8), (13.25, ROOF - .3, -15.7), (6.7, ROOF - .3, -15.7)], .06, "parts_steel")
+    m.prop(r, "old_military_crate", 12.4, -14.2, 90); m.prop(r, "hand_truck", 7.2, -15.0, "E"); keg(m, r, 12.95, -10.0); keg(m, r, 12.5, -10.0); keg(m, r, 12.95, -10.0, .6); m.prop(r, "plastic_crate_03", 12.8, -12.2, 0); m.prop(r, "plastic_crate_03", 12.8, -12.2, 8, .32, solid=False)
     m.tube(r, 9.8, ROOF - .22, -12.6, 0, 1.6, energy=1.3, reach=7); m.text(r, "BEER IN   EMPTIES OUT", 13.34, 2.2, -12.6, "W", "stencil", .2, (.5, .45, .35))
     m.tube(r, -13.9, ROOF - .3, -12, 90, 1.2, energy=1.0, reach=6)
     # ============================ Behind the stage ============================
@@ -146,8 +161,11 @@ def furnish(m):
         m.box(r, (x, C + 1.55, -15.83), (1.3, 1.0, .02), "mirror", shadow=False)
         for i in range(5): m.cyl(r, (x - .52 + i * .26, C + 2.12, -15.8), .035, .05, "glow_white")
         m.prop(r, "plastic_monobloc_chair_01", x, -14.7, "N", C)
-    for i, y in enumerate((1.1, 1.45, 1.8)):
-        for j in range(3): m.box(r, (3.52, C + y + .1, -13.2 + j * .45), (.24, .3, .06), ("android_shell", "parts_steel", "parts_red")[(i + j) % 3], 90, shadow=False, bevel=.03)
+    # Costumes on a rail, and what is on tonight
+    m.rod(r, (3.75, C + 1.85, -14.6), (3.75, C + 1.85, -12.4), .02, "parts_steel")
+    for z in (-14.6, -12.4): m.rod(r, (3.75, C, z), (3.75, C + 1.85, z), .02, "parts_steel"); m.box(r, (3.75, C + .03, z), (.5, .04, .05), "parts_dark")
+    for i in range(9): m.box(r, (3.75, C + 1.3 - (i % 3) * .05, -14.4 + i * .23), (.46, 1.0 + (i % 3) * .1, .05), ("jacket", "book_red", "canvas", "suit", "book_dark")[i % 5], (i * 37) % 11 - 5, bevel=.02)
+    m.paper(r, "RUNNING ORDER\n\n22:00  DOORS\n23:30  NULL, SET 1\n01:30  RESET UNIT\n02:00  NULL, SET 2\n04:00  LIGHTS UP", 8.88, C + 1.6, -13.4, "W", .34, .44, "type", .03)
     m.light(r, (6.2, -2.2, -14.4), WARM, 1.5, 5); m.back(r, "sofa_03", 8.68, -11.6, "W", C, .7)
     r = "Plant"
     t = table(m, r, 9.4, -11.6, 1.8, .8, 90, C); m.tops["repair"] = t.top; m.back(r, "power_box_01", 11.6, -15.84, "S", C + .9); m.pipe(r, [(13.1, C + .3, -10), (13.1, H - .2, -10), (13.1, H - .2, -15.6), (10, H - .2, -15.6), (10, C + .4, -15.6)], .09, "car_rust"); m.cyl(r, (12.5, C + .9, -14.6), .5, 1.8, "gunmetal", solid=True); m.tube(r, 11, H, -12, 0, 1.2, energy=1.0, reach=6)

@@ -51,6 +51,7 @@ def outside(m):
     for x in (-13, 3.4, 21): drip(m, r, x, 18.75)
     roadblock(m, r, -39, 18.4, 28.8, "NO ENTRY"); roadblock(m, r, 39, 18.4, 28.8, "NO ENTRY")
     crowd(m, 39, 16.4, 30.8)
+    for s in (-1, 1): lamp(m, r, s * 42.5, 18.0, "S", WHITE, energy=4.0); lamp(m, r, s * 34.5, 29.2, "N", AMBER)  # the far ends
     for x in (-39.6, 39.6): limit(m, x, 11, x, 32)
     limit(m, -40, 31.9, 40, 31.9); limit(m, -40, 11.9, -20.3, 11.9); limit(m, 20.3, 11.9, 40, 11.9)
     bridge(m, r, (-20, 11.6), (-20, 31.8), 8.4, 2.4, "CIVIC LINK   LEVEL 2")
@@ -73,7 +74,7 @@ def outside(m):
     m.text(r, "DOCK 1   CASH TRANSPORT ONLY", 11.8, 3.78, -11.16, "N", "stencil", .24, (.8, .65, .35)); m.sign(r, "STAFF ENTRANCE\nSCAN BADGE", -13.3, 1.7, -11.16, "N", .5, .28, "paper", "bank", .05)
     m.prop(r, "old_military_crate", 4.6, -12.0, 0); m.prop(r, "old_military_crate", 4.7, -12.0, 4, .31, solid=False); m.prop(r, "propane_tank", 7.6, -11.5, 0); m.back(r, "utility_box_02", 2.4, -11.17, "N"); m.back(r, "exterior_aircon_unit", -6, -11.17, "N", 3.0)
     car(m, r, "sedan_rust", -13.6, -22.6, "E", 0); m.prop(r, "trashbag", 3.4, -24.3, 30); m.prop(r, "trashbag", 2.7, -24.4, 130)
-    advert(m, r, -10, 9.4, -24.9, "S", 6.4, 3.8, "chart", None, AMBER)
+    advert(m, r, -10, 9.4, -24.9, "S", 5.4, 3.9, "koro", None, AMBER)
     for a_, b_ in (((-14, 7.2, -11.1), (-19, 7.6, -25)), ((3, 7.4, -11.2), (1, 8, -25))): m.cable(r, a_, b_, .9)
     limit(m, -20.5, -25.1, 20.5, -25.1); limit(m, -20.4, -25, -20.4, -21.6); limit(m, -20.4, -7.6, -20.4, -11.4); limit(m, 20.4, -9.3, 20.4, -8.3)
     for x, z, w, f in ((-20.3, -23.6, 3, 0), (-20.3, -9.7, 4.4, 0), (20.3, -8.8, 2, 0)): m.box(r, (x, 1.6, z), (.3, 3.2, w), "brick_old", solid=True)

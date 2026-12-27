@@ -2,13 +2,14 @@ shader_type spatial;
 render_mode unshaded;
 // A giant LED screen on a building. `motif` picks what it shows:
 // 0 an eye that looks around, 1 a steaming bowl, 2 a grabbing hand of bars,
-// 3 a falling price chart. UV goes from 0 to 1.
+// 3 a falling price chart, 4 a picture (assets/buildings/make_ads.gd). UV goes from 0 to 1.
 
 uniform int motif = 0;
 uniform vec3 color : source_color = vec3(0.45, 1.0, 0.12);
 uniform vec3 second : source_color = vec3(1.0, 0.42, 0.1);
 uniform vec2 dots = vec2(120.0, 160.0);
 uniform float power = 2.2;
+uniform sampler2D picture : source_color, hint_default_black, filter_linear_mipmap, repeat_disable;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5);
@@ -53,6 +54,8 @@ void fragment() {
 		float h = 0.2 + 0.75 * abs(sin(TIME * (0.6 + hash(vec2(n, 3.0))) + n * 1.7));
 		float body = step(0.18, fract((p.x + 1.0) * 6.0)) * step(-h, p.y) * step(0.3, fract(p.y * 9.0));
 		lit += mix(color, second, step(p.y, -0.45)) * body * 0.8 * step(p.y, 1.0);
+	} else if (motif == 4) {
+		lit = texture(picture, cell).rgb * 1.5;
 	} else {
 		float x = floor((p.x + 1.0) * 14.0) + floor(TIME * 3.0);
 		float price = p.y + 0.35 - (p.x * 0.55) + (hash(vec2(x, 7.0)) - 0.5) * 0.35;

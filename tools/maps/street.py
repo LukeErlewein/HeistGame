@@ -7,8 +7,13 @@ HOUSES = {"apt_brick": (21, 21.4, 10.9), "apt_corner": (19.9, 21.4, 13.7), "apt_
 CARS = {"sedan": (4.6, 1.5, 1.9), "sedan_dark": (4.6, 1.5, 1.9), "sedan_rust": (4.6, 1.5, 1.9), "van": (5.2, 2.4, 2.1)}
 
 
-def mesh(m, r, path, p, face="S", name="Mesh", shadow=True):
-    m.s.node(name, "MeshInstance3D", m.room(r), {"transform": Raw(xform(p, basis(yaw(face)))), **({} if shadow else {"cast_shadow": 0}), "mesh": m.s.res(path, "ArrayMesh")})
+# The screen in each house's mesh: which surface, and wide or tall.
+SCREENS = {"apt_brick": (19, ""), "apt_corner": (18, ""), "apt_olive": (17, "_tall"), "apt_plaster": (16, "_tall"), "apt_rough": (20, ""), "factory": (14, "")}
+ADS = ["halcyon", "koro", "meridian", "corazon", "lnb", "argent"]
+
+
+def mesh(m, r, path, p, face="S", name="Mesh", shadow=True, more={}):
+    m.s.node(name, "MeshInstance3D", m.room(r), {"transform": Raw(xform(p, basis(yaw(face)))), **({} if shadow else {"cast_shadow": 0}), "mesh": m.s.res(path, "ArrayMesh"), **more})
 
 
 def house(m, r, kind, x, z, face, deep=None):
@@ -16,7 +21,11 @@ def house(m, r, kind, x, z, face, deep=None):
     w, h, d = HOUSES[kind]
     ux, uz = way(face)
     cx, cz = x - ux * d / 2, z - uz * d / 2
-    mesh(m, r, "assets/buildings/%s.res" % kind, (cx, 0, cz), face, "House")
+    more = {}
+    if kind in SCREENS:  # the next advert in turn, so no two neighbors show the same one
+        m.adverts = getattr(m, "adverts", len(kind)) + 1
+        more["surface_material_override/%d" % SCREENS[kind][0]] = m.s.res("assets/buildings/ad_%s%s.tres" % (ADS[m.adverts % len(ADS)], SCREENS[kind][1]), "Material")
+    mesh(m, r, "assets/buildings/%s.res" % kind, (cx, 0, cz), face, "House", more=more)
     m._collide((cx, 5, cz), (w, 10, d), yaw(face))
     return Thing(kind, cx, 0, cz, w, h, d, yaw(face))
 
@@ -54,8 +63,8 @@ def front(m, r, x, z, face, w, words, c=AMBER, door=1, look="shop", font="neon",
         m.text(r, words, tx, ty, tz, turn, font, high, tuple(v * (1.5 if look == "shop" else .35) for v in c), True)
         if look == "shop": m.box(r, P(0, h - .04, .5), (w - .1, .03, .04), glow, turn, shadow=False)
     if awning:
-        m.box(r, P(0, h - .55, .95), (w - .3, .04, 1.1), "assets/buildings/awning_%s.tres" % awning, turn, tilt=22)
-        for s in (-1, 1): m.rod(r, P(s * (w / 2 - .25), h - .35, .45), P(s * (w / 2 - .25), h - .75, 1.42), .012, "parts_steel")
+        m.box(r, P(0, h - .9, .95), (w - .3, .04, 1.1), "assets/buildings/awning_%s.tres" % awning, turn, tilt=22)
+        for s in (-1, 1): m.rod(r, P(s * (w / 2 - .25), h - .7, .45), P(s * (w / 2 - .25), h - 1.1, 1.42), .012, "parts_steel")
     if look == "shop" and lit:
         m.glare(r, P(wx, 2.2, .3), turn, WARM, 5, 7, -38)
         m.glare(r, P(0, h, .6), turn, c, 3, 7, -30)

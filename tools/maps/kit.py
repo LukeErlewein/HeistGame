@@ -159,6 +159,7 @@ class Map:
         self.s = Scene(name, "levels/merge_meshes.gd")
         self.rooms, self.solids, self.clear, self.walls = {}, [], [], []
         self.solid_node = None
+        self.dado = None  # paint for the lower part of plain walls
         self.power = 1.0  # makes every lamp brighter or darker
 
     # --- basics ---
@@ -193,7 +194,10 @@ class Map:
         mesh = self.s.subres("CylinderMesh", {"material": self.mat(mat), "top_radius": float(r if r2 is None else r2), "bottom_radius": float(r), "height": float(h), "radial_segments": sides, "rings": 1})
         b = basis(turn) if axis == "y" else basis(0, 0, 90) if axis == "x" else basis(0, 90, 0)
         self.s.node(name, "MeshInstance3D", self.room(room), {"transform": Raw(xform(p, b)), **({} if shadow else {"cast_shadow": 0}), "mesh": mesh})
-        if solid: self._collide(p, (2 * r, h, 2 * r))
+        if solid:
+            self._collide(p, (2 * r, h, 2 * r))
+            if axis == "y" and r > .1:
+                t = Thing("round thing in " + room, p[0], p[1] - h / 2, p[2], 1.8 * r, h, 1.8 * r, 0); t.solid = True; self.solids.append(t)
 
     def rod(self, room, a, b, r, mat, sides=8):
         """A straight pipe or cable between two points."""
@@ -251,6 +255,14 @@ class Map:
                 for side in (1, -1):
                     o = side * (thick / 2 + .012)
                     self.box(room, (c[0] + lx * o, y0 + .06, c[2] + lz * o), (s1 - s0, .12, .025), skirt, turn, shadow=False, name="Skirt")
+            # The painted lower half that corridors and back rooms have.
+            top = min(high, y0 + 1.12)
+            if self.dado and top - low > .05:
+                for side, skin in ((1, mat), (-1, back or mat)):
+                    if skin != "plaster_plain": continue
+                    o = side * (thick / 2 + .003)
+                    self.box(room, (c[0] + lx * o, (low + top) / 2, c[2] + lz * o), (s1 - s0, top - low, .006), self.dado, turn, shadow=False, name="Dado")
+                    if high > y0 + 1.16: self.box(room, (c[0] + lx * o, y0 + 1.14, c[2] + lz * o), (s1 - s0, .04, .008), "parts_dark", turn, shadow=False, name="DadoLine")
 
         # Cut the wall in columns at the sides of every hole, so holes may be above each other.
         spans = []

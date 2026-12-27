@@ -19,7 +19,7 @@ def play(tops):
     m.put("Winch", "interactables/winch/winch.tscn", (5.05, .62, -17.6), "E", groups=("winches", "heist_extras"))
     m.put("Safe", "interactables/safe/safe.tscn", (-2.35, .62, -5.42), "S")
     m.put("BackShutter", "interactables/shutter/shutter.tscn", (4.3, 1.12, -9.5))
-    m.put("SecurityPanel", "interactables/security_panel/security_panel.tscn", (3.2, 1.5, -6.2), "S", {"shutter": Raw('NodePath("../BackShutter")')}, paths=("shutter",))
+    m.put("SecurityPanel", "interactables/security_panel/security_panel.tscn", (3.2, 1.5, -6.2), "W", {"shutter": Raw('NodePath("../BackShutter")')}, paths=("shutter",))
     m.put("GunCabinet", "interactables/gun_cabinet/gun_cabinet.tscn", (.95, .97, -1.14), "S")
     m.put("RoofHatch", "interactables/roof_hatch/roof_hatch.tscn", (3.05, 6.55, -8.25))
     m.spots("CodeSpots", [(-1.68, tops["nightstand"] + .04, -5.62), (-2.55, tops["kitchen"] + .04, -4.62), (7.9, tops["study"] + .04, -1.85)])

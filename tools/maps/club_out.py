@@ -58,6 +58,7 @@ def outside(m):
     for x in (-19, -3, 16): drip(m, r, x, 19.15)
     roadblock(m, r, -39, 18.8, 29.2, "NO ENTRY"); roadblock(m, r, 39, 18.8, 29.2, "NO ENTRY")
     crowd(m, 39, 16.8, 31.2)
+    for s in (-1, 1): lamp(m, r, s * 42.5, 18.4, "S", WHITE, energy=4.0); lamp(m, r, s * 34.5, 29.599999999999998, "N", AMBER)  # the far ends
     for x in (-39.6, 39.6): limit(m, x, 11, x, 32.6)
     limit(m, -40, 32.3, 40, 32.3); limit(m, -40, 11.9, -20.7, 11.9); limit(m, 22.3, 11.9, 40, 11.9)
     bridge(m, r, (26, 11.6), (26, 32.2), 8.6, 2.4, "TRANSIT   PLATFORM 3")
@@ -79,7 +80,7 @@ def outside(m):
     m.sign(r, "DELIVERIES 06:00 TO 14:00", 7.6, 1.7, -16.16, "N", .7, .2, "paper", "bold", .05); m.prop(r, "Barrel_01", 12.9, -17.6, 0)
     m.prop(r, "old_military_crate", 2.2, -17.3, 90); m.prop(r, "propane_tank", .4, -16.7, 0); car(m, r, "van", -8, -23.8, "E"); m.back(r, "utility_box_02", 4.8, -16.17, "N")
     for x, z, k in ((13.4, -26.1, 0), (14.2, -26.2, 80)): m.prop(r, "trashbag", x, z, k)
-    advert(m, r, 9, 9.4, -26.9, "S", 6.4, 3.8, "bars", None, AMBER)
+    advert(m, r, 9, 9.4, -26.9, "S", 5.4, 3.9, "halcyon", None, AMBER)
     limit(m, -20.9, -27.1, 22.4, -27.1); limit(m, -20.7, -27, -20.7, 12); limit(m, 22.3, -27, 22.3, 12)
     for x0, x1, z in ((-20.6, -17.0, -27.0), (0, 3, -27.0), (19, 22.2, -27)): m.box(r, ((x0 + x1) / 2, 1.6, z), (x1 - x0, 3.2, .3), "brick_old", solid=True)
     for x, z, w in ((-20.6, -6.0, 4.0), (22.2, -8.4, 4.0)): m.box(r, (x, 1.6, z), (.3, 3.2, w), "brick_old", solid=True)

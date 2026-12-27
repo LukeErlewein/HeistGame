@@ -91,7 +91,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 4.62, -10.35)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.12, -11)
 
 [node name="SecurityPanel" parent="." node_paths=PackedStringArray("shutter") instance=ExtResource("r10")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.75, 1.5, -10.4)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14.75, 1.5, -10.4)
 shutter = NodePath("../BackShutter")
 
 [node name="CodeSpots" type="Node3D" parent="."]

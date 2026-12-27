@@ -35,6 +35,7 @@ def tier(m, r, side, r1, r2, y, mat, thick, cut=0.0, cut_to=99.0):
 
 
 def build(m):
+    m.dado = "paint_oxblood"
     T, OUT, IN, DARK = "tiles", "brick_grey", "tiles", "worn_plates"
     r = "Theater"
     m.shape(r, ring(R0 + .02), F, "tiles", .3)

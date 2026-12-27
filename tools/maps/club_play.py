@@ -33,7 +33,7 @@ def play(tops):
     by_the_van(m, 5.0, -22.4, 1)
     m.put("Safe", "interactables/safe/safe.tscn", (-1.3, .62, -15.35), "S")
     m.put("BackShutter", "interactables/shutter/shutter.tscn", (9.9, 1.12, -16.0))
-    m.put("SecurityPanel", "interactables/security_panel/security_panel.tscn", (13.35, 1.5, -11.2), "W", {"shutter": Raw('NodePath("../BackShutter")')}, paths=("shutter",))
+    m.put("SecurityPanel", "interactables/security_panel/security_panel.tscn", (13.31, 1.5, -11.2), "N", {"shutter": Raw('NodePath("../BackShutter")')}, paths=("shutter",))
     m.spots("CodeSpots", [(-6.2, tops["security"] + .03, -14.8), (14.7, tops["bar"] + .03, 6.8), (5.6, tops["dressing"] + .03, -15.5)])
     m.put("CodeNote", "interactables/code_note/code_note.tscn", (0, 0, 0), "S", {"spots": Raw('NodePath("../CodeSpots")')}, paths=("spots",))
     m.put("FuseBox", "interactables/fuse_box/fuse_box.tscn", (13.28, C + 1.6, -12.2), "W")

@@ -12,6 +12,7 @@ def gap(at, w, h, y=0): return dict(at=at, w=w, h=h, y=y, kind="gap")
 
 
 def build(m):
+    m.dado = "paint_umber"
     P = "plaster_olive"
     # --- The shop: a corner building with its corner cut off, open up to the roof ---
     r = "Shop"

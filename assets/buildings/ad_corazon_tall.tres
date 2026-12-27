@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/ad.gdshader" id="0"]
+[ext_resource type="Texture2D" path="res://assets/buildings/ads/corazon_tall.png" id="1"]
+
+[resource]
+shader = ExtResource("0")
+shader_parameter/motif = 4
+shader_parameter/picture = ExtResource("1")
+shader_parameter/color = Color(0.9, 0.5, 0.2, 1)
+shader_parameter/dots = Vector2(100, 133)
+shader_parameter/power = 2.2

@@ -10,7 +10,7 @@ def play(tops):
     by_the_van(m, -2.0, -18.6, 1)
     m.put("Safe", "interactables/safe/safe.tscn", (-7.3, U + .62, -10.35), "S")
     m.put("BackShutter", "interactables/shutter/shutter.tscn", (-12.0, 1.12, -11.0))
-    m.put("SecurityPanel", "interactables/security_panel/security_panel.tscn", (-14.75, 1.5, -10.4), "S", {"shutter": Raw('NodePath("../BackShutter")')}, paths=("shutter",))
+    m.put("SecurityPanel", "interactables/security_panel/security_panel.tscn", (-14.75, 1.5, -10.4), "W", {"shutter": Raw('NodePath("../BackShutter")')}, paths=("shutter",))
     m.spots("CodeSpots", [(-13.3, tops["repo"] + .04, 7.0), (-4.2, tops["security"] + .04, -9.75), (12.7, tops["consult"] + .04, .45)])
     m.put("CodeNote", "interactables/code_note/code_note.tscn", (0, 0, 0), "S", {"spots": Raw('NodePath("../CodeSpots")')}, paths=("spots",))
     m.put("FuseBox", "interactables/fuse_box/fuse_box.tscn", (8.88, 1.6, -7.9), "W")
