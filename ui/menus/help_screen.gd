@@ -8,7 +8,11 @@ const PAGES := {
 [b]Table:[/b] the host picks the job. Anyone can buy preparations with the crew's money. They last one job.
 [b]Lockers:[/b] pick your role.
 [b]Weapon wall:[/b] pick weapons and a gadget. Try them at the shooting range.
+[b]Workbench:[/b] buy upgrades that last, for the whole crew.
+[b]Moth[/b] sits at the desk by the range. Ask them about the job.
 [b]Van:[/b] the host starts the job here.
+
+[b]Dares:[/b] each job has three side bets, such as never setting off the alarm. They are in the top right corner during the job, and crossed out once they are lost. Each one you keep pays extra.
 
 [b]Money:[/b] every bag in the van when you leave pays. The gold, the relic and the safe's bag are worth the most. Harder jobs pay more. A failed job pays nothing. The money is saved on the host's computer.""",
 	"The job": """[b]Take what the job asks for and get everyone out.[/b] This page is about Ozmo's Pawn. The bank has its own.
@@ -70,6 +74,8 @@ Change any of these keys under [b]Settings[/b], in the main menu or after pressi
 [b]Recoil[/b] pushes your aim up, and the crosshair opens while you fire. Short bursts, aiming and crouching all help.
 
 [b]Broken guards.[/b] Another guard who finds one raises the heat. A moment after a guard breaks, their radio calls: hold {gear} next to them to answer it, or the heat rises.
+
+[b]Ammo:[/b] broken guards and officers drop some. Walk over it.
 
 [b]Health and armor[/b] are in the bottom left corner. When health runs out you are down: a teammate can hold {interact} on you within 45 seconds. After that the police take you out front.
 

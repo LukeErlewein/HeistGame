@@ -61,6 +61,10 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 			"ALARM! Police are coming to the front, and the back shutter dropped. Raise it at the security panel by the back door, or leave through the front.")
 	_offer("arrested", heist.arrested.any(func(id: int) -> bool: return id != multiplayer.get_unique_id()),
 			"A teammate was arrested. They are out front: use {interact} on them to free them. If everyone is arrested, the heist fails.")
+	_offer("dare", not heist.dares_lost.is_empty() and heist.elapsed > 20.0,
+			"You lost a dare. That costs nothing. The ones that aren't crossed out in the top right corner still pay extra.")
+	_offer("ammo", _is_near(get_tree().get_nodes_in_group("ammo_clips"), player, 6.0),
+			"That officer dropped ammo. Walk over it to pick it up.")
 	_offer("cased", heist.bags_in_van() > 0,
 			"That bag is safe. When enough bags are in the van, everyone has to stand on the green loading pad to leave.")
 	_show_next(delta)

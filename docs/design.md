@@ -58,7 +58,8 @@ The crew arrives as customers. Public places are safe until someone wears a mask
 
 - Prep is used up on one heist. Weapons and gear are permanent.
 - Failing loses the prep and loot, never weapons or gear.
-- A shared crew fund pays for prep.
+- A shared crew fund pays for prep and for upgrades that help every role.
+- Dares are side bets that give a reason to play a job again in another way.
 
 ### Levels
 
@@ -80,4 +81,4 @@ The question to answer: is robbing the same shop with a different crew actually 
 10. [x] Bigger pawn shop: workshop, basement, lasers and a vault
 11. [ ] Playtest with four people (see `playtest.md`)
 
-Also in: a hideout, money and preparations, five jobs in two places (Ozmo's and a bank), a civilian who calls the police, a power cut, stories to find in each place that open new ways to do the job, and a guard uniform to sneak around in. Police come in assaults with heavies, shields and sparks. Not yet: SWAT, unlocks, Steam.
+Also in: a hideout, money and preparations, five jobs in two places (Ozmo's and a bank), a civilian who calls the police, a power cut, stories to find in each place that open new ways to do the job, and a guard uniform to sneak around in. Police come in assaults with heavies, shields and sparks. Also in: crew upgrades, dares and dropped ammo. Not yet: SWAT, Steam.

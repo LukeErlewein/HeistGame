@@ -42,7 +42,7 @@ size = Vector3(0.08, 0.012, 0.006)
 bevel = 0.002
 
 
-[node name="AmmoClip" type="Node3D"]
+[node name="AmmoClip" type="Node3D" groups=["ammo_clips"]]
 script = ExtResource("root_script")
 
 [node name="Body" type="Node3D" parent="."]

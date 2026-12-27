@@ -19,7 +19,7 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 - `characters/bevel_box.gd` (`BevelBox`) is a box with soft edges that catch the light. Pick it as a mesh.
 - `characters/character_rig.gd` (`CharacterRig`) is a dressed, animated body. Call `move(speed)` every frame and `play_once("Interact")` for actions. To hang something on it, add it as a child with `bone` in its metadata, placed as if the body stood in a T-pose facing +Z.
 - `characters/tailor.gd` cuts the jackets, plates and visors out of the bodies. Change its `PIECES` list, run Godot with `--headless --path . -s characters/tailor.gd`, and reopen the project.
-- `art/shaders/` holds the wet road, the screens, the wire fence, the giant animated adverts (`ad`) and the lit rooms behind windows (`room`), which are painted on flat glass.
+- `art/shaders/` holds the wet road, the screens, the wire fence, the glowing model city on the job table (`hologram`), the giant animated adverts (`ad`) and the lit rooms behind windows (`room`), which are painted on flat glass.
 - `assets/buildings/` and `assets/vehicles/` hold whole buildings and vehicles as one mesh each: drag one into a scene. Buildings face +Z, vehicles +X. `tools/README.md` says how to change them.
 - **Fonts**, each with its own job. Don't mix them up:
 

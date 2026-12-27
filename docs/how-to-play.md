@@ -41,6 +41,35 @@ The gold, the bullion, the diamonds and the relic are worth the most, and the ti
 | Pay the camera man | $5,000 | Cameras and lasers are off for the first 75 seconds |
 | Diamond drill bit | $6,000 | The vault drill is twice as fast and never jams |
 
+### Dares
+
+Each job has three side bets. They are listed on the job board and in the top right corner during the job, and crossed out once they are lost. Each one you keep pays $4,000 times the job's pay, and gets a tick on the board.
+
+| Job | | | |
+|---|---|---|---|
+| Smash and Grab | Parked badly: Be out within 4:00 | Good manners: Put nobody on the floor: no guard, no officer | Nosy: Read every clue in the building |
+| Everything Must Go | Empty shelves: Take every single bag | Not a sound: Never set off the alarm | Still standing: Nobody in the crew goes down or gets arrested |
+| The Files | Not a sound: Never set off the alarm | Nobody you know: Nobody is recognized without a mask | Nosy: Read every clue in the building |
+| Night Deposit | Hearing damage: Never fire a loud gun | No hostages: Tie nobody up | Parked badly: Be out within 7:00 |
+| The Gold | Empty shelves: Take every single bag | Still standing: Nobody in the crew goes down or gets arrested | Not a sound: Never set off the alarm |
+
+### Upgrades
+
+At the workbench in the hideout anyone can spend the crew's money on things that last. They help the whole crew, every role, on every job. Each has three levels.
+
+| Upgrade | Each level | Prices |
+|---|---|---|
+| Thicker plates | +15 armor | $4,000 / $9,000 / $18,000 |
+| Deeper pockets | +20% spare ammo | $3,000 / $7,000 / $14,000 |
+| Steady grips | 12% less recoil and spread | $3,500 / $8,000 / $16,000 |
+| Good tools | 8% faster at anything you hold a key for | $5,000 / $11,000 / $22,000 |
+| Soft boots | 15% quieter steps, 5% faster with a bag | $3,000 / $7,500 / $15,000 |
+| Better patches | Lasts 20% longer when down, armor comes back 10% sooner | $3,500 / $8,000 / $16,000 |
+| Police scanner | Police arrive 8 seconds later | $4,500 / $10,000 / $20,000 |
+| A better fence | Bags pay 5% more | $6,000 / $14,000 / $28,000 |
+
+Moth, the voice on your radio, sits at the desk by the shooting range. Ask them about the job.
+
 ## Controls
 
 Every key except Esc can be changed under **Settings**.
@@ -336,6 +365,8 @@ Everyone takes one main weapon, one sidearm and one gadget.
 | Heavy | Big shoulder armor | Slow and tough. Aim for the head. |
 | Shield | You can't miss it | Hardly takes damage from the front. Get around it. |
 | Spark | Glowing coils on the back | Shocks anyone within 9 meters, who then can hardly move |
+
+Broken guards and officers drop ammo. Walk over it to refill a fifth of what you can carry. It is gone after a minute or so.
 
 ## Staying out of trouble
 
