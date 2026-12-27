@@ -564,6 +564,13 @@ def radio_beep():
     return add(track, noise(0.2, 14, 3500, 1200, 0.01, random.Random(76)), 0.26, 0.25)
 
 
+def mark():
+    out = silence(0.32)
+    add(out, tone(880, 880, 0.12, 26), 0.0, 0.7)
+    add(out, tone(1320, 1320, 0.22, 16), 0.08, 0.9)
+    return out
+
+
 def draw():
     track = silence(0.25)
     add(track, noise(0.09, 26, 3500, 600, 0.02, random.Random(77)), gain=0.6)
@@ -1001,7 +1008,7 @@ EFFECTS = (
     mag_out, mag_in, bolt, pump, shell_in, string, casing, casings, mask, throw, tie, shout, psst, gasp, scream, whimper,
     crowd_loop, phone_ring, whiz, ricochet, armor_break, armor_back, heart_loop, wave_start, wave_end, zipper, lever, typing_loop,
     power_up, power_ready, decoy_loop,
-    guard_talk_1, guard_talk_2, person_talk_1, person_talk_2, moth_talk_1, moth_talk_2,
+    mark, guard_talk_1, guard_talk_2, person_talk_1, person_talk_2, moth_talk_1, moth_talk_2,
 )
 MUSIC = (music_base, music_tune, music_tense, music_alarm)
 

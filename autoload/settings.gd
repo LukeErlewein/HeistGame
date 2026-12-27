@@ -27,7 +27,7 @@ const KEYS := {
 	"jump": "Jump", "sprint": "Sprint", "crouch": "Crouch", "interact": "Use", "gear": "Gear or special move",
 	"drop": "Drop or throw loot", "fire": "Shoot", "aim": "Aim", "reload": "Reload", "weapon_main": "Main weapon",
 	"weapon_sidearm": "Sidearm", "holster": "Put weapon away", "gadget": "Use gadget",
-	"flashlight": "Flashlight", "mask": "Mask on or off", "shout": "Shout", "power": "Role power", "help": "Help",
+	"flashlight": "Flashlight", "mask": "Mask on or off", "shout": "Shout", "mark": "Point something out", "power": "Role power", "help": "Help",
 }
 
 ## Choices are saved by their number, starting at 0. Sliders are whole numbers.

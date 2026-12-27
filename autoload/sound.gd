@@ -88,6 +88,7 @@ const SOUNDS := {
 	&"power_off": {"db": 2.0, "far": 40.0, "caption": "The power goes out"},
 	&"power_on": {"db": 0.0, "far": 40.0, "caption": "The power comes back"},
 	&"torch": {"db": -14.0, "far": 8.0},
+	&"mark": {"db": -9.0},
 	&"radio_beep": {"db": -2.0, "far": 16.0, "caption": "A radio calls", "every": 4.0},
 	&"draw": {"db": -12.0},
 	&"reload": {"db": -9.0},

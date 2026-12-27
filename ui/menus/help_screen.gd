@@ -56,6 +56,7 @@ Hurting bystanders costs you their doctor's bill.""",
 [b]{power}[/b]: your role's power, such as the Ghost's Fade
 [b]{mask}[/b]: mask on or off
 [b]{shout}[/b]: shout. With a mask on, people get down.
+[b]{mark}[/b]: point out what you look at. The whole crew sees the mark, through walls too.
 [b]{drop}[/b]: drop what you carry. Hold it to throw a bag.
 [b]{flashlight}[/b]: flashlight on or off. Guards notice it.
 [b]{weapon_main}[/b] and [b]{weapon_sidearm}[/b]: take out your main weapon or sidearm. [b]{holster}[/b]: put it away

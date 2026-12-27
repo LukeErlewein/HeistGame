@@ -94,6 +94,7 @@ Every key except Esc can be changed under **Settings**.
 | F | Your role's special move, when a prompt shows it |
 | Z | Your role's power |
 | X | Mask on or off |
+| Middle mouse button | Point out what you look at: a guard, loot, a door. The whole crew sees the mark for 9 seconds, through walls too |
 | V | Shout. With a mask on, people get down. |
 | G | Drop your loot. Hold to throw a bag; the Muscle throws furthest. |
 | 1, 2 | Main weapon, sidearm |

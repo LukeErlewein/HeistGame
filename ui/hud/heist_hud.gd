@@ -18,7 +18,7 @@ var _caught_time := 0.0
 
 
 func _enter_tree() -> void:
-	for part in [$Notes, $CrewPanel, $JobPanel, $Sight, $Radio, $Chatter]:
+	for part in [$Notes, $CrewPanel, $JobPanel, $Sight, $Marks, $Radio, $Chatter]:
 		part.heist = heist
 
 

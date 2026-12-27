@@ -67,6 +67,7 @@ var _dropping := false
 var _uniformed := false
 var _dressed_as := []
 var _next_shout := 0.0
+var _next_mark := 0.0
 var _work_sounds: Array[AudioStreamPlayer3D] = []
 ## Only used when these are set to "Press once".
 var _crouch_on := false
@@ -236,6 +237,10 @@ func _move(delta: float) -> void:
 		wear_mask(not net_masked)
 	if has_control and Input.is_action_just_pressed("power"):
 		_request_power.rpc_id(1)
+	_next_mark -= delta
+	if has_control and Input.is_action_just_pressed("mark") and _next_mark <= 0.0:
+		_next_mark = 0.6
+		_point_out()
 	_next_shout -= delta
 	if has_control and Input.is_action_just_pressed("shout") and _next_shout <= 0.0:
 		_next_shout = 0.9
@@ -337,6 +342,31 @@ func _request_shout(direction: Vector3) -> void:
 	if multiplayer.is_server() and can_act() and heist.started and direction.is_finite():
 		heist.shout(self, direction.normalized())
 		_hear_shout.rpc(net_masked)
+
+
+## Shows the crew what is in the middle of the view.
+func _point_out() -> void:
+	var from := camera.global_position
+	var query := PhysicsRayQueryParameters3D.create(from, from - camera.global_basis.z * 70.0, 1 | 2 | 4 | 8, [get_rid()])
+	var seen := get_world_3d().direct_space_state.intersect_ray(query)
+	if seen.is_empty():
+		return
+	arms.show_shout()
+	var thing: Node = seen.collider
+	while thing and not (thing is Node3D and _is_worth_a_mark(thing)):
+		thing = thing.get_parent() if thing != heist.site else null
+	_show_mark.rpc(get_path_to(thing) if thing else ^"", seen.position + Vector3.UP * 0.15)
+
+
+func _is_worth_a_mark(thing: Node) -> bool:
+	return thing.has_node("Interactable") or ["guards", "customers", "loot_bags", "loot_cases", "deposit_boxes", "cameras", "lasers", "players"].any(
+			func(group: String) -> bool: return thing.is_in_group(group))
+
+
+@rpc("authority", "call_local", "reliable")
+func _show_mark(path: NodePath, where: Vector3) -> void:
+	if where.is_finite():
+		get_tree().call_group("marks", "put", self, get_node_or_null(path) as Node3D if path else null, where)
 
 
 @rpc("authority", "call_local", "reliable")
