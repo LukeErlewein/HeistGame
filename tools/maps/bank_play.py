@@ -17,7 +17,7 @@ def play(tops):
     m.group("WaysIn")
     m.breach("WeakWall", WALL, (0, B, 7.6), "S", (1.6, 2.2, .3), by_winch=False, surface=s.res("assets/surfaces/brick_grey.tres", "Material"))
     m.breach("CashHatch", GRATING, (3.6, B, 4), "E", (1.9, 2.3, .3), by_winch=True, by_hand=False)
-    m.breach("ClosetDuct", DUCT, (5.88, 0, -3.1), "E", (.9, 1.1, .1), by_hand=False, walkable=False)
+    m.breach("ClosetDuct", DUCT, (6.6, 0, -3.1), "E", (.9, 1.1, .1), by_hand=False, walkable=False)
     m.put("YardSocket", "interactables/net_socket/net_socket.tscn", (.6, 1.25, -11.16), "N", parent="WaysIn")
     m.put("ServerSocket", "interactables/net_socket/net_socket.tscn", (5.2, 1.25, -10.84), "S", parent="WaysIn")
     m.put("VaultSocket", "interactables/net_socket/net_socket.tscn", (-3.87, B + 1.25, -4.4), "E", parent="WaysIn")

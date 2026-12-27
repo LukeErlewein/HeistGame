@@ -129,7 +129,7 @@ by_winch = true
 by_hand = false
 
 [node name="ClosetDuct" parent="WaysIn" instance=ExtResource("r14")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5.88, 0, -3.1)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.6, 0, -3.1)
 kind = 2
 size = Vector3(0.9, 1.1, 0.1)
 by_hand = false

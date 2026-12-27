@@ -55,7 +55,9 @@ def build(m):
     m.wall(r, (.1, -6.2), (.1, -11), B, U - .2, "concrete_stained", "panels", .2)
     m.wall(r, (9, -4), (9, -11), -1.2, U - .2, PL, OUT, .2, [door(1.0, 1.1, y=1.2)])
     # Closets where the hall's corners leave a triangle
-    m.wall(r, (8, -4), (4.1, -4), 0, U - .2, PL, None, .2, [door(1.9, .9)])
+    m.wall(r, (8, -4), (4.1, -4), 0, U - .2, PL, None, .2, [door(.62, .9)])
+    m.floor(r, 6.6, -3.55, 7.35, -2.65, 0, "tiles")
+    m.wall(r, (6.6, -3.9), (6.6, -2.62), 0, U - .2, PL, None, .12, [gap(.8, .92, 1.12)]); m.wall(r, (6.65, -2.62), (5.3, -2.62), 0, U - .2, PL, None, .12)
     m.floor(r, 4.0, -4, 9, -3.55, 0, "tiles"); m.floor(r, 7.35, -3.55, 9, 0, 0, "tiles"); m.floor(r, 5.6, -2.65, 7.35, -1.4, 0, "tiles")
     m.wall(r, (-4.1, -4), (-15, -4), 0, U - .2, PL, None, .2, [door(8.9, 1.1)])
     # Stairs down to the vault, in two flights
@@ -120,8 +122,9 @@ def build(m):
     # The duct: a riser in the closet, then under the hall's floor to a hole above the vault
     r = "Duct"
     D = H + .12
-    m.wall(r, (5.9, -3.6), (7.0, -3.6), D, 0, "parts_plates", None, .06); m.wall(r, (6.95, -3.6), (6.95, -2.6), D, 0, "parts_plates", None, .06)
-    m.duct(r, (2.4, -3.1), (6.95, -3.1), D, .96, 1.2); m.duct(r, (1.92, .55), (1.92, -2.6), D, .8, 1.2)
+    m.floor(r, 5.5, -3.6, 6.6, -2.6, D + .02, "parts_plates", .05)
+    for a, b in (((5.5, -3.58), (6.6, -3.58)), ((6.58, -3.6), (6.58, -2.6)), ((6.6, -2.63), (5.5, -2.63))): m.wall(r, a, b, D, 0, "parts_plates", None, .06)
+    m.duct(r, (2.4, -3.1), (5.5, -3.1), D, .96, 1.2); m.duct(r, (1.92, .55), (1.92, -2.6), D, .8, 1.2)
     m.box(r, (1.95, D - .02, -3.1), (.96, .04, .98), "parts_plates", solid=True); m.box(r, (1.95, D + 1.22, -3.1), (.96, .04, .98), "parts_plates", solid=True)
     m.wall(r, (1.46, -3.6), (1.46, -2.6), D, -.2, "parts_plates", None, .06); m.wall(r, (1.46, -3.6), (2.4, -3.6), D, -.2, "parts_plates", None, .06)
     for a, b in (((1.5, .55), (1.5, 1.45)), ((2.35, .55), (2.35, 1.45)), ((1.5, 1.45), (2.35, 1.45))): m.wall(r, a, b, H, -.2, "parts_plates", None, .06)

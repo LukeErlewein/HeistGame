@@ -1,97 +1,84 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://levels/site.gd" id="root_script"]
-[ext_resource type="PackedScene" path="res://levels/club/club_rooms.tscn" id="art_club_club_rooms"]
-[ext_resource type="PackedScene" path="res://heist/escape_zone.tscn" id="art_heist_escape_zone"]
-[ext_resource type="PackedScene" path="res://interactables/safe/safe.tscn" id="art_safe_safe"]
-[ext_resource type="PackedScene" path="res://interactables/shutter/shutter.tscn" id="art_shutter_shutter"]
-[ext_resource type="PackedScene" path="res://interactables/security_panel/security_panel.tscn" id="art_security_panel_security_panel"]
-[ext_resource type="PackedScene" path="res://interactables/code_note/code_note.tscn" id="art_code_note_code_note"]
-[ext_resource type="PackedScene" path="res://interactables/fuse_box/fuse_box.tscn" id="art_fuse_box_fuse_box"]
-[ext_resource type="Script" path="res://heist/alarm_lights.gd" id="art_heist_alarm_lights"]
-[ext_resource type="PackedScene" path="res://npcs/guards/guard.tscn" id="art_guards_guard"]
-[ext_resource type="PackedScene" path="res://interactables/safe_key/safe_key.tscn" id="art_safe_key_safe_key"]
-[ext_resource type="PackedScene" path="res://interactables/security_camera/security_camera.tscn" id="art_security_camera_security_camera"]
-[ext_resource type="PackedScene" path="res://interactables/locked_door/locked_door.tscn" id="art_locked_door_locked_door"]
-[ext_resource type="PackedScene" path="res://interactables/vault_door/vault_door.tscn" id="art_vault_door_vault_door"]
-[ext_resource type="PackedScene" path="res://interactables/laser_gate/laser_gate.tscn" id="art_laser_gate_laser_gate"]
-[ext_resource type="PackedScene" path="res://interactables/loot_case/loot_case.tscn" id="art_loot_case_loot_case"]
-[ext_resource type="PackedScene" path="res://interactables/deposit_box/deposit_box.tscn" id="art_deposit_box_deposit_box"]
-[ext_resource type="NavigationMesh" path="res://levels/club/club_navmesh.tres" id="art_club_club_navmesh"]
-[ext_resource type="PackedScene" path="res://levels/club/surroundings.tscn" id="art_club_surroundings"]
-[ext_resource type="Script" path="res://levels/zone.gd" id="art_levels_zone"]
-[ext_resource type="Shader" path="res://levels/club/dance_floor.gdshader" id="art_club_dance_floor"]
-[ext_resource type="Shader" path="res://levels/club/mirror_ball.gdshader" id="art_club_mirror_ball"]
-[ext_resource type="Material" path="res://assets/surfaces/steel.tres" id="art_surfaces_steel"]
-[ext_resource type="Shader" path="res://levels/club/light_cone.gdshader" id="art_club_light_cone"]
-[ext_resource type="Script" path="res://levels/club/party.gd" id="art_club_party"]
-[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
-[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
-[ext_resource type="Script" path="res://levels/club/dj.gd" id="art_club_dj"]
-[ext_resource type="PackedScene" path="res://npcs/civilians/customer/customer.tscn" id="art_customer_customer"]
-[ext_resource type="PackedScene" path="res://interactables/disguise/disguise.tscn" id="art_disguise_disguise"]
-[ext_resource type="PackedScene" path="res://story/clue/clue.tscn" id="art_clue_clue"]
-[ext_resource type="PackedScene" path="res://story/lead_prop/lead_prop.tscn" id="art_lead_prop_lead_prop"]
-[ext_resource type="Script" path="res://levels/sound_spot.gd" id="art_levels_sound_spot"]
+[ext_resource type="Script" path="res://levels/site.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://levels/club/shell.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://levels/club/outside.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://levels/club/far_city.tscn" id="r4"]
+[ext_resource type="NavigationMesh" path="res://levels/club/club_navmesh.tres" id="r5"]
+[ext_resource type="Shader" path="res://levels/club/dance_floor.gdshader" id="r6"]
+[ext_resource type="Shader" path="res://levels/club/mirror_ball.gdshader" id="r7"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="r8"]
+[ext_resource type="Shader" path="res://levels/club/light_cone.gdshader" id="r9"]
+[ext_resource type="Script" path="res://levels/club/party.gd" id="r10"]
+[ext_resource type="Script" path="res://levels/club/dj.gd" id="r11"]
+[ext_resource type="PackedScene" path="res://heist/escape_zone.tscn" id="r12"]
+[ext_resource type="PackedScene" path="res://interactables/winch/winch.tscn" id="r13"]
+[ext_resource type="PackedScene" path="res://interactables/safe/safe.tscn" id="r14"]
+[ext_resource type="PackedScene" path="res://interactables/shutter/shutter.tscn" id="r15"]
+[ext_resource type="PackedScene" path="res://interactables/security_panel/security_panel.tscn" id="r16"]
+[ext_resource type="PackedScene" path="res://interactables/code_note/code_note.tscn" id="r17"]
+[ext_resource type="PackedScene" path="res://interactables/fuse_box/fuse_box.tscn" id="r18"]
+[ext_resource type="Material" path="res://assets/surfaces/brick_grey.tres" id="r19"]
+[ext_resource type="PackedScene" path="res://interactables/breach/breach.tscn" id="r20"]
+[ext_resource type="PackedScene" path="res://interactables/net_socket/net_socket.tscn" id="r21"]
+[ext_resource type="PackedScene" path="res://interactables/locked_door/locked_door.tscn" id="r22"]
+[ext_resource type="PackedScene" path="res://interactables/vault_door/vault_door.tscn" id="r23"]
+[ext_resource type="PackedScene" path="res://interactables/laser_gate/laser_gate.tscn" id="r24"]
+[ext_resource type="PackedScene" path="res://interactables/loot_case/loot_case.tscn" id="r25"]
+[ext_resource type="PackedScene" path="res://interactables/deposit_box/deposit_box.tscn" id="r26"]
+[ext_resource type="PackedScene" path="res://interactables/security_camera/security_camera.tscn" id="r27"]
+[ext_resource type="PackedScene" path="res://npcs/guards/guard.tscn" id="r28"]
+[ext_resource type="PackedScene" path="res://interactables/safe_key/safe_key.tscn" id="r29"]
+[ext_resource type="Script" path="res://heist/alarm_lights.gd" id="r30"]
+[ext_resource type="Script" path="res://levels/zone.gd" id="r31"]
+[ext_resource type="PackedScene" path="res://npcs/civilians/customer/customer.tscn" id="r32"]
+[ext_resource type="PackedScene" path="res://interactables/disguise/disguise.tscn" id="r33"]
+[ext_resource type="PackedScene" path="res://story/clue/clue.tscn" id="r34"]
+[ext_resource type="PackedScene" path="res://story/lead_prop/lead_prop.tscn" id="r35"]
+[ext_resource type="Script" path="res://levels/sound_spot.gd" id="r36"]
 
-[sub_resource type="ShaderMaterial" id="Art0"]
-render_priority = 0
-shader = ExtResource("art_club_dance_floor")
+[sub_resource type="ShaderMaterial" id="s1"]
+shader = ExtResource("r6")
 
+[sub_resource type="PlaneMesh" id="s2"]
+material = SubResource("s1")
+size = Vector2(5.6, 5.6)
 
-[sub_resource type="PlaneMesh" id="Art1"]
-material = SubResource("Art0")
-size = Vector2(7, 6)
+[sub_resource type="ShaderMaterial" id="s3"]
+shader = ExtResource("r7")
 
+[sub_resource type="SphereMesh" id="s4"]
+material = SubResource("s3")
+radius = 0.55
+height = 1.1
 
-[sub_resource type="ShaderMaterial" id="Art2"]
-render_priority = 0
-shader = ExtResource("art_club_mirror_ball")
+[sub_resource type="CylinderMesh" id="s5"]
+material = ExtResource("r8")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 2.9
 
+[sub_resource type="ShaderMaterial" id="s6"]
+shader = ExtResource("r9")
 
-[sub_resource type="SphereMesh" id="Art3"]
-material = SubResource("Art2")
-radius = 0.38
-height = 0.76
-
-
-[sub_resource type="CylinderMesh" id="Art4"]
-material = ExtResource("art_surfaces_steel")
-top_radius = 0.015
-bottom_radius = 0.015
-height = 0.6
-radial_segments = 32
-
-
-[sub_resource type="ShaderMaterial" id="Art5"]
-render_priority = 0
-shader = ExtResource("art_club_light_cone")
-
-
-[sub_resource type="CylinderMesh" id="Art6"]
+[sub_resource type="CylinderMesh" id="s7"]
 resource_local_to_scene = true
-material = SubResource("Art5")
+material = SubResource("s6")
 top_radius = 0.07
-bottom_radius = 0.95
-height = 4.4
+bottom_radius = 1.35
+height = 6.4
 radial_segments = 28
 rings = 1
 cap_top = false
 cap_bottom = false
 
-
-[sub_resource type="PrimitiveMesh" id="Art7"]
-material = ExtResource("art_surfaces_parts_dark")
-script = ExtResource("art_characters_bevel_box")
-size = Vector3(0.8, 0.2, 1.6)
-bevel = 0.02
-
-
 [node name="Club" type="Node3D" node_paths=PackedStringArray("spawn_points", "escape_zone", "safe", "code_note", "safe_key", "shutter", "security_panel", "alarm_lights", "patrol_routes", "police_spawns", "arrest_spots", "party") groups=["navigation_source"]]
-script = ExtResource("root_script")
+script = ExtResource("r1")
 title = "The Flatline"
-briefing = "- The rest: bar cash and good bottles behind the bar, door money and lost property in the cloakroom, stage masks in the dressing room, the voice on the stage, and two cases in the cold store.\n- The music is so loud that guards on the dance floor hear almost nothing. It stops with the alarm or the power.\n- One guard walks the floor, another works backstage. The safe is in the office behind the bar."
-inside = AABB(-14.05, -0.1, -10.05, 28.1, 5.2, 20.1)
+briefing = "- Other loot: bar cash and bottles, the door money, lost property, the stage masks, and the DJ's voice module on the decks.
+- The music covers most noise in the hall. It stops with the alarm or the power.
+- The vault is the old cold store under the offices. A ramp in the yard leads down to its back gate."
+inside = AABB(-15, -4.4, -16, 32.6, 11, 29)
 spawn_points = NodePath("SpawnPoints")
 escape_zone = NodePath("EscapeZone")
 safe = NodePath("Safe")
@@ -105,509 +92,154 @@ police_spawns = NodePath("PoliceSpawns")
 arrest_spots = NodePath("ArrestSpots")
 party = NodePath("Party")
 
-[node name="Rooms" parent="." instance=ExtResource("art_club_club_rooms")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
 [node name="CityGlow" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.788, 0.4851, -0.379, 0, 0.6157, 0.788, 0.6157, -0.621, 0.4851, 0, 0, 0)
 light_color = Color(0.5, 0.72, 0.85, 1)
 light_energy = 1.7
 shadow_enabled = true
 
-[node name="SpawnPoints" type="Node3D" parent="."]
+[node name="Shell" parent="." instance=ExtResource("r2")]
 
-[node name="Spot1" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 3.2, 0.1, -15.6)
+[node name="Outside" parent="." instance=ExtResource("r3")]
 
-[node name="Spot2" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 1.8, 0.1, -15.6)
-
-[node name="Spot3" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0.4, 0.1, -15.6)
-
-[node name="Spot4" type="Marker3D" parent="SpawnPoints"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -1, 0.1, -15.6)
-
-[node name="PoliceSpawns" type="Node3D" parent="."]
-
-[node name="Spot1" type="Marker3D" parent="PoliceSpawns"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.1, 17.4)
-
-[node name="Spot2" type="Marker3D" parent="PoliceSpawns"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.1, 17.4)
-
-[node name="ArrestSpots" type="Node3D" parent="."]
-
-[node name="Spot1" type="Marker3D" parent="ArrestSpots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.1, 12.2)
-
-[node name="Spot2" type="Marker3D" parent="ArrestSpots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, 12.2)
-
-[node name="Spot3" type="Marker3D" parent="ArrestSpots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, 12.2)
-
-[node name="Spot4" type="Marker3D" parent="ArrestSpots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, 12.2)
-
-[node name="CodeSpots" type="Node3D" parent="."]
-
-[node name="Spot1" type="Marker3D" parent="CodeSpots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.95, 0.92, -1.1)
-
-[node name="Spot2" type="Marker3D" parent="CodeSpots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3, 0.93, -8.85)
-
-[node name="Spot3" type="Marker3D" parent="CodeSpots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 1.13, 6.3)
-
-[node name="EscapeZone" parent="." instance=ExtResource("art_heist_escape_zone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.055, -15.3)
-
-[node name="Safe" parent="." instance=ExtResource("art_safe_safe")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.68, -4.25)
-
-[node name="BackShutter" parent="." instance=ExtResource("art_shutter_shutter")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.18, -10)
-
-[node name="SecurityPanel" parent="." node_paths=PackedStringArray("shutter") instance=ExtResource("art_security_panel_security_panel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.71, 1.5, -7.5)
-shutter = NodePath("../BackShutter")
-
-[node name="CodeNote" parent="." node_paths=PackedStringArray("spots") instance=ExtResource("art_code_note_code_note")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-spots = NodePath("../CodeSpots")
-
-[node name="FuseBox" parent="." instance=ExtResource("art_fuse_box_fuse_box")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.89, 1.6, -6.1)
-
-[node name="AlarmLights" type="Node3D" parent="."]
-visible = false
-script = ExtResource("art_heist_alarm_lights")
-
-[node name="Red0" type="OmniLight3D" parent="AlarmLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3.8, 5)
-light_color = Color(1, 0.1, 0.05, 1)
-omni_range = 9.0
-
-[node name="Red1" type="OmniLight3D" parent="AlarmLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.8, 5)
-light_color = Color(1, 0.1, 0.05, 1)
-omni_range = 9.0
-
-[node name="Red2" type="OmniLight3D" parent="AlarmLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.9, 7)
-light_color = Color(1, 0.1, 0.05, 1)
-omni_range = 9.0
-
-[node name="Red3" type="OmniLight3D" parent="AlarmLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.9, -4.8)
-light_color = Color(1, 0.1, 0.05, 1)
-omni_range = 9.0
-
-[node name="Red4" type="OmniLight3D" parent="AlarmLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.9, -3.5)
-light_color = Color(1, 0.1, 0.05, 1)
-omni_range = 9.0
-
-[node name="Red5" type="OmniLight3D" parent="AlarmLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.9, -6.8)
-light_color = Color(1, 0.1, 0.05, 1)
-omni_range = 9.0
-
-[node name="PatrolRoutes" type="Node3D" parent="."]
-
-[node name="Floor" type="Node3D" parent="PatrolRoutes"]
-
-[node name="Point1" type="Marker3D" parent="PatrolRoutes/Floor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8.2)
-
-[node name="Point2" type="Marker3D" parent="PatrolRoutes/Floor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.1, 3)
-
-[node name="Point3" type="Marker3D" parent="PatrolRoutes/Floor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.1, 3.4)
-
-[node name="Point4" type="Marker3D" parent="PatrolRoutes/Floor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.1, 1)
-
-[node name="Point5" type="Marker3D" parent="PatrolRoutes/Floor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.1, 4.2)
-
-[node name="Point6" type="Marker3D" parent="PatrolRoutes/Floor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.1, 8.4)
-
-[node name="Doors" type="Node3D" parent="PatrolRoutes"]
-
-[node name="Point1" type="Marker3D" parent="PatrolRoutes/Doors"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.1, 8.8)
-
-[node name="Point2" type="Marker3D" parent="PatrolRoutes/Doors"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, 7.2)
-
-[node name="Point3" type="Marker3D" parent="PatrolRoutes/Doors"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, 3.2)
-
-[node name="Point4" type="Marker3D" parent="PatrolRoutes/Doors"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.1, 2.8)
-
-[node name="Point5" type="Marker3D" parent="PatrolRoutes/Doors"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.1, 0.6)
-
-[node name="Bar" type="Node3D" parent="PatrolRoutes"]
-
-[node name="Point1" type="Marker3D" parent="PatrolRoutes/Bar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.1, 2.4)
-
-[node name="Point2" type="Marker3D" parent="PatrolRoutes/Bar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.1, 2.9)
-
-[node name="Point3" type="Marker3D" parent="PatrolRoutes/Bar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.1, 5.6)
-
-[node name="Point4" type="Marker3D" parent="PatrolRoutes/Bar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.1, 6.2)
-
-[node name="Point5" type="Marker3D" parent="PatrolRoutes/Bar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.1, 7.6)
-
-[node name="PatrolRoutesBack" type="Node3D" parent="."]
-
-[node name="Backstage" type="Node3D" parent="PatrolRoutesBack"]
-
-[node name="Point1" type="Marker3D" parent="PatrolRoutesBack/Backstage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.1, -2.7)
-
-[node name="Point2" type="Marker3D" parent="PatrolRoutesBack/Backstage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.1, -2.7)
-
-[node name="Point3" type="Marker3D" parent="PatrolRoutesBack/Backstage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.1, -6.4)
-
-[node name="Point4" type="Marker3D" parent="PatrolRoutesBack/Backstage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0.1, -7.6)
-
-[node name="Point5" type="Marker3D" parent="PatrolRoutesBack/Backstage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0.1, -3)
-
-[node name="Office" type="Node3D" parent="PatrolRoutesBack"]
-
-[node name="Point1" type="Marker3D" parent="PatrolRoutesBack/Office"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.1, -2.6)
-
-[node name="Point2" type="Marker3D" parent="PatrolRoutesBack/Office"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, 0.2)
-
-[node name="Point3" type="Marker3D" parent="PatrolRoutesBack/Office"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -0.4)
-
-[node name="Point4" type="Marker3D" parent="PatrolRoutesBack/Office"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0.1, -0.6)
-
-[node name="Point5" type="Marker3D" parent="PatrolRoutesBack/Office"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -4)
-
-[node name="Point6" type="Marker3D" parent="PatrolRoutesBack/Office"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0.1, -6.6)
-
-[node name="Point7" type="Marker3D" parent="PatrolRoutesBack/Office"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0.1, -3.6)
-
-[node name="Dressing" type="Node3D" parent="PatrolRoutesBack"]
-
-[node name="Point1" type="Marker3D" parent="PatrolRoutesBack/Dressing"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.1, -3)
-
-[node name="Point2" type="Marker3D" parent="PatrolRoutesBack/Dressing"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.1, -6.4)
-
-[node name="Point3" type="Marker3D" parent="PatrolRoutesBack/Dressing"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.1, -8)
-
-[node name="Point4" type="Marker3D" parent="PatrolRoutesBack/Dressing"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.1, -5.4)
-
-[node name="Point5" type="Marker3D" parent="PatrolRoutesBack/Dressing"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.1, -8.6)
-
-[node name="Guard" parent="." node_paths=PackedStringArray("routes") instance=ExtResource("art_guards_guard")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8.2)
-routes = NodePath("../PatrolRoutes")
-
-[node name="GuardBack" parent="." node_paths=PackedStringArray("routes") instance=ExtResource("art_guards_guard")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.1, -6.4)
-routes = NodePath("../PatrolRoutesBack")
-
-[node name="SafeKey" parent="." node_paths=PackedStringArray("guard") instance=ExtResource("art_safe_key_safe_key")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-guard = NodePath("../Guard")
-
-[node name="HallCamera" parent="." instance=ExtResource("art_security_camera_security_camera")]
-transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -6.6, 3.2, 9.6)
-
-[node name="BackCamera" parent="." instance=ExtResource("art_security_camera_security_camera")]
-transform = Transform3D(-0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, -0.7071, 13.6, 3, -9.6)
-
-[node name="LaserCamera" parent="." instance=ExtResource("art_security_camera_security_camera")]
-transform = Transform3D(0.2588, 0, -0.9659, 0, 1, 0, 0.9659, 0, 0.2588, -6.6, 3, -1.9)
-
-[node name="SideDoor" parent="." instance=ExtResource("art_locked_door_locked_door")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0.06, -7.5)
-
-[node name="StageDoor" parent="." instance=ExtResource("art_locked_door_locked_door")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0.06, -1.5)
-
-[node name="VaultDoor" parent="." instance=ExtResource("art_vault_door_vault_door")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.06, -4.15)
-
-[node name="LaserLow" parent="." instance=ExtResource("art_laser_gate_laser_gate")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.6, 0.06, -2.72)
-beams = Array[float]([0.3, 0.45])
-width = 2.2
-off_time = 0
-
-[node name="LaserPulse" parent="." instance=ExtResource("art_laser_gate_laser_gate")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.35, 0.06, -2.72)
-beams = Array[float]([0.35, 0.8, 1.3])
-width = 2.2
-off_time = 1.7
-
-[node name="LaserHigh" parent="." instance=ExtResource("art_laser_gate_laser_gate")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.9, 0.06, -2.72)
-beams = Array[float]([1.3, 1.5])
-width = 2.2
-off_time = 0
-
-[node name="LaserPulse2" parent="." instance=ExtResource("art_laser_gate_laser_gate")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.15, 0.06, -2.72)
-beams = Array[float]([0.4, 0.9, 1.4])
-width = 2.2
-off_time = 1.3
-
-[node name="LootCases" type="Node3D" parent="."]
-
-[node name="Till" parent="LootCases" instance=ExtResource("art_loot_case_loot_case")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.14, -1.1)
-contents = "the bar cash"
-title = "Bar Cash"
-
-[node name="Bottles" parent="LootCases" instance=ExtResource("art_loot_case_loot_case")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 1.14, -1.1)
-contents = "the good bottles"
-title = "The Good Bottles"
-
-[node name="Door" parent="LootCases" instance=ExtResource("art_loot_case_loot_case")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.6, 0.2, 5.6)
-contents = "the door money"
-title = "Door Money"
-
-[node name="Lost" parent="LootCases" instance=ExtResource("art_loot_case_loot_case")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -12.6, 0.2, 9.2)
-contents = "the lost property"
-title = "Lost Property"
-
-[node name="Masks" parent="LootCases" instance=ExtResource("art_loot_case_loot_case")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5, 0.2, -5.9)
-contents = "the stage masks"
-title = "Stage Masks"
-
-[node name="Voice" parent="LootCases" instance=ExtResource("art_loot_case_loot_case")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 12.9, 0.71, 4.2)
-contents = "the voice"
-title = "The Voice"
-
-[node name="Tapes" parent="LootCases" instance=ExtResource("art_loot_case_loot_case")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.08, -7.1)
-contents = "the master tapes"
-title = "Master Tapes"
-
-[node name="Royalties" parent="LootCases" instance=ExtResource("art_loot_case_loot_case")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.08, -7.1)
-contents = "the royalties"
-title = "The Royalties"
-
-[node name="DepositBoxes" type="Node3D" parent="."]
-
-[node name="Box1" parent="DepositBoxes" instance=ExtResource("art_deposit_box_deposit_box")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.26, -9.7)
-
-[node name="Box2" parent="DepositBoxes" instance=ExtResource("art_deposit_box_deposit_box")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.52, -9.7)
-
-[node name="Box3" parent="DepositBoxes" instance=ExtResource("art_deposit_box_deposit_box")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.26, -9.7)
-
-[node name="Box4" parent="DepositBoxes" instance=ExtResource("art_deposit_box_deposit_box")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.52, -9.7)
-
-[node name="Box5" parent="DepositBoxes" instance=ExtResource("art_deposit_box_deposit_box")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.69, 1.26, -6.5)
-
-[node name="Box6" parent="DepositBoxes" instance=ExtResource("art_deposit_box_deposit_box")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.69, 1.26, -7.4)
+[node name="FarCity" parent="." instance=ExtResource("r4")]
 
 [node name="Navigation" type="NavigationRegion3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-navigation_mesh = ExtResource("art_club_club_navmesh")
-
-[node name="Surroundings" parent="." instance=ExtResource("art_club_surroundings")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="Zones" type="Node3D" parent="."]
-
-[node name="Building" type="Node3D" parent="Zones"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
-script = ExtResource("art_levels_zone")
-kind = 1
-size = Vector3(28.4, 9, 20.3)
-
-[node name="Hall" type="Node3D" parent="Zones"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.4, 5.75)
-script = ExtResource("art_levels_zone")
-kind = 0
-size = Vector3(17.7, 5, 8.7)
-
-[node name="BesideBar" type="Node3D" parent="Zones"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 2.4, 0)
-script = ExtResource("art_levels_zone")
-kind = 0
-size = Vector3(8.9, 5, 2.9)
-
-[node name="Loos" type="Node3D" parent="Zones"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.4, 2.75)
-script = ExtResource("art_levels_zone")
-kind = 0
-size = Vector3(7.0, 5, 4.4)
-
-[node name="CoatDesk" type="Node3D" parent="Zones"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 2.4, 7.5)
-script = ExtResource("art_levels_zone")
-kind = 0
-size = Vector3(1.4, 5, 4.9)
+navigation_mesh = ExtResource("r5")
 
 [node name="PartyFloor" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.082, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -2.98, 3)
 cast_shadow = 0
-mesh = SubResource("Art1")
+mesh = SubResource("s2")
 
 [node name="MirrorBall" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 3.2, 3)
 
 [node name="Ball" type="MeshInstance3D" parent="MirrorBall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Art3")
+mesh = SubResource("s4")
 
 [node name="BallRod" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4.65, 5)
-mesh = SubResource("Art4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 5.15, 3)
+mesh = SubResource("s5")
 
 [node name="Beams" type="Node3D" parent="."]
 
 [node name="Beam" type="SpotLight3D" parent="Beams"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 2.3, 4, 2.4)
-light_color = Color(1, 0.2, 0.13, 1)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.2, 3.5, -2.2)
+light_color = Color(1, 0.2, 0.1, 1)
 light_energy = 9
-light_volumetric_fog_energy = 2.0
+light_volumetric_fog_energy = 2
 light_specular = 0.8
-spot_range = 8
+spot_range = 12
 spot_angle = 17
 
 [node name="Cone" type="MeshInstance3D" parent="Beams/Beam"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -2.2)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -3.2)
 cast_shadow = 0
-mesh = SubResource("Art6")
+mesh = SubResource("s7")
 
 [node name="Beam2" type="SpotLight3D" parent="Beams"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 7.5, 4, 2.4)
-light_color = Color(1, 0.2, 0.13, 1)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 5.2, 3.5, -2.2)
+light_color = Color(1, 0.2, 0.1, 1)
 light_energy = 9
-light_volumetric_fog_energy = 2.0
+light_volumetric_fog_energy = 2
 light_specular = 0.8
-spot_range = 8
+spot_range = 12
 spot_angle = 17
 
 [node name="Cone" type="MeshInstance3D" parent="Beams/Beam2"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -2.2)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -3.2)
 cast_shadow = 0
-mesh = SubResource("Art6")
+mesh = SubResource("s7")
 
 [node name="Beam3" type="SpotLight3D" parent="Beams"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 4.9, 4, 7.6)
-light_color = Color(1, 0.2, 0.13, 1)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.2, 3.5, 7.4)
+light_color = Color(1, 0.2, 0.1, 1)
 light_energy = 9
-light_volumetric_fog_energy = 2.0
+light_volumetric_fog_energy = 2
 light_specular = 0.8
-spot_range = 8
+spot_range = 12
 spot_angle = 17
 
 [node name="Cone" type="MeshInstance3D" parent="Beams/Beam3"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -2.2)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -3.2)
 cast_shadow = 0
-mesh = SubResource("Art6")
+mesh = SubResource("s7")
 
 [node name="Beam4" type="SpotLight3D" parent="Beams"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 9.6, 4, 7.6)
-light_color = Color(1, 0.2, 0.13, 1)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 5.2, 3.5, 7.4)
+light_color = Color(1, 0.2, 0.1, 1)
 light_energy = 9
-light_volumetric_fog_energy = 2.0
+light_volumetric_fog_energy = 2
 light_specular = 0.8
-spot_range = 8
+spot_range = 12
 spot_angle = 17
 
 [node name="Cone" type="MeshInstance3D" parent="Beams/Beam4"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -2.2)
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -3.2)
 cast_shadow = 0
-mesh = SubResource("Art6")
+mesh = SubResource("s7")
 
-[node name="DjLight" type="SpotLight3D" parent="."]
-transform = Transform3D(0, 0.6691, -0.7431, 0, 0.7431, 0.6691, 1, -0, 0, 10.2, 4.2, 5)
-light_color = Color(1, 0.86, 0.7, 1)
-light_energy = 14
-light_volumetric_fog_energy = 0.6
+[node name="Beam5" type="SpotLight3D" parent="Beams"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 7, 3.5, 2.6)
+light_color = Color(1, 0.2, 0.1, 1)
+light_energy = 9
+light_volumetric_fog_energy = 2
 light_specular = 0.8
-spot_range = 5
-spot_angle = 24
+spot_range = 12
+spot_angle = 17
+
+[node name="Cone" type="MeshInstance3D" parent="Beams/Beam5"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -3.2)
+cast_shadow = 0
+mesh = SubResource("s7")
+
+[node name="Beam6" type="SpotLight3D" parent="Beams"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.2, 3.5, 2.6)
+light_color = Color(1, 0.2, 0.1, 1)
+light_energy = 9
+light_volumetric_fog_energy = 2
+light_specular = 0.8
+spot_range = 12
+spot_angle = 17
+
+[node name="Cone" type="MeshInstance3D" parent="Beams/Beam6"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -3.2)
+cast_shadow = 0
+mesh = SubResource("s7")
 
 [node name="FloorGlow" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, 5)
-light_color = Color(1, 0.6, 0.3, 1)
-light_energy = 2
-light_volumetric_fog_energy = 0.2
-omni_range = 6.5
-light_size = 0.25
-light_specular = 0.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -1.8, 3)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 3
+omni_range = 8
 
 [node name="HouseLights" type="Node3D" parent="."]
+visible = false
 
 [node name="House" type="OmniLight3D" parent="HouseLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4.3, 4.5)
-light_color = Color(0.93, 0.97, 1, 1)
-light_energy = 2.6
-light_volumetric_fog_energy = 0.2
-omni_range = 10
-light_size = 0.25
-light_specular = 0.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.8, 0)
+light_color = Color(0.86, 0.93, 1, 1)
+light_energy = 3
+omni_range = 12
+light_specular = 0
 
 [node name="House2" type="OmniLight3D" parent="HouseLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.3, 4.5)
-light_color = Color(0.93, 0.97, 1, 1)
-light_energy = 2.6
-light_volumetric_fog_energy = 0.2
-omni_range = 10
-light_size = 0.25
-light_specular = 0.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.8, 0)
+light_color = Color(0.86, 0.93, 1, 1)
+light_energy = 3
+omni_range = 12
+light_specular = 0
 
 [node name="House3" type="OmniLight3D" parent="HouseLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 4.3, 4.5)
-light_color = Color(0.93, 0.97, 1, 1)
-light_energy = 2.6
-light_volumetric_fog_energy = 0.2
-omni_range = 10
-light_size = 0.25
-light_specular = 0.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.8, 8)
+light_color = Color(0.86, 0.93, 1, 1)
+light_energy = 3
+omni_range = 12
+light_specular = 0
 
 [node name="Party" type="Node3D" parent="." node_paths=PackedStringArray("floor_mesh", "ball", "beams", "house_lights", "floor_glow", "fuse_box", "voice")]
-script = ExtResource("art_club_party")
+script = ExtResource("r10")
 floor_mesh = NodePath("../PartyFloor")
 ball = NodePath("../MirrorBall")
 beams = NodePath("../Beams")
@@ -615,247 +247,740 @@ house_lights = NodePath("../HouseLights")
 floor_glow = NodePath("../FloorGlow")
 fuse_box = NodePath("../FuseBox")
 voice = NodePath("../LootCases/Voice")
-
-[node name="Podium" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.65, 0.66, 5)
-mesh = SubResource("Art7")
+speakers = Vector3(3, -0.5, -1.8)
+loud_room = AABB(-6.8, -3.2, -2.8, 19.6, 9.6, 15.6)
 
 [node name="Dj" type="Node3D" parent="." node_paths=PackedStringArray("party")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.6, 0.76, 5)
-script = ExtResource("art_club_dj")
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3, -2, -1.95)
+script = ExtResource("r11")
 party = NodePath("../Party")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Spot1" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.05, -19.4)
+
+[node name="Spot12" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.4, 0.05, -19.4)
+
+[node name="Spot13" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.05, -20.6)
+
+[node name="Spot14" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.2, 0.05, -20.2)
+
+[node name="EscapeZone" parent="." instance=ExtResource("r12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.02, -22.4)
+
+[node name="Winch" parent="." instance=ExtResource("r13")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.65, 0.62, -22.4)
+
+[node name="Safe" parent="." instance=ExtResource("r14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0.62, -15.35)
+
+[node name="BackShutter" parent="." instance=ExtResource("r15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.9, 1.12, -16)
+
+[node name="SecurityPanel" parent="." node_paths=PackedStringArray("shutter") instance=ExtResource("r16")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.35, 1.5, -11.2)
+shutter = NodePath("../BackShutter")
+
+[node name="CodeSpots" type="Node3D" parent="."]
+
+[node name="Spot1" type="Marker3D" parent="CodeSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.79, -14.8)
+
+[node name="Spot12" type="Marker3D" parent="CodeSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 1.11, 6.8)
+
+[node name="Spot13" type="Marker3D" parent="CodeSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, -3.39, -15.5)
+
+[node name="CodeNote" parent="." node_paths=PackedStringArray("spots") instance=ExtResource("r17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+spots = NodePath("../CodeSpots")
+
+[node name="FuseBox" parent="." instance=ExtResource("r18")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.28, -2.6, -12.2)
+
+[node name="WaysIn" type="Node3D" parent="."]
+
+[node name="WeakWall" parent="WaysIn" instance=ExtResource("r20")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.4, -4.2, -12.7)
+kind = 0
+size = Vector3(1.6, 2.2, 0.3)
+by_winch = false
+surface = ExtResource("r19")
+
+[node name="HearseGate" parent="WaysIn" instance=ExtResource("r20")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.6, -4.2, -16)
+kind = 1
+size = Vector3(1.9, 2.3, 0.3)
+by_winch = true
+by_hand = false
+
+[node name="ClosetDuct" parent="WaysIn" instance=ExtResource("r20")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.35, 0, -6.18)
+kind = 2
+size = Vector3(0.9, 1.1, 0.1)
+by_hand = false
+walkable = false
+
+[node name="YardSocket" parent="WaysIn" instance=ExtResource("r21")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.6, 1.25, -16.16)
+
+[node name="PlantSocket" parent="WaysIn" instance=ExtResource("r21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, -2.95, -15.84)
+
+[node name="ColdSocket" parent="WaysIn" instance=ExtResource("r21")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.28, -2.95, -12.8)
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="SideDoor" parent="Doors" instance=ExtResource("r22")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -15, 0, -11.4)
+
+[node name="StageDoor" parent="Doors" instance=ExtResource("r22")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.6, 0, -8.1)
+
+[node name="OfficeDoor" parent="Doors" instance=ExtResource("r22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -9.2)
+
+[node name="VaultDoor" parent="Doors" instance=ExtResource("r23")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1, -4.2, -12.7)
+
+[node name="Lasers" type="Node3D" parent="."]
+
+[node name="LaserLow" parent="Lasers" instance=ExtResource("r24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, -4.2, -9.75)
+beams = Array[float]([0.3, 0.45])
+width = 1.7
+off_time = 0
+
+[node name="LaserPulse" parent="Lasers" instance=ExtResource("r24")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.2, -4.2, -12.7)
+beams = Array[float]([0.35, 0.8, 1.3])
+width = 6.2
+off_time = 1.7
+
+[node name="LaserWest" parent="Lasers" instance=ExtResource("r24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, -4.2, -14.9)
+beams = Array[float]([0.4, 0.9])
+width = 1.2
+off_time = 1.4
+
+[node name="LootCases" type="Node3D" parent="."]
+
+[node name="Till" parent="LootCases" instance=ExtResource("r25")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14.8, 1.26, 2.9)
+contents = "the bar cash"
+title = "Bar Till"
+
+[node name="Bottles" parent="LootCases" instance=ExtResource("r25")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17, 0.18, -2.2)
+contents = "the good bottles"
+title = "Aged Spirits"
+
+[node name="Door" parent="LootCases" instance=ExtResource("r25")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.7, 1.23, 9.4)
+contents = "the door money"
+title = "Door Takings"
+
+[node name="Lost" parent="LootCases" instance=ExtResource("r25")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.75, 0.18, 11.6)
+contents = "the lost property"
+title = "Lost Property"
+
+[node name="Masks" parent="LootCases" instance=ExtResource("r25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, -3.24, -15.5)
+contents = "the stage masks"
+title = "Stage Masks"
+
+[node name="Voice" parent="LootCases" instance=ExtResource("r25")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3, -0.96, -1.27)
+contents = "the voice"
+title = "Voice Module"
+
+[node name="Tapes" parent="LootCases" instance=ExtResource("r25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, -3.16, -12.7)
+contents = "the master tapes"
+title = "Master Tapes"
+
+[node name="Royalties" parent="LootCases" instance=ExtResource("r25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -3.16, -12.7)
+contents = "the royalties"
+title = "Royalties"
+
+[node name="DepositBoxes" type="Node3D" parent="."]
+
+[node name="Box1" parent="DepositBoxes" instance=ExtResource("r26")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.7, -2.82, -9.8)
+
+[node name="Box2" parent="DepositBoxes" instance=ExtResource("r26")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5.1, -2.82, -9.8)
+
+[node name="Box3" parent="DepositBoxes" instance=ExtResource("r26")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.5, -2.82, -9.8)
+
+[node name="Box4" parent="DepositBoxes" instance=ExtResource("r26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, -2.82, -15.84)
+
+[node name="Box5" parent="DepositBoxes" instance=ExtResource("r26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, -2.82, -15.84)
+
+[node name="Box6" parent="DepositBoxes" instance=ExtResource("r26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -2.82, -15.84)
+
+[node name="Cameras" type="Node3D" parent="."]
+
+[node name="Theater" parent="Cameras" instance=ExtResource("r27")]
+transform = Transform3D(-0.5152, 0, 0.8571, 0, 1, 0, -0.8571, 0, -0.5152, 11.2727, 3, -1.7762)
+
+[node name="Staff" parent="Cameras" instance=ExtResource("r27")]
+transform = Transform3D(0.0782, 0, 0.9969, 0, 1, 0, -0.9969, 0, 0.0782, 17.3, 3, -7.2)
+
+[node name="Cold" parent="Cameras" instance=ExtResource("r27")]
+transform = Transform3D(-0.6598, 0, 0.7514, 0, 1, 0, -0.7514, 0, -0.6598, 3.1, -1.75, -15.6)
+
+[node name="Yard" parent="Cameras" instance=ExtResource("r27")]
+transform = Transform3D(0.5466, 0, 0.8374, 0, 1, 0, -0.8374, 0, 0.5466, 13.2, 3.2, -16.3)
+
+[node name="Below" parent="Cameras" instance=ExtResource("r27")]
+transform = Transform3D(0.1366, 0, -0.9906, 0, 1, 0, 0.9906, 0, 0.1366, -12.7, -1.75, -7.2)
+
+[node name="PatrolRoutes" type="Node3D" parent="."]
+
+[node name="Route1" type="Node3D" parent="PatrolRoutes"]
+
+[node name="Spot1" type="Marker3D" parent="PatrolRoutes/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0.1, 3)
+
+[node name="Spot12" type="Marker3D" parent="PatrolRoutes/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -2.9, 5.6)
+
+[node name="Spot13" type="Marker3D" parent="PatrolRoutes/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 0.1, 3)
+
+[node name="Spot14" type="Marker3D" parent="PatrolRoutes/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.1, 11.6)
+
+[node name="Route2" type="Node3D" parent="PatrolRoutes"]
+
+[node name="Spot1" type="Marker3D" parent="PatrolRoutes/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.1, 6.6)
+
+[node name="Spot12" type="Marker3D" parent="PatrolRoutes/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.1, 4)
+
+[node name="Spot13" type="Marker3D" parent="PatrolRoutes/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.1, -0.4)
+
+[node name="Spot14" type="Marker3D" parent="PatrolRoutes/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -2.9, 2)
+
+[node name="Route3" type="Node3D" parent="PatrolRoutes"]
+
+[node name="Spot1" type="Marker3D" parent="PatrolRoutes/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0.1, 3)
+
+[node name="Spot12" type="Marker3D" parent="PatrolRoutes/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 0.1, 6.8)
+
+[node name="Spot13" type="Marker3D" parent="PatrolRoutes/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -2.9, 4)
+
+[node name="Spot14" type="Marker3D" parent="PatrolRoutes/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, 3)
+
+[node name="PatrolRoutesBack" type="Node3D" parent="."]
+
+[node name="Route1" type="Node3D" parent="PatrolRoutesBack"]
+
+[node name="Spot1" type="Marker3D" parent="PatrolRoutesBack/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -8)
+
+[node name="Spot12" type="Marker3D" parent="PatrolRoutesBack/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.1, -12.6)
+
+[node name="Spot13" type="Marker3D" parent="PatrolRoutesBack/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0.1, -8)
+
+[node name="Spot14" type="Marker3D" parent="PatrolRoutesBack/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.1, -12)
+
+[node name="Route2" type="Node3D" parent="PatrolRoutesBack"]
+
+[node name="Spot1" type="Marker3D" parent="PatrolRoutesBack/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0.1, -11)
+
+[node name="Spot12" type="Marker3D" parent="PatrolRoutesBack/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 0.1, -5.6)
+
+[node name="Spot13" type="Marker3D" parent="PatrolRoutesBack/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -5)
+
+[node name="Spot14" type="Marker3D" parent="PatrolRoutesBack/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, -8)
+
+[node name="Route3" type="Node3D" parent="PatrolRoutesBack"]
+
+[node name="Spot1" type="Marker3D" parent="PatrolRoutesBack/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -4.6)
+
+[node name="Spot12" type="Marker3D" parent="PatrolRoutesBack/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.1, -11)
+
+[node name="Spot13" type="Marker3D" parent="PatrolRoutesBack/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.1, -8)
+
+[node name="Spot14" type="Marker3D" parent="PatrolRoutesBack/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.1, -8)
+
+[node name="PatrolRoutesCold" type="Node3D" parent="."]
+
+[node name="Route1" type="Node3D" parent="PatrolRoutesCold"]
+
+[node name="Spot1" type="Marker3D" parent="PatrolRoutesCold/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -4.1, -12.8)
+
+[node name="Spot12" type="Marker3D" parent="PatrolRoutesCold/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, -4.1, -8)
+
+[node name="Spot13" type="Marker3D" parent="PatrolRoutesCold/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -4.1, -13)
+
+[node name="Spot14" type="Marker3D" parent="PatrolRoutesCold/Route1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -4.1, -8)
+
+[node name="Route2" type="Node3D" parent="PatrolRoutesCold"]
+
+[node name="Spot1" type="Marker3D" parent="PatrolRoutesCold/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -4.1, -10)
+
+[node name="Spot12" type="Marker3D" parent="PatrolRoutesCold/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -4.1, -8)
+
+[node name="Spot13" type="Marker3D" parent="PatrolRoutesCold/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -4.1, -12.8)
+
+[node name="Spot14" type="Marker3D" parent="PatrolRoutesCold/Route2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, -4.1, -5.4)
+
+[node name="Route3" type="Node3D" parent="PatrolRoutesCold"]
+
+[node name="Spot1" type="Marker3D" parent="PatrolRoutesCold/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -4.1, -13)
+
+[node name="Spot12" type="Marker3D" parent="PatrolRoutesCold/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -4.1, -8)
+
+[node name="Spot13" type="Marker3D" parent="PatrolRoutesCold/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -4.1, -10.4)
+
+[node name="Spot14" type="Marker3D" parent="PatrolRoutesCold/Route3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.8, -4.1, -8)
+
+[node name="Guard" parent="." node_paths=PackedStringArray("routes") instance=ExtResource("r28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0.1, 3)
+routes = NodePath("../PatrolRoutes")
+
+[node name="GuardBack" parent="." node_paths=PackedStringArray("routes") instance=ExtResource("r28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -8)
+routes = NodePath("../PatrolRoutesBack")
+
+[node name="GuardCold" parent="." node_paths=PackedStringArray("routes") instance=ExtResource("r28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -4.1, -12.8)
+routes = NodePath("../PatrolRoutesCold")
+
+[node name="SafeKey" parent="." node_paths=PackedStringArray("guard") instance=ExtResource("r29")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+guard = NodePath("../Guard")
+
+[node name="PoliceSpawns" type="Node3D" parent="."]
+
+[node name="Spot1" type="Marker3D" parent="PoliceSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.1, 17.4)
+
+[node name="Spot12" type="Marker3D" parent="PoliceSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0.1, 17.4)
+
+[node name="ArrestSpots" type="Node3D" parent="."]
+
+[node name="Spot1" type="Marker3D" parent="ArrestSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.1, 17.2)
+
+[node name="Spot12" type="Marker3D" parent="ArrestSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.3, 0.1, 17.2)
+
+[node name="Spot13" type="Marker3D" parent="ArrestSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.1, 0.1, 17.2)
+
+[node name="Spot14" type="Marker3D" parent="ArrestSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 0.1, 17.2)
+
+[node name="AlarmLights" type="Node3D" parent="."]
+visible = false
+script = ExtResource("r30")
+
+[node name="Beacon" type="OmniLight3D" parent="AlarmLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.5, 3)
+light_color = Color(1, 0.2, 0.1, 1)
+light_energy = 2.4
+omni_range = 7
+
+[node name="Beacon2" type="OmniLight3D" parent="AlarmLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3, 4)
+light_color = Color(1, 0.2, 0.1, 1)
+light_energy = 2.4
+omni_range = 7
+
+[node name="Beacon3" type="OmniLight3D" parent="AlarmLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3, -8)
+light_color = Color(1, 0.2, 0.1, 1)
+light_energy = 2.4
+omni_range = 7
+
+[node name="Beacon4" type="OmniLight3D" parent="AlarmLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -12)
+light_color = Color(1, 0.2, 0.1, 1)
+light_energy = 2.4
+omni_range = 7
+
+[node name="Beacon5" type="OmniLight3D" parent="AlarmLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -2, -8)
+light_color = Color(1, 0.2, 0.1, 1)
+light_energy = 2.4
+omni_range = 7
+
+[node name="Beacon6" type="OmniLight3D" parent="AlarmLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3, 4)
+light_color = Color(1, 0.2, 0.1, 1)
+light_energy = 2.4
+omni_range = 7
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Building" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 3.8, -1.575)
+script = ExtResource("r31")
+kind = 1
+size = Vector3(28.7, 16.4, 29.05)
+
+[node name="East" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 5.75, -0.35)
+script = ExtResource("r31")
+kind = 1
+size = Vector3(4.2, 12.5, 17.9)
+
+[node name="Theater" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.05, 6.025)
+script = ExtResource("r31")
+kind = 0
+size = Vector3(19.8, 6.5, 13.85)
+
+[node name="BalconyWest" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 1.5, -2.6)
+script = ExtResource("r31")
+kind = 0
+size = Vector3(5.7, 3.6, 3.4)
+
+[node name="BalconyEast" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.1, 1.5, -2.6)
+script = ExtResource("r31")
+kind = 0
+size = Vector3(5.6, 3.6, 3.4)
+
+[node name="Foyer" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.7, 1.5, 6.3)
+script = ExtResource("r31")
+kind = 0
+size = Vector3(6.8, 3.6, 11.6)
+
+[node name="Passage" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 1.5, 4.4)
+script = ExtResource("r31")
+kind = 0
+size = Vector3(1.6, 3.6, 7.8)
+
+[node name="Toilets" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.25, 1.5, -3.15)
+script = ExtResource("r31")
+kind = 0
+size = Vector3(5.7, 3.6, 7.5)
+
+[node name="Bar" type="Node3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 1.5, 4.15)
+script = ExtResource("r31")
+kind = 0
+size = Vector3(1.6, 3.6, 8.7)
 
 [node name="People" type="Node3D" parent="."]
 
 [node name="FloorSpots" type="Node3D" parent="People"]
 
 [node name="Spot1" type="Marker3D" parent="People/FloorSpots"]
-transform = Transform3D(0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, 0.1736, 4, 0.05, 3.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -2.95, 5.5)
 
-[node name="Spot2" type="Marker3D" parent="People/FloorSpots"]
-transform = Transform3D(-0.0872, 0, -0.9962, 0, 1, 0, 0.9962, 0, -0.0872, 5.6, 0.05, 5.2)
+[node name="Spot12" type="Marker3D" parent="People/FloorSpots"]
+transform = Transform3D(0.225, 0, 0.9744, 0, 1, 0, -0.9744, 0, 0.225, 4.7671, -2.95, 4.827)
 
-[node name="Spot3" type="Marker3D" parent="People/FloorSpots"]
-transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, 7.4, 0.05, 3.8)
+[node name="Spot13" type="Marker3D" parent="People/FloorSpots"]
+transform = Transform3D(-0.8988, 0, 0.4384, 0, 1, 0, -0.4384, 0, -0.8988, 5.5, -2.95, 3.2018)
 
-[node name="Spot4" type="Marker3D" parent="People/FloorSpots"]
-transform = Transform3D(-0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, -0.1736, 8.4, 0.05, 6.4)
+[node name="Spot14" type="Marker3D" parent="People/FloorSpots"]
+transform = Transform3D(-0.6293, 0, -0.7771, 0, 1, 0, 0.7771, 0, -0.6293, 4.7699, -2.95, 1.5756)
 
-[node name="Spot5" type="Marker3D" parent="People/FloorSpots"]
-transform = Transform3D(0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, 0.342, 4.6, 0.05, 7)
+[node name="Spot15" type="Marker3D" parent="People/FloorSpots"]
+transform = Transform3D(0.6157, 0, -0.788, 0, 1, 0, 0.788, 0, 0.6157, 3.004, -2.95, 0.9)
 
-[node name="Spot6" type="Marker3D" parent="People/FloorSpots"]
-transform = Transform3D(-0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, -0.9397, 6.6, 0.05, 6.6)
+[node name="Spot16" type="Marker3D" parent="People/FloorSpots"]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1, 0, -0.4226, 0, 0.9063, 1.2358, -2.95, 1.5704)
 
-[node name="Spot7" type="Marker3D" parent="People/FloorSpots"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.4, 0.05, 5.2)
+[node name="Spot17" type="Marker3D" parent="People/FloorSpots"]
+transform = Transform3D(-0.2079, 0, 0.9781, 0, 1, 0, -0.9781, 0, -0.2079, 0.5, -2.95, 3.1945)
+
+[node name="Spot18" type="Marker3D" parent="People/FloorSpots"]
+transform = Transform3D(-0.9998, 0, 0.0175, 0, 1, 0, -0.0175, 0, -0.9998, 1.2273, -2.95, 4.8218)
 
 [node name="BarSpots" type="Node3D" parent="People"]
 
 [node name="Spot1" type="Marker3D" parent="People/BarSpots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.05, 2.45)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 13.6, 0.05, 1.9)
 
-[node name="Spot2" type="Marker3D" parent="People/BarSpots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.05, 2.45)
+[node name="Spot12" type="Marker3D" parent="People/BarSpots"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 13.6, 0.05, 3.9)
 
-[node name="Spot3" type="Marker3D" parent="People/BarSpots"]
-transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0.2, 0.05, 2.45)
+[node name="Spot13" type="Marker3D" parent="People/BarSpots"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 13.6, 0.05, 5.2)
 
-[node name="Spot4" type="Marker3D" parent="People/BarSpots"]
-transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, -4.3, 0.05, 7)
+[node name="Spot14" type="Marker3D" parent="People/BarSpots"]
+transform = Transform3D(-0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, -0.342, 10.9, 0.05, 6.6)
 
-[node name="Spot5" type="Marker3D" parent="People/BarSpots"]
-transform = Transform3D(-0.866, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866, -5.6, 0.05, 4.9)
+[node name="Spot15" type="Marker3D" parent="People/BarSpots"]
+transform = Transform3D(-0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, -0.342, -4.8, 0.05, 6.9)
 
-[node name="Spot6" type="Marker3D" parent="People/BarSpots"]
-transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -2.2, 0.05, 7.4)
+[node name="Spot16" type="Marker3D" parent="People/BarSpots"]
+transform = Transform3D(-0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, -0.7071, -12, 0.05, 7.4)
 
 [node name="Bartender" type="Node3D" parent="People"]
 
 [node name="Spot1" type="Marker3D" parent="People/Bartender"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -3.4, 0.05, -0.3)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.8, 0.05, 2.2)
 
-[node name="Spot2" type="Marker3D" parent="People/Bartender"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -1, 0.05, -0.3)
+[node name="Spot12" type="Marker3D" parent="People/Bartender"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.8, 0.05, 4)
 
-[node name="Spot3" type="Marker3D" parent="People/Bartender"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -5, 0.05, -0.3)
+[node name="Spot13" type="Marker3D" parent="People/Bartender"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.8, 0.05, 5.8)
 
 [node name="CoatClerk" type="Node3D" parent="People"]
 
 [node name="Spot1" type="Marker3D" parent="People/CoatClerk"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.5, 0.05, 7.2)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.2, 0.05, 10.2)
+
+[node name="Spot12" type="Marker3D" parent="People/CoatClerk"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.3, 0.05, 10.8)
+
+[node name="Owner" type="Node3D" parent="People"]
+
+[node name="Spot1" type="Marker3D" parent="People/Owner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.05, -4.9)
+
+[node name="Spot12" type="Marker3D" parent="People/Owner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.05, -3.4)
+
+[node name="Spot13" type="Marker3D" parent="People/Owner"]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 5, 0.05, -4.2)
 
 [node name="Exit" type="Marker3D" parent="People"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.05, 15.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.05, 15.4)
 
 [node name="Customers" type="Node3D" parent="People"]
 
-[node name="Dancer1" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("art_customer_customer")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-kind = 1
-coat = Color(0.62, 0.42, 0.1, 1)
-trousers = Color(0.09, 0.09, 0.1, 1)
-wears = "a"
-dances = true
-spots = NodePath("../../FloorSpots")
-exit = NodePath("../../Exit")
-
-[node name="Dancer2" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("art_customer_customer")]
+[node name="Voss" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("r32")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 kind = 0
-coat = Color(0.16, 0.17, 0.19, 1)
-trousers = Color(0.1, 0.1, 0.11, 1)
-wears = "d"
-dances = true
-spots = NodePath("../../FloorSpots")
+coat = Color(0.3, 0.05, 0.04, 1)
+trousers = Color(0.06, 0.06, 0.07, 1)
+spots = NodePath("../../Owner")
 exit = NodePath("../../Exit")
+wears = "d"
+boss = true
 
-[node name="Dancer3" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("art_customer_customer")]
+[node name="Dancer1" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("r32")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 kind = 1
-coat = Color(0.42, 0.08, 0.06, 1)
+coat = Color(0.5, 0.1, 0.06, 1)
+trousers = Color(0.08, 0.08, 0.09, 1)
+spots = NodePath("../../FloorSpots")
+exit = NodePath("../../Exit")
+wears = "c"
+dances = true
+
+[node name="Dancer2" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("r32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+kind = 0
+coat = Color(0.1, 0.11, 0.12, 1)
+trousers = Color(0.1, 0.1, 0.12, 1)
+spots = NodePath("../../FloorSpots")
+exit = NodePath("../../Exit")
+wears = "a"
+dances = true
+
+[node name="Dancer3" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("r32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+kind = 1
+coat = Color(0.45, 0.34, 0.14, 1)
 trousers = Color(0.1, 0.09, 0.09, 1)
-wears = "c"
-dances = true
 spots = NodePath("../../FloorSpots")
 exit = NodePath("../../Exit")
+wears = "b"
+dances = true
 
-[node name="Dancer4" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("art_customer_customer")]
+[node name="Dancer4" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("r32")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 kind = 0
-coat = Color(0.2, 0.3, 0.12, 1)
-trousers = Color(0.12, 0.12, 0.13, 1)
-wears = "a"
-dances = true
+coat = Color(0.16, 0.3, 0.12, 1)
+trousers = Color(0.09, 0.09, 0.1, 1)
 spots = NodePath("../../FloorSpots")
 exit = NodePath("../../Exit")
-
-[node name="Drinker1" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("art_customer_customer")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-kind = 0
-coat = Color(0.34, 0.27, 0.18, 1)
-trousers = Color(0.12, 0.11, 0.1, 1)
 wears = "d"
-spots = NodePath("../../BarSpots")
-exit = NodePath("../../Exit")
+dances = true
 
-[node name="Drinker2" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("art_customer_customer")]
+[node name="Dancer5" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("r32")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 kind = 1
-coat = Color(0.3, 0.32, 0.3, 1)
-trousers = Color(0.08, 0.08, 0.09, 1)
-wears = "c"
-spots = NodePath("../../BarSpots")
+coat = Color(0.12, 0.12, 0.13, 1)
+trousers = Color(0.35, 0.08, 0.06, 1)
+spots = NodePath("../../FloorSpots")
 exit = NodePath("../../Exit")
+wears = "a"
+dances = true
 
-[node name="Barkeeper" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("art_customer_customer")]
+[node name="Drinker1" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("r32")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 kind = 0
-coat = Color(0.12, 0.12, 0.13, 1)
-trousers = Color(0.08, 0.08, 0.09, 1)
+coat = Color(0.36, 0.22, 0.1, 1)
+trousers = Color(0.1, 0.1, 0.11, 1)
+spots = NodePath("../../BarSpots")
+exit = NodePath("../../Exit")
+wears = "c"
+
+[node name="Drinker2" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("r32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+kind = 1
+coat = Color(0.12, 0.15, 0.13, 1)
+trousers = Color(0.08, 0.08, 0.08, 1)
+spots = NodePath("../../BarSpots")
+exit = NodePath("../../Exit")
 wears = "b"
+
+[node name="Drinker3" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("r32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+kind = 0
+coat = Color(0.4, 0.08, 0.05, 1)
+trousers = Color(0.1, 0.1, 0.11, 1)
+spots = NodePath("../../BarSpots")
+exit = NodePath("../../Exit")
+wears = "a"
+
+[node name="Barkeeper" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("r32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+kind = 1
+coat = Color(0.07, 0.07, 0.08, 1)
+trousers = Color(0.07, 0.07, 0.08, 1)
 spots = NodePath("../../Bartender")
 exit = NodePath("../../Exit")
-
-[node name="Clerk" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("art_customer_customer")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-kind = 1
-coat = Color(0.3, 0.08, 0.06, 1)
-trousers = Color(0.07, 0.07, 0.08, 1)
 wears = "teller"
+
+[node name="Clerk" parent="People/Customers" node_paths=PackedStringArray("spots", "exit") instance=ExtResource("r32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+kind = 0
+coat = Color(0.2, 0.06, 0.05, 1)
+trousers = Color(0.07, 0.07, 0.08, 1)
 spots = NodePath("../../CoatClerk")
 exit = NodePath("../../Exit")
+wears = "teller"
 
 [node name="Story" type="Node3D" parent="."]
 
-[node name="Uniform" parent="Story" instance=ExtResource("art_disguise_disguise")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.885, 1.4, -8.6)
+[node name="Uniform" parent="Story" instance=ExtResource("r33")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.48, 1.4, -10.4)
 
-[node name="Clue_f_rider" parent="Story" instance=ExtResource("art_clue_clue")]
-transform = Transform3D(0.9781, 0, 0.2079, 0, 1, 0, -0.2079, 0, 0.9781, 3.1, 0.855, -9.55)
+[node name="Clue_f_rider" parent="Story" instance=ExtResource("r34")]
+transform = Transform3D(-0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, -0.9848, 4.7, -3.42, -15.45)
 clue = &"f_rider"
 look = "Paper"
 
-[node name="Clue_f_setlist" parent="Story" instance=ExtResource("art_clue_clue")]
-transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 0.9, 1.205, 1.05)
+[node name="Clue_f_setlist" parent="Story" instance=ExtResource("r34")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 14.6, 1.08, 5)
 clue = &"f_setlist"
 look = "Paper"
 
-[node name="Clue_f_invoice" parent="Story" instance=ExtResource("art_clue_clue")]
-transform = Transform3D(-0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, -0.9848, 5.25, 0.935, -4.72)
+[node name="Clue_f_invoice" parent="Story" instance=ExtResource("r34")]
+transform = Transform3D(-0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, -0.1736, 9.4, -3.44, -11.1)
 clue = &"f_invoice"
 look = "Paper"
 
-[node name="Clue_f_school" parent="Story" instance=ExtResource("art_clue_clue")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -9.75, 1.08, 9.58)
+[node name="Clue_f_school" parent="Story" instance=ExtResource("r34")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.1, 0.595, 11.55)
 clue = &"f_school"
 look = "Photo"
 
-[node name="Clue_f_death" parent="Story" instance=ExtResource("art_clue_clue")]
-transform = Transform3D(0.9976, 0, 0.0698, 0, 1, 0, -0.0698, 0, 0.9976, -10.95, 0.905, -1.45)
+[node name="Clue_f_death" parent="Story" instance=ExtResource("r34")]
+transform = Transform3D(-0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, -0.9848, 2.9, 0.76, -13.1)
 clue = &"f_death"
 look = "Paper"
 
-[node name="Clue_f_plaque" parent="Story" instance=ExtResource("art_clue_clue")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.84, 1.3, 4.4)
+[node name="Clue_f_plaque" parent="Story" instance=ExtResource("r34")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.52, 1.5, -0.25)
 clue = &"f_plaque"
 look = "Plaque"
 
-[node name="Clue_f_contract" parent="Story" instance=ExtResource("art_clue_clue")]
-transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -10.75, 0.93, -8.85)
+[node name="Clue_f_contract" parent="Story" instance=ExtResource("r34")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.85, 1.05, 10.9)
 clue = &"f_contract"
 look = "Paper"
 
-[node name="Clue_f_crake" parent="Story" instance=ExtResource("art_clue_clue")]
-transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -4.9, 0.965, -7)
+[node name="Clue_f_crake" parent="Story" instance=ExtResource("r34")]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 1.9, 0.76, -12.95)
 clue = &"f_crake"
 look = "Paper"
 
 [node name="ShowPosts" type="Node3D" parent="Story"]
 
 [node name="Spot1" type="Marker3D" parent="Story/ShowPosts"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.05, 0.1, 3.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -2.9, 0.9)
 
-[node name="Spot2" type="Marker3D" parent="Story/ShowPosts"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.05, 0.1, 6.1)
+[node name="Spot12" type="Marker3D" parent="Story/ShowPosts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -2.9, 0.9)
 
-[node name="Player" parent="Story" node_paths=PackedStringArray("posts") instance=ExtResource("art_lead_prop_lead_prop")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.62, 0.56, 5)
+[node name="Spot13" type="Marker3D" parent="Story/ShowPosts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -2.9, 1.4)
+
+[node name="Player" parent="Story" node_paths=PackedStringArray("posts") instance=ExtResource("r35")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.3, -1.14, -1.27)
 story = &"lastbreath"
 effect = 0
 prompt = "Request Last Breath"
 look = "Player"
-seconds = 60.0
+seconds = 60
 posts = NodePath("../ShowPosts")
 
-[node name="Terminal" parent="Story" instance=ExtResource("art_lead_prop_lead_prop")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -7.6, 0.86, -7.75)
+[node name="Terminal" parent="Story" instance=ExtResource("r35")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.76, -14.65)
 story = &"understudy"
 effect = 2
 prompt = "Log in as Norbert"
 look = "Terminal"
-seconds = 90.0
+seconds = 90
 
 [node name="Sounds" type="Node3D" parent="."]
 
-[node name="Crowd" type="Node3D" parent="Sounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.6, 5.5)
-script = ExtResource("art_levels_sound_spot")
-sound = &"crowd_loop"
-every = 1.0
-softer = 2.0
-
 [node name="Hum" type="Node3D" parent="Sounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1, -7)
-script = ExtResource("art_levels_sound_spot")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, -2.7, -12.7)
+script = ExtResource("r36")
 sound = &"hum_loop"
-every = 1.0
-softer = 3.0
-
-[node name="Phone" type="Node3D" parent="Sounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, -1.3)
-script = ExtResource("art_levels_sound_spot")
-sound = &"phone_ring"
-every = 70.0
-softer = -4.0
+every = 1
+softer = -2
+calm_only = false

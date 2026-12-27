@@ -19,6 +19,8 @@ const COLORS: Array[Color] = [Color(1.0, 0.45, 0.12), Color(0.5, 1.0, 0.18), Col
 @export var check_after := 14.0
 ## Plain white lights. On once the party is over.
 @export var house_lights: Node3D
+## Where the loudspeakers are, seen from this node.
+@export var speakers := Vector3(12.5, 2.0, 5.0)
 ## Where sound does not get far while the music plays, seen from this node.
 @export var loud_room := AABB(Vector3(-7, 0, -1.5), Vector3(21, 5, 11.5))
 
@@ -33,7 +35,7 @@ var _hoarse_for := 0.0
 
 func _ready() -> void:
 	_music = Sound.loop(&"club_loop", self)
-	_music.position = Vector3(12.5, 2.0, 5.0)
+	_music.position = speakers
 	floor_mesh.mesh = floor_mesh.mesh.duplicate()
 	floor_mesh.mesh.material = floor_mesh.mesh.material.duplicate()
 	for beam in beams.get_children():

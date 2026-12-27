@@ -1,0 +1,90 @@
+"""Everything at The Flatline that does something. Makes club.tscn."""
+from level import *
+from club_shell import C, F, H, K, R0, ROOF, RW, TOP, spoke
+
+
+def show(m):
+    """The party: the floor that lights up, the mirror ball, the moving lights and the DJ."""
+    s = m.s
+    look = lambda shader, **k: s.subres("ShaderMaterial", {"shader": s.res("levels/club/%s.gdshader" % shader, "Shader"), **k})
+    s.node("PartyFloor", "MeshInstance3D", ".", {"transform": Raw(xform((3, F + .02, 3))), "cast_shadow": 0, "mesh": s.subres("PlaneMesh", {"material": look("dance_floor"), "size": Raw("Vector2(5.6, 5.6)")})})
+    s.node("MirrorBall", "Node3D", ".", {"transform": Raw(xform((4.2, 3.2, 3)))})
+    s.node("Ball", "MeshInstance3D", "MirrorBall", {"mesh": s.subres("SphereMesh", {"material": look("mirror_ball"), "radius": .55, "height": 1.1})})
+    s.node("BallRod", "MeshInstance3D", ".", {"transform": Raw(xform((4.2, (3.7 + TOP) / 2, 3))), "mesh": s.subres("CylinderMesh", {"material": s.res("assets/surfaces/parts_steel.tres", "Material"), "top_radius": .02, "bottom_radius": .02, "height": TOP - 3.7})})
+    s.node("Beams", "Node3D", ".", {})
+    cone = s.subres("CylinderMesh", {"resource_local_to_scene": True, "material": look("light_cone"), "top_radius": .07, "bottom_radius": 1.35, "height": 6.4, "radial_segments": 28, "rings": 1, "cap_top": False, "cap_bottom": False})
+    for i, (x, z) in enumerate(((-1.2, -2.2), (5.2, -2.2), (-1.2, 7.4), (5.2, 7.4), (7.0, 2.6), (-1.2, 2.6))):
+        b = "Beam" if i == 0 else "Beam%d" % (i + 1)
+        s.node("Beam", "SpotLight3D", "Beams", {"transform": Raw("Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, %s, %s, %s)" % (n(x), n(ROOF - .1), n(z))), "light_color": Raw(color(RED)), "light_energy": 9.0, "light_volumetric_fog_energy": 2.0, "light_specular": .8, "spot_range": 12.0, "spot_angle": 17.0})
+        s.node("Cone", "MeshInstance3D", "Beams/" + b, {"transform": Raw("Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -3.2)"), "cast_shadow": 0, "mesh": cone})
+    s.node("FloorGlow", "OmniLight3D", ".", {"transform": Raw(xform((3, F + 1.2, 3))), "light_color": Raw(color(AMBER)), "light_energy": 3.0, "omni_range": 8.0})
+    s.node("HouseLights", "Node3D", ".", {"visible": False})
+    for x, z in ((-2, 0), (8, 0), (3, 8)): s.node("House", "OmniLight3D", "HouseLights", {"transform": Raw(xform((x, 4.8, z))), "light_color": Raw(color(WHITE)), "light_energy": 3.0, "omni_range": 12.0, "light_specular": 0.0})
+    s.node("Party", "Node3D", ".", {"script": s.res("levels/club/party.gd", "Script"), **{k: Raw('NodePath("../%s")' % v) for k, v in (("floor_mesh", "PartyFloor"), ("ball", "MirrorBall"), ("beams", "Beams"), ("house_lights", "HouseLights"), ("floor_glow", "FloorGlow"), ("fuse_box", "FuseBox"), ("voice", "LootCases/Voice"))},
+        "speakers": Raw("Vector3(3, -0.5, -1.8)"), "loud_room": Raw("AABB(-6.8, -3.2, -2.8, 19.6, 9.6, 15.6)")}, paths=("floor_mesh", "ball", "beams", "house_lights", "floor_glow", "fuse_box", "voice"))
+    s.node("Dj", "Node3D", ".", {"transform": Raw(xform((3, -2, -1.95), basis(180))), "script": s.res("levels/club/dj.gd", "Script"), "party": Raw('NodePath("../Party")')}, paths=("party",))
+
+
+def play(tops):
+    m = site("Club", "The Flatline", "- Other loot: bar cash and bottles, the door money, lost property, the stage masks, and the DJ's voice module on the decks.\n- The music covers most noise in the hall. It stops with the alarm or the power.\n- The vault is the old cold store under the offices. A ramp in the yard leads down to its back gate.",
+             (-15, -4.4, -16, 32.6, 11, 29), "club", ("shell", "outside", "far_city"), {"party": "Party"}, "club_navmesh.tres")
+    s = m.s
+    show(m)
+    by_the_van(m, 5.0, -22.4, 1)
+    m.put("Safe", "interactables/safe/safe.tscn", (-1.3, .62, -15.35), "S")
+    m.put("BackShutter", "interactables/shutter/shutter.tscn", (9.9, 1.12, -16.0))
+    m.put("SecurityPanel", "interactables/security_panel/security_panel.tscn", (13.35, 1.5, -11.2), "W", {"shutter": Raw('NodePath("../BackShutter")')}, paths=("shutter",))
+    m.spots("CodeSpots", [(-6.2, tops["security"] + .03, -14.8), (14.7, tops["bar"] + .03, 6.8), (5.6, tops["dressing"] + .03, -15.5)])
+    m.put("CodeNote", "interactables/code_note/code_note.tscn", (0, 0, 0), "S", {"spots": Raw('NodePath("../CodeSpots")')}, paths=("spots",))
+    m.put("FuseBox", "interactables/fuse_box/fuse_box.tscn", (13.28, C + 1.6, -12.2), "W")
+    m.group("WaysIn")
+    m.breach("WeakWall", WALL, (-9.4, C, -12.7), "W", (1.6, 2.2, .3), by_winch=False, surface=s.res("assets/surfaces/brick_grey.tres", "Material"))
+    m.breach("HearseGate", GRATING, (-3.6, C, -16), "N", (1.9, 2.3, .3), by_winch=True, by_hand=False)
+    m.breach("ClosetDuct", DUCT, (-7.35, 0, -6.18), "E", (.9, 1.1, .1), by_hand=False, walkable=False)
+    m.put("YardSocket", "interactables/net_socket/net_socket.tscn", (3.6, 1.25, -16.16), "N", parent="WaysIn")
+    m.put("PlantSocket", "interactables/net_socket/net_socket.tscn", (10.6, C + 1.25, -15.84), "S", parent="WaysIn")
+    m.put("ColdSocket", "interactables/net_socket/net_socket.tscn", (3.28, C + 1.25, -12.8), "W", parent="WaysIn")
+    m.group("Doors")
+    m.put("SideDoor", DOOR, (-15, 0, -11.4), "W", parent="Doors"); m.put("StageDoor", DOOR, (17.6, 0, -8.1), "E", parent="Doors"); m.put("OfficeDoor", DOOR, (2.4, 0, -9.2), "S", parent="Doors")
+    m.put("VaultDoor", "interactables/vault_door/vault_door.tscn", (-1.0, C, -12.7), "E", parent="Doors")
+    m.group("Lasers")
+    m.laser("LaserLow", (1.2, C, -9.75), "S", (.3, .45), 1.7); m.laser("LaserPulse", (.2, C, -12.7), "E", (.35, .8, 1.3), 6.2, 1.7); m.laser("LaserWest", (-10.2, C, -14.9), "S", (.4, .9), 1.2, 1.4)
+    m.group("LootCases")
+    m.case("Till", "the bar cash", "Bar Till", (14.8, tops["bar"], 2.9), "E"); m.case("Bottles", "the good bottles", "Aged Spirits", (17.0, 0, -2.2), "W"); m.case("Door", "the door money", "Door Takings", (-7.7, tops["cloak"], 9.4), "E")
+    m.case("Lost", "the lost property", "Lost Property", (-7.75, 0, 11.6), "E"); m.case("Masks", "the stage masks", "Stage Masks", (7.6, tops["dressing"], -15.5), "S"); m.case("Voice", "the voice", "Voice Module", (3.0, tops["decks"], -1.27), "N")
+    m.case("Tapes", "the master tapes", "Master Tapes", (-6.2, tops["vault"], -12.7), "S"); m.case("Royalties", "the royalties", "Royalties", (-5.0, tops["vault"], -12.7), "S")
+    m.group("DepositBoxes")
+    for i, (x, y) in enumerate(((-6.7, 1.38), (-5.1, 1.38), (-3.5, 1.38))): m.put("Box%d" % (i + 1), "interactables/deposit_box/deposit_box.tscn", (x, C + y, -9.8), "N", parent="DepositBoxes")
+    for i, (x, y) in enumerate(((-7.6, 1.38), (-6.7, 1.38), (-5.8, 1.38))): m.put("Box%d" % (i + 4), "interactables/deposit_box/deposit_box.tscn", (x, C + y, -15.84), "S", parent="DepositBoxes")
+    m.group("Cameras")
+    m.camera("Theater", (*[spoke(4, RW * K - .3, 0)[0]], 3.0, spoke(4, RW * K - .3, 0)[1]), (0, 5)); m.camera("Staff", (17.3, 3.0, -7.2), (2, -8.4)); m.camera("Cold", (3.1, C + 2.45, -15.6), (-1, -12)); m.camera("Yard", (13.2, 3.2, -16.3), (6, -21)); m.camera("Below", (-12.7, C + 2.45, -7.2), (-4, -8.4))
+    b = .05
+    m.routes("PatrolRoutes", [[(-4.9, .1, 3), (3, F + .1, 5.6), (10.9, .1, 3), (4, .1, 11.6)], [(-4.6, .1, 6.6), (-10.6, .1, 4), (-5.2, .1, -.4), (3, F + .1, 2)], [(13.4, .1, 3), (10.8, .1, 6.8), (3, F + .1, 4), (-5, .1, 3)]])
+    m.routes("PatrolRoutesBack", [[(3, .1, -8), (-5.4, .1, -12.6), (-10.6, .1, -8), (9.6, .1, -12)], [(9.6, .1, -11), (15.6, .1, -5.6), (3, .1, -5), (-4, .1, -8)], [(3, .1, -4.6), (4.4, .1, -11), (-11, .1, -8), (12, .1, -8)]])
+    m.routes("PatrolRoutesCold", [[(1.6, C + .1, -12.8), (4.4, C + .1, -8), (6, C + .1, -13), (-6, C + .1, -8)], [(-12, C + .1, -10), (-3, C + .1, -8), (1.8, C + .1, -12.8), (4.4, C + .1, -5.4)], [(11, C + .1, -13), (4, C + .1, -8), (1, C + .1, -10.4), (-11.8, C + .1, -8)]])
+    for name, p, routes in (("Guard", (-4.9, .1, 3), "PatrolRoutes"), ("GuardBack", (3, .1, -8), "PatrolRoutesBack"), ("GuardCold", (1.6, C + .1, -12.8), "PatrolRoutesCold")): m.put(name, GUARD, p, "S", {"routes": Raw('NodePath("../%s")' % routes)}, paths=("routes",))
+    m.put("SafeKey", "interactables/safe_key/safe_key.tscn", (0, 0, 0), "S", {"guard": Raw('NodePath("../Guard")')}, paths=("guard",))
+    m.spots("PoliceSpawns", [(-30, .1, 17.4), (30, .1, 17.4)]); m.spots("ArrestSpots", [(-16.5 + i * 1.2, .1, 17.2, "S") for i in range(4)])
+    beacons(m, ((3, 4.5, 3), (-11, 3, 4), (4, 3, -8), (0, -2, -12), (4, -2, -8), (15, 3, 4)))
+    m.group("Zones")
+    m.zone(1, -15.1, -4.4, -16.1, 13.6, 12, 12.95, "Building"); m.zone(1, 13.5, -.5, -9.3, 17.7, 12, 8.6, "East")
+    m.zone(0, -6.9, -3.2, -.9, 12.9, 3.3, 12.95, "Theater"); m.zone(0, -6.9, -.3, -4.3, -1.2, 3.3, -.9, "BalconyWest"); m.zone(0, 7.3, -.3, -4.3, 12.9, 3.3, -.9, "BalconyEast"); m.zone(0, -15.1, -.3, .5, -8.3, 3.3, 12.1, "Foyer"); m.zone(0, -8.4, -.3, .5, -6.8, 3.3, 8.3, "Passage"); m.zone(0, -15.1, -.3, -6.9, -9.4, 3.3, .6, "Toilets"); m.zone(0, 12.8, -.3, -.2, 14.4, 3.3, 8.5, "Bar")
+    m.group("People")
+    m.spots("FloorSpots", [(3 + 2.5 * math.sin(a * .785), F + b, 3.2 + 2.3 * math.cos(a * .785), a * 77) for a in range(8)], "People")
+    m.spots("BarSpots", [(13.6, b, 1.9, "E"), (13.6, b, 3.9, "E"), (13.6, b, 5.2, "E"), (10.9, b, 6.6, 250), (-4.8, b, 6.9, 110), (-12.0, b, 7.4, 135)], "People")
+    m.spots("Bartender", [(15.8, b, 2.2, "W"), (15.8, b, 4.0, "W"), (15.8, b, 5.8, "E")], "People"); m.spots("CoatClerk", [(-7.2, b, 10.2, "W"), (-7.3, b, 10.8, "W")], "People")
+    m.spots("Owner", [(3.6, b, -4.9, "S"), (2.6, b, -3.4, "S"), (5.0, b, -4.2, 200)], "People")
+    s.node("Exit", "Marker3D", "People", {"transform": Raw(xform((-27, .05, 15.4)))}); s.node("Customers", "Node3D", "People", {})
+    m.person("Voss", "Owner", (.3, .05, .04), (.06, .06, .07), "d", 0, boss=True)
+    for i, (kind, coat, legs, wears) in enumerate(((1, (.5, .1, .06), (.08, .08, .09), "c"), (0, (.1, .11, .12), (.1, .1, .12), "a"), (1, (.45, .34, .14), (.1, .09, .09), "b"), (0, (.16, .3, .12), (.09, .09, .1), "d"), (1, (.12, .12, .13), (.35, .08, .06), "a"))): m.person("Dancer%d" % (i + 1), "FloorSpots", coat, legs, wears, kind, dances=True)
+    for i, (kind, coat, legs, wears) in enumerate(((0, (.36, .22, .1), (.1, .1, .11), "c"), (1, (.12, .15, .13), (.08, .08, .08), "b"), (0, (.4, .08, .05), (.1, .1, .11), "a"))): m.person("Drinker%d" % (i + 1), "BarSpots", coat, legs, wears, kind)
+    m.person("Barkeeper", "Bartender", (.07, .07, .08), (.07, .07, .08), "teller", 1); m.person("Clerk", "CoatClerk", (.2, .06, .05), (.07, .07, .08), "teller", 0)
+    m.group("Story")
+    m.put("Uniform", "interactables/disguise/disguise.tscn", (-8.48, 1.4, -10.4), "E", parent="Story")
+    m.clue("f_rider", "Paper", (4.7, tops["dressing"], -15.45), 170); m.clue("f_setlist", "Paper", (14.6, tops["bar"], 5.0), 80); m.clue("f_invoice", "Paper", (9.4, tops["repair"], -11.1), 100); m.clue("f_school", "Photo", (-3.1, tops["lost"], 11.55), 180)
+    m.clue("f_death", "Paper", (2.9, tops["office"], -13.1), 170); m.clue("f_plaque", "Plaque", (-9.52, 1.5, -.25), "W"); m.clue("f_contract", "Paper", (-7.85, tops["cloak"], 10.9), 90); m.clue("f_crake", "Paper", (1.9, tops["office"], -12.95), 200)
+    m.spots("ShowPosts", [(2.2, F + .1, .9), (3.8, F + .1, .9), (3.0, F + .1, 1.4)], "Story")
+    m.put("Player", "story/lead_prop/lead_prop.tscn", (2.3, tops["decks"], -1.27), "N", {"story": Raw('&"lastbreath"'), "effect": 0, "prompt": "Request Last Breath", "look": "Player", "seconds": 60.0, "posts": Raw('NodePath("../ShowPosts")')}, parent="Story", paths=("posts",))
+    m.put("Terminal", "story/lead_prop/lead_prop.tscn", (-4.7, tops["security"], -14.65), "S", {"story": Raw('&"understudy"'), "effect": 2, "prompt": "Log in as Norbert", "look": "Terminal", "seconds": 90.0}, parent="Story")
+    m.group("Sounds"); m.sound("Hum", "hum_loop", (-5.2, C + 1.5, -12.7), 1, -2)
+    return m
