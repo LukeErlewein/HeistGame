@@ -8,6 +8,8 @@ signal ended
 signal restarted
 ## A guard caught the player on this machine.
 signal i_was_caught
+## On the machine of whoever read a clue.
+signal page_opened(clue: StringName)
 
 enum Result { NONE, ESCAPED, FAILED }
 
@@ -70,6 +72,9 @@ const GEAR: Dictionary[StringName, PackedScene] = {
 		if value > pocketed and is_node_ready():
 			Sound.play(&"cash")
 		pocketed = value
+## Clues someone has read, and "used_" + story for the stories the crew has
+## used. See stories.gd. Always assign a new array.
+@export var clues: Array = []
 ## Network id -> role id. Assign a new dictionary to change it.
 @export var roles := {}
 ## Network id -> the weapon and gadget ids they asked for. See loadout_of().
@@ -293,6 +298,44 @@ func _worth_in_van() -> int:
 	return maxi(int(total * contract().pay) + pocketed - fines, 0)
 
 
+# --- Stories ---
+
+## Host only.
+func read_clue(clue: StringName, player: Node3D) -> void:
+	if clue not in clues:
+		clues = clues + [clue]
+		if Stories.clues_at(site.name).all(func(id: StringName) -> bool: return id in clues):
+			pocketed += Stories.SCOOP
+	_open_page.rpc_id(player.name.to_int(), clue)
+
+
+@rpc("authority", "call_local", "reliable")
+func _open_page(clue: StringName) -> void:
+	page_opened.emit(clue)
+
+
+## The crew has every clue of this story.
+func knows(story: StringName) -> bool:
+	return Stories.ALL[story].clues.all(func(id: StringName) -> bool: return id in clues)
+
+
+func has_used(story: StringName) -> bool:
+	return StringName("used_" + story) in clues
+
+
+## Host only.
+func use_story(story: StringName) -> void:
+	clues = clues + [StringName("used_" + story)]
+
+
+## The story that gives this site's vault combination, if the crew has it.
+func vault_story() -> StringName:
+	for id: StringName in Stories.ALL:
+		if Stories.ALL[id].site == site.name and Stories.ALL[id].get("vault", false) and knows(id):
+			return id
+	return &""
+
+
 # --- Roles ---
 
 ## Ask for a role. Works on every machine; the host decides.
@@ -511,6 +554,7 @@ func _reset() -> void:
 	take = 0
 	fines = 0
 	pocketed = 0
+	clues = []
 	if multiplayer.is_server():
 		prep = []
 	for place in sites:

@@ -1293,7 +1293,7 @@ size = Vector2(0.27, 0.2)
 
 
 [sub_resource type="BoxShape3D" id="Art207"]
-size = Vector3(2, 0.95, 0.95)
+size = Vector3(1.7, 0.64, 0.8)
 
 
 [sub_resource type="PrimitiveMesh" id="Art208"]
@@ -3810,7 +3810,7 @@ transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -11.75, 0.06, -3.9)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.75, 0.06, -3.9)
 
 [node name="Solid" type="StaticBody3D" parent="BreakRoom/Block6"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="BreakRoom/Block6/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -4411,7 +4411,7 @@ transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, -15.2, -3.3, 5.2)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.2, -3.3, 5.2)
 
 [node name="Solid" type="StaticBody3D" parent="VaultRoom/Block"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
 
 [node name="Shape" type="CollisionShape3D" parent="VaultRoom/Block/Solid"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

@@ -80,7 +80,7 @@ Only the host can pick the job, start it, or go back to the hideout. If the host
 
 
 func _ready() -> void:
-	for title: String in PAGES:
+	for title: String in PAGES.keys() + ["Stories"]:
 		var page := RichTextLabel.new()
 		page.name = title
 		page.bbcode_enabled = true
@@ -97,6 +97,7 @@ func _ready() -> void:
 func _fill_in() -> void:
 	for title: String in PAGES:
 		tabs.get_node(title).text = Settings.with_keys(PAGES[title] if PAGES[title] else _role_page())
+	tabs.get_node("Stories").text = _stories_page()
 
 
 func _fit() -> void:
@@ -108,4 +109,14 @@ func _role_page() -> String:
 	for id in Roles.ALL:
 		var role := Roles.find(id)
 		parts.append("[b]%s[/b]\n%s" % [role.display_name, role.tips])
+	return "\n\n".join(parts)
+
+
+## Everything the crew has read on this job.
+func _stories_page() -> String:
+	var parts := PackedStringArray(["[b]Every place has a story.[/b] Letters, tapes and photos with a small amber light can be read. Find all the clues of a story and there is something you can do with it: send the guards away, open a vault. The crew shares what it finds. Read everything in one place and a newspaper pays %s for it." % Jobs.money(Stories.SCOOP)])
+	var heist := get_tree().get_first_node_in_group("heist")
+	for id in heist.clues if heist else []:
+		if id in Stories.CLUES:
+			parts.append("[b]%s[/b]\n%s" % [Stories.CLUES[id].title, Stories.CLUES[id].text])
 	return "\n\n".join(parts)

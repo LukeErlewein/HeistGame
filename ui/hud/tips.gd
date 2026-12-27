@@ -32,6 +32,8 @@ func update(delta: float, heist: Node, player: Node3D) -> void:
 			"Lasers ahead. Step over the low ones, crouch under the high ones with {crouch}, and time the ones that blink.")
 	_offer("boxes", _is_near(heist.here(&"deposit_boxes"), player, 3.0),
 			"Loose cash is in these deposit boxes. It needs no bag, but forcing one is loud.")
+	_offer("clue", heist.elapsed > 14.0 and _is_near(heist.here(&"clues"), player, 3.5),
+			"Letters, tapes and photos with an amber light tell this place's story. Find every clue of a story and you can use it.")
 	_offer("noticed", _is_noticed(),
 			"Someone is noticing you. Get out of their sight before the bar fills. Crouching helps against guards.")
 	_offer("suspicious", heist.heat.level == heist.heat.Level.SUSPICIOUS,

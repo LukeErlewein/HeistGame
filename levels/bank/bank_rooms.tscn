@@ -33,7 +33,7 @@
 [ext_resource type="PackedScene" path="res://assets/props/sofa_03/sofa_03.gltf" id="art_sofa_03_sofa_03"]
 [ext_resource type="PackedScene" path="res://assets/props/coffee_table_round_01/coffee_table_round_01.gltf" id="art_coffee_table_round_01_coffee_table_round_01"]
 [ext_resource type="PackedScene" path="res://assets/props/office_notepads/office_notepads.gltf" id="art_office_notepads_office_notepads"]
-[ext_resource type="PackedScene" path="res://assets/props/marble_bust_01/marble_bust_01.gltf" id="art_marble_bust_01_marble_bust_01"]
+[ext_resource type="PackedScene" path="res://assets/props/concrete_cat_statue/concrete_cat_statue.gltf" id="art_concrete_cat_statue_concrete_cat_statue"]
 [ext_resource type="PackedScene" path="res://assets/props/horse_statue_01/horse_statue_01.gltf" id="art_horse_statue_01_horse_statue_01"]
 [ext_resource type="Material" path="res://assets/surfaces/parts_red.tres" id="art_surfaces_parts_red"]
 [ext_resource type="PackedScene" path="res://assets/props/ceramic_vase_01/ceramic_vase_01.gltf" id="art_ceramic_vase_01_ceramic_vase_01"]
@@ -52,7 +52,6 @@
 [ext_resource type="PackedScene" path="res://assets/props/antique_katana_01/antique_katana_01.gltf" id="art_antique_katana_01_antique_katana_01"]
 [ext_resource type="PackedScene" path="res://assets/props/cassette_player/cassette_player.gltf" id="art_cassette_player_cassette_player"]
 [ext_resource type="PackedScene" path="res://assets/props/gaming_console/gaming_console.gltf" id="art_gaming_console_gaming_console"]
-[ext_resource type="PackedScene" path="res://assets/props/concrete_cat_statue/concrete_cat_statue.gltf" id="art_concrete_cat_statue_concrete_cat_statue"]
 [ext_resource type="PackedScene" path="res://assets/props/vintage_electric_kettle/vintage_electric_kettle.gltf" id="art_vintage_electric_kettle_vintage_electric_kettle"]
 [ext_resource type="PackedScene" path="res://assets/props/vintage_microwave/vintage_microwave.gltf" id="art_vintage_microwave_vintage_microwave"]
 [ext_resource type="PackedScene" path="res://assets/props/WoodenTable_03/WoodenTable_03.gltf" id="art_WoodenTable_03_WoodenTable_03"]
@@ -5678,7 +5677,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.7, 1.13)
 mesh = SubResource("Art276")
 
 [node name="Rates" type="Label3D" parent="Lobby"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.95, 1.18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.2, 1.18)
 pixel_size = 0.00267
 alpha_cut = 1
 modulate = Color(2.6, 2.2, 1.5, 1)
@@ -5757,8 +5756,8 @@ shape = SubResource("Art279")
 [node name="office_notepads2" parent="Lobby" instance=ExtResource("art_office_notepads_office_notepads")]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 3.7, 0.46, 7.3)
 
-[node name="marble_bust_01" parent="Lobby" instance=ExtResource("art_marble_bust_01_marble_bust_01")]
-transform = Transform3D(-0.6, 0, 1.0392, 0, 1.2, 0, -1.0392, 0, -0.6, -7.45, 1.01, 8.9)
+[node name="concrete_cat_statue" parent="Lobby" instance=ExtResource("art_concrete_cat_statue_concrete_cat_statue")]
+transform = Transform3D(0, 0, 1.7, 0, 1.7, 0, -1.7, 0, 0, -7.45, 1.01, 8.9)
 
 [node name="Plinth" type="MeshInstance3D" parent="Lobby"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 0.53, 8.9)

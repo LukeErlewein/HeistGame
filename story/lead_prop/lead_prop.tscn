@@ -1,0 +1,303 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://story/lead_prop/lead_prop.gd" id="root_script"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_plates.tres" id="art_surfaces_parts_plates"]
+[ext_resource type="Script" path="res://characters/bevel_box.gd" id="art_characters_bevel_box"]
+[ext_resource type="Material" path="res://assets/surfaces/rubber.tres" id="art_surfaces_rubber"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_red.tres" id="art_surfaces_parts_red"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_acid.tres" id="art_surfaces_glow_acid"]
+[ext_resource type="FontFile" path="res://assets/fonts/ozmo_text.ttf" id="art_fonts_ozmo_text"]
+[ext_resource type="PackedScene" path="res://assets/props/cassette_player/cassette_player.gltf" id="art_cassette_player_cassette_player"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_amber.tres" id="art_surfaces_glow_amber"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_dark.tres" id="art_surfaces_parts_dark"]
+[ext_resource type="Material" path="res://assets/surfaces/parts_steel.tres" id="art_surfaces_parts_steel"]
+[ext_resource type="Material" path="res://assets/surfaces/glow_red.tres" id="art_surfaces_glow_red"]
+[ext_resource type="Material" path="res://assets/surfaces/gunmetal.tres" id="art_surfaces_gunmetal"]
+[ext_resource type="Shader" path="res://art/shaders/screen.gdshader" id="art_shaders_screen"]
+[ext_resource type="Script" path="res://interactables/interactable.gd" id="art_interactables_interactable"]
+
+[sub_resource type="PrimitiveMesh" id="Art0"]
+material = ExtResource("art_surfaces_parts_plates")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.2, 0.32, 0.06)
+bevel = 0.01
+
+
+[sub_resource type="PrimitiveMesh" id="Art1"]
+material = ExtResource("art_surfaces_rubber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.12, 0.008, 0.004)
+bevel = 0.001
+
+
+[sub_resource type="PrimitiveMesh" id="Art2"]
+material = ExtResource("art_surfaces_parts_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.05, 0.05, 0.014)
+bevel = 0.006
+
+
+[sub_resource type="PrimitiveMesh" id="Art3"]
+material = ExtResource("art_surfaces_glow_acid")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.018, 0.018, 0.006)
+bevel = 0.002
+
+
+[sub_resource type="PrimitiveMesh" id="Art4"]
+material = ExtResource("art_surfaces_glow_amber")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.02, 0.014, 0.01)
+bevel = 0.002
+
+
+[sub_resource type="CylinderMesh" id="Art5"]
+material = ExtResource("art_surfaces_parts_dark")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.024
+radial_segments = 24
+
+
+[sub_resource type="CylinderMesh" id="Art6"]
+material = ExtResource("art_surfaces_parts_steel")
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.22
+radial_segments = 10
+
+
+[sub_resource type="CylinderMesh" id="Art7"]
+material = ExtResource("art_surfaces_parts_dark")
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.07
+radial_segments = 16
+
+
+[sub_resource type="PrimitiveMesh" id="Art8"]
+material = ExtResource("art_surfaces_glow_red")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.02, 0.012, 0.01)
+bevel = 0.002
+
+
+[sub_resource type="PrimitiveMesh" id="Art9"]
+material = ExtResource("art_surfaces_gunmetal")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.54, 0.4, 0.06)
+bevel = 0.015
+
+
+[sub_resource type="ShaderMaterial" id="Art10"]
+render_priority = 0
+shader = ExtResource("art_shaders_screen")
+shader_parameter/seed = 131
+shader_parameter/power = 2.0
+shader_parameter/color = Color(0.45, 1, 0.12, 1)
+shader_parameter/grid = Vector2(20, 10)
+
+
+[sub_resource type="QuadMesh" id="Art11"]
+material = SubResource("Art10")
+size = Vector2(0.46, 0.32)
+
+
+[sub_resource type="PrimitiveMesh" id="Art12"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.12, 0.08, 0.1)
+bevel = 0.02
+
+
+[sub_resource type="PrimitiveMesh" id="Art13"]
+material = ExtResource("art_surfaces_parts_dark")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.42, 0.024, 0.15)
+bevel = 0.006
+
+
+[sub_resource type="PrimitiveMesh" id="Art14"]
+material = ExtResource("art_surfaces_parts_steel")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.38, 0.006, 0.024)
+bevel = 0.002
+
+
+[sub_resource type="StandardMaterial3D" id="Art15"]
+albedo_color = Color(0.85, 0.66, 0.2, 1)
+
+
+[sub_resource type="PrimitiveMesh" id="Art16"]
+material = SubResource("Art15")
+script = ExtResource("art_characters_bevel_box")
+size = Vector3(0.07, 0.07, 0.002)
+bevel = 0.0005
+
+
+[sub_resource type="BoxShape3D" id="Art17"]
+size = Vector3(0.42, 0.4, 0.3)
+
+
+[node name="LeadProp" type="StaticBody3D" groups=["heist_extras"]]
+script = ExtResource("root_script")
+collision_layer = 4
+collision_mask = 0
+
+[node name="Looks" type="Node3D" parent="."]
+
+[node name="Intercom" type="Node3D" parent="Looks"]
+
+[node name="Case" type="MeshInstance3D" parent="Looks/Intercom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+cast_shadow = 0
+mesh = SubResource("Art0")
+
+[node name="Slot" type="MeshInstance3D" parent="Looks/Intercom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.062)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Slot2" type="MeshInstance3D" parent="Looks/Intercom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.078, 0.062)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Slot3" type="MeshInstance3D" parent="Looks/Intercom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.056, 0.062)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Slot4" type="MeshInstance3D" parent="Looks/Intercom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.034, 0.062)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Slot5" type="MeshInstance3D" parent="Looks/Intercom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0.062)
+cast_shadow = 0
+mesh = SubResource("Art1")
+
+[node name="Button" type="MeshInstance3D" parent="Looks/Intercom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0.066)
+cast_shadow = 0
+mesh = SubResource("Art2")
+
+[node name="Led" type="MeshInstance3D" parent="Looks/Intercom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, -0.12, 0.062)
+cast_shadow = 0
+mesh = SubResource("Art3")
+
+[node name="Word" type="Label3D" parent="Looks/Intercom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0.063)
+pixel_size = 0.00033
+alpha_cut = 1
+modulate = Color(2.6, 2.2, 1.5, 1)
+text = "TALK"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 26
+line_spacing = -20.0
+outline_modulate = Color(1.35, 0.55, 0.06, 1)
+
+[node name="Player" type="Node3D" parent="Looks"]
+
+[node name="Box" parent="Looks/Player" instance=ExtResource("art_cassette_player_cassette_player")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="Led" type="MeshInstance3D" parent="Looks/Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.14)
+cast_shadow = 0
+mesh = SubResource("Art4")
+
+[node name="Microphone" type="Node3D" parent="Looks"]
+
+[node name="Foot" type="MeshInstance3D" parent="Looks/Microphone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+cast_shadow = 0
+mesh = SubResource("Art5")
+
+[node name="Neck" type="MeshInstance3D" parent="Looks/Microphone"]
+transform = Transform3D(1, 0, 0, 0, 0.9903, -0.1392, 0, 0.1392, 0.9903, 0, 0.12, 0)
+cast_shadow = 0
+mesh = SubResource("Art6")
+
+[node name="Head" type="MeshInstance3D" parent="Looks/Microphone"]
+transform = Transform3D(1, 0, 0, 0, 0.8192, -0.5736, 0, 0.5736, 0.8192, 0, 0.25, 0.018)
+cast_shadow = 0
+mesh = SubResource("Art7")
+
+[node name="Led" type="MeshInstance3D" parent="Looks/Microphone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.05)
+cast_shadow = 0
+mesh = SubResource("Art8")
+
+[node name="Word" type="Label3D" parent="Looks/Microphone"]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 0.07, 0.075)
+pixel_size = 0.00024
+alpha_cut = 1
+modulate = Color(2.6, 2.2, 1.5, 1)
+text = "ALL SPEAKERS"
+font = ExtResource("art_fonts_ozmo_text")
+font_size = 128
+outline_size = 26
+line_spacing = -20.0
+outline_modulate = Color(1.35, 0.55, 0.06, 1)
+
+[node name="Terminal" type="Node3D" parent="Looks"]
+
+[node name="Screen" type="Node3D" parent="Looks/Terminal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.06)
+
+[node name="Case" type="MeshInstance3D" parent="Looks/Terminal/Screen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.035)
+mesh = SubResource("Art9")
+
+[node name="Face" type="MeshInstance3D" parent="Looks/Terminal/Screen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Art11")
+
+[node name="Stand" type="MeshInstance3D" parent="Looks/Terminal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.08)
+cast_shadow = 0
+mesh = SubResource("Art12")
+
+[node name="Keys" type="MeshInstance3D" parent="Looks/Terminal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0.14)
+cast_shadow = 0
+mesh = SubResource("Art13")
+
+[node name="KeyRow" type="MeshInstance3D" parent="Looks/Terminal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0.09)
+cast_shadow = 0
+mesh = SubResource("Art14")
+
+[node name="KeyRow2" type="MeshInstance3D" parent="Looks/Terminal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0.124)
+cast_shadow = 0
+mesh = SubResource("Art14")
+
+[node name="KeyRow3" type="MeshInstance3D" parent="Looks/Terminal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0.158)
+cast_shadow = 0
+mesh = SubResource("Art14")
+
+[node name="KeyRow4" type="MeshInstance3D" parent="Looks/Terminal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0.192)
+cast_shadow = 0
+mesh = SubResource("Art14")
+
+[node name="Sticky" type="MeshInstance3D" parent="Looks/Terminal"]
+transform = Transform3D(0.9945, -0.1045, 0, 0.1045, 0.9945, 0, 0, 0, 1, 0.19, 0.41, -0.02)
+cast_shadow = 0
+mesh = SubResource("Art16")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.06)
+shape = SubResource("Art17")
+
+[node name="Interactable" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.1)
+script = ExtResource("art_interactables_interactable")
+hold_time = 2.0

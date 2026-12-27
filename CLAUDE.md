@@ -42,6 +42,13 @@ The owner knows Python and Git but is new to Godot: briefly explain Godot-specif
 - `Heist.safe`, `.shutter`, `.escape_zone` and the rest always mean the site in play. Use `heist.here(group)` instead of `get_nodes_in_group` when the other site must not count.
 - Set up a new site like `levels/bank/bank.tscn`: rooms in one scene with `merge_meshes.gd`, what does something in another, the root in the group `navigation_source`, and its own baked navmesh.
 
+## Stories
+
+- All texts are in `story/stories.gd`. A story has clues (`story/clue/clue.tscn`) and one payoff: a `story/lead_prop/lead_prop.tscn`, or the vault's combination.
+- `Heist.clues` holds what was read, plus `used_<story>`. It is synced, so clues and props need no synchronizer.
+- The plot: Ozmo sells what the bank repossesses. Its manager, Delphine Crake, wants her own vault robbed and Ozmo blamed. She is the client on the crew's job board. New texts must fit that.
+- Keep clues where a player can stand and look at them. Check it in the game.
+
 ## Hideout, jobs and money
 
 - `hideout/hideout.tscn` sits 150 m from the shop in `main.tscn`. `Heist.home_of(slot)` says where a player belongs: hideout, or by the van. Only the place in use is drawn.

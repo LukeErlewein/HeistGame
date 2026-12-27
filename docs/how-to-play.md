@@ -110,6 +110,17 @@ The van waits in the lot behind the **Last National Bank**. Ways in: the back do
 
 There is no gun cabinet and nobody sleeps upstairs.
 
+## Stories
+
+Every place has a story, told in letters, tapes and photos. A small amber light marks what nobody has read yet. Look at it and use it to read it. The crew shares what it finds, and your leads are in the top left corner. The Stories page in the help screen keeps everything you read on this job.
+
+When you have every clue of a story, there is something you can do with it. All of these are quiet, and anyone can do them.
+
+- **Ozmo's:** send the guards out to the street, make sure Ozmo sleeps through anything, or open the vault with its combination.
+- **The bank:** send the guards to face a wall, switch off the cameras and lasers, or open the vault with its combination.
+
+A loud noise still brings guards back. Read everything in one place and a newspaper pays $5,000 for it, if you get away.
+
 ## Ozmo and the fuse box
 
 **Ozmo** sleeps upstairs, above the shop. Noise near him makes him restless; enough of it, or the alarm, wakes him. He runs to the red phone by the bedroom door and calls the police. Press E to threaten him, which stops him for 9 seconds, then hold F to tie him up. You can also tie him up in his sleep. Shooting him costs the crew $5,000 for his doctor.

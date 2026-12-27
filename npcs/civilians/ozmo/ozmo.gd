@@ -44,6 +44,9 @@ const SLEEPER := 0.75
 ## 0 to 1: how close he is to waking up.
 @export var restless := 0.0
 
+## Sent to everyone. His mother's song is playing, so nothing wakes him.
+@export var soothed := false
+
 ## Set by the Heist.
 var heist: Node
 
@@ -77,12 +80,13 @@ func reset() -> void:
 	state = State.ASLEEP
 	way = 0.0
 	restless = 0.0
+	soothed = false
 	_left = 0.0
 
 
 ## Host only. In the group "ears", like the guards.
 func hear(where: Vector3, radius: float) -> void:
-	if state != State.ASLEEP or heist == null or not heist.started:
+	if soothed or state != State.ASLEEP or heist == null or not heist.started:
 		return
 	var distance := _bed.distance_to(where)
 	if distance > radius * SLEEPER:
@@ -90,6 +94,14 @@ func hear(where: Vector3, radius: float) -> void:
 	restless += clampf(1.1 - distance / (radius * SLEEPER), 0.15, 1.0) * (1.0 if radius > 20.0 else 0.4)
 	if restless >= 1.0:
 		_wake()
+
+
+## Host only.
+func soothe() -> void:
+	if state in [State.ASLEEP, State.WAKING]:
+		state = State.ASLEEP
+		restless = 0.0
+		soothed = true
 
 
 ## Host only. Shooting him is loud, expensive and rude.
@@ -134,7 +146,7 @@ func _think(delta: float) -> void:
 	match state:
 		State.ASLEEP:
 			restless = maxf(restless - 0.04 * delta, 0.0)
-			if heist.heat.level == heist.heat.Level.ALARM and restless < 1.0:
+			if heist.heat.level == heist.heat.Level.ALARM and restless < 1.0 and not soothed:
 				_wake()
 		State.WAKING:
 			if _left <= 0.0:

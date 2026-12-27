@@ -49,6 +49,13 @@ var _loop: AudioStreamPlayer3D
 
 func _ready() -> void:
 	_loop = Sound.loop(&"drill_loop", rig)
+	var combination := UseOption.new()
+	combination.id = &"combination"
+	combination.prompt = "Enter the combination"
+	combination.hold_time = 2.5
+	var options := interactable.options.duplicate()
+	options.push_front(combination)
+	interactable.options = options
 	interactable.condition = _can_use
 	interactable.interacted.connect(_on_interacted)
 	_apply()
@@ -109,6 +116,8 @@ func _can_use(_player: Node3D, option: StringName) -> bool:
 	if heist.has_charge_on(self):
 		return false
 	match option:
+		&"combination":
+			return heist.vault_story() != &""
 		&"unjam":
 			return drill == Drill.JAMMED
 		&"drill":
@@ -120,6 +129,9 @@ func _can_use(_player: Node3D, option: StringName) -> bool:
 
 func _on_interacted(_player: Node3D, option: StringName) -> void:
 	match option:
+		&"combination":
+			heist.use_story(heist.vault_story())
+			open = true
 		&"charge":
 			charge_planted.emit(self, to_global(Vector3(-0.1, 1.2, 0.36)))
 		&"drill":

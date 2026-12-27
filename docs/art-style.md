@@ -35,5 +35,5 @@ A wet city at night. Dark steel, worn plates, puddles. Light comes from dirty am
 All of it is CC0: free to use, change and sell, with no credit required.
 
 - Bodies, hair and animations: Quaternius, *Universal Base Characters* and *Universal Animation Library* 1 and 2 (quaternius.com).
-- Furniture and clutter in `assets/props/`: Poly Haven (polyhaven.com), 73 models with textures halved to 512 pixels. Each folder is named after its page there.
+- Furniture and clutter in `assets/props/`: Poly Haven (polyhaven.com), 121 models with textures halved to 512 pixels. Each folder is named after its page there.
 - Surface photos: ambientCG (ambientcg.com): Asphalt025C, Concrete042C, CorrugatedSteel007A, Leather026, Metal050C, MetalPlates003, MetalPlates013, Rubber004, Tiles133D.

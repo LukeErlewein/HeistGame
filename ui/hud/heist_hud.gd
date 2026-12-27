@@ -21,6 +21,10 @@ var _caught_time := 0.0
 var _wants_crosshair := true
 
 
+func _enter_tree() -> void:
+	$Notes.heist = heist
+
+
 func _ready() -> void:
 	heist.i_was_caught.connect(func() -> void: _caught_time = 4.0)
 	Settings.changed.connect(func(_id: String) -> void: _show_crosshair())

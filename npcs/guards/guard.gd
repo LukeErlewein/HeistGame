@@ -15,7 +15,7 @@ signal found_body
 ## Host only. The radio of a quietly broken guard rang out.
 signal radio_unanswered
 
-enum State { PATROL, SUSPICIOUS, SEARCH, CHASE, LEAVE, STUNNED, BROKEN }
+enum State { PATROL, SUSPICIOUS, SEARCH, CHASE, LEAVE, STUNNED, BROKEN, ERRAND }
 
 const EYE_HEIGHT := 1.65
 const BLOCKS_SIGHT := 1  # World only, so guards see through glass.
@@ -23,7 +23,7 @@ const SUSPICIOUS_AT := 0.4
 const CATCH_DISTANCE := 1.1
 const MARKS := {
 	State.PATROL: "", State.SUSPICIOUS: "?", State.SEARCH: "?", State.CHASE: "!",
-	State.LEAVE: "", State.STUNNED: "zzz", State.BROKEN: "",
+	State.LEAVE: "", State.STUNNED: "zzz", State.BROKEN: "", State.ERRAND: "...",
 }
 
 const SOUNDS := {
@@ -126,6 +126,8 @@ var went_down_quietly := false
 var _route: Array[Node] = []
 var _point := 0
 var _goal := Vector3.ZERO
+var _errand_left := 0.0
+var _errand_yaw := 0.0
 var _target_id := 0
 var _visible_ids: Array[int] = []
 var _ignored := {}
@@ -192,6 +194,18 @@ func reset() -> void:
 func respond(where: Vector3) -> void:
 	_goal = where
 	_enter(State.SUSPICIOUS)
+
+
+## Host only. Off to a post, where they look the way it points (-Z) and notice
+## nothing. A noise nearby still brings them back.
+func send_to(post: Node3D, seconds: float) -> void:
+	if not active or state in [State.CHASE, State.LEAVE, State.STUNNED, State.BROKEN]:
+		return
+	_goal = post.global_position
+	_errand_yaw = post.global_rotation.y
+	_errand_left = seconds
+	noticed = {}
+	_enter(State.ERRAND)
 
 
 ## Host only. Walk back to where they came from, then disappear.
@@ -344,7 +358,7 @@ func _physics_process(delta: float) -> void:
 				can_be_shoved = _recovery <= 0.0
 			_run_radio(delta)
 			shooting = may_shoot
-			if state not in [State.LEAVE, State.STUNNED, State.BROKEN]:
+			if state not in [State.LEAVE, State.STUNNED, State.BROKEN, State.ERRAND]:
 				_look(delta)
 				_think(delta)
 			_move(delta)
@@ -602,6 +616,13 @@ func _move(delta: float) -> void:
 					_enter(State.SEARCH)
 				else:
 					_face(_goal - global_position, delta)
+		State.ERRAND:
+			_errand_left -= delta
+			if _errand_left <= 0.0:
+				_enter(State.PATROL)
+			elif _walk_to(_goal, suspicious_speed, delta) or _stuck_time > 2.0:
+				_stop(delta)
+				rotation.y = lerp_angle(rotation.y, _errand_yaw, 1.0 - exp(-6.0 * delta))
 		State.SEARCH:
 			_stop(delta)
 			_look_around(delta)

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/hud/notes.gd" id="notes"]
 [ext_resource type="Script" path="res://ui/hud/heist_hud.gd" id="1"]
 [ext_resource type="Script" path="res://ui/hud/tips.gd" id="2"]
 [ext_resource type="Script" path="res://ui/hud/captions.gd" id="3"]
@@ -322,3 +323,46 @@ offset_bottom = 12
 rotation = 0.785
 pivot_offset = Vector2(5, 1)
 mouse_filter = 2
+
+[node name="Notes" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("notes")
+
+[node name="Leads" type="Label" parent="Notes"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 112.0
+offset_right = 320.0
+offset_bottom = 136.0
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Page" type="PanelContainer" parent="Notes"]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 112.0
+offset_right = 420.0
+offset_bottom = 152.0
+mouse_filter = 2
+
+[node name="Column" type="VBoxContainer" parent="Notes/Page"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Notes/Page/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.69, 0.29, 1)
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Notes/Page/Column"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3

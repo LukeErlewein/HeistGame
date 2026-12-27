@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://levels/pawn_shop/details.tscn" id="details"]
 [ext_resource type="Script" path="res://levels/site.gd" id="site"]
 [ext_resource type="PackedScene" path="res://npcs/civilians/ozmo/ozmo.tscn" id="ozmo"]
 [ext_resource type="PackedScene" path="res://interactables/fuse_box/fuse_box.tscn" id="fuses"]
@@ -704,3 +705,5 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.11, 1.6, -1.1)
 [node name="WestWing" parent="." instance=ExtResource("wing")]
 
 [node name="Clutter" parent="." instance=ExtResource("clutter")]
+
+[node name="Details" parent="." instance=ExtResource("details")]
